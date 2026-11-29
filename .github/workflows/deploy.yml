@@ -29,13 +29,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Install Dependencies
-        run: npm ci || npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build Project (Vite React)
-        run: npx vite build --base=/Basera/
+        run: npx vite build --base=./
 
       - name: Copy index.html to 404.html (Fix SPA Routing for GitHub Pages)
         run: cp dist/index.html dist/404.html
