@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Language } from './types';
 import { Header } from './components/Header';
@@ -29,7 +29,23 @@ import {
 } from './components/MotionPrimitives';
 import { useMasteryProgress } from './hooks/useMasteryProgress';
 import { useThemePalette } from './hooks/useThemePalette';
-import { Printer, Compass, Sparkles, Award, ArrowLeft, ArrowRight, Flame } from 'lucide-react';
+import { useReadingTracker } from './hooks/useReadingTracker';
+import { useAudioReader } from './hooks/useAudioReader';
+import { FavoritesDrawer } from './components/FavoritesDrawer';
+import { StudyTimerModal } from './components/StudyTimerModal';
+import { MobileQuickBar } from './components/MobileQuickBar';
+import {
+  Printer,
+  Compass,
+  Sparkles,
+  Award,
+  ArrowLeft,
+  ArrowRight,
+  Flame,
+  BookmarkCheck,
+  Star,
+  X,
+} from 'lucide-react';
 
 const MODULE_ORDER = [
   'curriculum',
@@ -73,6 +89,11 @@ export default function App() {
   const [lang, setLang] = useState<Language>('ar');
   const [currentTab, setCurrentTab] = useState<string>('curriculum');
   const [focusMode, setFocusMode] = useState<boolean>(false);
+  const [showModulesGrid, setShowModulesGrid] = useState<boolean>(false);
+  const [favoritesDrawerOpen, setFavoritesDrawerOpen] = useState<boolean>(false);
+  const [studyTimerOpen, setStudyTimerOpen] = useState<boolean>(false);
+
+  const skipScrollToTopRef = useRef<number | null>(null);
 
   const [coachOpen, setCoachOpen] = useState(false);
   const [coachSelectedText, setCoachSelectedText] = useState('');
@@ -94,7 +115,8 @@ export default function App() {
   const { themeId, setThemeId, activeTheme, themes } = useThemePalette();
 
   const isAr = lang === 'ar';
-  const currentModuleTitle = MODULE_LABELS[currentTab]?.[lang] || MODULE_LABELS.curriculum[lang];
+  const currentTitleObj = MODULE_LABELS[currentTab] || MODULE_LABELS.curriculum;
+  const currentModuleTitle = currentTitleObj[lang];
   const currentIndex = MODULE_ORDER.indexOf(currentTab);
   const prevModuleId = currentIndex > 0 ? MODULE_ORDER[currentIndex - 1] : null;
   const nextModuleId =
@@ -102,13 +124,81 @@ export default function App() {
       ? MODULE_ORDER[currentIndex + 1]
       : null;
 
+  // Persistent reading tracker & favorites system (localStorage)
+  const {
+    lastRead,
+    showResumeBanner,
+    dismissResumeBanner,
+    saveCurrentBookmark,
+    favorites,
+    isFavorite,
+    toggleFavorite,
+    removeFavorite,
+    clearAllFavorites,
+  } = useReadingTracker(currentTab, currentTitleObj);
+
+  // High-contrast Web Speech audio narrator
+  const audioReader = useAudioReader(lang);
+
+  const isCurrentChapterFavorite = isFavorite(currentTab);
+
+  const toggleCurrentChapterFavorite = useCallback(() => {
+    toggleFavorite({
+      id: currentTab,
+      moduleId: currentTab,
+      titleEn: currentTitleObj.en,
+      titleAr: currentTitleObj.ar,
+      categoryEn: 'Chapter',
+      categoryAr: 'فصل دراسي',
+      snippet: isAr
+        ? `منهاج: ${currentTitleObj.ar}`
+        : `Module: ${currentTitleObj.en}`,
+    });
+    awardPoints(
+      5,
+      `fav-${currentTab}`,
+      `Favorited ${currentTitleObj.en}`,
+      `إضافة ${currentTitleObj.ar} للمفضلة`,
+      true
+    );
+  }, [currentTab, currentTitleObj, isAr, toggleFavorite, awardPoints]);
+
+  const handleJumpToModule = useCallback((moduleId: string, scrollY?: number) => {
+    if (typeof scrollY === 'number' && scrollY > 0) {
+      skipScrollToTopRef.current = scrollY;
+    }
+    setCurrentTab(moduleId);
+    setFavoritesDrawerOpen(false);
+    setShowModulesGrid(false);
+  }, []);
+
+  const handleToggleAudio = useCallback(() => {
+    if (audioReader.isPlaying) {
+      audioReader.stop();
+    } else {
+      const summaryText = isAr
+        ? `أهلاً بك في قسم ${currentModuleTitle}. تم تصميم هذا المنهاج للإتقان الإقناعي الكامل وبناء الهوية العصبية للمفاوض السيادي. استمر في المذاكرة المركزة والممارسة العملية.`
+        : `Welcome to ${currentModuleTitle}. Designed for sovereign deal-making mastery and neural conviction. Maintain deep focus and active roleplay practice.`;
+      audioReader.speak(summaryText);
+    }
+  }, [audioReader, currentModuleTitle, isAr]);
+
   useEffect(() => {
     document.documentElement.dir = isAr ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
   }, [lang, isAr]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (skipScrollToTopRef.current !== null) {
+      const targetY = skipScrollToTopRef.current;
+      skipScrollToTopRef.current = null;
+      setTimeout(() => {
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }, 120);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     const titleObj = MODULE_LABELS[currentTab] || MODULE_LABELS.curriculum;
     awardPoints(
       10,
@@ -176,6 +266,15 @@ export default function App() {
           setThemeId={setThemeId}
           activeTheme={activeTheme}
           themes={themes}
+          favoritesCount={favorites.length}
+          isCurrentFavorite={isCurrentChapterFavorite}
+          onToggleCurrentFavorite={toggleCurrentChapterFavorite}
+          onOpenFavorites={() => setFavoritesDrawerOpen(true)}
+          onOpenTimer={() => setStudyTimerOpen(true)}
+          onToggleAudio={handleToggleAudio}
+          isAudioPlaying={audioReader.isPlaying}
+          showModulesGrid={showModulesGrid}
+          setShowModulesGrid={setShowModulesGrid}
         />
 
         {/* Floating Selection Action Button for Effortless Self-Learn */}
@@ -235,8 +334,67 @@ export default function App() {
         <main
           onMouseUp={handleTextSelectionCapture}
           onTouchEnd={handleTextSelectionCapture}
-          className="sc-study-canvas relative z-10 flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12 no-print"
+          className="sc-study-canvas relative z-10 flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12 pb-28 md:pb-12 no-print"
         >
+          {/* Resume Reading Floating Notification Banner */}
+          <AnimatePresence>
+            {showResumeBanner && lastRead && lastRead.moduleId && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                className="mb-8 rounded-2xl border p-4 shadow-lg flex flex-wrap items-center justify-between gap-3"
+                style={{
+                  backgroundColor: 'var(--sc-surface)',
+                  borderColor: 'var(--sc-accent)',
+                }}
+              >
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                    style={{ backgroundColor: 'var(--sc-accent-soft)', color: 'var(--sc-accent)' }}
+                  >
+                    <BookmarkCheck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--sc-accent)' }}>
+                      {isAr ? 'آخر مكان توقفت عنده في المذاكرة' : 'RESUME WHERE YOU STOPPED'}
+                    </p>
+                    <p className="text-sm font-black" style={{ color: 'var(--sc-ink)' }}>
+                      {isAr ? lastRead.titleAr : lastRead.titleEn}{' '}
+                      <span className="text-xs font-bold opacity-75">
+                        ({isAr ? `إنجاز ${lastRead.scrollPercent}%` : `${lastRead.scrollPercent}% completed`})
+                      </span>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleJumpToModule(lastRead.moduleId, lastRead.scrollY);
+                      dismissResumeBanner();
+                    }}
+                    className="px-4 py-2 rounded-xl text-xs font-black text-white shadow-xs cursor-pointer hover:opacity-95"
+                    style={{ backgroundColor: 'var(--sc-accent)' }}
+                  >
+                    {isAr ? 'استكمل من آخر نقطة' : 'Resume Here'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={dismissResumeBanner}
+                    className="p-2 rounded-xl border text-xs cursor-pointer hover:bg-slate-100"
+                    style={{ borderColor: 'var(--sc-border)', color: 'var(--sc-ink-muted)' }}
+                    title={isAr ? 'إغلاق' : 'Dismiss'}
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Facet Liquid-Glass Executive Stage Card */}
           <TiltGlassCard
             maxTilt={1.8}
@@ -281,6 +439,33 @@ export default function App() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 shrink-0">
+                {/* 1-Tap Favorite Chapter Star */}
+                <button
+                  type="button"
+                  onClick={toggleCurrentChapterFavorite}
+                  className="p-2.5 rounded-2xl border flex items-center justify-center transition-all cursor-pointer hover:scale-105"
+                  style={{
+                    backgroundColor: isCurrentChapterFavorite ? 'var(--sc-accent-soft)' : 'var(--sc-surface)',
+                    borderColor: isCurrentChapterFavorite ? 'var(--sc-accent)' : 'var(--sc-border)',
+                    color: isCurrentChapterFavorite ? '#D97706' : 'var(--sc-ink-muted)',
+                  }}
+                  title={
+                    isCurrentChapterFavorite
+                      ? isAr
+                        ? 'في المفضلة (انقر للإزالة)'
+                        : 'In favorites (Click to remove)'
+                      : isAr
+                      ? 'إضافة هذا الفصل للمفضلة'
+                      : 'Add chapter to favorites'
+                  }
+                >
+                  <Star
+                    className={`w-4 h-4 transition-transform ${
+                      isCurrentChapterFavorite ? 'fill-amber-400 text-amber-500 scale-110' : ''
+                    }`}
+                  />
+                </button>
+
                 <div
                   className="px-4 py-2.5 rounded-2xl border flex items-center gap-3"
                   style={{
@@ -456,6 +641,48 @@ export default function App() {
             </motion.button>
           </div>
         </footer>
+
+        {/* Persistent Bookmarks & Last Stopped Reading Location Drawer */}
+        <FavoritesDrawer
+          isOpen={favoritesDrawerOpen}
+          onClose={() => setFavoritesDrawerOpen(false)}
+          lang={lang}
+          favorites={favorites}
+          lastRead={lastRead}
+          onSelectModule={handleJumpToModule}
+          onRemoveFavorite={removeFavorite}
+          onClearAll={clearAllFavorites}
+          onSaveCurrentLocation={saveCurrentBookmark}
+          currentModuleName={currentModuleTitle}
+        />
+
+        {/* Science-Backed Pomodoro Focus Study Timer with Chimes & XP */}
+        <StudyTimerModal
+          isOpen={studyTimerOpen}
+          onClose={() => setStudyTimerOpen(false)}
+          lang={lang}
+          onAwardPoints={awardPoints}
+        />
+
+        {/* Thumb-Optimized Mobile Bottom Quick Action Dock */}
+        <MobileQuickBar
+          lang={lang}
+          favoritesCount={favorites.length}
+          onOpenDirectory={() => setShowModulesGrid((v) => !v)}
+          onOpenFavorites={() => setFavoritesDrawerOpen(true)}
+          onOpenTimer={() => setStudyTimerOpen(true)}
+          onOpenAiCoach={() => setCoachOpen(true)}
+          onToggleAudio={handleToggleAudio}
+          isAudioPlaying={audioReader.isPlaying}
+          isAudioPaused={audioReader.isPaused}
+          audioProgress={audioReader.speakingProgress}
+          audioCurrentText={audioReader.currentText}
+          onPauseAudio={audioReader.pause}
+          onResumeAudio={audioReader.resume}
+          onStopAudio={audioReader.stop}
+          audioSpeed={audioReader.rate}
+          onChangeAudioSpeed={audioReader.cycleRate}
+        />
       </div>
     </MotionConfig>
   );

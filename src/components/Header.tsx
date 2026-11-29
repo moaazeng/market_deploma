@@ -29,6 +29,9 @@ import {
   ChevronDown,
   Check,
   LayoutGrid,
+  Star,
+  Bookmark,
+  Timer,
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -48,6 +51,15 @@ interface HeaderProps {
   setThemeId: (id: AwardThemeId) => void;
   activeTheme: AwardThemeMeta;
   themes: AwardThemeMeta[];
+  favoritesCount?: number;
+  isCurrentFavorite?: boolean;
+  onToggleCurrentFavorite?: () => void;
+  onOpenFavorites?: () => void;
+  onOpenTimer?: () => void;
+  onToggleAudio?: () => void;
+  isAudioPlaying?: boolean;
+  showModulesGrid?: boolean;
+  setShowModulesGrid?: (val: boolean | ((v: boolean) => boolean)) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -67,11 +79,30 @@ export const Header: React.FC<HeaderProps> = ({
   setThemeId,
   activeTheme,
   themes,
+  favoritesCount = 0,
+  isCurrentFavorite = false,
+  onToggleCurrentFavorite,
+  onOpenFavorites,
+  onOpenTimer,
+  onToggleAudio,
+  isAudioPlaying = false,
+  showModulesGrid: externalShowModulesGrid,
+  setShowModulesGrid: externalSetShowModulesGrid,
 }) => {
   const isAr = lang === 'ar';
   const [showScienceHud, setShowScienceHud] = useState(false);
   const [showThemePicker, setShowThemePicker] = useState(false);
-  const [showModulesGrid, setShowModulesGrid] = useState(false);
+  const [internalShowModulesGrid, setInternalShowModulesGrid] = useState(false);
+
+  const isGridOpen =
+    externalShowModulesGrid !== undefined ? externalShowModulesGrid : internalShowModulesGrid;
+  const setGridOpen = (val: boolean | ((v: boolean) => boolean)) => {
+    if (externalSetShowModulesGrid) {
+      externalSetShowModulesGrid(val);
+    } else {
+      setInternalShowModulesGrid(val);
+    }
+  };
 
   const dailyPct = Math.min(100, Math.round((progress.todayPoints / progress.dailyGoal) * 100));
   const rankPct = Math.min(100, Math.round((progress.points / rank.nextThreshold) * 100));
@@ -150,7 +181,7 @@ export const Header: React.FC<HeaderProps> = ({
             whileTap={{ scale: 0.98 }}
             onClick={() => {
               setCurrentTab('curriculum');
-              setShowModulesGrid(false);
+              setGridOpen(false);
             }}
             className="flex items-center gap-2.5 font-black text-base tracking-tight whitespace-nowrap shrink-0 cursor-pointer"
             style={{ color: 'var(--sc-ink)' }}
@@ -169,7 +200,7 @@ export const Header: React.FC<HeaderProps> = ({
                   type="button"
                   onClick={() => {
                     setCurrentTab(link.id);
-                    setShowModulesGrid(false);
+                    setGridOpen(false);
                   }}
                   className="relative py-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   style={{
@@ -220,21 +251,21 @@ export const Header: React.FC<HeaderProps> = ({
         }}
       >
         <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
-          {/* Left Cluster: Clean Module Directory Switcher + Science Streak HUD */}
-          <div className="relative flex flex-wrap items-center gap-2.5">
+          {/* Left Cluster: Clean Module Directory Switcher + Star + Favorites + Audio + Timer + Science Streak HUD */}
+          <div className="relative flex flex-wrap items-center gap-2">
             {/* Active Module Selector -> Expands 16-Module Categorized Index */}
             <button
               type="button"
               onClick={() => {
-                setShowModulesGrid((v) => !v);
+                setGridOpen((v) => !v);
                 setShowThemePicker(false);
                 setShowScienceHud(false);
               }}
-              className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-extrabold transition-colors cursor-pointer whitespace-nowrap"
+              className="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs sm:text-sm font-extrabold transition-colors cursor-pointer whitespace-nowrap"
               style={{
-                backgroundColor: showModulesGrid ? 'var(--sc-accent)' : 'var(--sc-surface-muted)',
-                borderColor: showModulesGrid ? 'var(--sc-accent)' : 'var(--sc-border)',
-                color: showModulesGrid ? '#FFFFFF' : 'var(--sc-ink)',
+                backgroundColor: isGridOpen ? 'var(--sc-accent)' : 'var(--sc-surface-muted)',
+                borderColor: isGridOpen ? 'var(--sc-accent)' : 'var(--sc-border)',
+                color: isGridOpen ? '#FFFFFF' : 'var(--sc-ink)',
               }}
             >
               <LayoutGrid className="w-4 h-4 shrink-0" />
@@ -244,9 +275,99 @@ export const Header: React.FC<HeaderProps> = ({
                 ({isAr ? '16 قسماً' : '16'})
               </span>
               <ChevronDown
-                className={`w-4 h-4 transition-transform duration-200 ${showModulesGrid ? 'rotate-180' : ''}`}
+                className={`w-4 h-4 transition-transform duration-200 ${isGridOpen ? 'rotate-180' : ''}`}
               />
             </button>
+
+            {/* Bookmark Current Chapter Quick Star */}
+            {onToggleCurrentFavorite && (
+              <button
+                type="button"
+                onClick={onToggleCurrentFavorite}
+                className="p-2 rounded-xl border transition-colors cursor-pointer flex items-center justify-center shrink-0"
+                style={{
+                  backgroundColor: isCurrentFavorite ? 'var(--sc-accent-soft)' : 'var(--sc-surface-muted)',
+                  borderColor: isCurrentFavorite ? 'var(--sc-accent)' : 'var(--sc-border)',
+                  color: isCurrentFavorite ? '#D97706' : 'var(--sc-ink-muted)',
+                }}
+                title={
+                  isCurrentFavorite
+                    ? isAr
+                      ? 'الفصل في المفضلة (انقر للإزالة)'
+                      : 'Bookmarked (Click to remove)'
+                    : isAr
+                    ? 'إضافة الفصل الحالي للمفضلة'
+                    : 'Bookmark current chapter'
+                }
+              >
+                <Star
+                  className={`w-4 h-4 transition-transform ${
+                    isCurrentFavorite ? 'fill-amber-400 text-amber-500 scale-110' : ''
+                  }`}
+                />
+              </button>
+            )}
+
+            {/* Saved Bookmarks & Last Stop Drawer Button */}
+            {onOpenFavorites && (
+              <button
+                type="button"
+                onClick={onOpenFavorites}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                style={{
+                  backgroundColor: 'var(--sc-surface-muted)',
+                  borderColor: 'var(--sc-border)',
+                  color: 'var(--sc-ink)',
+                }}
+                title={isAr ? 'المفضلة وآخر مكان توقفت عنده' : 'Bookmarks & Last Read Location'}
+              >
+                <Bookmark className="w-3.5 h-3.5 text-amber-500" />
+                <span className="hidden sm:inline">{isAr ? 'المفضلة' : 'Saved'}</span>
+                {favoritesCount > 0 && (
+                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-black bg-amber-500 text-white">
+                    {favoritesCount}
+                  </span>
+                )}
+              </button>
+            )}
+
+            {/* Smart Web Speech Audio Narration */}
+            {onToggleAudio && (
+              <button
+                type="button"
+                onClick={onToggleAudio}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                style={{
+                  backgroundColor: isAudioPlaying ? 'var(--sc-accent)' : 'var(--sc-surface-muted)',
+                  borderColor: isAudioPlaying ? 'var(--sc-accent)' : 'var(--sc-border)',
+                  color: isAudioPlaying ? '#FFFFFF' : 'var(--sc-ink)',
+                }}
+                title={isAr ? 'القارئ الصوتي الذكي' : 'Audio reader'}
+              >
+                <Headphones className={`w-3.5 h-3.5 ${isAudioPlaying ? 'animate-pulse' : ''}`} />
+                <span className="hidden sm:inline">
+                  {isAr ? (isAudioPlaying ? 'يقرأ...' : 'استماع') : isAudioPlaying ? 'Reading...' : 'Listen'}
+                </span>
+              </button>
+            )}
+
+            {/* Pomodoro Focus Study Timer */}
+            {onOpenTimer && (
+              <button
+                type="button"
+                onClick={onOpenTimer}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                style={{
+                  backgroundColor: 'var(--sc-surface-muted)',
+                  borderColor: 'var(--sc-border)',
+                  color: 'var(--sc-ink)',
+                }}
+                title={isAr ? 'مؤقت التركيز ودراسة بومودورو (+25 XP)' : 'Focus Timer (+25 XP)'}
+              >
+                <Timer className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="hidden sm:inline">{isAr ? 'مؤقت' : 'Timer'}</span>
+              </button>
+            )}
 
             {/* Daily Streak & Mastery XP HUD */}
             <button
@@ -254,9 +375,9 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => {
                 setShowScienceHud((s) => !s);
                 setShowThemePicker(false);
-                setShowModulesGrid(false);
+                setGridOpen(false);
               }}
-              className="flex items-center gap-3 px-3.5 py-2 rounded-xl border transition-colors cursor-pointer whitespace-nowrap"
+              className="flex items-center gap-3 px-3 py-2 rounded-xl border transition-colors cursor-pointer whitespace-nowrap"
               style={{
                 backgroundColor: 'var(--sc-surface-muted)',
                 borderColor: 'var(--sc-border)',
@@ -370,7 +491,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => {
                   setShowThemePicker((v) => !v);
-                  setShowModulesGrid(false);
+                  setGridOpen(false);
                   setShowScienceHud(false);
                 }}
                 className="flex items-center gap-1.5 text-xs font-extrabold cursor-pointer whitespace-nowrap px-1"
@@ -553,7 +674,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Clean Collapsible 4-Pillar Categorized Directory (Replaces Cluttered 16-Pill Wall) */}
         <AnimatePresence>
-          {showModulesGrid && (
+          {isGridOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
@@ -575,12 +696,12 @@ export const Header: React.FC<HeaderProps> = ({
                         const Icon = item.icon;
                         const active = currentTab === item.id;
                         return (
-                          <button
+                           <button
                             key={item.id}
                             type="button"
                             onClick={() => {
                               setCurrentTab(item.id);
-                              setShowModulesGrid(false);
+                              setGridOpen(false);
                             }}
                             className="w-full px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 text-start transition-all cursor-pointer"
                             style={{
