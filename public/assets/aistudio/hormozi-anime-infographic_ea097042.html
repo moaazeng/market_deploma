@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إنفوجرافيك أليكس هورموزي الشامل (أنمي) | Alex Hormozi Master Infographic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: #0c1222;
+      --surface-alt: #131c31;
+      --ink: #f8fafc;
+      --soft: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(245, 197, 66, 0.48);
+      --gold: #f5c542;
+      --gold-dim: rgba(245, 197, 66, 0.14);
+      --emerald: #34d399;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --crimson: #fb7185;
+      --crimson-dim: rgba(244, 63, 94, 0.14);
+      --royal: #60a5fa;
+      --royal-dim: rgba(59, 130, 246, 0.14);
+      --purple: #c084fc;
+      --purple-dim: rgba(168, 85, 247, 0.14);
+      --shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.78);
+    }
+
+    body.manga-light {
+      --bg: #faf7f0;
+      --surface: #ffffff;
+      --surface-alt: #f2ede2;
+      --ink: #0f172a;
+      --soft: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --border-gold: rgba(180, 125, 15, 0.5);
+      --gold: #b45309;
+      --gold-dim: rgba(217, 119, 6, 0.11);
+      --emerald: #047857;
+      --emerald-dim: rgba(4, 120, 87, 0.1);
+      --crimson: #be123c;
+      --crimson-dim: rgba(190, 18, 60, 0.1);
+      --royal: #1d4ed8;
+      --royal-dim: rgba(29, 78, 216, 0.1);
+      --purple: #6d28d9;
+      --purple-dim: rgba(109, 40, 217, 0.1);
+      --shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 15% 10%, rgba(245,197,66,0.12), transparent 40%), radial-gradient(circle at 85% 30%, rgba(59,130,246,0.09), transparent 40%);
+      color: var(--ink);
+      line-height: 1.68;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .en { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 800; }
+
+    /* Toolbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 900;
+      background: rgba(8, 12, 24, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold); padding: 10px 18px; color: #fff;
+    }
+    .topbar-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .btn {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff;
+      padding: 6px 14px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.82rem;
+      cursor: pointer; text-decoration: none; transition: all 0.18s;
+    }
+    .btn:hover { border-color: #f5c542; color: #f5c542; }
+    .btn.gold { background: linear-gradient(135deg, #f5c542, #d97706); color: #060911; border: none; font-weight: 900; }
+
+    /* Master Poster Canvas */
+    .poster {
+      max-width: 1280px; margin: 24px auto 60px; padding: 28px;
+      background: var(--surface); border: 2px solid var(--border-gold);
+      border-radius: 30px; box-shadow: var(--shadow);
+    }
+
+    /* Hero Banner with Anime Portrait */
+    .hero-grid {
+      display: grid; grid-template-columns: 330px 1fr; gap: 26px; align-items: center;
+      padding-bottom: 24px; border-bottom: 2px dashed var(--border-gold);
+    }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .anime-frame {
+      position: relative; border-radius: 24px; overflow: hidden;
+      border: 3px solid var(--gold); background: linear-gradient(160deg, #0b1120, #1e1b4b 60%, #451a03);
+      box-shadow: 0 20px 45px rgba(245, 197, 66, 0.2);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .anime-caption {
+      width: 100%; background: rgba(6, 9, 17, 0.9); color: #f5c542;
+      text-align: center; padding: 8px 10px; font-weight: 900; font-size: 0.84rem;
+      border-top: 1px solid rgba(245, 197, 66, 0.4);
+    }
+
+    .poster-title h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.75rem); font-weight: 900; line-height: 1.25; margin-bottom: 10px;
+    }
+    .quote-strip {
+      background: var(--gold-dim); border-right: 5px solid var(--gold);
+      border-radius: 14px; padding: 12px 16px; margin: 12px 0; font-weight: 800; font-size: 0.96rem;
+    }
+    .hero-kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px;
+    }
+    .hk {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px;
+    }
+    .hk strong { font-family: 'Inter', sans-serif; color: var(--gold); font-size: 1.15rem; display: block; direction: ltr; text-align: right; }
+    .hk span { font-size: 0.78rem; color: var(--soft); font-weight: 700; }
+
+    /* Infographic Section Blocks */
+    .info-sec { margin-top: 28px; }
+    .sec-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--surface-alt); border: 1px solid var(--border-gold);
+      border-radius: 16px; padding: 10px 18px; margin-bottom: 14px;
+    }
+    .sec-banner h2 { font-size: 1.2rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+
+    .grid-6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+
+    .tile {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px; position: relative;
+    }
+    .tile.gold { border-top: 4px solid var(--gold); }
+    .tile.em { border-top: 4px solid var(--emerald); }
+    .tile.royal { border-top: 4px solid var(--royal); }
+    .tile.crimson { border-top: 4px solid var(--crimson); }
+    .tile.purple { border-top: 4px solid var(--purple); }
+    .tile h3 { font-size: 1rem; font-weight: 900; margin-bottom: 5px; }
+    .tile p, .tile li { font-size: 0.85rem; color: var(--soft); }
+    .tile ul { padding-right: 16px; margin-top: 4px; }
+
+    .badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 900; padding: 2px 9px;
+      border-radius: 999px; margin-bottom: 6px;
+    }
+    .b-gold { background: var(--gold-dim); color: var(--gold); }
+    .b-em { background: var(--emerald-dim); color: var(--emerald); }
+    .b-royal { background: var(--royal-dim); color: var(--royal); }
+    .b-crim { background: var(--crimson-dim); color: var(--crimson); }
+    .b-purp { background: var(--purple-dim); color: var(--purple); }
+
+    /* Formula Diagram */
+    .formula-box {
+      background: #070b15; color: #f8fafc; border: 1.5px solid var(--gold);
+      border-radius: 16px; padding: 14px; text-align: center; margin: 10px 0;
+    }
+    .f-div { height: 3px; width: 88%; background: var(--gold); margin: 8px auto; border-radius: 3px; }
+
+    /* CLOSER Pipeline Strip */
+    .closer-strip {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px;
+    }
+    @media (max-width: 820px) { .closer-strip { grid-template-columns: repeat(2, 1fr); } }
+    .c-step {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px; text-align: center;
+    }
+    .c-let { font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: 900; color: var(--royal); display: block; line-height: 1.1; }
+
+    /* 10-Stage Ladder */
+    .ladder {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 7px; margin-top: 10px;
+    }
+    .lad-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 6px; text-align: center; font-size: 0.78rem; font-weight: 800;
+    }
+    .lad-item strong { display: block; font-family: 'Inter', sans-serif; color: var(--gold); font-size: 0.95rem; }
+
+    /* 10 Commandments Footer Strip */
+    .ten-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px;
+    }
+    .ten-pill {
+      background: var(--surface); border: 1px solid var(--border); border-right: 4px solid var(--gold);
+      border-radius: 12px; padding: 9px 12px; font-size: 0.83rem; font-weight: 800;
+    }
+
+    @media print {
+      .topbar { display: none !important; }
+      body { background: #fff !important; }
+      .poster { margin: 0; box-shadow: none; border-width: 2px; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="font-weight:900; color:#f5c542;">🎨 إنفوجرافيك أليكس هورموزي الكامل (نسخة الأنمي) • <span class="en">$100M Master System</span></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn gold" onclick="window.print()">🖨️ طباعة / حفظ بوستر PDF</button>
+        <button class="btn" onclick="downloadAnimeSVG()">🖼️ تحميل بورتريه الأنمي SVG</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">☀️ بوستر مانجا أبيض</button>
+        <a href="index.html" class="btn">🏠 البوابة الرئيسية</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="poster">
+
+    <!-- ========================================================= -->
+    <!-- HERO: ANIME HORMOZI PORTRAIT + SYSTEM OVERVIEW -->
+    <!-- ========================================================= -->
+    <section class="hero-grid">
+      <!-- Hand-Crafted Anime SVG Portrait of Alex Hormozi -->
+      <div class="anime-frame">
+        <svg id="hormoziAnimeSvg" viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block;">
+          <defs>
+            <radialGradient id="bgAura" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stop-color="#f5c542" stop-opacity="0.45"/>
+              <stop offset="55%" stop-color="#312e81" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#070b15" stop-opacity="1"/>
+            </radialGradient>
+            <linearGradient id="skinTone" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7caa7"/>
+              <stop offset="65%" stop-color="#eab088"/>
+              <stop offset="100%" stop-color="#cb8a60"/>
+            </linearGradient>
+            <linearGradient id="skinShade" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#d28d63"/>
+              <stop offset="100%" stop-color="#a8643e"/>
+            </linearGradient>
+            <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#27324b"/>
+              <stop offset="60%" stop-color="#111827"/>
+              <stop offset="100%" stop-color="#070a12"/>
+            </linearGradient>
+            <linearGradient id="beardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#26201f"/>
+              <stop offset="55%" stop-color="#141114"/>
+              <stop offset="100%" stop-color="#08070a"/>
+            </linearGradient>
+            <linearGradient id="teeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1f2937"/>
+              <stop offset="50%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#050811"/>
+            </linearGradient>
+            <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Background & Manga Speed Lines -->
+          <rect width="360" height="400" fill="url(#bgAura)"/>
+          <g stroke="#f5c542" stroke-opacity="0.16" stroke-width="1.5">
+            <line x1="180" y1="160" x2="0" y2="0"/>
+            <line x1="180" y1="160" x2="90" y2="0"/>
+            <line x1="180" y1="160" x2="270" y2="0"/>
+            <line x1="180" y1="160" x2="360" y2="0"/>
+            <line x1="180" y1="160" x2="360" y2="120"/>
+            <line x1="180" y1="160" x2="360" y2="260"/>
+            <line x1="180" y1="160" x2="0" y2="120"/>
+            <line x1="180" y1="160" x2="0" y2="260"/>
+          </g>
+          <!-- Glowing Halo Ring -->
+          <circle cx="180" cy="165" r="118" fill="none" stroke="url(#goldRim)" stroke-width="2.5" stroke-dasharray="14 6" opacity="0.65"/>
+
+          <!-- Broad Athletic Shoulders & Fitted Black Crew Tee -->
+          <path d="M40,400 C46,322 86,292 135,280 L225,280 C274,292 314,322 320,400 Z" fill="url(#teeGrad)" stroke="#050811" stroke-width="3"/>
+          <!-- Shirt Muscle Shading & Rim Light -->
+          <path d="M55,398 C66,336 96,312 135,298" fill="none" stroke="#f5c542" stroke-width="2.5" stroke-opacity="0.7" stroke-linecap="round"/>
+          <path d="M135,280 C156,304 204,304 225,280" fill="none" stroke="#334155" stroke-width="4"/>
+          <path d="M120,335 Q180,362 240,335" fill="none" stroke="#1e293b" stroke-width="3"/>
+
+          <!-- Muscular Neck -->
+          <path d="M144,230 L142,284 Q180,305 218,284 L216,230 Z" fill="url(#skinTone)" stroke="#111827" stroke-width="2.5"/>
+          <path d="M144,235 Q180,262 216,235 L216,256 Q180,275 144,256 Z" fill="url(#skinShade)" opacity="0.8"/>
+
+          <!-- Ears -->
+          <path d="M114,158 C101,158 99,192 115,198 Z" fill="url(#skinTone)" stroke="#111827" stroke-width="2.5"/>
+          <path d="M246,158 C259,158 261,192 245,198 Z" fill="url(#skinTone)" stroke="#111827" stroke-width="2.5"/>
+
+          <!-- Sharp Anime Face Base -->
+          <path d="M115,112 L115,178 C115,212 146,248 180,252 C214,248 245,212 245,178 L245,112 Z" fill="url(#skinTone)" stroke="#111827" stroke-width="2.8"/>
+          <!-- Left Cheek Golden Anime Rim Highlight -->
+          <path d="M119,145 L119,180 C121,195 129,208 138,218" fill="none" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+
+          <!-- Signature Backwards Baseball Cap (Hormozi Look) -->
+          <path d="M108,125 C106,66 142,42 182,42 C222,42 254,66 252,125 Z" fill="url(#capGrad)" stroke="#050811" stroke-width="3"/>
+          <!-- Backwards Cap Strap & Cutout Forehead Arch -->
+          <path d="M120,122 C136,102 224,102 240,122 L246,112 C222,88 138,88 114,112 Z" fill="#1e293b" stroke="#050811" stroke-width="2"/>
+          <path d="M148,108 L212,108 L212,118 L148,118 Z" fill="#0b1120" stroke="#f5c542" stroke-width="1.4"/>
+          <!-- Cap Back Brim Extending Right/Back -->
+          <path d="M244,102 C282,100 302,114 294,126 C280,132 258,128 245,124 Z" fill="#111827" stroke="#050811" stroke-width="2.5"/>
+          <!-- Golden Cap Highlight -->
+          <path d="M126,78 Q168,52 218,64" fill="none" stroke="#f5c542" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+          <!-- Hair Strands Under Cap Strap -->
+          <path d="M140,118 Q155,128 165,116 Q180,129 195,116 Q208,127 220,118" fill="#161418" stroke="#050811" stroke-width="1.8"/>
+
+          <!-- Intense Anime Eyebrows -->
+          <path d="M131,142 L168,149 L164,155 L129,149 Z" fill="#111827"/>
+          <path d="M229,142 L192,149 L196,155 L231,149 Z" fill="#111827"/>
+
+          <!-- Sharp Expressive Anime Eyes -->
+          <!-- Left Eye -->
+          <path d="M134,158 Q151,152 167,160 Q152,172 134,166 Z" fill="#ffffff" stroke="#0b1120" stroke-width="2.4"/>
+          <circle cx="151" cy="161" r="6.5" fill="#1e1b4b"/>
+          <circle cx="151" cy="161" r="3" fill="#050811"/>
+          <circle cx="148.5" cy="158.5" r="2.2" fill="#ffffff"/>
+          <circle cx="154" cy="164" r="1.2" fill="#f5c542"/>
+          <!-- Right Eye -->
+          <path d="M226,158 Q209,152 193,160 Q208,172 226,166 Z" fill="#ffffff" stroke="#0b1120" stroke-width="2.4"/>
+          <circle cx="209" cy="161" r="6.5" fill="#1e1b4b"/>
+          <circle cx="209" cy="161" r="3" fill="#050811"/>
+          <circle cx="206.5" cy="158.5" r="2.2" fill="#ffffff"/>
+          <circle cx="212" cy="164" r="1.2" fill="#f5c542"/>
+
+          <!-- Nose Bridge Anime Shading -->
+          <path d="M179,156 L176,192 L187,194" fill="none" stroke="#8a4f2d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M180,156 L186,188 L178,191 Z" fill="#c9865c" opacity="0.45"/>
+
+          <!-- Signature Thick Hormozi Beard & Mustache (Anime Sharp Cuts) -->
+          <path d="M114,174 C113,205 128,246 154,261 C168,269 192,269 206,261 C232,246 247,205 246,174 L238,174 C236,196 226,214 212,218 C202,202 194,199 180,199 C166,199 158,202 148,218 C134,214 124,196 122,174 Z" fill="url(#beardGrad)" stroke="#050811" stroke-width="2.5"/>
+          <!-- Confident Smirk / Mouth Cutout Inside Beard -->
+          <path d="M159,212 Q180,219 201,212 Q194,225 180,226 Q166,225 159,212 Z" fill="#b46b55" stroke="#050811" stroke-width="1.8"/>
+          <path d="M164,214 Q180,218 196,214 L193,219 Q180,221 167,219 Z" fill="#ffffff"/>
+          <!-- Beard Edge Anime Highlights -->
+          <path d="M132,232 L148,248 M180,248 L180,260 M228,232 L212,248" stroke="#3f3b47" stroke-width="2.2" stroke-linecap="round"/>
+
+          <!-- Subtle Gold Nose/Cheek Anime Sparkle & "$100M" Badge -->
+          <g transform="translate(278, 305)">
+            <rect x="0" y="0" width="66" height="28" rx="8" fill="#0b1120" stroke="#f5c542" stroke-width="1.8"/>
+            <text x="33" y="19" fill="#f5c542" font-family="Inter, sans-serif" font-weight="900" font-size="13" text-anchor="middle">$100M</text>
+          </g>
+          <path d="M62,72 L65,82 L75,85 L65,88 L62,98 L59,88 L49,85 L59,82 Z" fill="#fde68a" opacity="0.85"/>
+          <path d="M306,56 L308,63 L315,65 L308,67 L306,74 L304,67 L297,65 L304,63 Z" fill="#f5c542" opacity="0.8"/>
+        </svg>
+        <div class="anime-caption">ALEX HORMOZI • أليكس هورموزي ($100M ARCHITECT)</div>
+      </div>
+
+      <!-- Title, Manifesto & Verified Milestones -->
+      <div class="poster-title">
+        <span class="badge b-gold">⚡ THE COMPLETE MASTER INFOGRAPHIC • خريطة النجاح الشاملة</span>
+        <h1>كل قواعد، نصائح، وأنظمة أليكس هورموزي في لوحة واحدة (<span class="en">Bilingual Master Sheet</span>)</h1>
+        <div class="quote-strip">
+          💎 القاعدة الأم: "قدّم للعميل عرضاً مغرياً جداً لدرجة إنه يحس إنه غبي لو قال لأ — وتغلّب على الشك بالفعل الضخم (<span class="en">Outwork your self-doubt</span>)."
+        </div>
+        <p style="font-size:0.93rem; color:var(--soft);">
+          خلاصة كتبه الخمسة (<span class="en">$100M Offers • Leads • Money Models • Lost Chapters • 12 Playbooks</span>) وأشهر محاضراته في التقفيل، التسعير، التسويق، وبناء الشركات من الصفر إلى مئات الملايين.
+        </p>
+
+        <div class="hero-kpis">
+          <div class="hk"><strong>$1,000 → $46.2M</strong><span>من النوم على أرضية الجيم لبيع شركاته</span></div>
+          <div class="hk"><strong>$250M+ / yr</strong><span>إيرادات محفظة Acquisition.com</span></div>
+          <div class="hk"><strong>1.8x → 4.7x</strong><span>متوسط مضاعفة أرباح الشركات في 24 شهر</span></div>
+          <div class="hk"><strong>2.9M / 24h</strong><span>رقم جينيس القياسي لأسرع كتاب ($106M)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BLOCK 1: THE GOLDEN 80/20 RULES -->
+    <!-- ========================================================= -->
+    <section class="info-sec">
+      <div class="sec-banner">
+        <h2>🔥 1. أهم 20% من القواعد التي تصنع 80% من النتائج (<span class="en">The Non-Negotiable Core</span>)</h2>
+        <span class="badge b-gold">PARETO 80/20</span>
+      </div>
+      <div class="grid-6">
+        <div class="tile gold">
+          <span class="badge b-gold">01 • السوق</span>
+          <h3><span class="en">Starving Crowd</span></h3>
+          <p>بع لجمهور جعان يتألم الآن ومعه مال، ولا تضيع عمرك في إقناع شبعان.</p>
+        </div>
+        <div class="tile gold">
+          <span class="badge b-gold">02 • الرسالة</span>
+          <h3><span class="en">Sell the Vacation</span></h3>
+          <p>بع "المصيف والنتيجة" لا "تذكرة الطيران والمواصفات التقنية".</p>
+        </div>
+        <div class="tile gold">
+          <span class="badge b-gold">03 • المكالمة</span>
+          <h3><span class="en">80% Questions</span></h3>
+          <p>البياع طبيب يسأل 80% ويسمع، ويشرح العرض في 20% فقط.</p>
+        </div>
+        <div class="tile gold">
+          <span class="badge b-gold">04 • السرعة</span>
+          <h3><span class="en">Speed &lt; 60 Sec</span></h3>
+          <p>الرد في أول دقيقة يضاعف المبيعات من 21x إلى 100x.</p>
+        </div>
+        <div class="tile gold">
+          <span class="badge b-gold">05 • الحجم</span>
+          <h3><span class="en">Rule of 100</span></h3>
+          <p>الحجم يغلب الحظ: 100 رسالة/محتوى/دقيقة إعلانات يومياً لمدة 100 يوم.</p>
+        </div>
+        <div class="tile gold">
+          <span class="badge b-gold">06 • السعر</span>
+          <h3><span class="en">Price is a Feature</span></h3>
+          <p>ارفع السعر لتجذب عملاء أجدّ، يلتزمون أكثر، ويحققون نتائج أفضل.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BLOCK 2: THE 4 CORE SYSTEMS SIDE-BY-SIDE -->
+    <!-- ========================================================= -->
+    <section class="info-sec">
+      <div class="sec-banner">
+        <h2>⚙️ 2. الأنظمة الأربعة الكبرى (<span class="en">Offers • Leads • Closing • Money Models</span>)</h2>
+        <span class="badge b-em">THE 4-PILLAR ENGINE</span>
+      </div>
+
+      <div class="grid-4">
+        <!-- System 1: Offers -->
+        <div class="tile gold">
+          <span class="badge b-gold">$100M OFFERS</span>
+          <h3>هندسة العرض المغري (<span class="en">Value Equation</span>)</h3>
+          <div class="formula-box">
+            <div style="font-size:0.8rem; color:#86efac; font-weight:800;">الحلم (Outcome) × الثقة (Certainty)</div>
+            <div class="f-div"></div>
+            <div style="font-size:0.8rem; color:#fda4af; font-weight:800;">الانتظار (Time) × المجهود (Effort)</div>
+          </div>
+          <ul>
+            <li><strong>M-A-G-I-C Name:</strong> سبب + عميل + هدف + مدة + حاوية.</li>
+            <li><strong>Value Stack:</strong> حوّل كل عقبة لهدية تكلفتها عليك صفر.</li>
+            <li><strong>الضمان المشروط:</strong> نزيل المخاطرة بشرط التزام العميل.</li>
+          </ul>
+        </div>
+
+        <!-- System 2: Leads -->
+        <div class="tile em">
+          <span class="badge b-em">$100M LEADS</span>
+          <h3>جلب العملاء (<span class="en">Core Four + Getters</span>)</h3>
+          <ul>
+            <li><strong>The Core Four (أنت):</strong> 1) المعارف <span class="en">Warm</span> • 2) الغرباء <span class="en">Cold</span> • 3) المحتوى <span class="en">Hook-Retain-Reward</span> • 4) الإعلانات <span class="en">More-Better-New</span>.</li>
+            <li><strong>4 Lead Getters (غيرك):</strong> العملاء (ترشيح)، الموظفين، الوكالات، والمسوقين (<span class="en">Affiliates</span>).</li>
+            <li><strong>Lead Magnet:</strong> هدية تحل مشكلة فتخلق المشكلة التالية!</li>
+          </ul>
+        </div>
+
+        <!-- System 3: Closing & Objections -->
+        <div class="tile royal">
+          <span class="badge b-royal">SALES &amp; OBJECTIONS</span>
+          <h3>تقفيل الصفقات (<span class="en">CLOSER &amp; Triple A</span>)</h3>
+          <ul>
+            <li><strong>Triple A:</strong> تفهم (<span class="en">Acknowledge</span>) ← اعزل الستار الدخاني (<span class="en">Associate/Smokescreen</span>) ← اسأل (<span class="en">Ask</span>).</li>
+            <li><strong>Cost of Inaction:</strong> قارن سعرك بخسارة بقائهم مكانهم.</li>
+            <li><strong>DM Setting:</strong> <span class="en">Rapport → Qualify → Pain → Book</span> (لا ترمِ السعر!).</li>
+            <li><strong>VSSL Sandwich:</strong> فيديو قبل المكالمة (منع No-Show) وبعدها (منع الندم).</li>
+          </ul>
+        </div>
+
+        <!-- System 4: Money Models -->
+        <div class="tile purple">
+          <span class="badge b-purp">$100M MONEY MODELS</span>
+          <h3>مضاعفة الكاش في 30 يوم</h3>
+          <ul>
+            <li><strong>1. Attraction:</strong> عرض جذب يكسر الخوف (تحدي أو شهر مجاني).</li>
+            <li><strong>2. Upsell:</strong> مكمل فوري (قصة قفل المخازن 0$ ⬅️ 127$).</li>
+            <li><strong>3. Downsell:</strong> تقسيط أو DIY لمن رفض السعر الكامل.</li>
+            <li><strong>4. Continuity:</strong> اشتراك كل <strong>28 يوم (+8.3% دخل سنوي!)</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CLOSER Visual Pipeline Strip -->
+      <div class="closer-strip">
+        <div class="c-step"><span class="c-let">C</span><strong>Clarify</strong><p style="font-size:0.75rem; color:var(--soft);">لماذا كلمتني اليوم؟</p></div>
+        <div class="c-step"><span class="c-let">L</span><strong>Label</strong><p style="font-size:0.75rem; color:var(--soft);">سمِّ ألمه بدقة</p></div>
+        <div class="c-step"><span class="c-let">O</span><strong>Overview</strong><p style="font-size:0.75rem; color:var(--soft);">فشل الماضي وبرّئه</p></div>
+        <div class="c-step"><span class="c-let">S</span><strong>Sell Vacation</strong><p style="font-size:0.75rem; color:var(--soft);">الحل في 3 أعمدة</p></div>
+        <div class="c-step"><span class="c-let">E</span><strong>Explain</strong><p style="font-size:0.75rem; color:var(--soft);">فك الاعتراض بـ AAA</p></div>
+        <div class="c-step"><span class="c-let">R</span><strong>Reinforce</strong><p style="font-size:0.75rem; color:var(--soft);">ثبّت قراره في 48 ساعة</p></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BLOCK 3: PLAYBOOKS, PRICING SIGNALS, CONTENT & CEO OPS -->
+    <!-- ========================================================= -->
+    <section class="info-sec">
+      <div class="sec-banner">
+        <h2>🧠 3. ترسانة المحترفين (<span class="en">Pricing, Content, Retention &amp; CEO Ops</span>)</h2>
+        <span class="badge b-crim">BLACK BELT PLAYBOOKS</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="tile crimson">
+          <span class="badge b-crim">التسعير والـ EBITDA</span>
+          <h3>إشارات رفع السعر والمال</h3>
+          <ul>
+            <li><strong>ترموستات التقفيل:</strong> فوق 80% اضرب السعر 3–4x؛ 60–80% اضرب 2–3x.</li>
+            <li><strong>Anchor Above Target:</strong> اعرض تقسيطاً أعلى، وخصم الكاش ينزل عند هدفك!</li>
+            <li><strong>LTV : CAC ≥ 3:1</strong> واسترداد الإعلان في أقل من 30 يوم.</li>
+            <li><strong>الـ Crazy 8 + دورة 28 يوم + عدم امتصاص الضرائب.</strong></li>
+            <li><strong>Bear / Base / Bull:</strong> اختبر كل مصروف كبير بـ 3 سيناريوهات.</li>
+          </ul>
+        </div>
+
+        <div class="tile royal">
+          <span class="badge b-royal">المحتوى والإثبات والنفوذ</span>
+          <h3>مصفوفة <span class="en">SPCL</span> والإثبات الخام</h3>
+          <ul>
+            <li><strong>SPCL:</strong> المكانة + القوة (<span class="en">Say-Do</span>) + المصداقية + التشابه.</li>
+            <li><strong>Proof Hierarchy:</strong> الإثبات الخام بالموبايل + الأرقام + شبيه بالعميل أقوى 10x من الديزاين!</li>
+            <li><strong>Content Waterfall:</strong> حلقة واحدة ⬅️ 15–250 قطعة (ابدأ بأول 20 ثانية إثبات!).</li>
+            <li><strong>الكاليدوسكوب:</strong> اضرب الإعلان الفائز × 30 خلفية و50 خطّاف (80/20).</li>
+          </ul>
+        </div>
+
+        <div class="tile em">
+          <span class="badge b-em">الاحتفاظ والفريق والوقت</span>
+          <h3>التشغيل والقيادة (<span class="en">Alex &amp; Leila OS</span>)</h3>
+          <ul>
+            <li><strong>إيقاف التسرّب (Churn):</strong> نجاح سريع في أول 48 ساعة + سؤال <em>Start/Stop/Continue</em>.</li>
+            <li><strong>فريق المبيعات:</strong> أثبت السكريبت بنفسك ← معسكر 14 يوم + 60د Roleplay + عمولة Per-Show &amp; Cash + حفل الأحزمة.</li>
+            <li><strong>قرار ليلى للفصل:</strong> كسر القيم أو اللوم = فصل فوري؛ نقص مهارة = تدريب!</li>
+            <li><strong>4/4/4 Maker Mode:</strong> 4 ساعات بناء بدون اجتماعات (صانع الصبح!).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- BLOCK 4: 10-STAGE ROADMAP & 10 COMMANDMENTS -->
+    <!-- ========================================================= -->
+    <section class="info-sec">
+      <div class="sec-banner">
+        <h2>🗺️ 4. خريطة النمو (0 → 9) والوصايا العشر الخالدة (<span class="en">Roadmap &amp; Commandments</span>)</h2>
+        <span class="badge b-purp">0 TO $100M+</span>
+      </div>
+
+      <div class="ladder">
+        <div class="lad-item"><strong>0</strong>Improvise<br>(10×10 مجاناً)</div>
+        <div class="lad-item"><strong>1</strong>Monetize<br>(أول عرض مدفوع)</div>
+        <div class="lad-item"><strong>2</strong>Advertise<br>(Rule of 100)</div>
+        <div class="lad-item"><strong>3</strong>Stabilize<br>(أوقف التسرّب)</div>
+        <div class="lad-item"><strong>4</strong>Prioritize<br>(الشيء الواحد)</div>
+        <div class="lad-item"><strong>5</strong>Productize<br>(فوض بالـ SOPs)</div>
+        <div class="lad-item"><strong>6</strong>Optimize<br>(رفع الـ LTV)</div>
+        <div class="lad-item"><strong>7</strong>Categorize<br>(براند مهيمن)</div>
+        <div class="lad-item"><strong>8</strong>Specialize<br>(مدراء أقسام)</div>
+        <div class="lad-item"><strong>9</strong>Capitalize<br>(تخارج 4x–8x)</div>
+      </div>
+
+      <div class="ten-grid" style="margin-top:14px;">
+        <div class="ten-pill">1. السوق أولاً: جمهور جعان يغلب كل الحيل.</div>
+        <div class="ten-pill">2. اجعل عرضك مغرياً لدرجة الغباء إن رُفض.</div>
+        <div class="ten-pill">3. الحجم يغلب الحظ والكمال المرضي.</div>
+        <div class="ten-pill">4. السعر العالي ميزة ترفع التزام العميل.</div>
+        <div class="ten-pill">5. الكاش الحقيقي في البنك أهم من الربح الورقي.</div>
+        <div class="ten-pill">6. البيع تشخيص طبي: 80% أسئلة و20% عرض.</div>
+        <div class="ten-pill">7. الإثبات الخام بالموبايل يقتل أي شك.</div>
+        <div class="ten-pill">8. نجاح العميل في 48 ساعة يمنع الإلغاء.</div>
+        <div class="ten-pill">9. اهزم الشك والانتظار بالفعل الضخم اليوم.</div>
+        <div class="ten-pill">10. سر الملايين: تنفيذ البديهي الممل 1000 مرة!</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('manga-light');
+      const isL = document.body.classList.contains('manga-light');
+      document.getElementById('themeBtn').textContent = isL ? '🌙 بوستر أوبسيديان ليلي' : '☀️ بوستر مانجا أبيض';
+    }
+
+    function downloadAnimeSVG() {
+      const svgEl = document.getElementById('hormoziAnimeSvg');
+      const serializer = new XMLSerializer();
+      const source = '<?xml version="1.0" standalone="no"?>\r\n' + serializer.serializeToString(svgEl);
+      const url = URL.createObjectURL(new Blob([source], { type: 'image/svg+xml;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'alex-hormozi-anime-portrait.svg';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

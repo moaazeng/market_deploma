@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خطة هورموزي الشاملة لمنصة "بصائر" | من 3 مستخدمين إلى آلاف القراء + نموذج الأثر والربح</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Luxury Warm Paper & Deep Emerald Sanctuary Whiteboard */
+      --bg: #f8f5ee;
+      --grid-dot: rgba(4, 120, 87, 0.08);
+      --surface: rgba(255, 255, 255, 0.95);
+      --surface-alt: #efebe0;
+      --ink: #0f172a;
+      --soft: #475569;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-gold: rgba(180, 125, 15, 0.45);
+      --gold: #b45309;
+      --gold-dim: rgba(217, 119, 6, 0.12);
+      --emerald: #047857;
+      --emerald-dim: rgba(4, 120, 87, 0.1);
+      --crimson: #be123c;
+      --crimson-dim: rgba(190, 18, 60, 0.1);
+      --royal: #1d4ed8;
+      --royal-dim: rgba(29, 78, 216, 0.1);
+      --shadow: 0 20px 48px -12px rgba(15, 23, 42, 0.11);
+    }
+
+    body.obsidian {
+      --bg: #050910;
+      --grid-dot: rgba(245, 197, 66, 0.08);
+      --surface: rgba(11, 18, 30, 0.92);
+      --surface-alt: #121c2e;
+      --ink: #f8fafc;
+      --soft: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(245, 197, 66, 0.42);
+      --gold: #f5c542;
+      --gold-dim: rgba(245, 197, 66, 0.14);
+      --emerald: #34d399;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --crimson: #fb7185;
+      --crimson-dim: rgba(244, 63, 94, 0.14);
+      --royal: #60a5fa;
+      --royal-dim: rgba(59, 130, 246, 0.14);
+      --shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid-dot) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 800; }
+    .amiri { font-family: 'Amiri', serif; }
+
+    .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 1700; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #047857, #d97706, #1d4ed8); }
+    #markerCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1500; pointer-events: none; }
+    #markerCanvas.active { pointer-events: auto; cursor: crosshair; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 1600;
+      background: var(--surface); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold); padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 0.98rem; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #047857, #d97706); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.15rem;
+    }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-links a, .btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 12px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.8rem;
+      cursor: pointer; text-decoration: none; transition: all 0.18s;
+    }
+    .nav-links a:hover, .btn:hover { border-color: var(--gold); color: var(--gold); }
+    .btn.gold { background: linear-gradient(135deg, #f5c542, #d97706); color: #060911; border-color: transparent; font-weight: 900; }
+    .btn.active-pen { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .c-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; display: none; }
+    .c-dot.show { display: inline-block; }
+    .c-dot.sel { transform: scale(1.25); border-color: var(--ink); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 26px 18px 90px; }
+    .board {
+      background: var(--surface); border: 1.5px solid var(--border-gold);
+      border-radius: 26px; padding: 28px; box-shadow: var(--shadow); margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(4,120,87,0.35);
+      padding: 4px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; margin-bottom: 12px;
+    }
+    .eyebrow.red { background: var(--crimson-dim); color: var(--crimson); border-color: rgba(190,18,60,0.3); }
+    .eyebrow.gold { background: var(--gold-dim); color: var(--gold); border-color: var(--border-gold); }
+
+    .section { margin-top: 56px; scroll-margin-top: 76px; }
+    .sec-head {
+      display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px;
+      padding-bottom: 12px; border-bottom: 2px dashed var(--border-gold);
+    }
+    .sec-num {
+      font-family: 'Inter', sans-serif; font-weight: 900; font-size: 1.1rem;
+      width: 46px; height: 46px; border-radius: 14px;
+      background: var(--emerald-dim); color: var(--emerald); border: 1.5px solid rgba(4,120,87,0.4);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sec-head h2 { font-size: clamp(1.38rem, 2.7vw, 1.95rem); font-weight: 900; line-height: 1.35; }
+    .sec-head p { color: var(--soft); font-size: 0.94rem; margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
+    }
+    .card.red-r { border-right: 4px solid var(--crimson); }
+    .card.em-r { border-right: 4px solid var(--emerald); }
+    .card.gold-t { border-top: 4px solid var(--gold); }
+    .card h3 { font-size: 1.08rem; font-weight: 900; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--soft); }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+    .pill {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink);
+      padding: 8px 14px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+    }
+    .pill:hover { border-color: var(--gold); }
+    .pill.active { background: var(--emerald); color: #fff; border-color: var(--emerald); font-weight: 900; }
+    .pill.active-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .pill.active-red { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    .dark-box {
+      background: #0b1120; color: #f8fafc; border: 1.5px solid rgba(245,197,66,0.45);
+      border-radius: 18px; padding: 20px; margin-top: 12px;
+    }
+    .s-en {
+      font-family: 'Inter', sans-serif; direction: ltr; text-align: left; color: #93c5fd;
+      font-size: 0.84rem; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.16);
+    }
+    .s-ar { color: #fde68a; font-weight: 700; font-size: 0.94rem; white-space: pre-line; }
+    .copy-btn {
+      margin-top: 10px; background: #f5c542; color: #060911; border: none;
+      padding: 6px 15px; border-radius: 999px; font-family: inherit; font-weight: 900; font-size: 0.82rem; cursor: pointer;
+    }
+
+    .slider-card { background: var(--surface-alt); padding: 13px; border-radius: 14px; border: 1px solid var(--border); }
+    .slider-card label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.85rem; margin-bottom: 6px; }
+    .slider-card input[type="range"] { width: 100%; accent-color: #047857; cursor: pointer; }
+
+    .chk-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 12px; cursor: pointer; font-size: 0.89rem; font-weight: 700; margin-top: 8px;
+    }
+    .chk-row input { margin-top: 4px; accent-color: #047857; transform: scale(1.2); cursor: pointer; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; background: #10b981; color: #060911;
+      font-weight: 900; padding: 9px 18px; border-radius: 999px; z-index: 3000; display: none;
+    }
+    footer { text-align: center; padding: 38px 20px; border-top: 2px solid var(--border-gold); color: var(--soft); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="pBar"></div></div>
+  <canvas id="markerCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">ب</div>
+        <div>
+          <span>خطة هورموزي لمنصة "بصائر" (<span class="en">Basaer Growth &amp; Impact OS</span>)</span>
+          <span class="en" style="font-size:0.72rem; color:var(--gold); display:block; line-height:1;">FROM 3 FAMILY USERS → 100,000 READERS &amp; ETHICAL MONETIZATION</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#diag">🔍 ليه 3 مستخدمين؟</a>
+        <a href="#wedge">🧭 باب الدخول الفيروسي</a>
+        <a href="#monetize">💎 نعمل بيه إيه؟ (الأثر والربح)</a>
+        <a href="#content">🎥 تسويق مقالاتك جاهز</a>
+        <a href="#objections">🛡️ 10 احتمالات واعتراضات</a>
+        <a href="#plan60">📅 خطة 60 يوم</a>
+        <button class="btn" id="penBtn" onclick="togglePen()">🖊️ قلم</button>
+        <span class="c-dot sel" style="background:#be123c;" onclick="setColor('#be123c',this)"></span>
+        <span class="c-dot" style="background:#047857;" onclick="setColor('#047857',this)"></span>
+        <span class="c-dot" style="background:#0f172a;" onclick="setColor('#0f172a',this)"></span>
+        <button class="btn" id="clrBtn" style="display:none;" onclick="clearPen()">🧹</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">🖤 ليلي</button>
+        <a href="index.html" class="btn gold">🏠 الأكاديمية</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="board">
+      <span class="eyebrow">🌿 <span class="en">BRUTAL HONESTY + ETHICAL GROWTH</span> • منصة بصائر (gadedhayatak.ai.studio)</span>
+      <h1 style="font-size:clamp(1.75rem,3.6vw,2.65rem); font-weight:900; line-height:1.33; margin-bottom:12px;">
+        عندك كنز حقيقي مدفون في الخفاء: ليه ماحدش غيرك إنت ومراتك وأبوك بيستخدم "بصائر".. وإزاي نوصل بيه لعشرات الآلاف؟
+      </h1>
+      <p style="font-size:1rem; color:var(--soft); max-width:920px;">
+        بعد فحص موقعك بنفسنا، المشكلة مش في المحتوى! محتواك عميق وراقي جداً وميزاته (مسطرة التركيز، الصوت، الميزان الـ 37، بوصلة الـ 16 نمطاً) نادرة. المشكلة في <strong>4 عوائق واضحة</strong> (واحد تقني خطير، و3 تسويقية) — وأول ما نفكهم، موقعك هيشتغل لوحده وهيغذي تطبيق <strong>"توفيق"</strong> ومشروعك كله!
+      </p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: VERIFIED DIAGNOSIS (WHY ONLY 3 USERS) -->
+    <!-- ========================================================= -->
+    <section id="diag" class="section">
+      <div class="sec-head">
+        <div class="sec-num">01</div>
+        <div>
+          <h2>التشخيص الصريح بالأدلة: لماذا لا يزوره إلا 3 أشخاص؟ (<span class="en">4 Root Bottlenecks</span>)</h2>
+          <p>الأسباب الأربعة الحقيقية اللي مانعة الموقع ينتشر حتى وهو ببلاش:</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card red-r">
+          <span class="eyebrow red">1. اكتشاف تقني خطير (تم فحصه اليوم!)</span>
+          <h3>جوجل مش شايف ولا مقال من مقالاتك (<span class="en">0 Indexed Pages</span>)</h3>
+          <p>الموقع مبني كـ <strong>SPA</strong>؛ لما فحصنا <code>gadedhayatak.ai.studio</code> على محرك البحث لقينا <strong>0 صفحات متأرشفة</strong>! وجوجل مش شايف غير عنوان الصفحة الرئيسية الفاضي. يعني محدش في العالم بيلاقي دراسات الـ 114 سورة أو مقالاتك في بحث جوجل!</p>
+          <p style="margin-top:6px; color:var(--emerald); font-weight:800;">✅ الحل الفوري: تفعيل Pre-rendering / SSR + إضافة وسوم OpenGraph (صورة + عنوان لكل مقال عشان لما يتبعت على واتساب يظهر شيك ومغري!).</p>
+        </div>
+
+        <div class="card red-r">
+          <span class="eyebrow red">2. فخ "المتحف الهادئ" بدل "علاج الألم"</span>
+          <h3>الناس بتدور على علاج وجعها، مش "واحة تدبرية"!</h3>
+          <p>محدش بيصحى الساعة 2 بالليل يبحث عن *"37 ميزاناً قرآنياً"*! الناس بتصحى قلبها موجوع من <strong>القلق، ظلم حد ليها، علاقة سامة، أو تشتت وفتور</strong>. مقالاتك فيها العلاج ده فعلاً بس الاسم والتقديم شكلهم أكاديمي بعيد!</p>
+          <p style="margin-top:6px; color:var(--emerald); font-weight:800;">✅ الحل الفوري: سوّق الوجع ("العفو ليس هدية مجانية للظالم" / "التحرر من القلق") وبعد ما يدخلوا يكتشفوا عمق القرآن!</p>
+        </div>
+
+        <div class="card red-r">
+          <span class="eyebrow red">3. مفيش "باب دخول بـ 60 ثانية" (<span class="en">High Time Delay</span>)</span>
+          <h3>الغريب بيخاف من "38 فصلاً" و"17 محطة"!</h3>
+          <p>حسب معادلة القيمة: الغريب على فيسبوك وتيك توك مش هيقرأ دراسة 17 محطة في أول زيارة! لكن عندك أداة عبقرية مرمية في آخر القائمة: <strong>بوصلة الشخصية الـ 16 نمطاً</strong> و<strong>ميزان الفضائل</strong> — دول بياخدوا 60 ثانية وممتعين جداً!</p>
+          <p style="margin-top:6px; color:var(--emerald); font-weight:800;">✅ الحل الفوري: اجعل "/personality" هو الباب الرئيسي اللي بتنشره في السوشيال ميديا!</p>
+        </div>
+
+        <div class="card red-r">
+          <span class="eyebrow red">4. غياب حلقة التوزيع (<span class="en">Zero Distribution Loop</span>)</span>
+          <h3>حتى الحاجة المجانية محدش هيدخلها لوحدها!</h3>
+          <p>قاعدة هورموزي وجاري في: *"إنك تبني موقع حلو وتقعد تستنى الناس تيجي = بتتمنى معجزة!"* محتاجين ناخد فقرات من مقالاتك اللي اتكتبت أصلاً ونحولها لـ **فيديوهات هادية وكاروسيلات وبودكاست** يصبوا في الموقع.</p>
+          <p style="margin-top:6px; color:var(--emerald); font-weight:800;">✅ الحل الفوري: كل مقال عندك يتحول لـ 10 قطع محتوى بدون ما تكتب حرف جديد!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: THE VIRAL ENTRY WEDGE (PERSONALITY + MIZAN + TAWFIQ BRIDGE) -->
+    <!-- ========================================================= -->
+    <section id="wedge" class="section">
+      <div class="sec-head">
+        <div class="sec-num">02</div>
+        <div>
+          <h2>إيه أفضل خطة لتسويق "بصائر" وإزاي تربطه بتطبيق "توفيق"؟ (<span class="en">The Viral Entry Wedge</span>)</h2>
+          <p>بدل ما تسوّق رابط الصفحة الرئيسية، اتبع قمع الـ 3 خطوات ده اللي بيخلي الزائر نفسه ينشر الموقع لصحابه:</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card em-r">
+          <span class="eyebrow">الخطوة 1: الطُعم السريع (60 ثانية)</span>
+          <h3>🧭 باب الدخول = <span class="en">/personality</span></h3>
+          <p>انشر في السوشيال ميديا اختبار <strong>"اكتشف نمط قلبك وشخصيتك من الـ 16 نمطاً — والسورة والآية اللي بتعالج نقطة ضعفك!"</strong>. الناس بتعشق اختبارات الشخصية وبتصور النتيجة وتحطها على ستوري واتساب وإنستجرام!</p>
+        </div>
+        <div class="card gold-t">
+          <span class="eyebrow gold">الخطوة 2: العمق الهادئ (بدون إعلانات)</span>
+          <h3>📖 تقديم المقال الأنسب لنمطه + مسطرة التركيز</h3>
+          <p>أول ما تطلع نتيجته، افتحله أوتوماتيك مقالين مخصصين لحالته (مثلاً: *"فن المسافة الإنسانية"* + *"سورة يوسف"*), وقوله: *"جرب خاصية الاستماع الصوتي أو مسطرة التركيز البصري"*.</p>
+        </div>
+        <div class="card em-r">
+          <span class="eyebrow">الخطوة 3: الجسر الذهبي لتطبيق "توفيق"!</span>
+          <h3>✨ ربط "باب التوفيق" (<code>/success</code>) بتطبيقك</h3>
+          <p>بعد ما قلب القارئ يهدى ويتحمس، هيلاقي في نهاية مقال <strong>"إياك نستعين"</strong> و<strong>"باب التوفيق"</strong>: <em>"عايز تحوّل المعاني دي لروتين يومي وانضباط في شغلك وصلاتك؟ حمّل تطبيق (توفيق) مجاناً!"</em> — كده موقع بصائر بقى ماكينة عملاء مجانية لتوفيق!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: "WHAT DO I DO WITH IT?" (3 ETHICAL BUSINESS & IMPACT MODELS) -->
+    <!-- ========================================================= -->
+    <section id="monetize" class="section">
+      <div class="sec-head">
+        <div class="sec-num">03</div>
+        <div>
+          <h2>"ولا عارف أعمل بيه إيه؟" — 3 نماذج حلال ومربحة بدون تشويه الموقع بالإعلانات!</h2>
+          <p>أوعى تحط إعلانات جوجل أدسنس في موقع قرآني فتضيع هيبته وهدوءه! اختار (أو ادمج) بين الـ 3 نماذج دول:</p>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="pills" id="bizTabs">
+          <button class="pill active" onclick="showBiz('funnel', this)">🔗 1. نموذج القمع لتطبيق "توفيق" (إبقاء بصائر 100% مجاني)</button>
+          <button class="pill" onclick="showBiz('print', this)">📘 2. نموذج المنتجات المطبوعة (دفاتر التدبر وبطاقات الميزان)</button>
+          <button class="pill" onclick="showBiz('club', this)">🕌 3. نادي التدبر الداعم + ترخيص المدارس والأكاديميات (B2B)</button>
+        </div>
+        <div class="dark-box" id="bizOut"></div>
+
+        <!-- Ethical Revenue Simulator -->
+        <h3 style="font-size:1.15rem; font-weight:900; margin:20px 0 10px;">🧮 حاسبة الأثر والدخل الحلال لمنصة "بصائر" (أرقام واقعية في مصر والخليج):</h3>
+        <div class="grid-3">
+          <div class="slider-card">
+            <label><span>👥 زوار جدد شهرياً (من تيك توك + جوجل بعد SSR)</span><span id="bVisV">15,000</span></label>
+            <input type="range" id="bVis" min="1000" max="100000" step="1000" value="15000" oninput="calcBasaer()">
+          </div>
+          <div class="slider-card">
+            <label><span>📘 مبيعات دفاتر التدبر/بطاقات الميزان شهرياً (ربح 200ج)</span><span id="bBookV">80 نسخة</span></label>
+            <input type="range" id="bBook" min="0" max="500" step="10" value="80" oninput="calcBasaer()">
+          </div>
+          <div class="slider-card">
+            <label><span>📱 مشتركين ينتقلون لـ "توفيق VIP" + نادي بصائر (499ج)</span><span id="bAppV">60 مشترك</span></label>
+            <input type="range" id="bApp" min="0" max="400" step="10" value="60" oninput="calcBasaer()">
+          </div>
+        </div>
+        <div class="dark-box" id="basaerCalcOut" style="border-color:#10b981;"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: READY-TO-POST CONTENT FROM YOUR ACTUAL ARTICLES -->
+    <!-- ========================================================= -->
+    <section id="content" class="section">
+      <div class="sec-head">
+        <div class="sec-num">04</div>
+        <div>
+          <h2>كلام التسويق الجاهز: استخرجنا لك حملات من مقالاتك اللي مكتوبة بالفعل! (<span class="en">Gary Vee Waterfall</span>)</h2>
+          <p>متبدأش كتابة من الصفر! دوس على أي مقال من موقعك وخد نص فيديو TikTok/Reels + كاروسيل + رسالة واتساب جاهزين للنسخ:</p>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="pills" id="artTabs">
+          <button class="pill active-gold" onclick="showArt('forgive', this)">🎁 1. العفو ليس هدية مجانية للظالم</button>
+          <button class="pill" onclick="showArt('qayyum', this)">🧠 2. لا تحاول أن تكون قيومًا على حياتك</button>
+          <button class="pill" onclick="showArt('peace', this)">🕊️ 3. عمارة الطمأنينة وفن المسافة</button>
+          <button class="pill" onclick="showArt('mizan', this)">⚖️ 4. تجميل العيوب والـ 37 ميزاناً</button>
+          <button class="pill" onclick="showArt('comp', this)">🧭 5. إعلان بوصلة الشخصية الـ 16 نمطاً</button>
+          <button class="pill" onclick="showArt('yusuf', this)">🌊 6. سورة يوسف والمؤمنون (نظرتك لنفسك)</button>
+        </div>
+        <div class="dark-box" id="artOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: 10 OBJECTIONS & EDGE CASES LAB (TRIPLE A) -->
+    <!-- ========================================================= -->
+    <section id="objections" class="section">
+      <div class="sec-head">
+        <div class="sec-num">05</div>
+        <div>
+          <h2>كل الاحتمالات والاعتراضات الـ 10 (<span class="en">Reader, Ethical, Tech &amp; Founder Objections</span>)</h2>
+          <p>كل اعتراض ممكن يقوله قارئ، أو حد من أهلك، أو شيوخ/مؤسسات، أو شك جواك إنت — ورد هورموزي الحاسم عليه:</p>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="pills" id="bObjTabs"></div>
+        <div class="dark-box" id="bObjOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: 60-DAY ACTIONABLE CHECKLIST -->
+    <!-- ========================================================= -->
+    <section id="plan60" class="section">
+      <div class="sec-head">
+        <div class="sec-num">06</div>
+        <div>
+          <h2>خطة الـ 60 يوم لإحياء "بصائر" (<span class="en">3 Users → 10,000+ Readers</span>)</h2>
+          <p>تُحفظ تلقائياً في متصفحك — خطوة واحدة كل يوم بدون تشتيت:</p>
+        </div>
+      </div>
+      <div class="grid-2" id="bPlanGrid"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>🌿 منصة بصائر (gadedhayatak.ai.studio) × نظام أليكس هورموزي وجاري في — أثر مستدام وربح حلال بدون تشويه الهدوء</strong></p>
+  </footer>
+
+  <div class="toast" id="toast">✅ تم النسخ بنجاح!</div>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('pBar').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle('obsidian');
+      document.getElementById('themeBtn').textContent = document.body.classList.contains('obsidian') ? '📋 ورق هادئ' : '🖤 ليلي';
+    }
+
+    const canvas = document.getElementById('markerCanvas');
+    const ctx = canvas.getContext('2d');
+    let penOn = false, drawing = false, penColor = '#be123c';
+    function resizeC() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr; canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0); ctx.lineCap='round'; ctx.lineJoin='round';
+    }
+    resizeC(); window.addEventListener('resize', resizeC);
+    function togglePen() {
+      penOn = !penOn; canvas.classList.toggle('active', penOn);
+      const b = document.getElementById('penBtn'); b.classList.toggle('active-pen', penOn);
+      b.textContent = penOn ? '🛑 إيقاف' : '🖊️ قلم';
+      document.querySelectorAll('.c-dot').forEach(d=>d.classList.toggle('show', penOn));
+      document.getElementById('clrBtn').style.display = penOn ? 'inline-block' : 'none';
+    }
+    function setColor(c, el) { penColor = c; document.querySelectorAll('.c-dot').forEach(d=>d.classList.remove('sel')); el.classList.add('sel'); }
+    function clearPen() { ctx.clearRect(0,0,canvas.width,canvas.height); }
+    canvas.addEventListener('pointerdown', e => { if(!penOn)return; drawing=true; ctx.beginPath(); ctx.moveTo(e.clientX,e.clientY); });
+    canvas.addEventListener('pointermove', e => { if(!penOn||!drawing)return; ctx.strokeStyle=penColor; ctx.lineWidth=4; ctx.lineTo(e.clientX,e.clientY); ctx.stroke(); });
+    window.addEventListener('pointerup', () => { drawing = false; });
+
+    function showToast(m='✅ تم النسخ!') {
+      const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2200);
+    }
+    function copyTxt(s) { navigator.clipboard.writeText(s).then(() => showToast()); }
+
+    // 1. 3 Ethical Business Models
+    const bizData = {
+      funnel: {
+        en: 'Model 1: Media-to-Ecosystem Funnel (Like Acquisition.com — Keep Basaer 100% Free & Pure!)',
+        ar: `🌿 كيف يعمل النموذج ده؟\n• تخلي "بصائر" مجاني 100% وخالي من أي إعلانات كمنارة علم نافع وثقة (SPCL Power + Credibility).\n• كل ما الناس تقرأ مقالاتك العميقة في "عمارة الطمأنينة" و"إياك نستعين" و"باب التوفيق" (/success)، يلاقوا دعوة لطيفة في النهاية: "لو حابب تطبق التوازن ده في يومك وتحول النية لروتين عملي، جرب تطبيق (توفيق) مجاناً!".\n• النتيجة: بصائر بيجيبلك آلاف المستخدمين الملتزمين مجاناً لتطبيق توفيق وبيغطي تمنه بأضعاف!`
+      },
+      print: {
+        en: 'Model 2: Physical Luxury Editions ("Tadabbur Journals & The 37 Mizan Deck")',
+        ar: `📘 كيف يعمل النموذج ده؟ (نفس أسلوب بيع كتب هورموزي الفيزيائية!)\n• الموقع يفضل مجاني للكل 100%.\n• تبيع نسخ ورقية فاخرة ملموسة بيحبها الناس في مصر والخليج كهدايا وفي رمضان:\n  1. "كوتشينة/بطاقات الميزان القرآني الـ 37" (جلسات حوار عائلية وصحبة راقية) بـ 350 جنيه.\n  2. "مفكرة تدبر ومقاصد السور الفاخرة" (114 سورة + مساحات كتابة) بـ 490 جنيه.\n• الناس بتدفع عن طيب خاطر في منتج ورقي ملموس تحطه على مكتبها وتهديه لصحابها!`
+      },
+      club: {
+        en: 'Model 3: Basaer Applied Club + Institutional B2B Licensing (Schools & Centers)',
+        ar: `🕌 كيف يعمل النموذج ده؟\n• للأفراد: عضوية اختيارية "نادي بصائر للتدبر التطبيقي" (199ج/شهر أو 990ج/سنة) فيها مجالس لايف أسبوعية لحل مشاكل العلاقات والقلق بالقرآن + ملفات صوتية وPDF أوفلاين.\n• للمؤسسات (B2B): بيع ترخيص سنوي للمدارس الإسلامية الدولية، أكاديميات التربية، ومراكز الاستشارات الأسرية لاستخدام "بوصلة الشخصية + منهج الميزان" مع طلابهم بـ 25,000ج في السنة!`
+      }
+    };
+    function showBiz(k, btn) {
+      if(btn){ document.querySelectorAll('#bizTabs .pill').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+      const d = bizData[k];
+      document.getElementById('bizOut').innerHTML = `<div class="s-en">${d.en}</div><div class="s-ar">${d.ar}</div>`;
+    }
+    showBiz('funnel');
+
+    function calcBasaer() {
+      const v = Number(document.getElementById('bVis').value);
+      const bk = Number(document.getElementById('bBook').value);
+      const ap = Number(document.getElementById('bApp').value);
+      document.getElementById('bVisV').textContent = v.toLocaleString() + ' قارئ';
+      document.getElementById('bBookV').textContent = bk + ' نسخة';
+      document.getElementById('bAppV').textContent = ap + ' مشترك';
+      const bkRev = bk * 200;
+      const apRev = ap * 499;
+      const tot = bkRev + apRev;
+      document.getElementById('basaerCalcOut').innerHTML = `
+        <div class="s-ar">📊 النتيجة مع بقاء موقع "بصائر" 100% مجاني وبدون إعلانات مزعجة:
+• أثر معرفي: <strong style="color:#93c5fd;">${v.toLocaleString()}</strong> قارئ بيتأثروا بكلام الله كل شهر (صدقة جارية ضخمة!).
+• عائد المنتجات المطبوعة (${bk} نسخة × 200ج ربح): <strong>${bkRev.toLocaleString()} ج</strong>
+• عائد التحويل لتطبيق "توفيق"/النادي (${ap} × 499ج): <strong>${apRev.toLocaleString()} ج</strong>
+🔥 الإجمالي الشهري الحلال والمستدام: <strong style="color:#34d399; font-size:1.3rem;">${tot.toLocaleString()} جنيه/شهر</strong>!</div>
+      `;
+    }
+    calcBasaer();
+
+    // 2. Ready Marketing Copy From User's Own Articles
+    const artScripts = {
+      forgive: {
+        en: 'Article: "العفو ليس هدية مجانية للظالم" -> High-Engagement Viral Hook (Relationships & Justice)',
+        ar: `🎬 فيديو تيك توك / ريلز (35 ثانية — بدون موسيقى، صوت هادئ ومونتاج كتابي):\n• [Hook 0:00-0:04]: "أكبر كذبة خلوها دين: إنك لازم تسامح اللي ظلمك وتقول عفا الله عما سلف وتفتحله بيتك تاني!"\n• [Meat 0:05-0:28]: "العفو في القرآن مش معناه غياب العدل، ومش هدية مجانية للظالم يظلم تاني! العفو اختياري لو أصلح الظالم، أو عفو القلوب عن الانتقام مع حفظ المسافة والحدود عشان روحك متتأذيش."\n• [CTA 0:29-0:35]: "كتبت مقال كامل اسمه (العفو ليس هدية مجانية للظالم) على موقع بصائر الهادي بدون إعلانات — اللينك في البايو / اول تعليق."\n\n📱 رسالة واتساب / ستوري:\n"لو في شخص أذاك ومحتار بين إنك تسامحه وتضعف وبين إنك تكرهه وتتعب — المقال ده هيريّح قلبك في 4 دقايق بدون إعلانات: https://gadedhayatak.ai.studio/article/%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%B9%D9%81%D9%88-%D9%88%D8%A7%D9%84%D8%B9%D8%AF%D9%84"`
+      },
+      qayyum: {
+        en: 'Article: "لا تحاول أن تكون قيومًا على حياتك" -> Anti-Burnout & Control Freak Hook',
+        ar: `🎬 فيديو تيك توك / ريلز (30 ثانية):\n• [Hook]: "السبب الحقيقي إن أعصابك محروقة ومش بتنام بليل: إنك فاكر نفسك (قيّوم) على حياتك!"\n• [Meat]: "القيّوم هو الله وحده. دورك إتقان السبب بصدق، ثم ترك النتيجة وتوقيتها لربنا بحرية التوكل. فقه (إياك نستعين) بيجمعلك بين العمل والسكينة."\n• [CTA]: "اقرأ مقال (لا تحاول أن تكون قيومًا على حياتك) في بيئة قراءة هادئة وبصوت مسموع على منصة بصائر — الرابط في أول تعليق."\n\n🖼️ كاروسيل 4 سلايدات (إنستجرام / فيسبوك):\nسلايد 1: "بطّل تحاول تبقى (قيّوم) على حياتك!" -> سلايد 2: الفرق بين السعي والهوس بالسيطرة -> سلايد 3: معادلة (إياك نعبد وإياك نستعين) -> سلايد 4: اقرأ المقال كامل بدون إعلانات على بصائر.`
+      },
+      peace: {
+        en: 'Article: "عمارة الطمأنينة + فن المسافة الإنسانية" -> Modern Anxiety & Boundaries Hook',
+        ar: `🎬 فيديو ريلز (35 ثانية):\n• [Hook]: "إزاي تحط حدود للناس اللي بتستنزف طاقتك من غير ما تقطع رحمك أو تحس بالذنب؟"\n• [Meat]: "في القرآن والسيرة فن اسمه (المسافة الإنسانية وحرمة الروح). القرب من كل الناس غلط، والبعد عن الكل غلط — الشطارة في وضع كل علاقة في مساحتها الصح عشان تحافظ على عمارة الطمأنينة جوه قلبك."\n• [CTA]: "اقرأ أو اسمع المقال صوتياً وأنت في المواصلات على منصة بصائر (بدون ولا إعلان واحد!)."`
+      },
+      mizan: {
+        en: 'Tool: "فقه الميزان القرآني (37 ميزاناً)" -> "تجميل العيوب بأسماء محترمة" Carousel',
+        ar: `🖼️ بوست / كاروسيل فيروسي (قابل جداً للـ Share):\n• العنوان: "5 عيوب بنجملها بأسماء محترمة — اكتشفهم بميزان القرآن!"\n  1. التهور ⬅️ بنسميه "شجاعة"!\n  2. البخل ⬅️ بنسميه "حرص وتدبير"!\n  3. الجبن والمذلة ⬅️ بنسميها "طيبة وتواضع"!\n  4. الكِبر ⬅️ بنسميه "عزة نفس"!\n  5. القسوة والوقاحة ⬅️ بنسميها "صراحة"!\n• الـ CTA: "جرب محاكي (الـ 37 ميزاناً) التفاعلي على بصائر وشوف كفة التفريط والإفراط والاتزان في حياتك: https://gadedhayatak.ai.studio/balance"`
+      },
+      comp: {
+        en: 'Tool: "/personality (16 نمطاً)" -> The #1 Viral Lead Magnet for Basaer',
+        ar: `🔥 أقوى بوست تجيب بيه آلاف الزوار في 48 ساعة:\n\n"اختبار 60 ثانية مجاني بدون تسجيل معقد: 🧭\nأنت أنهي نمط من الـ 16 نمطاً للشخصية والقيم؟\nواكتشف: إيه أكتر سورة قرآنية وميزان نفسي بيعالج نقطة ضعفك الخفية وبيدي لقلبك طمأنينة!\n\nجربه دلوقتي واكتبلي في الكومنتات طلعلك أنهي نمط 👇\nhttps://gadedhayatak.ai.studio/personality"`
+      },
+      yusuf: {
+        en: 'Surah Studies: "سورة المؤمنون + سورة يوسف" -> Self-Image & Crisis Management',
+        ar: `🎬 هوك ريلز + ثريد X:\n• [Hook]: "أنت حرفياً بتعيش بالطريقة اللي شايف بيها نفسك! (قاعدة من سورة المؤمنون)"\n• [Meat]: "القرآن مش بس قصص للماضي؛ سورة يوسف فيها أرقى منهج في عمارة الصبر وإدارة الأزمات لما تتظلم من أقرب الناس، وسورة الكهف فيها 4 دروع تحميك من فتن الشاشات والمال في 2026."\n• [CTA]: "لو نفسك تفهم مقاصد كل سورة من الـ 114 سورة في 5 دقايق قراءة هادئة أو استماع صوتي، احفظ موقع (بصائر) في المفضلة عندك النهاردة!"`
+      }
+    };
+    function showArt(k, btn) {
+      if(btn){ document.querySelectorAll('#artTabs .pill').forEach(b=>b.classList.remove('active-gold')); btn.classList.add('active-gold'); }
+      const a = artScripts[k];
+      document.getElementById('artOut').innerHTML = `<div class="s-en">${a.en}</div><div class="s-ar">${a.ar}</div><button class="copy-btn" onclick="copyTxt(\`${a.ar}\`)">📋 نسخ الحملة الجاهزة</button>`;
+    }
+    showArt('forgive');
+
+    // 3. 10 Objections & Edge Cases Lab
+    const bObjs = [
+      { lbl:'1. المواقع الدينية مالية النت!', en:'"Others give dry lectures with noisy ads—Basaer gives calm paper reading + audio + 16-type compass."', ar:'• الرد: المواقع التانية عبارة عن فتاوى متزاحمة وإعلانات مزعجة وشكل قديم! بصائر بيحل قلقك وعلاقاتك بعمق قرآني في بيئة قراءة هادئة بورق مريح، مع مسطرة تركيز، صوت، وبوصلة شخصية في 60 ثانية!' },
+      { lbl:'2. المقالات طويلة ومعنديش وقت!', en:'"Use Audio Mode on your commute, Auto-Scroll, or start with the 60-sec Personality Compass."', ar:'• الرد: فعلاً 38 فصلاً رقم كبير في القعدة الواحدة! عشان كده عندك 3 حلول جاهزة في الموقع: (1) شغّل الاستماع الصوتي وأنت سايق، (2) اقرأ الخلاصة من ميزان الفضائل في دقيقة، أو (3) خد 10 دقايق قبل النوم بالـ Auto-Scroll!' },
+      { lbl:'3. مين كاتب الكلام ومرجعيته إيه؟', en:'"Transparency builds SPCL Credibility: add a clear About/Methodology page citing classical Tafsir sources."', ar:'• خطوة مهمة لازم تضيفها في الموقع: اعمل صفحة بسيطة اسمها (منهجنا ومصادرنا) توضح فيها الكتب والمفسرين المعتمدين في المقاصد (مثل التحرير والتنوير لابن عاشور، مقاصد الشاطبي، إلخ) — ده بيطمن القارئ المحافظ والمثقف فوراً!' },
+      { lbl:'4. مش التجارة بالقرآن حرام لو كسبت؟', en:'"Quranic guidance & articles stay 100% FREE forever. Paid items = printed paper planners, software (Tawfiq), or live workshops."', ar:'• فصل شرعي واضح 100%: كل ما هو تدبر ومقاصد ومقالات على موقع بصائر يظل مجاناً لوجه الله بدون إعلانات مدى الحياة. لو حبيت تكسب منه فده بيكون من: (أ) ربطه بأدوات إنتاجية مستقلة زي تطبيق توفيق، (ب) طباعة دفاتر وبطاقات ورقية ليها تكلفة طباعة وشحن، أو (ج) رعاية/عضوية اختيارية لدعم استمرار الموقع.' },
+      { lbl:'5. لما ببعته واتساب شكله مش واضح!', en:'"Verified SPA Issue: Add SSR/Prerendering + Dynamic OpenGraph (og:title, og:image) per article."', ar:'• مشكلة تقنية حقيقية اكتشفناها اليوم! عشان هو SPA، جوجل مش شايفه والواتساب مبيطلعش صورة وعنوان المقال. لازم تفعّل Prerendering/SSR وتحط OG Tags لكل رابط عشان كل مشاركة تتحول لإعلان شيك لوحدها!' },
+      { lbl:'6. أنا مكسوف أطلع بوشي في الفيديوهات!', en:'"Faceless calm aesthetics (warm paper + clean Arabic typography + calm voice) actually convert BETTER in Tadabbur!"', ar:'• في المحتوى التدبري والروحي، الفيديوهات الهادية اللي بتعرض كلام مكتوب بخط عربي شيك على خلفية ورق دافئة مع صوتك الهادئ بتجيب مشاهدات ومشاركات أكتر من الظهور بالوش ومفيش فيها أي إحراج!' },
+      { lbl:'7. الناس بتقرأ مقال ومتدخلش تاني!', en:'"Add a 1-Click \'Daily Mizan\' WhatsApp Channel or Email Digest so readers come back 3x/week."', ar:'• حط زرار ثابت في نهاية كل مقال: "تحب يوصلك ميزان واحد أو خاطرة هادية كل يومين على قناة الواتساب/الإيميل؟" — ده بيحول الزائر العابر لقارئ دائم!' },
+      { lbl:'8. أخاف أنشر ومحدش يتفاعل فأتحبط!', en:'"Rule of 100 + Fortitude: Publish 30 calm clips before judging. Even 1 saved heart is worth it—and math guarantees growth."', ar:'• تذكر قاعدة هورموزي (Volume Negates Luck): انشر 30 ريلز و 30 بوست من مقالاتك الموجودة أصلاً قبل ما تحكم على التفاعل. فيديو واحد من الـ 30 هيضرب ويجيبلك آلاف الزيارات!' },
+      { lbl:'9. هل الموقع مناسب لغير الملتزمين دينياً؟', en:'"Psychological entry doors (Anxiety, Boundaries, Betrayal) hook non-religious readers softly into Quranic healing."', ar:'• عبقرية مقالاتك زي (فن المسافة الإنسانية) و(العفو ليس هدية للظالم) إنها بتخاطب الإنسان المجروح أياً كان مستوى التزامه، وبتخده بلطف وحكمة لنور القرآن بدون وعظ جاف ولا تنفير!' },
+      { lbl:'10. إزاي أستخدم الدومين gadedhayatak؟', en:'"Brand consistency: \'جدد حياتك بالقرآن — بصائر\' connects seamlessly with Imam Al-Ghazali / modern life renewal framing."', ar:'• الدومين gadedhayatak (جدد حياتك) ممتاز جداً! اربط الرسالة كلها بفكرة: "جدد حياتك وعلاقاتك وطمأنينتك بالقرآن في 5 دقايق يومياً بدون ضوضاء السوشيال ميديا".' }
+    ];
+    function renderBObjs(activeIdx = 0) {
+      document.getElementById('bObjTabs').innerHTML = bObjs.map((o, i) => `
+        <button class="pill ${i===activeIdx?'active-red':''}" onclick="renderBObjs(${i})">${o.lbl}</button>
+      `).join('');
+      const cur = bObjs[activeIdx];
+      document.getElementById('bObjOut').innerHTML = `<div class="s-en">${cur.en}</div><div class="s-ar">${cur.ar}</div><button class="copy-btn" onclick="copyTxt(\`${cur.ar}\`)">📋 نسخ</button>`;
+    }
+    renderBObjs(0);
+
+    // 4. 60-Day Interactive Plan
+    const bPhases = [
+      { t:'المرحلة 1 (أيام 1–10): الإصلاح التقني والربط (أهم أسبوع!)', items:[
+        'حل مشكلة الـ SPA: تفعيل Prerendering / SSR عشان جوجل يفهرس الـ 114 سورة والمقالات كلها!',
+        'إضافة وسوم OpenGraph (صورة شيك + عنوان المقال) عشان لما حد يشير لينك على واتساب وفيسبوك يجذب العين.',
+        'إضافة صفحة صغيرة "منهجنا ومصادرنا" لبناء الثقة الشرعية والعلمية (SPCL Credibility).',
+        'ربط صفحة "باب التوفيق" ونهاية مقالات الحياة ببانر أنيق لتطبيق "توفيق" المجاني.'
+      ]},
+      { t:'المرحلة 2 (أيام 11–25): إطلاق "باب الدخول الفيروسي"', items:[
+        'التركيز في كل المنشورات على اختبار بوصلة الشخصية (/personality) كطُعم سريع بـ 60 ثانية.',
+        'تحويل مقالاتك الـ 6 الأقوى (العفو، القيوم، المسافة، الميزان، الطمأنينة، يوسف) لـ 15 ريلز قصيرة هادية + 10 كاروسيلات.',
+        'إنشاء قناة واتساب/تيليجرام باسم "جرعة بصائر اليومية" ووضع رابطها داخل الموقع.'
+      ]},
+      { t:'المرحلة 3 (أيام 26–45): التسويق بالـ Lead Getters (بدون إعلانات)', items:[
+        'مراسلة 30 صفحة/إنفلونسر صغير في علم النفس، التعافي، والتدبر الهادئ بمشاركة "اختبار النمط" أو "كاروسيل الـ 37 ميزان".',
+        'جمع 30 شهادة خام (Raw Proof) من ناس قرت المقالات أو جربت البوصلة وحست براحة.',
+        'رفع ملفات الاستماع الصوتي كمقاطع 3 دقايق على يوتيوب وسبوتيفاي لجمهور المواصلات.'
+      ]},
+      { t:'المرحلة 4 (أيام 46–60): الاستدامة والربح الحلال', items:[
+        'إطلاق أول منتج ملموس: "كوتشينة/بطاقات الميزان الـ 37" أو "دفتر تدبر بصائر الفاخر" لرواد الموقع.',
+        'قياس تحويل قراء "بصائر" لتحميل واستخدام تطبيق "توفيق".',
+        'التواصل مع 10 مراكز ثقافية أو مدارس إسلامية لعرض ورش "الميزان والبوصلة" لطلابهم.'
+      ]}
+    ];
+
+    const LS_BP = 'hormozi_basaer_plan60_v1';
+    let bpDone = [];
+    try { bpDone = JSON.parse(localStorage.getItem(LS_BP) || '[]'); } catch(e){}
+
+    function renderBPlan() {
+      document.getElementById('bPlanGrid').innerHTML = bPhases.map((ph, pIdx) => `
+        <div class="card">
+          <h3 style="color:var(--emerald); margin-bottom:8px;">${ph.t}</h3>
+          ${ph.items.map((it, iIdx) => {
+            const k = `${pIdx}_${iIdx}`;
+            return `<label class="chk-row"><input type="checkbox" ${bpDone.includes(k)?'checked':''} onchange="toggleBp('${k}')"><span>${it}</span></label>`;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+    window.toggleBp = function(k) {
+      bpDone = bpDone.includes(k) ? bpDone.filter(x=>x!==k) : [...bpDone, k];
+      try { localStorage.setItem(LS_BP, JSON.stringify(bpDone)); } catch(e){}
+      renderBPlan();
+    };
+    renderBPlan();
+  </script>
+</body>
+</html>

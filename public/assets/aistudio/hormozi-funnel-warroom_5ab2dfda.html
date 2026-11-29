@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>غرفة العمليات اليومية وكاشف تسريب الفلوس (Funnel War Room) | أكاديمية هورموزي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#060911; --surface:#0d1322; --alt:#131b2e; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.1); --gold:#f5c542; --em:#10b981; --rose:#f43f5e; --blue:#3b82f6; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background:radial-gradient(circle at top left, rgba(245,197,66,0.1), transparent 45%), var(--bg); color:var(--text); line-height:1.75; }
+    .en { font-family:'Inter',sans-serif; direction:ltr; unicode-bidi:isolate; display:inline-block; font-weight:800; }
+    .topbar { position:sticky; top:0; z-index:90; background:rgba(10,15,28,0.93); backdrop-filter:blur(12px); border-bottom:1px solid rgba(245,197,66,0.35); padding:10px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .btn { background:var(--alt); border:1px solid var(--border); color:#fff; padding:7px 14px; border-radius:999px; font-family:inherit; font-weight:800; font-size:0.84rem; cursor:pointer; text-decoration:none; }
+    .btn.gold { background:linear-gradient(135deg,#f5c542,#d97706); color:#060911; border:none; font-weight:900; }
+    .btn.em { background:rgba(16,185,129,0.18); color:#34d399; border-color:rgba(16,185,129,0.4); }
+    .container { max-width:1200px; margin:24px auto; padding:0 18px 80px; }
+    .grid-main { display:grid; grid-template-columns:360px 1fr; gap:20px; align-items:start; }
+    @media(max-width:960px){ .grid-main { grid-template-columns:1fr; } }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:22px; margin-bottom:18px; box-shadow:0 20px 45px rgba(0,0,0,0.55); }
+    .panel.gold-b { border-color:rgba(245,197,66,0.35); }
+    label { display:block; font-size:0.82rem; font-weight:800; color:var(--muted); margin:9px 0 4px; }
+    input { width:100%; padding:9px 12px; border-radius:11px; border:1px solid var(--border); background:var(--alt); color:#fff; font-family:inherit; font-weight:800; font-size:0.92rem; }
+    .kpi-row { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-bottom:18px; }
+    .kpi { background:var(--alt); border:1px solid var(--border); border-radius:16px; padding:14px; }
+    .kpi strong { font-family:'Inter',sans-serif; font-size:1.4rem; color:var(--gold); display:block; direction:ltr; text-align:right; }
+    .kpi span { font-size:0.78rem; color:var(--muted); font-weight:700; }
+    .funnel-bar-wrap { margin-bottom:12px; }
+    .fb-head { display:flex; justify-content:space-between; font-size:0.86rem; font-weight:800; margin-bottom:4px; }
+    .fb-track { height:18px; background:var(--alt); border-radius:999px; overflow:hidden; border:1px solid var(--border); }
+    .fb-fill { height:100%; transition:width 0.35s ease; border-radius:999px; }
+    .leak-alert { background:rgba(244,63,94,0.13); border:2px solid var(--rose); border-radius:18px; padding:18px; margin-top:16px; }
+    .leak-ok { background:rgba(16,185,129,0.13); border:2px solid var(--em); border-radius:18px; padding:18px; margin-top:16px; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:0.85rem; }
+    th, td { padding:9px 10px; border-bottom:1px solid var(--border); text-align:right; }
+    th { color:var(--gold); background:var(--alt); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="font-weight:900; color:var(--gold);">📊 غرفة العمليات وكاشف تسريب الفلوس (<span class="en">Funnel War Room</span>)</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn em" onclick="exportCSV()">📥 تصدير CSV (Excel)</button>
+      <a href="index.html" class="btn">🏠 البوابة الرئيسية</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-main">
+      <!-- Input Logger -->
+      <aside class="panel gold-b">
+        <h2 style="font-size:1.15rem; font-weight:900; margin-bottom:6px;">📝 أدخل أرقامك اليوم / الأسبوع</h2>
+        <p style="font-size:0.82rem; color:var(--muted);">المعادلات بتتحسب لايف وتكتشف مكان التسريب:</p>
+        <label>📅 اسم الفترة / التاريخ:</label>
+        <input id="fPeriod" value="الأسبوع الحالي" />
+        <label>📢 مصاريف الإعلانات (Ad Spend):</label>
+        <input type="number" id="fSpend" value="10000" />
+        <label>💬 عدد الليدز / الرسايل (Leads):</label>
+        <input type="number" id="fLeads" value="120" />
+        <label>📅 مكالمات تم حجزها (Booked):</label>
+        <input type="number" id="fBooked" value="35" />
+        <label>🙋‍♂️ مكالمات حضرت فعلاً (Showed):</label>
+        <input type="number" id="fShows" value="18" />
+        <label>🤝 صفقات اتقفلت (Closed):</label>
+        <input type="number" id="fClosed" value="4" />
+        <label>💵 إجمالي الكاش المحصل (Cash Collected):</label>
+        <input type="number" id="fCash" value="48000" />
+        <div style="display:flex; gap:8px; margin-top:14px;">
+          <button class="btn gold" style="flex:1;" onclick="saveLog()">💾 حفظ السجل</button>
+          <button class="btn" onclick="clearLogs()">🗑️ مسح السجل</button>
+        </div>
+      </aside>
+
+      <!-- Live Diagnostics -->
+      <section>
+        <div class="panel">
+          <div class="kpi-row" id="kpiRow"></div>
+          <h3 style="font-size:1.05rem; font-weight:900; margin-bottom:12px;">🔻 شلال القمع البصري (<span class="en">Funnel Conversion Waterfall</span>)</h3>
+          <div id="funnelBars"></div>
+          <div id="leakBox"></div>
+        </div>
+
+        <div class="panel">
+          <h3 style="font-size:1.05rem; font-weight:900;">📜 سجل الأداء المحفوظ</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>الفترة</th><th>الصرف</th><th>ليدز</th><th>حضور</th><th>مبيعات</th><th>الكاش</th><th>ROAS</th></tr></thead>
+              <tbody id="logsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const LS_LOGS = 'hormozi_funnel_logs_v1';
+    let logs = [];
+    try { logs = JSON.parse(localStorage.getItem(LS_LOGS) || '[]'); } catch(e){}
+
+    const ids = ['fSpend','fLeads','fBooked','fShows','fClosed','fCash'];
+    ids.forEach(id => document.getElementById(id).addEventListener('input', analyze));
+
+    function getCur() {
+      return {
+        period: document.getElementById('fPeriod').value || 'اليوم',
+        spend: Math.max(1, Number(document.getElementById('fSpend').value) || 0),
+        leads: Math.max(1, Number(document.getElementById('fLeads').value) || 0),
+        booked: Number(document.getElementById('fBooked').value) || 0,
+        shows: Number(document.getElementById('fShows').value) || 0,
+        closed: Number(document.getElementById('fClosed').value) || 0,
+        cash: Number(document.getElementById('fCash').value) || 0
+      };
+    }
+
+    function analyze() {
+      const d = getCur();
+      const cpl = Math.round(d.spend / d.leads);
+      const bookRate = (d.booked / d.leads) * 100;
+      const showRate = d.booked ? (d.shows / d.booked) * 100 : 0;
+      const closeRate = d.shows ? (d.closed / d.shows) * 100 : 0;
+      const cac = d.closed ? Math.round(d.spend / d.closed) : d.spend;
+      const roas = (d.cash / d.spend).toFixed(1);
+      const aov = d.closed ? Math.round(d.cash / d.closed) : 0;
+
+      document.getElementById('kpiRow').innerHTML = `
+        <div class="kpi"><strong>${roas}x</strong><span>العائد ROAS</span></div>
+        <div class="kpi"><strong>${cpl.toLocaleString()}</strong><span>تكلفة الرسالة CPL</span></div>
+        <div class="kpi"><strong>${cac.toLocaleString()}</strong><span>تكلفة العميل CAC</span></div>
+        <div class="kpi"><strong>${aov.toLocaleString()}</strong><span>متوسط الصفقة</span></div>
+      `;
+
+      const bars = [
+        { lbl: `1. حجز من الرسايل (Booking Rate: ${bookRate.toFixed(1)}% — المعيار ≥ 25%)`, val: Math.min(100, bookRate), ok: bookRate >= 25 },
+        { lbl: `2. حضور للمكالمة (Show Rate: ${showRate.toFixed(1)}% — المعيار ≥ 65%)`, val: Math.min(100, showRate), ok: showRate >= 65 },
+        { lbl: `3. تقفيل المبيعات (Close Rate: ${closeRate.toFixed(1)}% — المعيار ≥ 25%)`, val: Math.min(100, closeRate), ok: closeRate >= 25 }
+      ];
+
+      document.getElementById('funnelBars').innerHTML = bars.map(b => `
+        <div class="funnel-bar-wrap">
+          <div class="fb-head"><span>${b.lbl}</span><span style="color:${b.ok?'#34d399':'#fb7185'}">${b.ok?'✅ ممتاز':'🔴 تسريب!'}</span></div>
+          <div class="fb-track"><div class="fb-fill" style="width:${b.val}%; background:${b.ok?'#10b981':'#f43f5e'};"></div></div>
+        </div>
+      `).join('');
+
+      // Find #1 Leak
+      const leakEl = document.getElementById('leakBox');
+      if (bookRate < 25) {
+        const extraCash = Math.round((d.leads * 0.10) * (showRate/100) * (closeRate/100) * aov);
+        leakEl.innerHTML = `<div class="leak-alert"><strong style="color:#fda4af;">🚨 العُقدة #1: تسريب تحويل الشات لحجز (${bookRate.toFixed(1)}%)!</strong><p style="font-size:0.9rem; margin-top:6px;">الناس بتسأل ومبتحجزش! لو رفعت النسبة دي بس <strong>+10%</strong> هتكسب تقريباً <strong style="color:#fde68a;">+${extraCash.toLocaleString()}</strong> إضافية بنفس الإعلانات!</p><div style="margin-top:10px;"><a href="hormozi-part7-precision-ops.html" class="btn gold">🔧 افتح حل DM Setting (جزء 7)</a></div></div>`;
+      } else if (showRate < 65) {
+        const extraCash = Math.round(d.booked * 0.15 * (closeRate/100) * aov);
+        leakEl.innerHTML = `<div class="leak-alert"><strong style="color:#fda4af;">🚨 العُقدة #1: غياب العملاء عن الموعد (Show Rate ${showRate.toFixed(1)}%)!</strong><p style="font-size:0.9rem; margin-top:6px;">بتخسر نص مبيعاتك في الـ No-Show! لو رفعت الحضور +15% بالـ VSSL وفويس التأكيد هتكسب <strong style="color:#fde68a;">+${extraCash.toLocaleString()}</strong> زيادة!</p><div style="margin-top:10px;"><a href="hormozi-part4-playbooks.html" class="btn gold">🔧 افتح خطة منع No-Show (جزء 4)</a></div></div>`;
+      } else if (closeRate < 25) {
+        const extraCash = Math.round(d.shows * 0.10 * aov);
+        leakEl.innerHTML = `<div class="leak-alert"><strong style="color:#fda4af;">🚨 العُقدة #1: ضعف التقفيل في المكالمة (${closeRate.toFixed(1)}%)!</strong><p style="font-size:0.9rem; margin-top:6px;">الناس بتحضر بس مبتشتريش! رفع التقفيل +10% بس هيدخلك <strong style="color:#fde68a;">+${extraCash.toLocaleString()}</strong> إضافية!</p><div style="margin-top:10px;"><a href="hormozi-roleplay-arena.html" class="btn gold">⚔️ تدرّب في حلبة المحاكاة فوراً</a></div></div>`;
+      } else {
+        leakEl.innerHTML = `<div class="leak-ok"><strong style="color:#34d399;">🏆 قمع مبيعاتك صحي وقوي جداً!</strong><p style="font-size:0.9rem; margin-top:6px;">بما إن التحويلات فوق المعيار، حان وقت تطبيق قاعدة <strong>More Before New</strong>: ضاعف ميزانية الإعلانات واضرب السعر لو التقفيل فوق 60%!</p></div>`;
+      }
+    }
+
+    window.saveLog = function() {
+      const d = getCur();
+      logs.unshift({ ...d, roas: (d.cash / d.spend).toFixed(1) });
+      try { localStorage.setItem(LS_LOGS, JSON.stringify(logs)); } catch(e){}
+      renderLogs();
+    };
+    window.clearLogs = function() { logs = []; try{localStorage.removeItem(LS_LOGS);}catch(e){} renderLogs(); };
+
+    function renderLogs() {
+      document.getElementById('logsBody').innerHTML = logs.map(l => `
+        <tr><td>${l.period}</td><td>${l.spend.toLocaleString()}</td><td>${l.leads}</td><td>${l.shows}</td><td>${l.closed}</td><td style="color:#34d399; font-weight:800;">${l.cash.toLocaleString()}</td><td>${l.roas}x</td></tr>
+      `).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--muted);">لا توجد سجلات محفوظة بعد.</td></tr>';
+    }
+
+    window.exportCSV = function() {
+      let csv = '\uFEFFالفترة,الإعلانات,الليدز,الحجز,الحضور,المبيعات,الكاش,ROAS\n';
+      logs.forEach(l => { csv += `"${l.period}",${l.spend},${l.leads},${l.booked},${l.shows},${l.closed},${l.cash},${l.roas}\n`; });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'hormozi-funnel-logs.csv';
+      a.click();
+    };
+
+    analyze();
+    renderLogs();
+  </script>
+</body>
+</html>

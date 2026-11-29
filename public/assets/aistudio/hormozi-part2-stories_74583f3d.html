@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجزء الثاني: قصص وتطبيقات أليكس هورموزي الحقيقية | Alex Hormozi Case Studies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --gold: #d97706;
+      --gold-bg: #fef3c7;
+      --gold-border: #fcd34d;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --blue-border: #93c5fd;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+      --green: #059669;
+      --green-bg: #d1fae5;
+      --green-border: #6ee7b7;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --purple-border: #c4b5fd;
+      --shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.09);
+      --radius: 20px;
+    }
+
+    body.dark {
+      --bg: #070b14;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --gold-bg: rgba(217, 119, 6, 0.16);
+      --gold-border: rgba(251, 191, 36, 0.35);
+      --blue-bg: rgba(37, 99, 235, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.35);
+      --red-bg: rgba(220, 38, 38, 0.16);
+      --red-border: rgba(248, 113, 113, 0.35);
+      --green-bg: rgba(5, 150, 105, 0.16);
+      --green-border: rgba(52, 211, 153, 0.35);
+      --purple-bg: rgba(124, 58, 237, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.35);
+      --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    /* Progress Bar & Chapter HUD */
+    .progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: rgba(15, 23, 42, 0.2);
+      z-index: 1001;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #3b82f6);
+      transition: width 0.12s linear;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10, 15, 30, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 18px;
+      color: #fff;
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 1rem;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active-chap {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 5px 13px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    /* Hero Cinema Header */
+    .hero {
+      background: radial-gradient(circle at top left, #1e293b 0%, #090d16 70%);
+      color: #fff;
+      padding: 64px 24px 54px;
+      border-bottom: 4px solid #f59e0b;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner { max-width: 1060px; margin: 0 auto; position: relative; z-index: 2; }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .hero h1 span.highlight { color: #fbbf24; }
+    .hero p.lead {
+      font-size: 1.12rem;
+      color: #cbd5e1;
+      max-width: 820px;
+      margin-bottom: 30px;
+    }
+
+    /* Verified Stat Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .stat-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #fbbf24;
+      display: block;
+      direction: ltr;
+      text-align: right;
+    }
+    .stat-label { font-size: 0.86rem; color: #cbd5e1; margin-top: 2px; display: block; }
+
+    /* Container */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 36px 20px 90px;
+    }
+
+    /* Story Chapter Wrapper */
+    .chapter {
+      margin-top: 64px;
+      scroll-margin-top: 78px;
+      position: relative;
+    }
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .chap-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .chap-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .chap-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .chap-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .chap-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+
+    .chapter-title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .chapter-hook {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    /* Story Cards */
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .scene-tag {
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .story-card h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .story-card p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .story-card p strong { color: var(--text); }
+
+    /* Quote Spotlight */
+    .quote-box {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border-right: 5px solid #f59e0b;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin: 18px 0;
+    }
+    .quote-box .q-en {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      text-align: left;
+      font-size: 0.92rem;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
+    .quote-box .q-ar {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    /* Interactive Decision Cliffhanger Box */
+    .decision-box {
+      background: var(--surface);
+      border: 2px dashed var(--gold-border);
+      border-radius: 20px;
+      padding: 24px;
+      margin: 22px 0;
+      box-shadow: var(--shadow);
+    }
+    .decision-box h4 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      color: var(--gold);
+    }
+    .decision-options {
+      display: grid;
+      gap: 10px;
+    }
+    .dec-btn {
+      text-align: right;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dec-btn:hover { border-color: var(--gold); transform: translateX(-4px); }
+    .dec-btn.picked { background: var(--gold-bg); border-color: var(--gold); }
+    .dec-reveal {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      animation: slideDown 0.3s ease;
+    }
+    .dec-reveal.show { display: block; }
+
+    /* Before / After Numbers Comparison */
+    .math-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .math-before {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .math-after {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .math-before h4, .math-after h4 { font-size: 1.02rem; font-weight: 900; margin-bottom: 10px; }
+    .math-list { list-style: none; font-size: 0.92rem; }
+    .math-list li { margin-bottom: 6px; font-weight: 700; }
+
+    /* Timeline Horizontal/Vertical */
+    .timeline {
+      border-right: 3px solid var(--gold);
+      padding-right: 22px;
+      margin: 22px 0;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      right: -31px;
+      top: 22px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 3px solid var(--bg);
+    }
+    .tl-year {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    /* Interactive Industry Case Transformer */
+    .sim-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sim-tab {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sim-tab.active {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+    .sim-panel {
+      background: var(--surface);
+      border: 2px solid var(--purple-border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Next Chapter Button */
+    .next-chap-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 20px;
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .next-chap-btn:hover { background: var(--gold); color: #0f172a; border-color: var(--gold); }
+
+    /* Takeaway Box */
+    .takeaway {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-top: 16px;
+    }
+    .takeaway strong { color: var(--blue); display: block; margin-bottom: 4px; font-size: 1rem; }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: #090d16;
+      color: #cbd5e1;
+      border-top: 3px solid #f59e0b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">🎬 قصص وتطبيقات هورموزي <span class="en" style="font-size:0.82rem; color:#94a3b8;">Part 2: Real Proof</span></div>
+      <div class="nav-links">
+        <a href="#chap1">1. أرضية الجيم والإفلاس</a>
+        <a href="#chap2">2. سر الـ 127$ من المجان</a>
+        <a href="#chap3">3. معجزة 6-Week Challenge</a>
+        <a href="#chap4">4. تحوّل Skool لـ 15M</a>
+        <a href="#chap5">5. كواليس Acquisition.com</a>
+        <a href="#chap6">6. طبّقها على شغلك</a>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 وضع ليلي</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">🔥 الجزء الثاني: من النظرية للواقع بالأرقام الحقيقية (<span class="en">Real Case Studies</span>)</div>
+      <h1>إزاي شاب نايم على <span class="highlight">أرضية جيم</span> بـ 1,000 دولار بنى إمبراطورية بـ <span class="highlight">250 مليون دولار</span> في السنة؟</h1>
+      <p class="lead">
+        في الجزء الأول اتعلمنا القواعد. دلوقتي هتعيش القصة من جوه غرفة العمليات! هتشوف إزاي أليكس هورموزي خسر كل فلوسه مرتين، وإزاي خد قرار واحد مجنون بـ <strong>3,300 دولار إعلانات في اليوم</strong> وهو مديون، وإزاي ساعد آلاف الشركات تحول عروضها الميتة لآلات طباعة كاش.
+      </p>
+
+      <div class="stat-strip">
+        <div class="stat-box">
+          <span class="stat-num">$1,000 → $46.2M</span>
+          <span class="stat-label">من النوم على أرضية الجيم (2016) لبيع حصة 66% من شركاته في 2021</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">4,500+ Gyms</span>
+          <span class="stat-label">أكتر من 4,500 جيم طبقوا نظامه وحققوا أكتر من 1.5 مليار دولار مبيعات</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">1M → 15M Users</span>
+          <span class="stat-label">نمو منصة Skool في 18 شهر بس بسبب تطبيق Money Model ذكي</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">2.9M Books / 24h</span>
+          <span class="stat-label">رقم جينيس القياسي لأسرع كتاب غير روائي مبيعاً (106M$ في ويك إند واحد!)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 1: FROM GYM FLOOR TO $4.4M/MONTH -->
+    <!-- ========================================================= -->
+    <section id="chap1" class="chapter">
+      <span class="chapter-badge chap-red">الفصل الأول • قصة النجاة الحقيقية (<span class="en">The Hail Mary Story</span>)</span>
+      <h2 class="chapter-title">الليلة اللي البنك حجز فيها 120,000$.. وهورموزي بيدور على محامي إفلاس!</h2>
+      <p class="chapter-hook">القصة دي مش فيلم، دي موثقة بأرقام كشوف الحسابات في مقدمة كتاب <span class="en">$100M Offers</span>.</p>
+
+      <div class="story-card">
+        <span class="scene-tag">🎬 المشهد 1: البداية المريحة اللي سابها</span>
+        <h3>ترك وظيفة الأحلام عشان ينام على حصيرة مطاط!</h3>
+        <p>سنة 2013، أليكس هورموزي كان عنده 23 سنة. متخرج بمرتبة شرف من جامعة فاندربيلت (<span class="en">Vanderbilt</span>) في 3 سنين بس، وشغال في شركة استشارات إدارية كبرى بتصريح أمني عالي وشقة محترمة. لكنه كان بيكره كل دقيقة بيبيع فيها وقته لمرتب ثابت.</p>
+        <p>في يوم كلم أبوه (المهاجر الإيراني اللي كافح عشان يبني حياة مستقرة لأبنائه) وقاله: <strong>"أنا استقلت وهنقل كاليفورنيا أفتح جيم"</strong>. أبوه قاطعه في الكلام ومكلموش فترة طويلة من الصدمة! أليكس صرف كل تحويشته في جيم صغير في <span class="en">Huntington Beach</span>، وعشان يوفر الإيجار، <strong>نام على أرضية الجيم 6 شهور وكان بيستحمى بخرطوم المية بتاع الجنينة!</strong></p>
+      </div>
+
+      <div class="story-card">
+        <span class="scene-tag">🎬 المشهد 2: الصعود.. ثم الانهيار مرتين!</span>
+        <h3>مكسب 6 جيمات.. وبعدها فاضل 1,000 دولار وبس</h3>
+        <p>بعد 3 سنين تعب، كبر وبقى عنده <strong>6 فروع جيم</strong>. لكن بسبب سوء إدارة الشراكات والنمو السريع من غير سيستم مالي قوي، خسر فلوسه مرتين! لحد ما وصل لسنة 2016 وهو نايم على الأرض تاني ومعاه 1,000 دولار بس.</p>
+        <p>هنا جاتله فكرة <strong>Gym Launch</strong>: بدل ما يفتح جيمات لنفسه، يسافر لأصحاب الجيمات التانية اللي بتخسر في أمريكا، يعملهم حملات إعلانات ومبيعات تملالهم الجيم في 30 يوم، وياخد نسبة أو مبلغ من الأرباح. باع 5 من الـ 6 جيمات بتوعه، ودفع آخر دولار في جيبه لموظف المبيعات الوحيد اللي معاه، وقرر يشغل إعلانات لـ 6 جيمات في 6 مدن في نفس اليوم!</p>
+      </div>
+
+      <!-- Interactive Decision Point 1 -->
+      <div class="decision-box" id="dec1">
+        <h4>🤔 حط نفسك مكانه في اللحظة دي (يناير 2017).. هتعمل إيه؟</h4>
+        <p style="font-size:0.94rem; color:var(--text-muted); margin-bottom:14px;">
+          أول ما داس على زرار تشغيل الإعلانات، الكريدت كارد بتاعه بدأ يسحب <strong>3,300 دولار في اليوم الواحد</strong> (يعني 412 دولار دين كل ساعة شغل!). الفلوس بدأت تدخل من مبيعات الجيمات، وفجأة اتصل بيه موظف شركة الدفع وقاله: <em>"معلش يا أستاذ هورموزي، شوفنا حركة فلوس كبيرة فجأة على حسابك، فحجزنا الـ 120,000 دولار بتوعك لمدة 6 شهور كإجراء احترازي!"</em><br>
+          <strong>دلوقتي البنك حاجز الكاش بتاعك، والإعلانات بتسحب 3,300$ كل يوم من الكارت، وإنت بتدور في جوجل على محامي إعلان إفلاس. هتعمل إيه؟</strong>
+        </p>
+        <div class="decision-options">
+          <button class="dec-btn" data-target="rev1">أ) هوقف الإعلانات فوراً عشان النزيف يقف وأحاول أستلف أسدد الديون.</button>
+          <button class="dec-btn" data-target="rev1">ب) هقفل الشركة وأرجع أشتغل موظف في الاستشارات تاني.</button>
+          <button class="dec-btn" data-target="rev1">ج) هلغي طريقة البيع الفردية وأبيع بنظام الكاش المقدم عالي القيمة (<span class="en">High-Ticket Cash Upfront</span>) من الجيمات مباشرة عشان أغطي الـ 3,300$/يوم!</button>
+        </div>
+        <div class="dec-reveal" id="rev1">
+          <strong>💥 اللي عمله هورموزي فعلاً (وحوّل الكارثة لـ 4.4 مليون دولار في الشهر!):</strong>
+          <p style="margin-top:6px; font-size:0.94rem;">
+            لو كان وقف الإعلانات كان مات فوراً بالديون! بدل كده، كلّم شركة دفع تانية، وباع العرض بتاعه مباشرة للجيمات بنظام تحصيل الكاش المقدم (<span class="en">Cash Collected Upfront</span>) بأسلوب <strong>Grand Slam Offer</strong>.<br>
+            النتيجة في آخر الشهر الأول (يناير 2017): دخلهم كاش <strong>100,117 دولار</strong> — يا دوب غطى الـ 3,300$ في اليوم ونجا من الإفلاس بشعرة! ومن الشهر ده:
+            <br>• بعد 12 شهر: عمل <strong>3,000,000 دولار صافي ربح</strong> (1.5 مليون$/شهر).
+            <br>• بعد 12 شهر كمان: وصل لـ <strong>4,400,000 دولار مبيعات في الشهر الواحد!</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Timeline of Pivot -->
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-year">الدرس الذهبي بـ 25,000$ للساعة!</span>
+          <h4>"عندك مهارة مستواها 10/10 في فرصة مستواها 2/10"</h4>
+          <p style="font-size:0.93rem; color:var(--text-muted);">
+            بعد ما لف على <strong>32 جيم بنفسه</strong> في سنتين وتعب من السفر، دفع 25,000 دولار لاستشاري تسويق في ساعة واحدة. الاستشاري قاله: <em>"إنت غبي إنك بتطير بنفسك لكل جيم! علّمهم السيستم وخد اشتراك شهري (Licensing)!"</em>. حوّل Gym Launch لترخيص أنظمة، فساعد <strong>4,500+ جيم</strong>، وبنى عليها شركة مكملات (<strong>Prestige Labs</strong>) وشركة سوفتوير متابعة عملاء (<strong>ALAN</strong>)، وفي 2021 (وعمره 31 سنة) باع 66% منهم بتقييم <strong>46.2 مليون دولار</strong>!
+          </p>
+        </div>
+      </div>
+
+      <a href="#chap2" class="next-chap-btn">⬅️ الفصل الثاني: سر الغرفة المجانية اللي بتكسب 127 دولار!</a>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 2: THE STORAGE UNIT STORY ($0 -> $127) -->
+    <!-- ========================================================= -->
+    <section id="chap2" class="chapter">
+      <span class="chapter-badge chap-gold">الفصل الثاني • قصة من كتاب <span class="en">$100M Money Models</span></span>
+      <h2 class="chapter-title">إزاي "شهر إيجار مجاني" بيكسب صاحبه 127 دولار من كل عميل في أول يوم؟</h2>
+      <p class="chapter-hook">دي القصة اللي غيرت مخ أليكس هورموزي للأبد وهو قاعد على فطار مفلس ومحتار.</p>
+
+      <div class="story-card">
+        <span class="scene-tag">🎬 المشهد: فطار الفجر بين شاب مفلس ومليونير مخازن!</span>
+        <h3>"قوليلي يا جودي.. الشهر المجاني بيكلف العميل كام النهاردة؟"</h3>
+        <p>لما هورموزي كان قرب يفلس ومعاه 5,000 دولار بس في البنك، كان عامل إعلان خصم على موقع كوبونات: <strong>"6 أسابيع تمرين بـ 39 دولار فقط"</strong>. وجابله الإعلان ده كله <strong>4 عملاء بس!</strong></p>
+        <p>واحد من العملاء القدامى في الجيم بتاعه — كان صاحب شركة مخازن تخزين أغراض (<span class="en">Self-Storage Facility</span>) قصاد الجيم — عزمه على الفطار وسأله: <em>"أخبار البيزنس إيه؟"</em> هورموزي حكاله إنه هيفلس خلال شهر وإعلان الـ 39 دولار فشل. صاحب المخازن ابتسم وسأله سؤال غريب:</p>
+
+        <div class="quote-box">
+          <div class="q-en">"How much does a free month of storage cost?" — "Good morning, Judy. How much does a free month of storage cost?" — "$127, sir!"</div>
+          <div class="q-ar">"تفتكر الشهر المجاني في مخزني بيكلف العميل كام؟" .. ولما دخلوا المكتب سأل موظفة الاستقبال جودي: "الشهر المجاني بكام يا جودي؟" ردت بابتسامة: "بـ 127 دولار يا فندم!"</div>
+        </div>
+
+        <p>هورموزي اتصدم: <strong>إزاي حاجة اسمها مجانية بتدخل 127 دولار في نفس اللحظة?!</strong></p>
+      </div>
+
+      <div class="math-grid">
+        <div class="math-before">
+          <h4>❌ طريقة هورموزي القديمة (الفاشلة)</h4>
+          <ul class="math-list">
+            <li>• العرض: خصم بـ 39 دولار (6 أسابيع).</li>
+            <li>• النتيجة: 4 عملاء فقط = 156 دولار إجمالي!</li>
+            <li>• السبب: السعر الرخيص شكله رخيص، ومفيش عرض تاني بعده يرفع قيمة العميل.</li>
+          </ul>
+        </div>
+        <div class="math-after">
+          <h4>✅ ماكينة صاحب المخازن (127$ من المجان!)</h4>
+          <ul class="math-list">
+            <li>1. <strong>Attraction Offer (الطُعم):</strong> الشهر الأول مجاناً! (كل الناس بتدخل).</li>
+            <li>2. <strong>Upsell #1 (المشكلة الفورية):</strong> "مش هينفع تسيب حاجتك من غير قفل حديد مخصوص للباب ده، والأقفال العادية مبتدخلش فيه.. عندنا واحد جاهز بـ <strong>47$</strong>!"</li>
+            <li>3. <strong>Upsell #2 (المشكلة التانية):</strong> "محتاج كراتين وشريط لاصق وتأمين على الحاجات ووحدة أكبر شوية؟" (+<strong>80$</strong>).</li>
+            <li>🔥 الإجمالي في أول 10 دقايق: <strong>127$ كاش من عرض اسمه "مجاني"!</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong>💡 التطبيق العملي ليك إنت النهاردة:</strong>
+        كل منتج أو خدمة بتبيعها مجاناً أو بسعر قليل عشان تجيب عملاء (<span class="en">Attraction Offer</span>)، بتخلق <strong>حاجة فورية للمكمل بتاعها</strong>! زي ما بيع الكوتشي الرياضي بيخلق حاجة للشراب والمضرب، وبيع تصميم الموقع بيخلق حاجة للاستضافة والصيانة الشهرية.
+      </div>
+
+      <a href="#chap3" class="next-chap-btn">⬅️ الفصل الثالث: العرض اللي جاب 1.5 مليار دولار مبيعات!</a>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 3: THE $1.5B "WIN YOUR MONEY BACK" CHALLENGE -->
+    <!-- ========================================================= -->
+    <section id="chap3" class="chapter">
+      <span class="chapter-badge chap-green">الفصل الثالث • تطبيق <span class="en">$100M Offers</span> في الواقع</span>
+      <h2 class="chapter-title">إزاي تغير صياغة عرض واحد خلى 10,000 جيم يطبعوا فلوس (<span class="en">Win Your Money Back</span>)</h2>
+      <p class="chapter-hook">نفس التمرين، نفس المدربين، نفس المكان.. لكن تغيير واحد في العرض قلب السوق كله!</p>
+
+      <div class="story-card">
+        <span class="scene-tag">🎬 المشكلة اللي بيواجهها كل جيم أو كورس في الدنيا</span>
+        <h3>العميل خايف يدفع ويطنش.. وصاحب الجيم محتاج كاش دلوقتي!</h3>
+        <p>قبل هورموزي، كل الجيمات كانت بتعمل "شهر مجاني" أو "اشتراك بـ 50 دولار في الشهر". المشكلة؟ العميل اللي بيدفع 50 دولار مبيتحمسش يلتزم، وصاحب الجيم مبيجمعش كاش كفاية يغطي الإعلانات!</p>
+      </div>
+
+      <!-- Interactive Decision Point 2 -->
+      <div class="decision-box" id="dec2">
+        <h4>🤔 لو إنت مكان هورموزي.. إزاي تجيب كاش كبير مقدم، وفي نفس الوقت تشيل الخوف من قلب العميل؟</h4>
+        <div class="decision-options">
+          <button class="dec-btn" data-target="rev2">أ) أخفض الاشتراك لـ 20 دولار في الشهر عشان الناس تيجي بالكتير.</button>
+          <button class="dec-btn" data-target="rev2">ب) أرفع السعر لـ 500–600 دولار مقدم لـ 6 أسابيع.. وأقولهم: "لو خسيتوا الـ 9 كيلو والتزمتوا، هترجعولكم فلوسكم بالكامل!"</button>
+          <button class="dec-btn" data-target="rev2">ج) أعملهم خصم 50% لو اشتركوا سنة كاملة مقدم.</button>
+        </div>
+        <div class="dec-reveal" id="rev2">
+          <strong>🔥 العبقرية في تحدي <span class="en">"Win Your Money Back"</span> (اكسب فلوسك تاني!):</strong>
+          <p style="margin-top:6px; font-size:0.94rem;">
+            العميل بيدفع <strong>500 أو 600 دولار مقدم</strong> لتحدي الـ 6 أسابيع. فجأة <strong>السعر بقى مضمون</strong> في نظر العميل (يعني لو التزم وخس، كأنه اتمرن ببلاش!)، وفوق كده المبلغ الكبير خلاه يحضر كل تمرينة عشان ميخسرش فلوسه!<br>
+            <strong>والسحر في النهاية (Week 6):</strong> العميل اللي خس 9 كيلو وحب المكان وعرف الصحاب، لما تيجي تقوله: <em>"مبروك إنت كسبت الـ 600$ بتوعك! تحب تاخدهم كاش.. ولا تحطهم كخصم فوري على اشتراك السنة اللي جاية؟"</em> — أكتر من نصهم بيحولهم لاشتراك سنوي (<span class="en">Continuity Rollover</span>)!<br>
+            ✅ الحملة دي لوحدها ولّدت ما لا يقل عن <strong>1.5 مليار دولار</strong> في صناعة الجيمات!
+          </p>
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong>💡 إزاي تطبق ده في مصر حتى لو مش عندك جيم؟</strong>
+        عندك كورس أو برنامج تدريب أو خدمة استشارية؟ اعمل تحدي التزام: "ادفع تمن البرنامج كامل النهاردة، ولو حضرت كل السيشنز وعملت الـ 5 واجبات ومطلعتش بأول عميل، هترجعلك فلوسك + جلسة مجانية". اللي بيدفع مقدم بيشتغل بجد، وإنت بتجمع كاش إعلاناتك من اليوم الأول!
+      </div>
+
+      <a href="#chap4" class="next-chap-btn">⬅️ الفصل الرابع: إزاي Skool نطت من مليون لـ 15 مليون مستخدم!</a>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 4: SKOOL GAMES + $106M BOOK LAUNCH -->
+    <!-- ========================================================= -->
+    <section id="chap4" class="chapter">
+      <span class="chapter-badge chap-blue">الفصل الرابع • تطبيقات المليونير (<span class="en">Skool &amp; Guinness Record</span>)</span>
+      <h2 class="chapter-title">لعبة الـ <span class="en">Skool Games</span> وإطلاق الكتاب اللي باع بـ 106 مليون دولار في 48 ساعة!</h2>
+      <p class="chapter-hook">لما هورموزي بطل يبيع لناس عادية وبدأ يستخدم نظامه في السوفتوير (<span class="en">SaaS</span>) والكتب المجانية، الأرقام بقت خيالية.</p>
+
+      <div class="story-card">
+        <span class="scene-tag">🚀 دراسة حالة #1: منصة Skool (1M ⬅️ 15M مستخدم في 18 شهر)</span>
+        <h3>الـ Gamification كأقوى <span class="en">Attraction Offer</span> للسوفتوير</h3>
+        <p>في العادي، شركات السوفتوير بتدفع دم قلبها عشان تقنع الناس تعمل حساب مجاني (<span class="en">Free Trial</span>)، ومعظمهم بيهرب بعد 7 أيام من غير ما يدفع. لما هورموزي استثمر في منصة <strong>Skool</strong> (منصة لبناء المجتمعات التعليمية المدفوعة):</p>
+        <p>بدل ما يعمل إعلانات مملة بتقول "جرب منصتنا 14 يوم مجاناً"، أطلق مسابقة اسمها <strong><span class="en">Skool Games</span></strong>: أي حد ينشئ مجتمع ويحقق أعلى أرباح في الشهر، اسمه بيطلع على لوحة الصدارة (<span class="en">Leaderboard</span>) وبيسافر يقعد مع أليكس هورموزي شخصياً في لاس فيغاس!</p>
+        <p><strong>النتيجة المذهلة:</strong> المنصة انفجرت من <strong>مليون إلى 15 مليون مستخدم في 18 شهر فقط</strong>، والناس بقت تسوق للمنصة مجاناً عشان تكسب اللعبة — لدرجة إن الخطة المجانية نفسها بقت تحقق أرباح صافية (<span class="en">Cash-flow Positive</span>)!</p>
+      </div>
+
+      <div class="story-card">
+        <span class="scene-tag">🏆 دراسة حالة #2: إطلاق كتاب $100M Money Models (أغسطس 2025)</span>
+        <h3>إزاي كتاب بيع بـ 0.99$ لـ 30$ حقق 106 مليون دولار في ويك إند واحد وكسر جينيس؟</h3>
+        <p>الناس كلها بتسأل: <em>"هو إزاي باع <strong>2.9 مليون نسخة في 24 ساعة</strong> ودخل موسوعة جينيس كأسرع كتاب غير روائي مبيعاً في التاريخ؟"</em> السر مش في إن 3 مليون شخص اشتروا نسخة واحدة.. السر إنه طبّق قانون الـ <strong>Value Stack + Bulk Whales</strong> اللي في كتبه!</p>
+        <div class="math-grid">
+          <div class="math-before">
+            <h4>❌ المؤلف العادي بيعمل إيه؟</h4>
+            <ul class="math-list">
+              <li>• بيبيع كتاب بـ 20 دولار للنسخة.</li>
+              <li>• المشتري الواحد بيدفع 20 دولار ويمشي.</li>
+              <li>• أقصى طموحه يبيع 10,000 نسخة في سنة.</li>
+            </ul>
+          </div>
+          <div class="math-after">
+            <h4>✅ حركة هورموزي المجنونة (The Whale Upsell)</h4>
+            <ul class="math-list">
+              <li>• قدّم حزمة لرجال الأعمال: <strong>"اتبرع بـ 200 كتاب للمدارس والمكتبات بـ 6,000 دولار"</strong>!</li>
+              <li>• مقابل الـ 6,000$، خد <strong>بونصات حصرية</strong> (كتب سرية مفقودة <span class="en">Lost Chapters</span>، أداة AI متدربة على عقله، وتذاكر ومزايا لمنصة Skool).</li>
+              <li>• النتيجة: الكتاب مكنش مصدر الربح وبس، الكتاب كان <strong>بوابة دخول العملاء لنظام Skool والأيكوسيستم بتاعه بـ 106 مليون دولار مبيعات!</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <a href="#chap5" class="next-chap-btn">⬅️ الفصل الخامس: اختبارات السعر الحقيقية في Acquisition.com!</a>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 5: ACQUISITION.COM PORTFOLIO CASE STUDIES -->
+    <!-- ========================================================= -->
+    <section id="chap5" class="chapter">
+      <span class="chapter-badge chap-purple">الفصل الخامس • من داخل شركات <span class="en">Acquisition.com</span> ($250M+ Revenue)</span>
+      <h2 class="chapter-title">تعديلات صغيرة.. ضاعفت أرباح شركات حقيقية بملايين الدولارات</h2>
+      <p class="chapter-hook">شركة هورموزي وزوجته ليلى حللت بيانات أكتر من <strong>3.1 مليار دولار مبيعات</strong>. شوف أقوى التعديلات اللي عملوها:</p>
+
+      <div class="story-card">
+        <span class="scene-tag">🧪 اختبار حقيقي #1: تغيير رقم واحد فقط!</span>
+        <h3>رفع السعر من 47$ إلى 97$ = زيادة +891$ في قيمة كل عميل!</h3>
+        <p>إحدى شركات محفظة <span class="en">Acquisition.com</span> كانت بتبيع عرض البداية بتاعها (<span class="en">Front-End Offer</span>) بـ <strong>47 دولار</strong>، وخايفة ترفع السعر لحسن المبيعات تقل. فريق هورموزي عمل اختبار <span class="en">Split-Test</span> ورفع السعر إلى <strong>97 دولار</strong>.</p>
+        <p><strong>إيه اللي حصل؟</strong> مش بس الناس دفعت الضعف في البداية.. الأهم إن نوعية العميل اللي بيدفع 97$ كانت أجدّ وأغنى بكتير، فاشترت العروض التكميلية (<span class="en">Upsells</span>) بنسبة أعلى، وزاد صافي اللي بيدفعه كل عميل بمتوسط <strong>+891 دولار إضافي للعميل الواحد!</strong></p>
+        <div class="takeaway">
+          <strong>القاعدة:</strong> السعر الأرخص بيجيبلك أصعب عملاء وأكتر ناس بتشتكي وتطلب استرداد. السعر الأعلى بيجيبلك عملاء بيحترموا وقتك ويلتزموا بالنتيجة!
+        </div>
+      </div>
+
+      <div class="story-card">
+        <span class="scene-tag">🎥 نموذج المحتوى المجاني الذي لا ينافس</span>
+        <h3>ليه هورموزي مش بيبيع أي كورس رغم إنه عنده ملايين المتابعين؟</h3>
+        <p>أي يوتيوبر في الدنيا معاه 3.8 مليون مشترك بيعمل كورس بـ 997$ ويبيعه للمتابعين. هورموزي عمل العكس تماماً: <strong>حط كل الكورسات بتاعته ببلاش تماماً بدون إيميل ولا تسجيل</strong> على Acquisition.com، وباع كتبه بـ 0.99$!</p>
+        <p><strong>ليه؟</strong> لأن أصحاب الشركات الكبيرة اللي بتعمل 3 لـ 10 مليون دولار في السنة (ودول اللي Acquisition.com بتستثمر فيهم وتاخد حصة من أسهمهم) لما يشوفوا الكورسات المجانية وينفذوها ويكسبوا فلوس فعلاً، <strong>بيجوا يترجوه يشاركهم في شركاتهم!</strong> يعني المحتوى المجاني تحوّل لماكينة جلب صفقات استثمارية بمئات الملايين.</p>
+      </div>
+
+      <a href="#chap6" class="next-chap-btn">⬅️ الفصل السادس: دلوقتي دورك! طبّق كل ده على شغلك بالأرقام</a>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 6: APPLY IT TO YOUR BUSINESS SIMULATOR -->
+    <!-- ========================================================= -->
+    <section id="chap6" class="chapter">
+      <span class="chapter-badge chap-gold">الفصل السادس • التطبيق العملي المباشر (<span class="en">Your Turn!</span>)</span>
+      <h2 class="chapter-title">اختار مجالك.. وشوف إزاي هورموزي يحوّل شغلك لماكينة أرباح في السوق العربي!</h2>
+      <p class="chapter-hook">دوس على البيزنس الأقرب ليك وشوف الفرق بالأرقام بين "الطريقة التقليدية" و"طريقة هورموزي":</p>
+
+      <div class="sim-tabs" id="simTabs">
+        <button class="sim-tab active" data-biz="freelancer">💻 فريلانسر / وكالة تسويق</button>
+        <button class="sim-tab" data-biz="clinic">🏥 عيادة / دكتور / مركز تجميل</button>
+        <button class="sim-tab" data-biz="ecom">🛍️ متجر إلكتروني / براند ملابس</button>
+        <button class="sim-tab" data-biz="coach">🏋️ مدرب / مدرس / كورس أونلاين</button>
+      </div>
+
+      <div class="sim-panel" id="simPanel">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Final Action Checklist -->
+      <div class="story-card" style="margin-top:26px; border: 2px solid var(--gold-border);">
+        <h3>🏁 خطة الـ 48 ساعة الجاية عشان متبقاش مجرد قراءة (Action Plan)</h3>
+        <p>هورموزي دايماً بيقول: <strong>"قوة المعلومة في تنفيذها خلال أول 24 ساعة"</strong>. اعمل الـ 4 خطوات دول دلوقتي:</p>
+        <ol style="padding-right:20px; font-weight:700; font-size:0.96rem; color:var(--text);">
+          <li style="margin-bottom:8px;">اكتب <strong>5 عقبات</strong> بتمنع عميلك يشتري منك دلوقتي، وحوّل كل عقبة لهدية أو خدمة سريعة مجانية مع العرض.</li>
+          <li style="margin-bottom:8px;">ارفع قيمة عرضك بالضمان (<span class="en">Conditional Guarantee</span>): قول لعميلك هتشيل عنه المخاطرة إزاي لو ملتزمش معاك.</li>
+          <li style="margin-bottom:8px;">زود حاجة واحدة تتباع <strong>بعد</strong> الشراء فوراً (<span class="en">Upsell</span>) وحاجة مخففة للي يقول لأ (<span class="en">Downsell</span>) — زي قصة الـ 127$ في المخازن.</li>
+          <li>في مكالمتك الجاية، اسأل <strong>80%</strong> (بنظام <span class="en">C-L-O</span>) واشرح في <strong>20%</strong> بس (<span class="en">S-E-R</span>).</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>الجزء الثاني مكتمل • قصص وتطبيقات أليكس هورموزي الحقيقية ($100M Offers • $100M Leads • $100M Money Models)</strong></p>
+    <p style="font-size:0.84rem; color:#94a3b8; margin-top:6px;">دلوقتي معاك الخريطة النظرية (الجزء 1) + القصص والتطبيقات بالأرقام (الجزء 2) — جاهز تبدأ تطبق ⚡</p>
+  </footer>
+
+  <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    // 2. Dark Mode Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    });
+
+    // 3. Interactive Decision Reveals
+    document.querySelectorAll('.dec-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parent = btn.closest('.decision-box');
+        parent.querySelectorAll('.dec-btn').forEach(b => b.classList.remove('picked'));
+        btn.classList.add('picked');
+        const target = document.getElementById(btn.dataset.target);
+        target.classList.add('show');
+      });
+    });
+
+    // 4. Industry Transformer Data
+    const bizData = {
+      freelancer: {
+        title: '💻 تحوّل الفريلانسر / وكالة التسويق (من بيع الساعة لبيع النتيجة)',
+        oldList: [
+          '• العرض: "تصميم موقع بـ 4,000ج" أو "إدارة سوشيال بـ 3,000ج".',
+          '• المشكلة: العميل بيقارنك بـ 50 شخص أرخص منك على خمسات وفيسبوك.',
+          '• الدخل من العميل: 3,000ج مرة واحدة وخلاص.'
+        ],
+        newList: [
+          '• <strong>Attraction Offer (مجاناً):</strong> "سجلتلك فيديو 3 دقايق بيوضح 3 ثغرات في صفحتك بتضيع منك عملاء يومياً" (Cold Outreach).',
+          '• <strong>Grand Slam Offer:</strong> "نظام جلب 20 حجز مؤكد لعيادتك في 30 يوم — ولو مجبتش 10 حجوزات على الأقل بتاخد شهر تاني مجاناً". (السعر: 15,000ج).',
+          '• <strong>Upsell + Continuity:</strong> باقة الرد السريع بالذكاء الاصطناعي + إدارة شهرية بـ 6,000ج/شهر.',
+          '• <strong>Downsell للي رفض الـ 15 ألف:</strong> "جلسة تدريب لفريقك + القوالب الجاهزة يطبقوها بنفسهم بـ 3,500ج".'
+        ],
+        result: '🔥 النتيجة: بدل ما تجري ورا 10 عملاء بـ 3,000ج، عميل واحد بيديلك 15,000ج مقدم + 6,000ج شهرياً!'
+      },
+      clinic: {
+        title: '🏥 تحوّل العيادة / مركز التجميل والأسنان (نموذج المخازن بـ 127$)',
+        oldList: [
+          '• العرض: "كشف بـ 200ج" أو "تنظيف بشرة خصم 50%".',
+          '• المشكلة: الإعلان بيكلفك 150ج عشان تجيب مريض يدفع 200ج (خسارة مع المصاريف!).'
+        ],
+        newList: [
+          '• <strong>Attraction Offer:</strong> "فحص شامل بالـ 3D + خطة علاج مخصصة بـ 150ج فقط (أو مجاناً لأول 15 حالة)".',
+          '• <strong>Upsell الفوري جوه العيادة (زي القفل الحديدي):</strong> بعد الفحص، العميل شايف التسوس/المشكلة بعينه ⬅️ عرض باقة العلاج الكاملة بتقسيط أو خصم لو حجز النهاردة (8,000ج).',
+          '• <strong>Downsell:</strong> لو رفض الباقة الكبيرة ⬅️ ابدأ بأهم جلسة واحدة النهاردة بـ 1,500ج.',
+          '• <strong>Continuity:</strong> باقة متابعة وتنظيف كل 6 شهور باشتراك سنوي مخفض.'
+        ],
+        result: '🔥 النتيجة: الإعلان اللي كان بيخسر بقى يغطي تكلفته 10 مرات من أول زيارة للمريض!'
+      },
+      ecom: {
+        title: '🛍️ تحوّل المتجر الإلكتروني / براند الملابس (المكسب من أول أوردر)',
+        oldList: [
+          '• العرض: "تيشيرت بـ 400ج".',
+          '• المشكلة: تكلفة الإعلان والشحن والمرتجع بتوصل 250ج، فصافي مكسبك 30ج بس ومش قادر تكبر!'
+        ],
+        newList: [
+          '• <strong>Attraction + Bundle:</strong> بدل تيشيرت واحد بـ 400ج، بيع "باكدج الطقم الكامل بـ 1,100ج (اشتري 2 وخد التالت + شراب هدية مجاناً)".',
+          '• <strong>One-Click Upsell في صفحة الدفع:</strong> "ضيف الكاب / البرفيوم المكمل للطقم بـ 250ج بدل 450ج وشحن مجاني فوري!".',
+          '• <strong>Continuity (Rollover):</strong> كارت خصم VIP 20% داخل الشحنة لأول طلب تاني خلال 30 يوم + جروب واتساب لعملاء البراند يشوفوا الكوليكشن قبل أي حد.'
+        ],
+        result: '🔥 النتيجة: متوسط سلة المشتريات (AOV) نط من 400ج لـ 1,350ج، ونفس تكلفة الإعلان بقت تجيبلك 4 أضعاف الربح!'
+      },
+      coach: {
+        title: '🏋️ تحوّل المدرب / المدرس / صاحب الكورسات (نموذج التحدي المضمون)',
+        oldList: [
+          '• العرض: "كورس مسجل بـ 500ج" أو "اشتراك جيم بـ 600ج في الشهر".',
+          '• المشكلة: الناس بتكسل تفتح الكورس ومبتجددش الشهر التاني.'
+        ],
+        newList: [
+          '• <strong>Attraction (Win Your Money Back):</strong> "معسكر التزام 42 يوم بـ 3,000ج.. لو التزمت وحققت الهدف، الـ 3,000ج رصيد ليك في الباقة السنوية!".',
+          '• <strong>Value Stack (من غير تكلفة عليك):</strong> ضيف 3 ملفات PDF جاهزة + جروب واتساب + مراجعة أسبوعية لايف.',
+          '• <strong>Upsell:</strong> باقة VIP لمتابعة فردية 1-on-1 بـ 7,000ج للي عايز أسرع نتيجة بأقل مجهود.',
+          '• <strong>Downsell:</strong> الكورس المسجل فقط (DIY) بـ 600ج للي معاهوش تمن المعسكر.'
+        ],
+        result: '🔥 النتيجة: نفس المعلومة اللي كنت بتبيعها بـ 500ج اتباعت بـ 3,000 لـ 7,000ج والعميل مبسوط وملتزم!'
+      }
+    };
+
+    const simTabs = document.querySelectorAll('.sim-tab');
+    const simPanel = document.getElementById('simPanel');
+
+    function renderBiz(key) {
+      const b = bizData[key];
+      simPanel.innerHTML = `
+        <h3 style="font-size:1.3rem; font-weight:900; margin-bottom:14px;">${b.title}</h3>
+        <div class="math-grid">
+          <div class="math-before">
+            <h4>❌ الطريقة التقليدية (حرب الأسعار)</h4>
+            <ul class="math-list">${b.oldList.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>
+          <div class="math-after">
+            <h4>✅ تطبيق نظام هورموزي الكامل</h4>
+            <ul class="math-list">${b.newList.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>
+        </div>
+        <div style="margin-top:16px; padding:14px 18px; background:linear-gradient(135deg,#0f172a,#1e293b); color:#fde68a; border-radius:14px; font-weight:800;">
+          ${b.result}
+        </div>
+      `;
+    }
+
+    simTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        simTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderBiz(tab.dataset.biz);
+      });
+    });
+    renderBiz('freelancer');
+  </script>
+</body>
+</html>

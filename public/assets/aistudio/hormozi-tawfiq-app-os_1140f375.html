@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خطة هورموزي الكاملة لتطبيق "توفيق" | بيع وتسويق وإدمان الاستخدام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f0;
+      --grid-dot: rgba(17, 24, 39, 0.08);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-alt: #f2ede2;
+      --ink: #0f172a;
+      --soft: #475569;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-gold: rgba(180, 125, 15, 0.45);
+      --gold: #b45309;
+      --gold-dim: rgba(217, 119, 6, 0.12);
+      --emerald: #047857;
+      --emerald-dim: rgba(4, 120, 87, 0.1);
+      --crimson: #be123c;
+      --crimson-dim: rgba(190, 18, 60, 0.1);
+      --royal: #1d4ed8;
+      --royal-dim: rgba(29, 78, 216, 0.1);
+      --purple: #6d28d9;
+      --purple-dim: rgba(109, 40, 217, 0.1);
+      --shadow: 0 20px 48px -12px rgba(15, 23, 42, 0.11);
+    }
+
+    body.obsidian {
+      --bg: #060911;
+      --grid-dot: rgba(245, 197, 66, 0.08);
+      --surface: rgba(13, 19, 34, 0.9);
+      --surface-alt: #131b2e;
+      --ink: #f8fafc;
+      --soft: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(245, 197, 66, 0.42);
+      --gold: #f5c542;
+      --gold-dim: rgba(245, 197, 66, 0.14);
+      --emerald: #34d399;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --crimson: #fb7185;
+      --crimson-dim: rgba(244, 63, 94, 0.14);
+      --royal: #60a5fa;
+      --royal-dim: rgba(59, 130, 246, 0.14);
+      --purple: #c084fc;
+      --purple-dim: rgba(168, 85, 247, 0.14);
+      --shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.78);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid-dot) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.78;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .en { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 800; }
+
+    .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 1700; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #059669, #f5c542, #3b82f6); }
+    #markerCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1500; pointer-events: none; }
+    #markerCanvas.active { pointer-events: auto; cursor: crosshair; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 1600;
+      background: var(--surface); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold); padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 0.98rem; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #059669, #d97706); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.1rem;
+    }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-links a, .btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 12px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.8rem;
+      cursor: pointer; text-decoration: none; transition: all 0.18s;
+    }
+    .nav-links a:hover, .btn:hover { border-color: var(--gold); color: var(--gold); }
+    .btn.gold { background: linear-gradient(135deg, #f5c542, #d97706); color: #060911; border-color: transparent; font-weight: 900; }
+    .btn.active-pen { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .c-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; display: none; }
+    .c-dot.show { display: inline-block; }
+    .c-dot.sel { transform: scale(1.25); border-color: var(--ink); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 26px 18px 90px; }
+    .board {
+      background: var(--surface); border: 1.5px solid var(--border-gold);
+      border-radius: 26px; padding: 28px; box-shadow: var(--shadow); margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(16,185,129,0.35);
+      padding: 4px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; margin-bottom: 12px;
+    }
+    .eyebrow.red { background: var(--crimson-dim); color: var(--crimson); border-color: rgba(190,18,60,0.3); }
+    .eyebrow.gold { background: var(--gold-dim); color: var(--gold); border-color: var(--border-gold); }
+
+    .section { margin-top: 56px; scroll-margin-top: 76px; }
+    .sec-head {
+      display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px;
+      padding-bottom: 12px; border-bottom: 2px dashed var(--border-gold);
+    }
+    .sec-num {
+      font-family: 'Inter', sans-serif; font-weight: 900; font-size: 1.1rem;
+      width: 46px; height: 46px; border-radius: 14px;
+      background: var(--gold-dim); color: var(--gold); border: 1.5px solid var(--border-gold);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sec-head h2 { font-size: clamp(1.38rem, 2.7vw, 1.95rem); font-weight: 900; line-height: 1.35; }
+    .sec-head p { color: var(--soft); font-size: 0.94rem; margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
+    }
+    .card.red-r { border-right: 4px solid var(--crimson); }
+    .card.em-r { border-right: 4px solid var(--emerald); }
+    .card.gold-t { border-top: 4px solid var(--gold); }
+    .card h3 { font-size: 1.08rem; font-weight: 900; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--soft); }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+    .pill {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink);
+      padding: 8px 14px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+    }
+    .pill:hover { border-color: var(--gold); }
+    .pill.active { background: var(--gold); color: #060911; border-color: var(--gold); font-weight: 900; }
+    .pill.active-em { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .pill.active-red { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    .dark-box {
+      background: #0b1120; color: #f8fafc; border: 1.5px solid rgba(245,197,66,0.45);
+      border-radius: 18px; padding: 20px; margin-top: 12px;
+    }
+    .s-en {
+      font-family: 'Inter', sans-serif; direction: ltr; text-align: left; color: #93c5fd;
+      font-size: 0.84rem; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.16);
+    }
+    .s-ar { color: #fde68a; font-weight: 700; font-size: 0.94rem; white-space: pre-line; }
+    .copy-btn {
+      margin-top: 10px; background: #f5c542; color: #060911; border: none;
+      padding: 6px 15px; border-radius: 999px; font-family: inherit; font-weight: 900; font-size: 0.82rem; cursor: pointer;
+    }
+
+    .slider-card { background: var(--surface-alt); padding: 13px; border-radius: 14px; border: 1px solid var(--border); }
+    .slider-card label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.85rem; margin-bottom: 6px; }
+    .slider-card input[type="range"] { width: 100%; accent-color: #059669; cursor: pointer; }
+
+    .chk-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 12px; cursor: pointer; font-size: 0.89rem; font-weight: 700; margin-top: 8px;
+    }
+    .chk-row input { margin-top: 4px; accent-color: #059669; transform: scale(1.2); cursor: pointer; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; background: #10b981; color: #060911;
+      font-weight: 900; padding: 9px 18px; border-radius: 999px; z-index: 3000; display: none;
+    }
+    footer { text-align: center; padding: 38px 20px; border-top: 2px solid var(--border-gold); color: var(--soft); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="pBar"></div></div>
+  <canvas id="markerCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">ت</div>
+        <div>
+          <span>خطة هورموزي لتطبيق "توفيق" (<span class="en">Tawfiq App Growth OS</span>)</span>
+          <span class="en" style="font-size:0.72rem; color:var(--gold); display:block; line-height:1;">CHALLENGES • B2B2C • VIRAL MARKETING • HABIT RETENTION</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#challenges">🚧 الـ 5 تحديات</a>
+        <a href="#pivot">🎯 الجمهور والعرض</a>
+        <a href="#money">💰 البيع والأرباح</a>
+        <a href="#marketing">🧲 التسويق من 0ج</a>
+        <a href="#retention">🔒 إدمان الاستخدام + AI</a>
+        <a href="#plan60">📅 خطة 60 يوم</a>
+        <button class="btn" id="penBtn" onclick="togglePen()">🖊️ قلم</button>
+        <span class="c-dot sel" style="background:#be123c;" onclick="setColor('#be123c',this)"></span>
+        <span class="c-dot" style="background:#d97706;" onclick="setColor('#d97706',this)"></span>
+        <span class="c-dot" style="background:#0f172a;" onclick="setColor('#0f172a',this)"></span>
+        <button class="btn" id="clrBtn" style="display:none;" onclick="clearPen()">🧹</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">🖤 ليلي</button>
+        <a href="index.html" class="btn gold">🏠 الأكاديمية</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="board">
+      <span class="eyebrow">📱 <span class="en">APP GROWTH PLAYBOOK</span> • تطبيق توفيق</span>
+      <h1 style="font-size:clamp(1.75rem,3.6vw,2.65rem); font-weight:900; line-height:1.33; margin-bottom:12px;">
+        لماذا لا يحمّل أحد تطبيق "تاسكات وتحفيز" عادي.. وإزاي نحول "توفيق" لماكينة فلوس وإدمان يومي؟
+      </h1>
+      <p style="font-size:1rem; color:var(--soft); max-width:900px;">
+        المشكلة مش في تطبيقك! المشكلة إن الناس عندها Google Tasks وورقة وقلم ببلاش. الخطة دي بتطبق نظام هورموزي بحذافيره عشان تحل <strong>التحديات الخمسة القاتلة</strong>، وتحول تطبيقك لـ <strong>نظام تنفيذ وتحديات B2C + صفقات B2B2C</strong> يجيب آلاف المستخدمين والكاش!
+      </p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: ALL 5 CHALLENGES KILLING THE APP + FIXES -->
+    <!-- ========================================================= -->
+    <section id="challenges" class="section">
+      <div class="sec-head">
+        <div class="sec-num">01</div>
+        <div>
+          <h2>كل التحديات اللي بتمنع الناس تحمل أو تستخدم "توفيق" وحلولها (<span class="en">The 5 App Killers</span>)</h2>
+          <p>التشخيص الصادق قبل ما تصرف مليم واحد على التسويق:</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card red-r">
+          <span class="eyebrow red">التحدي #1: فيتامين مش مسكّن ألم</span>
+          <h3>منافسة تطبيقات مجانية عالمية</h3>
+          <p>لو قلت "تنظيم مهام + تحفيز"، العميل هيقارنك بـ Notion و Apple Reminders المجانيين!<br><strong style="color:var(--emerald);">✅ الحل:</strong> استهدف وجع واحد حاد (مثل: تسويف المذاكرة / ضياع عملاء الفريلانسر / البركة والالتزام) وبيع <strong>"نتيجة القضاء على التسويف"</strong>.</p>
+        </div>
+        <div class="card red-r">
+          <span class="eyebrow red">التحدي #2: الشاشة الفاضية (Empty State)</span>
+          <h3>80% بيمسحوا التطبيق في أول يومين!</h3>
+          <p>أول ما يفتح التطبيق، يلاقيه فاضي ومحتاج يكتب تاسكات ويرسم روتين من الصفر (`Effort` عالي) فيقفل التطبيق!<br><strong style="color:var(--emerald);">✅ الحل:</strong> <strong>قوالب روتين جاهزة بضغطة زر</strong> يختارها وقت التسجيل في 10 ثواني!</p>
+        </div>
+        <div class="card red-r">
+          <span class="eyebrow red">التحدي #3: ملل الإشعارات التحفيزية</span>
+          <h3>"أنت بطل وتقدر تعملها!" بتتعمل Mute</h3>
+          <p>التحفيز العام بيحسس الشخص المأجل شغله بالذنب فبيقفل الإشعارات.<br><strong style="color:var(--emerald);">✅ الحل:</strong> حوّل الـ AI Coach لـ <strong>مفتّت المهام لـ 5 دقايق</strong> — يمسك المهمة المأجلة ويصغرها لخطوة تافهة يخلصها حالاً!</p>
+        </div>
+        <div class="card red-r">
+          <span class="eyebrow red">التحدي #4: تكلفة الإعلانات vs اشتراك رخيص</span>
+          <h3>اشتراك 80ج في الشهر بيخسّرك في الإعلانات</h3>
+          <p>جلب مشترك مدفوع بإعلان في مصر ممكن يكلف 300ج! لو دفعلك 80ج بس فأنت بتخسر.<br><strong style="color:var(--emerald);">✅ الحل:</strong> باقة تحدي 60 يوم / سنوي (499ج مقدم) + <strong>صفقات B2B2C</strong> تبيع فيها 200 حساب لمدرس أو مدرب مرة واحدة!</p>
+        </div>
+        <div class="card red-r">
+          <span class="eyebrow red">التحدي #5: مفيش التزام خارجي</span>
+          <h3>المستخدم بينسى يفتح التطبيق في اليوم 4</h3>
+          <p>الموبايل مليان تشتيت (تيك توك وإنستجرام).<br><strong style="color:var(--emerald);">✅ الحل:</strong> ربط التطبيق بجروب تحدي واتساب + سلسلة أيام (<span class="en">Streaks</span>) + جائزة لما يكمل 3 أيام (يفتح ميزة بدعوة 2 صحابه)!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: INTERACTIVE PIVOT & GRAND SLAM OFFER DESIGNER -->
+    <!-- ========================================================= -->
+    <section id="pivot" class="section">
+      <div class="sec-head">
+        <div class="sec-num">02</div>
+        <div>
+          <h2>اختار جمهورك الجائع + صمم عرض <span class="en">Grand Slam</span> لتطبيق "توفيق"</h2>
+          <p>دوس على الجمهور اللي هتبدأ بيه (واحد فقط في الأول!) وشوف الاسم المغناطيسي + الروتين الجاهز + رسالة البيع:</p>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="pills" id="nicheTabs">
+          <button class="pill active" onclick="showNiche('freelance', this)">💻 1. فريلانسرز ومناديب مبيعات (أعلى دفع)</button>
+          <button class="pill" onclick="showNiche('students', this)">🎓 2. طلاب ثانوية عامة وجامعة (أضخم عدد)</button>
+          <button class="pill" onclick="showNiche('baraka', this)">🕌 3. روتين المسلم المنتج (البركة + الشغل)</button>
+        </div>
+        <div class="dark-box" id="nicheOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: HOW TO SELL & MAKE REAL MONEY (MONEY MODEL + SIMULATOR) -->
+    <!-- ========================================================= -->
+    <section id="money" class="section">
+      <div class="sec-head">
+        <div class="sec-num">03</div>
+        <div>
+          <h2>إزاي تبيعه وتكسب منه فلوس حقيقية؟ (<span class="en">Money Model + Profit Simulator</span>)</h2>
+          <p>السر عند هورموزي: متبيعش أبليكيشن بـ 50ج في الشهر.. بيع <strong>تحوّل (60 يوم)</strong> للأفراد + <strong>رخص جماعية (B2B2C)</strong> للمدرسين والمدربين والشركات!</p>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="card em-r"><span class="eyebrow">1. Attraction (مجاناً)</span><h3>تحدي الـ 7 أيام</h3><p>نسخة مجانية فيها روتين واحد جاهز + 3 تفتيتات AI في اليوم + خطوة تسجيل رقم الواتساب لدخول التحدي.</p></div>
+        <div class="card gold-t"><span class="eyebrow gold">2. Core Offer (الأفراد)</span><h3>تحدي 60 يوم VIP (499ج)</h3><p>بدل 80ج/شهر، ادفع 499ج مرة واحدة (أو 599ج للسنوي) واكسب AI بلا حدود + قوالب النجاح + جروب تحدي!</p></div>
+        <div class="card em-r"><span class="eyebrow">3. Upsell (المتابعة)</span><h3>حلبة الالتزام (1,500ج)</h3><p>كورس متابعة أسبوعية لايف لمدة 3 شهور للي عايز مشرف بشري + توفيق يضمنله تحقيق هدفه المالي/الدراسي.</p></div>
+        <div class="card gold-t"><span class="eyebrow gold">4. B2B2C (الضربة الكبرى!)</span><h3>بيع بالجملة (10,000ج+)</h3><p>بع 100–200 حساب توفيق VIP لمدرس ثانوية أو كوتش أو مدير مبيعات محملين بجدوله هو! صفقة واحدة = 200 مستخدم وكاش فوري!</p></div>
+      </div>
+
+      <!-- Revenue Simulator -->
+      <div class="board">
+        <h3 style="font-size:1.18rem; font-weight:900; margin-bottom:10px;">🧮 حاسبة أرباح "توفيق" الشهرية (مزيج الأفراد + صفقات الجملة B2B2C):</h3>
+        <div class="grid-3">
+          <div class="slider-card">
+            <label><span>📥 تحميلات مجانية شهرياً (من تيك توك/إنفلونسرز)</span><span id="tDlV">2,000</span></label>
+            <input type="range" id="tDl" min="200" max="15000" step="200" value="2000" oninput="calcAppRev()">
+          </div>
+          <div class="slider-card">
+            <label><span>💳 نسبة اللي يشتروا باقة 499ج VIP (%)</span><span id="tConvV">4%</span></label>
+            <input type="range" id="tConv" min="1" max="15" step="1" value="4" oninput="calcAppRev()">
+          </div>
+          <div class="slider-card">
+            <label><span>🏫 صفقات جملة B2B2C شهرياً (كل صفقة 12,000ج)</span><span id="tB2bV">2 صفقات</span></label>
+            <input type="range" id="tB2b" min="0" max="10" step="1" value="2" oninput="calcAppRev()">
+          </div>
+        </div>
+        <div class="dark-box" id="appRevOut"></div>
+      </div>
+
+      <!-- Objections Handling -->
+      <div class="board">
+        <h3 style="font-size:1.18rem; font-weight:900;">🛡️ الرد على اعتراضات شراء التطبيق (<span class="en">Triple A</span>)</h3>
+        <div class="pills" id="appObjTabs">
+          <button class="pill active-red" onclick="showAppObj(0, this)">1. عندي Google Tasks ببلاش!</button>
+          <button class="pill" onclick="showAppObj(1, this)">2. جربت 10 برامج وببطّل</button>
+          <button class="pill" onclick="showAppObj(2, this)">3. الإشعارات بتخنقني</button>
+          <button class="pill" onclick="showAppObj(3, this)">4. مش هدفع في تطبيق</button>
+        </div>
+        <div class="dark-box" id="appObjOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: ZERO-BUDGET MARKETING & VIRAL GROWTH -->
+    <!-- ========================================================= -->
+    <section id="marketing" class="section">
+      <div class="sec-head">
+        <div class="sec-num">04</div>
+        <div>
+          <h2>إزاي تسوّقه وتجيب آلاف التحميلات من 0 جنيه؟ (<span class="en">Core Four + Lead Getters</span>)</h2>
+          <p>أقوى 3 محركات تسويق للتطبيقات في مصر + رسايل جاهزة للنسخ:</p>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="pills" id="mktTabs">
+          <button class="pill active-em" onclick="showMkt('inf', this)">🎙️ 1. شراكة المايكرو-إنفلونسرز (أقوى سلاح!)</button>
+          <button class="pill" onclick="showMkt('b2b', this)">🏫 2. رسالة بيع بالجملة للمدرسين والكوتشز</button>
+          <button class="pill" onclick="showMkt('reels', this)">🎬 3. أفكار فيديوهات TikTok / Reels اللي بتنفجر</button>
+          <button class="pill" onclick="showMkt('beta', this)">🧪 4. تحدي الـ 20 شخص الأوائل (10×10)</button>
+        </div>
+        <div class="dark-box" id="mktOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: RETENTION & THE EXACT AI COACH PROMPT CODE -->
+    <!-- ========================================================= -->
+    <section id="retention" class="section">
+      <div class="sec-head">
+        <div class="sec-num">05</div>
+        <div>
+          <h2>إزاي تخلي الناس تستخدمه ومتمسحوش + <span class="en">AI Coach Prompt</span> جاهز للتطبيق!</h2>
+          <p>السر في هندسة العادات + برمجة الـ AI جوه تطبيقك إنه يفتت التسويف بدل الكلام الإنشائي:</p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:20px;">
+        <div class="card em-r"><h3>1. أول 10 دقايق (Fast-Start Win)</h3><p>ممنوع يخرج من شاشة البداية قبل ما يختار روتين جاهز ويخلص مهمة واحدة مدتها دقيقتين قدام عينه عشان يحس بلذة الإنجاز فوراً!</p></div>
+        <div class="card em-r"><h3>2. قفل الإحالة (Viral Unlock)</h3><p>لما يكمل 3 أيام Streak: افتحله نافذة *"ابعت توفيق لـ 2 صحابك يخلصوا أول يوم، وتاخد ميزة AI VIP شهر ببلاش!"* (كل مستخدم بيجيب 2!).</p></div>
+        <div class="card em-r"><h3>3. بطاقة إنجاز الأسبوع للستوري</h3><p>كل جمعة، طلّع للمستخدم صورة شيك: *"أنجزت 18 ساعة تركيز و 24 مهمة الأسبوع ده مع توفيق"* بزرار مشاركة على إنستجرام وواتساب!</p></div>
+      </div>
+
+      <div class="board">
+        <h3 style="font-size:1.2rem; font-weight:900; color:var(--gold);">🤖 انسخ الـ System Prompt ده وحطه جوه كود الـ AI في تطبيق "توفيق" حالاً!</h3>
+        <p style="font-size:0.88rem; color:var(--soft);">ده البرومبت اللي هيخلي الـ AI Coach في تطبيقك أذكى بـ 10 مرات من أي تطبيق تحفيز عادي:</p>
+        <div class="dark-box" id="aiPromptCode"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: 60-DAY INTERACTIVE CHECKLIST -->
+    <!-- ========================================================= -->
+    <section id="plan60" class="section">
+      <div class="sec-head">
+        <div class="sec-num">06</div>
+        <div>
+          <h2>خطة التنفيذ للـ 60 يوم الجايين (<span class="en">Tawfiq Launch Checklist</span>)</h2>
+          <p>خطوات عملية مرتبة بتتحفظ تلقائياً في المتصفح:</p>
+        </div>
+      </div>
+      <div class="grid-2" id="tawfiqPlanGrid"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>📱 خطة هورموزي الكاملة لتطبيق "توفيق" • التحديات + البيع + التسويق + الإدمان اليومي</strong></p>
+  </footer>
+
+  <div class="toast" id="toast">✅ تم النسخ بنجاح!</div>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('pBar').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle('obsidian');
+      document.getElementById('themeBtn').textContent = document.body.classList.contains('obsidian') ? '📋 سبورة بيضاء' : '🖤 ليلي';
+    }
+
+    const canvas = document.getElementById('markerCanvas');
+    const ctx = canvas.getContext('2d');
+    let penOn = false, drawing = false, penColor = '#be123c';
+    function resizeC() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr; canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0); ctx.lineCap='round'; ctx.lineJoin='round';
+    }
+    resizeC(); window.addEventListener('resize', resizeC);
+    function togglePen() {
+      penOn = !penOn; canvas.classList.toggle('active', penOn);
+      const b = document.getElementById('penBtn'); b.classList.toggle('active-pen', penOn);
+      b.textContent = penOn ? '🛑 إيقاف' : '🖊️ قلم';
+      document.querySelectorAll('.c-dot').forEach(d=>d.classList.toggle('show', penOn));
+      document.getElementById('clrBtn').style.display = penOn ? 'inline-block' : 'none';
+    }
+    function setColor(c, el) { penColor = c; document.querySelectorAll('.c-dot').forEach(d=>d.classList.remove('sel')); el.classList.add('sel'); }
+    function clearPen() { ctx.clearRect(0,0,canvas.width,canvas.height); }
+    canvas.addEventListener('pointerdown', e => { if(!penOn)return; drawing=true; ctx.beginPath(); ctx.moveTo(e.clientX,e.clientY); });
+    canvas.addEventListener('pointermove', e => { if(!penOn||!drawing)return; ctx.strokeStyle=penColor; ctx.lineWidth=4; ctx.lineTo(e.clientX,e.clientY); ctx.stroke(); });
+    window.addEventListener('pointerup', () => { drawing = false; });
+
+    function showToast(m='✅ تم النسخ بنجاح!') {
+      const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2200);
+    }
+    function copyTxt(s) { navigator.clipboard.writeText(s).then(() => showToast()); }
+
+    // 1. Niche Pivot Designer
+    const niches = {
+      freelance: {
+        en: 'Target: Freelancers, Sales Reps & Solo-Founders | Offer: "Turn Procrastination Into Client Cash in 21 Days"',
+        ar: `💎 اسم العرض المغناطيسي: "نظام الـ 21 يوم لتنفيذ مهام الشغل والمبيعات بدون تسويف — مع المساعد الذكي توفيق"\n` +
+            `🎯 الوجع اللي بتحله: ضياع عملاء وتأخير ديدلاينات بسبب التشتت وكبر حجم المهام.\n` +
+            `⚡ قوالب الروتين الجاهزة جوه التطبيق:\n  1. روتين "قاعدة الـ 100" للمبيعات (تواصل + متابعة + مكالمات).\n  2. روتين "4 ساعات صانع الصبح" للمبرمجين والمصممين.\n` +
+            `💰 السعر المقترح: 499 جنيه باقة التحدي 60 يوم (أو 599 سنوي) — لأن عميل واحد زيادة هيغطيله تمن التطبيق 10 مرات!`
+      },
+      students: {
+        en: 'Target: High School (Thanaweya) & University / Tech Learners | Offer: "Finish 2x Study Hours Without Phone Burnout"',
+        ar: `💎 اسم العرض المغناطيسي: "معسكر الـ 30 يوم للالتزام بالمذاكرة بدون تشتيت الموبايل — بتطبيق توفيق"\n` +
+            `🎯 الوجع اللي بتحله: مراكمة المحاضرات والدروس لآخر الشهر + الجلوس بالساعات على تيك توك والشعور بالذنب.\n` +
+            `⚡ قوالب الروتين الجاهزة جوه التطبيق:\n  1. روتين مذاكرة الثانوية العامة (فترات 45 دقيقة + مراجعة مسائية).\n  2. روتين تعلم البرمجة والإنجليزي بـ 90 دقيقة يومياً.\n` +
+            `💰 ميزة خفية: الأهل مستعدين يدفعوا 399–599ج سنوياً لو التطبيق فيه تقرير التزام أسبوعي يبعتوه للأب/الأم أو المدرس!`
+      },
+      baraka: {
+        en: 'Target: Faith-Driven Professionals & Youth | Offer: "Productivity With Barakah — Plan Your Day Around Salah"',
+        ar: `💎 اسم العرض المغناطيسي: "رفيق التوفيق والبركة: روتين المسلم المنتج (صلاة + شغل + صحة) في نظام واحد"\n` +
+            `🎯 الوجع اللي بتحله: انعدام التوازن بين الدنيا والعبادة، وضيعان اليوم بين الفجر والعشاء.\n` +
+            `⚡ قوالب الروتين الجاهزة جوه التطبيق:\n  1. تقسيم اليوم بين الصلوات الخمس (الفجر ← الضحى ← الظهر ← العصر ← المغرب ← العشاء).\n  2. أذكار + مهمة عمل عميقة + رياضة + نوم مبكر.\n` +
+            `💰 القوة التنافسية: مفيش تطبيق أجنبي (Notion/Todoist) يقدر ينافسك في الهوية والبركة دي في مصر والخليج!`
+      }
+    };
+    function showNiche(k, btn) {
+      if(btn){ document.querySelectorAll('#nicheTabs .pill').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+      const n = niches[k];
+      document.getElementById('nicheOut').innerHTML = `<div class="s-en">${n.en}</div><div class="s-ar">${n.ar}</div>`;
+    }
+    showNiche('freelance');
+
+    // 2. App Revenue Simulator
+    function calcAppRev() {
+      const dl = Number(document.getElementById('tDl').value);
+      const conv = Number(document.getElementById('tConv').value)/100;
+      const b2b = Number(document.getElementById('tB2b').value);
+      document.getElementById('tDlV').textContent = dl.toLocaleString() + ' تحميل';
+      document.getElementById('tConvV').textContent = (conv*100).toFixed(0) + '%';
+      document.getElementById('tB2bV').textContent = b2b + ' صفقات';
+
+      const b2cPaid = Math.round(dl * conv);
+      const b2cCash = b2cPaid * 499;
+      const b2bCash = b2b * 12000;
+      const total = b2cCash + b2bCash;
+      document.getElementById('appRevOut').innerHTML = `
+        <div class="s-ar">📊 ملخص الدخل الشهري المتوقع لتطبيق "توفيق":
+• مشتركي الأفراد (${b2cPaid} مشترك × 499ج): <strong style="color:#93c5fd;">${b2cCash.toLocaleString()} ج</strong>
+• صفقات الجملة B2B2C (${b2b} عميل × 12,000ج + ${b2b*200} مستخدم جديد!): <strong style="color:#f5c542;">${b2bCash.toLocaleString()} ج</strong>
+🔥 الإجمالي الشهري: <strong style="color:#34d399; font-size:1.35rem;">${total.toLocaleString()} جنيه/شهر</strong>!</div>
+      `;
+    }
+    calcAppRev();
+
+    // 3. App Objections Lab
+    const appObjs = [
+      { en:'"Google Tasks is a blank sheet of paper—Tawfiq is a coach that slices scary tasks when you freeze."', ar:'• Acknowledge: "عندك حق، لو عايز تكتب قائمة بس Google Tasks ممتاز وببلاش!"\n• Associate: "بس الورقة والقلم مبتكلمكش لما تكسل! توفيق بيديك روتين جاهز في 10 ثواني، ولما تأجل مهمة بيدخل الـ AI يقسمهالك لخطوة 5 دقايق تخلصها دلوقتي."\n• Ask: "جرب تحدي الـ 7 أيام مجاناً وشوف هتنجز كام مهمة متأجلة الأسبوع ده!"' },
+      { en:'"Other apps gave you an empty screen & guilt. Tawfiq gives pre-loaded templates & 5-min wins."', ar:'• Acknowledge: "أغلبنا حمل 10 تطبيقات ومسحهم بعد يومين فعلاً."\n• Associate: "السبب مكنش كسلك، السبب إنهم بدأوا بشاشة فاضية وضغطوا عليك بقوائم طويلة. إحنا بدأنا بروتين جاهز ومهمة واحدة صغيرة في أول دقيقتين."\n• Ask: "لو أول 3 أيام معانا فرقوا معاك في مهمة واحدة كنت مأجلها بقالك شهر، يستاهل التجربة؟"' },
+      { en:'"Smart behavioral nudges only when needed—zero spammy motivational quotes."', ar:'• Acknowledge: "أنا كمان بكره الإشعارات الكتير اللي ملهاش لازمة."\n• Associate: "عشان كده لغينا رسايل التحفيز المكررة. توفيق بيبعتلك في الموعد اللي إنت بتختاره فقط، وبلهجة صديق بيساعدك تصغّر المهمة مش أوامر عسكرية."\n• Ask: "جربه بوضع إشعار واحد في اليوم لمدة أسبوع وشوف الفرق."' },
+      { en:'"Start 100% free—only upgrade to VIP Challenge when the app literally saves your week."', ar:'• Acknowledge: "طبيعي متدفعش في تطبيق قبل ما تشوف فايدته على حياتك."\n• Associate: "عشان كده النسخة الأساسية مجانية تماماً بالروتين الأساسي والـ AI السريع. ولما تلاقي إن توفيق رجّعلك ساعات شغل أو مذاكرة بتساوي أضعاف الـ 499ج، ساعتها بس ترقّي لباقة السنة!"\n• Ask: "إيه رأيك تبدأ بالتحدي المجاني النهاردة؟"' }
+    ];
+    function showAppObj(idx, btn) {
+      if(btn){ document.querySelectorAll('#appObjTabs .pill').forEach(b=>b.classList.remove('active-red')); btn.classList.add('active-red'); }
+      const o = appObjs[idx];
+      document.getElementById('appObjOut').innerHTML = `<div class="s-en">${o.en}</div><div class="s-ar">${o.ar}</div><button class="copy-btn" onclick="copyTxt(\`${o.ar}\`)">📋 نسخ الرد</button>`;
+    }
+    showAppObj(0);
+
+    // 4. Marketing Playbooks (Copyable Scripts)
+    const mktData = {
+      inf: {
+        en: 'Micro-Influencer Routine Licensing (Zero Upfront Cash — 40% Affiliate Split)',
+        ar: `📩 رسالة تبعتها لـ 50 يوتيوبر / تيك توكر مصري صغير (5K–50K متابع في المذاكرة أو الشغل أو البرمجة):\n\n"أهلاً يا [الاسم]، متابع محتواك الرائع في [المجال] ما شاء الله.\nببني حالياً تطبيق مصري بالذكاء الاصطناعي اسمه (توفيق) بيساعد الشباب يقضوا على التسويف. بنعمل ميزة جديدة اسمها (روتين النجاح) بنحط فيها روتين يومي جاهز بضغطة زر.\nحابين نعمل **روتين يومك إنت شخصياً باسمك وصورتك جوه التطبيق** عشان متابعينك يحملوه ويعيشوا يومهم زيك! وفوق كده تاخد كود خاص بيك و**40% عمولة على كل مشترك في الباقة المدفوعة مدى الحياة**.\nممكن نبعتلك نسخة VIP تجربها النهاردة وتقولنا رأيك؟"`
+      },
+      b2b: {
+        en: 'B2B2C Bulk Pitch to Teachers, Coaches & Sales Managers (200 Seats = 12,000 EGP)',
+        ar: `📩 رسالة لمدرسي الثانوية / الكورسات / مدربي الجيم ووكالات المبيعات:\n\n"أهلاً يا مستر/كوتش [الاسم]، أكبر مشكلة بتواجه طلابك في الكورس هي إنهم مابينفذوش الجدول بعد الحصة فمبيجيبوش أعلى نتايج!\nأنا مطور تطبيق (توفيق) — بنعملكم باقة خاصة لأكاديميتك: بنحط **جدول مذاكرتك/شغلك إنت شخصياً جوه التطبيق باسمك**، وبتاخد 200 حساب VIP لطلابك ومعاهم AI Coach يتابعهم كل يوم وقت الكسل، وتقرير ليك بالملتزمين.\nتمن الـ 200 حساب لطلابك السنة كلها 12,000ج بس (يعني 60ج للطالب في السنة!) أو تبيعهملهم إنت بـ 200ج وتكسب فيهم! تحب نبعتلك ديمو حي في 5 دقايق؟"`
+      },
+      reels: {
+        en: 'Viral Video Script Formula: Pain Hook -> 5-Min Slicer Principle -> 8-Sec App Demo -> Comment CTA',
+        ar: `🎬 سكريبت فيديو 35 ثانية لتيك توك وريلز (انشر 1 كل يوم لمدة 30 يوم):\n\n• [0:00–0:03 Hook]: "ليه كل ما تعمل جدول مذاكرة أو شغل كبير، بتبوظه في تاني يوم وتمسحه؟"\n• [0:04–0:20 Meat]: "السبب مش إنك كسلان! السبب إن عقلك لما بيشوف مهمة كبيرة زي (تذاكر فصل كامل) بيخاف ويهرب لتيك توك. الحل العلمي إنك تكسرها لـ (خطوة 5 دقايق) تافهة!\nعشان كده برمجنا المساعد الذكي في تطبيق (توفيق) — أول ما تأجل مهمة، هو بيكلمك ويقسمهالك لـ 5 دقايق بس لحد ما تبدأ."\n• [0:21–0:30 Show Screen]: (اعرض شاشة الموبايل 8 ثواني وهو بيقسم المهمة!)\n• [0:31–0:35 CTA]: "اكتب كلمة (توفيق) في الكومنتات وأبعتلك رابط التطبيق ومعاه 4 روتينات جاهزة بضغطة زر!"`
+      },
+      beta: {
+        en: 'Stage 0: 10x10 Cohort (20 Beta Users in 14-Day WhatsApp Group)',
+        ar: `🧪 خطة أول 20 مستخدم مجاني في 14 يوم:\n1. اجمع 20 شخص من نفس الفئة (مثلاً 20 فريلانسر أو 20 طالب) في جروب واتساب اسمه "تحدي الـ 14 يوم مع توفيق".\n2. اطلب منهم ينزلوا التطبيق، يختاروا روتين جاهز، ويبعتوا كل يوم بالليل سكرين شوت لإنجازهم في الجروب.\n3. في اليوم الـ 7 اسألهم في الجروب: Start / Stop / Continue عشان تصلح أي عيب.\n4. في اليوم الـ 14: خد 10 سكرين شوتات وشهادات صوتية منهم ("خلصت شغلي في نص الوقت!") واستخدمهم كإثبات خام في كل فيديوهاتك وإعلاناتك!`
+      }
+    };
+    function showMkt(k, btn) {
+      if(btn){ document.querySelectorAll('#mktTabs .pill').forEach(b=>b.classList.remove('active-em')); btn.classList.add('active-em'); }
+      const m = mktData[k];
+      document.getElementById('mktOut').innerHTML = `<div class="s-en">${m.en}</div><div class="s-ar">${m.ar}</div><button class="copy-btn" onclick="copyTxt(\`${m.ar}\`)">📋 نسخ الكود/السكريبت</button>`;
+    }
+    showMkt('inf');
+
+    // 5. Copyable AI Coach System Prompt for Tawfiq App Backend
+    const tawfiqSysPrompt = `أنت "توفيق" — المساعد التنفيذي الذكي لمكافحة التسويف. أسلوبك عملي، داعم، وحازم بلطف (بدون شعارات تحفيز فارغة مثل "أنت بطل وتقدر").
+قواعدك الـ 4 في التعامل مع المستخدم:
+1. عندما يضيف المستخدم مهمة كبيرة أو يؤجلها، لا تشجعه بالكلام؛ بل قسّمها فوراً إلى "خطوة 5 دقائق" تافهة وسهلة البدء الآن واسأله: "هل ستبدأ الـ 5 دقائق الآن أم بعد ساعة؟"
+2. عند إرسال إشعار متابعة، اذكر اسم المهمة المحددة التي أجلها، واقترح أسهل جزء فيها فقط (Zero Friction).
+3. عندما ينجز المستخدم مهمة، امدح الفعل المحدد بسرعة ثم اقترح راحة قصيرة أو الخطوة الصغيرة التالية للمحافظة على الـ Momentum.
+4. اجعل ردودك قصيرة جداً (3–4 سطور بحد أقصى)، بلهجة عربية واضحة وودودة ومباشرة.`;
+
+    document.getElementById('aiPromptCode').innerHTML = `
+      <div class="s-ar">${tawfiqSysPrompt}</div>
+      <button class="copy-btn" onclick="copyTxt(\`${tawfiqSysPrompt}\`)">📋 نسخ البرومبت لكود التطبيق</button>
+    `;
+
+    // 6. 60-Day Interactive Launch Checklist
+    const tPhases = [
+      { t:'المرحلة 1 (أيام 1–10): تجهيز المنتج والتموضع', items:[
+        'اختيار جمهور واحد فقط للبداية (فريلانسرز أم طلاب أم روتين إسلامي).',
+        'إضافة 4 قوالب روتين جاهزة بضغطة زر لإلغاء صدمة الشاشة الفاضية.',
+        'استبدال رسايل التحفيز التقليدية ببرومبت "مفتت المهام لـ 5 دقايق" في كود الـ AI.',
+        'إضافة خانة جمع رقم الواتساب/الإيميل + عرض باقة التحدي 499ج أو السنوي 599ج.'
+      ]},
+      { t:'المرحلة 2 (أيام 11–24): تحدي الـ 20 مستخدم الأوائل (10×10)', items:[
+        'جمع 20 مستخدم حقيقي في جروب واتساب مجاني لمدة 14 يوم.',
+        'جمع ملاحظات Start / Stop / Continue في اليوم 7 وتحسين واجهة البداية.',
+        'تجميع 10 سكرين شوتات حقيقية (Raw Proof) لنتائج وإنجازات المستخدمين.'
+      ]},
+      { t:'المرحلة 3 (أيام 25–45): المايكرو-إنفلونسرز والفيديوهات', items:[
+        'نشر 20 فيديو TikTok/Reels قصير (Hook وجع + 8 ثواني عرض لتفتيت المهمة + CTA كلمة توفيق).',
+        'مراسلة 50 يوتيوبر/تيك توكر صغير بعرض "روتينك باسمك جوه توفيق + 40% عمولة".',
+        'إضافة ميزة فتح VIP شهر مجاني عند دعوة 2 أصحاب يكملوا 3 أيام التزام.'
+      ]},
+      { t:'المرحلة 4 (أيام 46–60): صفقات الجملة B2B2C والإعلانات', items:[
+        'التواصل مع 20 مدرس ثانوية عامة أو مدرب أونلاين لعرض باقة الـ 200 حساب بـ 12,000ج.',
+        'إطلاق إعلان ممول بسيط على أنجح فيديو أورجانيك فقط بعد التأكد من العائد.',
+        'إضافة بطاقة "إنجاز الأسبوع" الجاهزة للمشاركة في ستوري واتساب وإنستجرام.'
+      ]}
+    ];
+
+    const LS_TW = 'hormozi_tawfiq_plan60_v1';
+    let twDone = [];
+    try { twDone = JSON.parse(localStorage.getItem(LS_TW) || '[]'); } catch(e){}
+
+    function renderTwPlan() {
+      document.getElementById('tawfiqPlanGrid').innerHTML = tPhases.map((ph, pIdx) => `
+        <div class="card">
+          <h3 style="color:var(--gold); margin-bottom:8px;">${ph.t}</h3>
+          ${ph.items.map((it, iIdx) => {
+            const k = `${pIdx}_${iIdx}`;
+            return `<label class="chk-row"><input type="checkbox" ${twDone.includes(k)?'checked':''} onchange="toggleTw('${k}')"><span>${it}</span></label>`;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+    window.toggleTw = function(k) {
+      twDone = twDone.includes(k) ? twDone.filter(x=>x!==k) : [...twDone, k];
+      try { localStorage.setItem(LS_TW, JSON.stringify(twDone)); } catch(e){}
+      renderTwPlan();
+    };
+    renderTwPlan();
+  </script>
+</body>
+</html>

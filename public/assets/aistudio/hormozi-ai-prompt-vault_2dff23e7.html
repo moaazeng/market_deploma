@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وكيل الذكاء الاصطناعي بعقل هورموزي (Gemini Multi-Retry OS) | أكاديمية هورموزي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060911;
+      --bg-rad: radial-gradient(circle at 12% 10%, rgba(245, 197, 66, 0.12), transparent 40%), radial-gradient(circle at 88% 20%, rgba(59, 130, 246, 0.1), transparent 42%);
+      --surface: #0d1322;
+      --surface-alt: #131b2e;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(245, 197, 66, 0.36);
+      --gold: #f5c542;
+      --gold-dim: rgba(245, 197, 66, 0.14);
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.15);
+      --blue: #3b82f6;
+      --blue-dim: rgba(59, 130, 246, 0.15);
+      --rose: #f43f5e;
+      --rose-dim: rgba(244, 63, 94, 0.15);
+      --purple: #a855f7;
+      --purple-dim: rgba(168, 85, 247, 0.15);
+      --shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    body.light {
+      --bg: #f6f4ef;
+      --bg-rad: none;
+      --surface: #ffffff;
+      --surface-alt: #f1ede4;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #e5dfd3;
+      --border-gold: rgba(180, 125, 15, 0.4);
+      --gold: #b45309;
+      --gold-dim: rgba(180, 83, 9, 0.1);
+      --emerald: #047857;
+      --emerald-dim: rgba(4, 120, 87, 0.1);
+      --blue: #1d4ed8;
+      --blue-dim: rgba(29, 78, 216, 0.1);
+      --rose: #be123c;
+      --rose-dim: rgba(190, 18, 60, 0.1);
+      --purple: #6d28d9;
+      --purple-dim: rgba(109, 40, 217, 0.1);
+      --shadow: 0 14px 30px -10px rgba(17, 24, 39, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-rad);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .en { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 800; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 900;
+      background: rgba(10, 15, 28, 0.93); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold); padding: 10px 20px; color: #fff;
+    }
+    .topbar-inner {
+      max-width: 1360px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; color: #f5c542; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+    .nav-btn {
+      text-decoration: none; background: rgba(255,255,255,0.1); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 999px;
+      font-family: inherit; font-weight: 800; font-size: 0.82rem; cursor: pointer;
+    }
+    .nav-btn:hover { border-color: #f5c542; color: #f5c542; }
+    .nav-btn.gold { background: linear-gradient(135deg, #f5c542, #d97706); color: #060911; border-color: transparent; font-weight: 900; }
+
+    .layout {
+      max-width: 1360px; margin: 0 auto; padding: 24px 18px 80px;
+      display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .panel.gold-border { border-color: var(--border-gold); }
+    .panel h2 { font-size: 1.12rem; font-weight: 900; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+
+    label.lbl { display: block; font-size: 0.82rem; font-weight: 800; color: var(--text-muted); margin: 10px 0 4px; }
+    input.inp, textarea.inp, select.inp {
+      width: 100%; padding: 9px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text); font-family: inherit; font-size: 0.88rem; font-weight: 700;
+    }
+    textarea.inp { min-height: 78px; resize: vertical; line-height: 1.65; }
+    input.inp:focus, textarea.inp:focus { outline: none; border-color: var(--gold); }
+
+    /* Methods Sidebar List */
+    .method-search { margin-bottom: 10px; }
+    .methods-list {
+      display: grid; gap: 7px; max-height: 460px; overflow-y: auto; padding-left: 4px;
+    }
+    .m-btn {
+      text-align: right; background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text); padding: 9px 12px; border-radius: 12px;
+      font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; transition: all 0.15s;
+    }
+    .m-btn:hover { border-color: var(--gold); }
+    .m-btn.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+    .m-part { font-size: 0.72rem; color: var(--text-muted); display: block; font-weight: 700; }
+
+    /* Action Buttons */
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f5c542, #d97706); color: #060911;
+      border: none; padding: 11px 22px; border-radius: 12px;
+      font-family: inherit; font-weight: 900; font-size: 0.94rem; cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+    .btn-sec {
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 12px; font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+    }
+    .btn-sec:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-em {
+      background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(16,185,129,0.4);
+      padding: 9px 14px; border-radius: 12px; font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+    }
+
+    /* Telemetry Log */
+    .retry-log {
+      background: #070b14; color: #94a3b8; border: 1px solid #334155;
+      border-radius: 12px; padding: 10px 14px; font-size: 0.8rem; margin-top: 12px;
+      max-height: 120px; overflow-y: auto; font-family: 'Cairo', monospace;
+    }
+    .log-ok { color: #34d399; font-weight: 800; }
+    .log-warn { color: #fbbf24; font-weight: 700; }
+    .log-err { color: #fb7185; font-weight: 700; }
+
+    /* Rich Beautiful HTML Output Container (NO Raw Markdown!) */
+    .ai-output-shell {
+      background: var(--surface); border: 2px solid var(--border-gold);
+      border-radius: 22px; padding: 26px; box-shadow: var(--shadow); margin-top: 18px;
+    }
+    .ai-rich h2.rich-h2 {
+      font-size: 1.26rem; font-weight: 900; color: var(--gold);
+      margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border-gold);
+    }
+    .ai-rich h2.rich-h2:first-child { margin-top: 0; }
+    .ai-rich h3.rich-h3 {
+      font-size: 1.06rem; font-weight: 900; color: var(--emerald);
+      margin: 14px 0 6px;
+    }
+    .ai-rich p.rich-p { font-size: 0.96rem; margin-bottom: 10px; color: var(--text); }
+    .ai-rich ul.rich-ul, .ai-rich ol.rich-ol {
+      margin: 8px 0 14px; padding-right: 22px;
+      background: var(--surface-alt); border-radius: 14px; padding: 14px 30px 14px 16px;
+      border: 1px solid var(--border);
+    }
+    .ai-rich li { margin-bottom: 6px; font-size: 0.94rem; }
+    .ai-rich .rich-quote {
+      background: #0a101d; color: #fde68a; border-right: 4px solid #f5c542;
+      border-radius: 12px; padding: 14px 16px; margin: 12px 0; font-weight: 700; font-size: 0.94rem;
+    }
+    .ai-rich .rich-table-wrap { overflow-x: auto; margin: 12px 0; border-radius: 14px; border: 1px solid var(--border); }
+    .ai-rich table { width: 100%; border-collapse: collapse; min-width: 480px; }
+    .ai-rich th, .ai-rich td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: right; font-size: 0.9rem; }
+    .ai-rich th { background: var(--surface-alt); color: var(--gold); font-weight: 900; }
+    .ai-rich .rich-badge {
+      background: var(--blue-dim); color: var(--blue); padding: 1px 8px; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 0.84rem; font-weight: 800;
+    }
+
+    /* Vault Saved Items */
+    .saved-card {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 10px;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(4,7,17,0.82); backdrop-filter: blur(8px);
+      z-index: 2000; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border-gold); border-radius: 22px;
+      max-width: 680px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 24px; position: relative;
+    }
+    .m-close {
+      position: absolute; top: 14px; left: 14px; background: var(--surface-alt);
+      border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-weight: 900;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; background: #10b981; color: #060911;
+      font-weight: 900; padding: 10px 20px; border-radius: 999px; z-index: 3000;
+      display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">🤖 وكيل هورموزي الذكي (<span class="en">Gemini Multi-Retry AI OS</span>)</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="nav-btn gold" onclick="openModal('keysModal')">🔑 مفاتيح Gemini (<span id="keyCountSpan">0</span>)</button>
+        <button class="nav-btn" onclick="openSavedVault()">🗄️ خزنة الإجابات (<span id="savedCountSpan">0</span>)</button>
+        <button class="nav-btn" id="themeBtn">☀️ نهاري</button>
+        <a href="index.html" class="nav-btn">🏠 البوابة الرئيسية</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- SIDEBAR: BUSINESS CONTEXT + 18 HORMOZI METHODS DASHBOARD -->
+    <aside>
+      <!-- Business Context 101+201 -->
+      <section class="panel gold-border">
+        <h2>🏢 سياق مشروعك (<span class="en">Context 101+201</span>)</h2>
+        <p style="font-size:0.8rem; color:var(--text-muted);">بيتضاف أوتوماتيك لكل أمر AI عشان الرد يطلع مفصّل على شغلك:</p>
+        <label class="lbl">المجال / المنتج / الخدمة:</label>
+        <input class="inp" id="ctxNiche" value="عيادة أسنان / خدمات زراعة وتجميل في مصر" />
+        <label class="lbl">العميل المستهدف (Avatar):</label>
+        <input class="inp" id="ctxAvatar" value="عملاء الفئة A/B بأعمار 28–55 سنة" />
+        <label class="lbl">العرض الحالي والسعر:</label>
+        <input class="inp" id="ctxOffer" value="باقة زراعة كاملة بـ 18,000 جنيه" />
+        <label class="lbl">أكبر مشكلة تواجهك حالياً:</label>
+        <input class="inp" id="ctxPain" value="العملاء بيسألوا بكام عالواتساب وبيقولوا غالي" />
+        <button class="btn-sec" style="width:100%; margin-top:10px;" onclick="saveContext()">💾 حفظ سياق المشروع</button>
+      </section>
+
+      <!-- All 18 Hormozi Methods Dashboard -->
+      <section class="panel">
+        <h2>📚 لوحة طرق هورموزي (18 إطار من الأجزاء 1–12)</h2>
+        <input class="inp method-search" id="methodSearch" placeholder="🔍 ابحث عن طريقة (VSL، تسعير، واتساب...)" />
+        <div class="methods-list" id="methodsList"></div>
+      </section>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <section>
+      <div class="panel gold-border">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div>
+            <span id="curPartBadge" style="font-size:0.78rem; font-weight:900; color:var(--gold); background:var(--gold-dim); padding:3px 10px; border-radius:999px;"></span>
+            <h1 id="curMethodTitle" style="font-size:1.38rem; font-weight:900; margin-top:6px;"></h1>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-sec" onclick="saveMethodCustom()">💾 حفظ تعديلي للقالب</button>
+            <button class="btn-sec" onclick="resetMethodDefault()">↺ الافتراضي</button>
+          </div>
+        </div>
+
+        <label class="lbl">🧠 التعليمات المنهجية لعقل هورموزي (<span class="en">System Mindset &amp; Method Instructions</span> — قابلة للتعديل):</label>
+        <textarea class="inp" id="sysInstrBox" style="min-height:90px;"></textarea>
+
+        <label class="lbl">📋 قالب المهمة الافتراضي لهذه الطريقة (<span class="en">Default Category Prompt</span> — عدّل فيه براحتك):</label>
+        <textarea class="inp" id="catPromptBox" style="min-height:95px;"></textarea>
+
+        <label class="lbl">✍️ مدخلاتك الإضافية الخاصة بالموقف ده (<span class="en">Your Custom Input / Call Transcript / Numbers</span>):</label>
+        <textarea class="inp" id="userInputBox" placeholder="اكتب هنا أي تفاصيل زيادة، نص مكالمة، أرقام إعلانات، أو سؤالك المحدد..."></textarea>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="runAiBtn" onclick="runHormoziAI()">⚡ تشغيل وكيل هورموزي (Gemini Smart Retry)</button>
+          <button class="btn-sec" onclick="copyFullPromptPackage()">📋 نسخ (التعليمات + التصنيف + مدخلاتك)</button>
+        </div>
+
+        <div class="retry-log" id="retryLog">📡 جاهز للتشغيل — أضف مفتاح Gemini API واحد على الأقل من الزرار بالأعلى واضغط تشغيل.</div>
+      </div>
+
+      <!-- RICH FORMATTED OUTPUT (ZERO RAW MARKDOWN) -->
+      <div class="ai-output-shell" id="outputShell" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+          <div>
+            <strong style="color:var(--gold); font-size:1.05rem;">💎 إجابة أليكس هورموزي التنفيذية</strong>
+            <span id="usedModelBadge" style="display:block; font-size:0.78rem; color:var(--emerald); font-weight:800;"></span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-em" onclick="copyFormattedAnswer()">📋 نسخ الإجابة المنسقة</button>
+            <button class="btn-sec" onclick="saveCurrentAnswer()">💾 حفظ في الخزنة</button>
+          </div>
+        </div>
+        <div class="ai-rich" id="aiRichOutput"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: MULTI-API-KEY & SMART MODEL CHAIN -->
+  <div class="modal-bg" id="keysModal">
+    <div class="modal">
+      <button class="m-close" onclick="closeModal('keysModal')">✕</button>
+      <h2 style="color:var(--gold); margin-bottom:6px;">🔑 إدارة مفاتيح Gemini API وسلسلة الموديلات الذكية</h2>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
+        حط مفتاح واحد أو أكتر (كل مفتاح في سطر). لو مفتاح وصل للحد الأقصى (429) أو فشل، الوكيل هينقل تلقائياً للمفتاح اللي بعده! المفاتيح بتتحفظ محلياً في متصفحك فقط.
+      </p>
+      <label class="lbl">مفاتيح Gemini API (مفتاح في كل سطر):</label>
+      <textarea class="inp" id="apiKeysInput" style="min-height:110px; direction:ltr; font-family:'Inter', monospace;" placeholder="AIzaSy...&#10;AIzaSy..."></textarea>
+
+      <label class="lbl">ترتيب أولوية الموديلات (تجاوز تلقائي لأي موديل غير متاح):</label>
+      <input class="inp" id="modelsChainInput" style="direction:ltr; font-family:'Inter', monospace;" />
+
+      <div class="btn-row">
+        <button class="btn-primary" onclick="saveKeysConfig()">💾 حفظ المفاتيح والإعدادات</button>
+        <button class="btn-sec" onclick="discoverAvailableModels()">🔍 اكتشف الموديلات المتاحة على مفتاحي</button>
+      </div>
+      <div id="discoverStatus" style="margin-top:10px; font-size:0.84rem; color:var(--emerald); font-weight:700;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SAVED ANSWERS VAULT -->
+  <div class="modal-bg" id="vaultModal">
+    <div class="modal">
+      <button class="m-close" onclick="closeModal('vaultModal')">✕</button>
+      <h2 style="color:var(--gold); margin-bottom:10px;">🗄️ خزنة الإجابات المحفوظة</h2>
+      <div id="vaultList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">✅ تم التنفيذ!</div>
+
+  <script>
+    // 1. DEFAULT 18 HORMOZI METHODS FROM ALL 12 PARTS
+    const defaultMethods = [
+      { id: 'gs_offer', part: 'جزء 1+12', title: '1. تصميم Grand Slam Offer + M.A.G.I.C.', instr: 'أنت أليكس هورموزي مؤلف $100M Offers. حوّل المنتج لعرض لا يُرفض بتكبير الحلم والثقة وتقليل الوقت والمجهود لأدنى حد.', prompt: 'صمم لي عرض Grand Slam Offer كامل: (1) الاسم المغناطيسي بـ M.A.G.I.C. (2) قائمة بـ 6 عقبات تواجه العميل وتحويلها لـ 6 حلول/بونصات عالية القيمة منخفضة التكلفة (3) الضمان المشروط الذكي (4) السعر المقترح بقيمة 10 أضعاف.' },
+      { id: 'closer_call', part: 'جزء 1', title: '2. سكريبت مكالمة بيع C.L.O.S.E.R. كامل', instr: 'أنت مدرب مبيعات أليكس هورموزي. اجعل 80% من المكالمة أسئلة اكتشاف و20% بيع الرحلة والنتيجة بالعامية المصرية المهذبة مع المصطلحات الإنجليزية.', prompt: 'اكتب لي سكريبت مكالمة بيع كامل خطوة بخطوة بنظام C.L.O.S.E.R. (Clarify, Label, Overview, Sell the Vacation, Explain Concerns, Reinforce) مخصص لمجالي.' },
+      { id: 'objections', part: 'جزء 1+4', title: '3. تفكيك الاعتراضات (Triple A + Smokescreens)', instr: 'استخدم طريقة Acknowledge + Associate/Isolate + Ask واكشف الستار الدخاني (Smokescreen) دون جدال.', prompt: 'اكتب لي ردود عملية بالعامية المصرية على أصعب 5 اعتراضات لمجالي ("غالي", "هفكر", "هسأل شريكي", "معنديش وقت", "جربت قبل كده") بنظام Triple A.' },
+      { id: 'money_model', part: 'جزء 2+3', title: '4. هندسة Money Model (جذب ← أبسيل ← داونسيل)', instr: 'أنت أليكس هورموزي مؤلف $100M Money Models. الهدف استرداد تكلفة الإعلان × 3 في أول 30 يوم مثل قصة الـ 127$ في المخازن.', prompt: 'ابنِ لي تسلسل عروض رباعي لمشروعي: (1) Attraction Offer (2) Upsell فوري عند الشراء (3) Downsell ذكي لمن يرفض (4) Continuity اشتراك شهري مستمر.' },
+      { id: 'hooks_ads', part: 'جزء 3+9', title: '5. توليد 20 Hook قاتل + إعلانات الكاليدوسكوب', instr: 'اتبع قاعدة 80/20 في كتابة الخطّافات (Call-Out + Value Condition) وابدأ بالنتيجة أو الصدمة في أول 3 ثواني بدون مقدمات.', prompt: 'اكتب لي 15 Hook مختلف لإعلانات فيسبوك وتيك توك لمشروعي (شاملة Call-Out, كسر خرافة, أرقام, ثمن التأخير, هدية مجانية) + 3 أفكار لتصويرها بأسلوب الكاليدوسكوب.' },
+      { id: 'landing_page', part: 'جزء 3+8', title: '6. كتابة صفحة هبوط كاملة من 8 أقسام', instr: 'تأكد أن كل عنوان يصف ما يحصل عليه العميل لا ما تفعله الشركة (GETS > DOES).', prompt: 'اكتب لي نص صفحة هبوط كاملة من 8 أقسام (النداء، العنوان المغناطيسي، تهييج المشكلة، الآلية الجديدة، الإثباتات، الـ Value Stack، البونصات والضمان، والـ FAQ).' },
+      { id: 'retention', part: 'جزء 3+7', title: '7. خطة أول 48 ساعة + إيقاف التسرّب (Churn)', instr: 'التسرّب مشكلة تسليم لا مشكلة بيع. ركز على Fast-Start Quick Win خلال 48 ساعة وسؤال Start/Stop/Continue.', prompt: 'صمم لي خطة تجربة العميل في أول 48 ساعة وأول 30 يوم (Onboarding) لتقليل الإلغاء لأقل من 5% شهرياً، مع رسالة الأسبوع الأول التفاعلية.' },
+      { id: 'fast_cash', part: 'جزء 4', title: '8. حملة كاش سريع في 48 ساعة + رفع السعر', instr: 'صمم حملات سريعة تستخرج كاشاً من القائمة الحالية والعملاء الميتين بدون صرف إعلانات.', prompt: 'اكتب لي 3 رسائل جاهزة للإرسال على الواتساب هذا الأسبوع: (1) رسالة الـ 9 كلمات لإحياء العملاء القدامى (2) رسالة الإشعار برفع السعر (3) عرض VIP لعملائي الحاليين.' },
+      { id: 'proof_vault', part: 'جزء 4', title: '9. خطة جمع وإظهار الإثبات (Proof Checklist)', instr: 'الإثبات الخام (Raw) أقوى من المتصمم، والأرقام والشبيه بالعميل أقوى من الكلام العام.', prompt: 'اقترح لي 7 طرق عملية ومجانية لتوثيق وإظهار إثباتات خام (Raw Proof) من عملائي الحاليين وأنا في مجالي لزيادة ثقة الغرباء فوراً.' },
+      { id: 'stage_zero', part: 'جزء 5', title: '10. البداية بـ 0 جنيه (تكتيك 10×10 Offer)', instr: 'خاطب شخصاً يبدأ من الصفر بدون مال أو عملاء. ركز على المقايضة بالوقت لإثبات النتيجة والحصول على شهادات.', prompt: 'اعمل لي خطة عمل لمدة 14 يوم لتطبيق تكتيك 10×10 في مجالي مع السكريبت اللي أبعته للناس عشان يوافقوا وأحول العميل الـ 11 لمدفوع.' },
+      { id: 'roadmap_10', part: 'جزء 5', title: '11. تشخيص مرحلتي في خريطة الـ 10 مراحل + One Thing', instr: 'حدد العُقدة الواحدة الحالية وطبق فلتر الشيء الواحد (The One Thing) والتضحيات المطلوبة.', prompt: 'بناءً على سياق مشروعي: ما هي مرحلتي الدقيقة من الـ 10 مراحل؟ وما هو الشيء الواحد (One Thing) اللي لو ركزت عليه الـ 90 يوم الجايين هيحل كل المشاكل التانية؟' },
+      { id: 'ceo_comp', part: 'جزء 6', title: '12. جدول 4/4/4 + خطة عمولات آمنة للـ SDR/Closer', instr: 'احمِ وقت الصانع (Maker Time) وادفع للموظف على ما تريده (Per-Show + Cash Collected) وحافظ على هامش EBITDA.', prompt: 'صمم لي جدولي اليومي بنظام 4/4/4، واقترح هيكل مرتب وعمولات آمن لأول موظف مبيعات (SDR أو Closer) يحمي هامش ربحي.' },
+      { id: 'vsl_7', part: 'جزء 7', title: '13. كتابة سكريبت فيديو مبيعات VSL من 7 خطوات', instr: 'ابدأ بالألم، دمّر البدائل، قدّم الآلية الجديدة، اكسر الاعتراضات جوه الفيديو، واختم بـ CTA واثق بأعلى كثافة (Density).', prompt: 'اكتب لي سكريبت فيديو VSL مدته 4–5 دقائق كامل ومفصل بالعامية المصرية للوضع قبل المكالمة أو صفحة البيع.' },
+      { id: 'dm_setting', part: 'جزء 7', title: '14. نظام الرد على الشات والواتساب (DM Setting)', instr: 'لا ترمِ السعر في الفراغ. استخدم Rapport → Qualify → Pain → Book.', prompt: 'اكتب لي شجرة ردود كاملة للواتساب والإنستجرام تتعامل مع: ("بكام؟"، "ابعتلي التفاصيل هنا"، "لسه بفكر"، وعدم الرد Seen).' },
+      { id: 'micro_price', part: 'جزء 7+9', title: '15. حيل التسعير الدقيقة + Anti-Avatar', instr: 'طبق دورة الـ 28 يوم، الكارت الاحتياطي، أسئلة Van Westendorp، وقائمة من لا نبيع له.', prompt: 'اعطني 4 تعديلات تسعير مجهرية تناسب مجالي لزيادة الدخل +20% بدون عملاء جدد + اكتب مواصفات الـ 3 عملاء اللي لازم أرفض أبيع لهم.' },
+      { id: 'waterfall', part: 'جزء 8', title: '16. تقطيع فكرة واحدة لـ 15 قطعة محتوى (Waterfall)', instr: 'طبّق نموذج الأكورديون وقواعد المحتوى في SPCL: لا تضيع أول 20 ثانية في التعريف بنفسك.', prompt: 'خد الفكرة الرئيسية لمشروعي وحوّلها لخطة Content Waterfall: عنوان يوتيوب طويل + 5 أفكار ريلز بهوك قوي + 3 كاروسيل + 6 بوستات/تويتات.' },
+      { id: 'ice_anchor', part: 'جزء 11', title: '17. تقييم فكرة بـ ICE + نظام Anchor Above Target', instr: 'توقع هبوط الـ 20% المؤقت عند أي تغيير، وصمم عرض سعر مرساته أعلى من المستهدف في قسطين.', prompt: 'صغ لي سكريبت تقديم السعر بطريقة Anchor Above Target لسعري المستهدف، وقيم فكرتي الجديدة بمعيار ICE.' },
+      { id: 'coi_rescue', part: 'جزء 12', title: '18. سلاح ثمن عدم التحرك + إنقاذ عميل غضبان', instr: 'احسب خسارة التأخير مقارنة بسعرك، واستخدم بروتوكول الشكاوى الـ 4 خطوات لإعادة بيع العميل الغاضب.', prompt: 'اكتب لي جملة مقنعة توضح للعميل "ثمن عدم التحرك" بالأرقام لمجالي + سكريبت إنقاذ عميل زعلان وطالب استرجاع فلوسه.' }
+    ];
+
+    const DEFAULT_MODELS = 'gemini-3.8-flash, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-4-hydrogen, gemini-4-argon, gemini-2.5-flash';
+
+    // 2. PERSISTENT STATE
+    const LS_CTX = 'hormozi_ai_ctx_v1';
+    const LS_KEYS = 'hormozi_ai_keys_v1';
+    const LS_MODELS = 'hormozi_ai_models_v1';
+    const LS_CUSTOM_M = 'hormozi_ai_custom_methods_v1';
+    const LS_VAULT = 'hormozi_ai_vault_v1';
+    const LS_THEME = 'hormozi_ai_theme_v1';
+
+    let apiKeys = [];
+    let modelChain = DEFAULT_MODELS.split(',').map(s => s.trim());
+    let customMethods = {};
+    let savedVault = [];
+    let activeMethodId = defaultMethods[0].id;
+    let lastRawAnswer = '';
+    let lastUsedMeta = '';
+
+    function loadAll() {
+      try {
+        const ctx = JSON.parse(localStorage.getItem(LS_CTX) || '{}');
+        if (ctx.niche) document.getElementById('ctxNiche').value = ctx.niche;
+        if (ctx.avatar) document.getElementById('ctxAvatar').value = ctx.avatar;
+        if (ctx.offer) document.getElementById('ctxOffer').value = ctx.offer;
+        if (ctx.pain) document.getElementById('ctxPain').value = ctx.pain;
+
+        const kRaw = localStorage.getItem(LS_KEYS) || '';
+        apiKeys = kRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+        document.getElementById('apiKeysInput').value = apiKeys.join('\n');
+
+        const mRaw = localStorage.getItem(LS_MODELS) || DEFAULT_MODELS;
+        modelChain = mRaw.split(',').map(s => s.trim()).filter(Boolean);
+        document.getElementById('modelsChainInput').value = modelChain.join(', ');
+
+        customMethods = JSON.parse(localStorage.getItem(LS_CUSTOM_M) || '{}');
+        savedVault = JSON.parse(localStorage.getItem(LS_VAULT) || '[]');
+
+        if (localStorage.getItem(LS_THEME) === 'light') {
+          document.body.classList.add('light');
+          document.getElementById('themeBtn').textContent = '🌙 ليلي';
+        }
+      } catch (e) {}
+      updateTopBadges();
+    }
+
+    function updateTopBadges() {
+      document.getElementById('keyCountSpan').textContent = apiKeys.length;
+      document.getElementById('savedCountSpan').textContent = savedVault.length;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2400);
+    }
+
+    // Theme
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isL = document.body.classList.contains('light');
+      document.getElementById('themeBtn').textContent = isL ? '🌙 ليلي' : '☀️ نهاري';
+      try { localStorage.setItem(LS_THEME, isL ? 'light' : 'dark'); } catch (e) {}
+    });
+
+    window.saveContext = function() {
+      const ctx = {
+        niche: document.getElementById('ctxNiche').value,
+        avatar: document.getElementById('ctxAvatar').value,
+        offer: document.getElementById('ctxOffer').value,
+        pain: document.getElementById('ctxPain').value
+      };
+      try { localStorage.setItem(LS_CTX, JSON.stringify(ctx)); } catch (e) {}
+      showToast('✅ تم حفظ سياق مشروعك!');
+    };
+
+    // 3. METHODS SIDEBAR & CUSTOMIZATION
+    function getMethodObj(id) {
+      const base = defaultMethods.find(m => m.id === id);
+      const cust = customMethods[id] || {};
+      return {
+        ...base,
+        instr: cust.instr ?? base.instr,
+        prompt: cust.prompt ?? base.prompt
+      };
+    }
+
+    function renderMethodsSidebar() {
+      const q = document.getElementById('methodSearch').value.trim().toLowerCase();
+      const filtered = defaultMethods.filter(m => !q || m.title.toLowerCase().includes(q) || m.part.toLowerCase().includes(q) || m.prompt.toLowerCase().includes(q));
+      document.getElementById('methodsList').innerHTML = filtered.map(m => `
+        <button class="m-btn ${m.id === activeMethodId ? 'active' : ''}" onclick="selectMethod('${m.id}')">
+          <span class="m-part">${m.part} ${customMethods[m.id] ? '• ✏️ معدل' : ''}</span>
+          ${m.title}
+        </button>
+      `).join('');
+    }
+
+    window.selectMethod = function(id) {
+      activeMethodId = id;
+      const m = getMethodObj(id);
+      document.getElementById('curPartBadge').textContent = m.part;
+      document.getElementById('curMethodTitle').textContent = m.title;
+      document.getElementById('sysInstrBox').value = m.instr;
+      document.getElementById('catPromptBox').value = m.prompt;
+      renderMethodsSidebar();
+    };
+
+    window.saveMethodCustom = function() {
+      customMethods[activeMethodId] = {
+        instr: document.getElementById('sysInstrBox').value,
+        prompt: document.getElementById('catPromptBox').value
+      };
+      try { localStorage.setItem(LS_CUSTOM_M, JSON.stringify(customMethods)); } catch (e) {}
+      renderMethodsSidebar();
+      showToast('✅ تم حفظ تعديلك الخاص لهذا القالب!');
+    };
+
+    window.resetMethodDefault = function() {
+      delete customMethods[activeMethodId];
+      try { localStorage.setItem(LS_CUSTOM_M, JSON.stringify(customMethods)); } catch (e) {}
+      selectMethod(activeMethodId);
+      showToast('↺ تمت استعادة القالب الافتراضي.');
+    };
+
+    document.getElementById('methodSearch').addEventListener('input', renderMethodsSidebar);
+
+    // 4. KEYS & AUTO-DISCOVERY
+    window.openModal = function(id) { document.getElementById(id).classList.add('open'); };
+    window.closeModal = function(id) { document.getElementById(id).classList.remove('open'); };
+
+    window.saveKeysConfig = function() {
+      const kRaw = document.getElementById('apiKeysInput').value;
+      apiKeys = kRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+      const mRaw = document.getElementById('modelsChainInput').value || DEFAULT_MODELS;
+      modelChain = mRaw.split(',').map(s => s.trim()).filter(Boolean);
+      try {
+        localStorage.setItem(LS_KEYS, apiKeys.join('\n'));
+        localStorage.setItem(LS_MODELS, modelChain.join(', '));
+      } catch (e) {}
+      updateTopBadges();
+      closeModal('keysModal');
+      showToast(`✅ تم حفظ ${apiKeys.length} مفتاح و ${modelChain.length} موديل!`);
+    };
+
+    window.discoverAvailableModels = async function() {
+      const kRaw = document.getElementById('apiKeysInput').value;
+      const keys = kRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+      const st = document.getElementById('discoverStatus');
+      if (!keys.length) { st.textContent = '❌ أضف مفتاحاً واحداً على الأقل أولاً.'; return; }
+      st.textContent = '⏳ جاري فحص الموديلات المتاحة على مفتاحك...';
+
+      for (const key of keys) {
+        try {
+          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100', {
+            headers: { 'x-goog-api-key': key }
+          });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data.models) {
+            const genModels = data.models
+              .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+              .map(m => m.name.replace('models/', ''))
+              .filter(n => n.includes('gemini') && !n.includes('image') && !n.includes('tts') && !n.includes('audio'));
+            if (genModels.length) {
+              const merged = [...new Set([...modelChain.filter(x => genModels.includes(x)), ...genModels])];
+              modelChain = merged;
+              document.getElementById('modelsChainInput').value = merged.join(', ');
+              st.textContent = `✅ تم اكتشاف ${genModels.length} موديل جاهز! تم تحديث القائمة تلقائياً.`;
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+      st.textContent = '⚠️ تعذر الفحص التلقائي — تأكد من صحة المفتاح أو الاتصال بالإنترنت.';
+    };
+
+    // 5. ASSEMBLE FULL PROMPT PACKAGE & COPY
+    function buildFullPromptPackage() {
+      const ctx = {
+        niche: document.getElementById('ctxNiche').value,
+        avatar: document.getElementById('ctxAvatar').value,
+        offer: document.getElementById('ctxOffer').value,
+        pain: document.getElementById('ctxPain').value
+      };
+      const sys = document.getElementById('sysInstrBox').value.trim();
+      const cat = document.getElementById('catPromptBox').value.trim();
+      const usr = document.getElementById('userInputBox').value.trim();
+
+      return {
+        systemInstruction:
+          `${sys}\n` +
+          `أسلوب الرد الإجباري: اكتب بالعامية المصرية الواضحة والاحترافية مع إبقاء المصطلحات التجارية الإنجليزية كما هي بين أقواس. ` +
+          `نسّق إجابتك بشكل منظم جداً بعناوين رئيسية وفرعية ونقاط واضحة وجمل سكريبت بين علامات تنصيص أو اقتباس، واختم بخطوة تنفيذية فورية خلال 24 ساعة.`,
+        userMessage:
+          `📌 سياق مشروعي:\n- المجال/المنتج: ${ctx.niche}\n- العميل المستهدف: ${ctx.avatar}\n- العرض والسعر: ${ctx.offer}\n- أكبر تحدي حالياً: ${ctx.pain}\n\n` +
+          `🎯 المهمة المطلوبة:\n${cat}` +
+          (usr ? `\n\n📝 تفاصيل ومدخلات إضافية:\n${usr}` : '')
+      };
+    }
+
+    window.copyFullPromptPackage = function() {
+      const pkg = buildFullPromptPackage();
+      const fullTxt = `=== التعليمات المنهجية ===\n${pkg.systemInstruction}\n\n=== المهمة والمدخلات ===\n${pkg.userMessage}`;
+      navigator.clipboard.writeText(fullTxt).then(() => showToast('📋 تم نسخ التعليمات + القالب + مدخلاتك!'));
+    };
+
+    // 6. SMART MULTI-KEY + MULTI-MODEL RETRY ENGINE
+    function addLog(msg, cls = '') {
+      const log = document.getElementById('retryLog');
+      log.innerHTML += `<div class="${cls}">${msg}</div>`;
+      log.scrollTop = log.scrollHeight;
+    }
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    window.runHormoziAI = async function() {
+      if (!apiKeys.length) {
+        openModal('keysModal');
+        showToast('🔑 أضف مفتاح Gemini API أولاً');
+        return;
+      }
+
+      const btn = document.getElementById('runAiBtn');
+      const logEl = document.getElementById('retryLog');
+      logEl.innerHTML = '';
+      btn.disabled = true;
+      btn.textContent = '⏳ جاري التحليل والتوليد الذكي...';
+
+      const pkg = buildFullPromptPackage();
+      const unreachableModels = new Set();
+      let success = false;
+
+      // Smart Loop: Iterate Models, and across Keys on Rate Limit / Auth Error
+      outer: for (let mIdx = 0; mIdx < modelChain.length; mIdx++) {
+        const model = modelChain[mIdx];
+        if (unreachableModels.has(model)) continue;
+
+        for (let kIdx = 0; kIdx < apiKeys.length; kIdx++) {
+          const key = apiKeys[kIdx];
+          addLog(`🔄 محاولة #${mIdx + 1}.${kIdx + 1}: موديل [${model}] بمفتاح #${kIdx + 1}...`, 'log-warn');
+
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+            const body = {
+              systemInstruction: { parts: [{ text: pkg.systemInstruction }] },
+              contents: [{ role: 'user', parts: [{ text: pkg.userMessage }] }],
+              generationConfig: { temperature: 0.75, maxOutputTokens: 4096 }
+            };
+
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'x-goog-api-key': key
+              },
+              body: JSON.stringify(body)
+            });
+
+            if (res.ok) {
+              const data = await res.json();
+              const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+              if (text.trim()) {
+                addLog(`✅ نجح! تم استلام الإجابة من [${model}] باستخدام مفتاح #${kIdx + 1}.`, 'log-ok');
+                lastRawAnswer = text;
+                lastUsedMeta = `تم التوليد عبر: ${model} (مفتاح #${kIdx + 1})`;
+                renderRichAnswer(text, lastUsedMeta);
+                success = true;
+                break outer;
+              }
+            }
+
+            const errData = await res.json().catch(() => ({}));
+            const errMsg = errData?.error?.message || `HTTP ${res.status}`;
+
+            // Model not found / unsupported -> skip this model across all keys immediately!
+            if (res.status === 404 || (res.status === 400 && /model|not found|supported/i.test(errMsg))) {
+              addLog(`⚠️ الموديل [${model}] غير متاح (${errMsg}) — انتقال ذكي للموديل التالي...`, 'log-err');
+              unreachableModels.add(model);
+              break; // breaks key loop, moves to next model
+            }
+
+            // Key invalid / quota / rate limit / server busy -> try next key!
+            if (res.status === 429 || res.status === 401 || res.status === 403 || res.status >= 500) {
+              addLog(`⚠️ مفتاح #${kIdx + 1} تعثر على [${model}] (${res.status}: ${errMsg.slice(0, 70)}) — تدوير للمفتاح التالي...`, 'log-err');
+              await sleep(600);
+              continue;
+            }
+
+            addLog(`⚠️ خطأ غير متوقع (${res.status}): ${errMsg.slice(0, 80)}`, 'log-err');
+          } catch (netErr) {
+            addLog(`⚠️ خطأ شبكة على مفتاح #${kIdx + 1} — إعادة محاولة...`, 'log-err');
+            await sleep(650);
+          }
+        }
+      }
+
+      if (!success) {
+        addLog('❌ فشلت كل المحاولات عبر المفاتيح والموديلات. تأكد من صحة مفتاح واحد على الأقل أو اضغط "اكتشف الموديلات".', 'log-err');
+      }
+
+      btn.disabled = false;
+      btn.textContent = '⚡ تشغيل وكيل هورموزي (Gemini Smart Retry)';
+    };
+
+    // 7. BEAUTIFUL NON-MARKDOWN LUXURY HTML RENDERER
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function inlineFormat(txt) {
+      let out = escapeHtml(txt);
+      // Convert **bold** or __bold__ to <strong>
+      out = out.replace(/\*\*(.+?)\*\*/g, '<strong style="color:var(--gold);">$1</strong>');
+      out = out.replace(/__(.+?)__/g, '<strong>$1</strong>');
+      // Convert *italic* cleanly
+      out = out.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>');
+      // Convert `code/term` to styled English/tech badge
+      out = out.replace(/`([^`]+)`/g, '<span class="rich-badge">$1</span>');
+      return out;
+    }
+
+    function formatHormoziRichHTML(raw) {
+      const lines = raw.replace(/\r\n/g, '\n').split('\n');
+      let html = '';
+      let inUl = false;
+      let inOl = false;
+      let tableRows = [];
+
+      function closeLists() {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+      }
+
+      function flushTable() {
+        if (!tableRows.length) return;
+        const filtered = tableRows.filter(r => !/^\|?[\s:-]+\|/.test(r));
+        if (filtered.length) {
+          html += '<div class="rich-table-wrap"><table>';
+          filtered.forEach((row, idx) => {
+            const cells = row.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+            const tag = idx === 0 ? 'th' : 'td';
+            html += '<tr>' + cells.map(c => `<${tag}>${inlineFormat(c)}</${tag}>`).join('') + '</tr>';
+          });
+          html += '</table></div>';
+        }
+        tableRows = [];
+      }
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line || /^---+$/.test(line) || /^===+$/.test(line)) {
+          closeLists();
+          flushTable();
+          continue;
+        }
+        if (line.startsWith('|') && line.includes('|', 1)) {
+          closeLists();
+          tableRows.push(line);
+          continue;
+        } else {
+          flushTable();
+        }
+
+        if (/^#{1,2}\s+/.test(line)) {
+          closeLists();
+          html += `<h2 class="rich-h2">${inlineFormat(line.replace(/^#{1,2}\s+/, ''))}</h2>`;
+        } else if (/^#{3,6}\s+/.test(line)) {
+          closeLists();
+          html += `<h3 class="rich-h3">${inlineFormat(line.replace(/^#{3,6}\s+/, ''))}</h3>`;
+        } else if (/^>\s*/.test(line)) {
+          closeLists();
+          html += `<div class="rich-quote">${inlineFormat(line.replace(/^>\s*/, ''))}</div>`;
+        } else if (/^[-*•]\s+/.test(line)) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (!inUl) { html += '<ul class="rich-ul">'; inUl = true; }
+          html += `<li>${inlineFormat(line.replace(/^[-*•]\s+/, ''))}</li>`;
+        } else if (/^\d+[\.)]\s+/.test(line)) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (!inOl) { html += '<ol class="rich-ol">'; inOl = true; }
+          html += `<li>${inlineFormat(line.replace(/^\d+[\.)]\s+/, ''))}</li>`;
+        } else {
+          closeLists();
+          // Treat quoted script paragraphs nicely
+          if (line.startsWith('"') && line.endsWith('"') && line.length > 20) {
+            html += `<div class="rich-quote">${inlineFormat(line)}</div>`;
+          } else {
+            html += `<p class="rich-p">${inlineFormat(line)}</p>`;
+          }
+        }
+      }
+      closeLists();
+      flushTable();
+      return html;
+    }
+
+    function renderRichAnswer(rawText, meta) {
+      document.getElementById('outputShell').style.display = 'block';
+      document.getElementById('usedModelBadge').textContent = meta;
+      document.getElementById('aiRichOutput').innerHTML = formatHormoziRichHTML(rawText);
+      document.getElementById('outputShell').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    window.copyFormattedAnswer = function() {
+      const container = document.getElementById('aiRichOutput');
+      const plainClean = container.innerText;
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          const item = new ClipboardItem({
+            'text/plain': new Blob([plainClean], { type: 'text/plain' }),
+            'text/html': new Blob([container.innerHTML], { type: 'text/html' })
+          });
+          navigator.clipboard.write([item]).then(() => showToast('📋 تم نسخ الإجابة المنسقة بنجاح!'));
+          return;
+        } catch (e) {}
+      }
+      navigator.clipboard.writeText(plainClean).then(() => showToast('📋 تم نسخ الإجابة بنظافة!'));
+    };
+
+    // 8. SAVED ANSWERS VAULT
+    window.saveCurrentAnswer = function() {
+      if (!lastRawAnswer) return;
+      const m = getMethodObj(activeMethodId);
+      savedVault.unshift({
+        id: Date.now(),
+        title: m.title,
+        niche: document.getElementById('ctxNiche').value,
+        meta: lastUsedMeta,
+        date: new Date().toLocaleString('ar-EG'),
+        raw: lastRawAnswer
+      });
+      try { localStorage.setItem(LS_VAULT, JSON.stringify(savedVault)); } catch (e) {}
+      updateTopBadges();
+      showToast('💾 تم حفظ الإجابة في الخزنة!');
+    };
+
+    window.openSavedVault = function() {
+      const list = document.getElementById('vaultList');
+      if (!savedVault.length) {
+        list.innerHTML = '<p style="color:var(--text-muted);">الخزنة فاضية حالياً — شغل الوكيل واحفظ أول إجابة!</p>';
+      } else {
+        list.innerHTML = savedVault.map((item, idx) => `
+          <div class="saved-card">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <strong style="color:var(--gold);">${item.title}</strong>
+              <span style="font-size:0.78rem; color:var(--text-muted);">${item.date}</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--emerald); margin:3px 0 8px;">${item.niche} • ${item.meta}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-em" onclick="loadFromVault(${idx})">👁️ عرض الإجابة المنسقة</button>
+              <button class="btn-sec" onclick="deleteFromVault(${idx})">🗑️ حذف</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      openModal('vaultModal');
+    };
+
+    window.loadFromVault = function(idx) {
+      const item = savedVault[idx];
+      lastRawAnswer = item.raw;
+      lastUsedMeta = `${item.meta} • محفوظة بتاريخ ${item.date}`;
+      renderRichAnswer(item.raw, lastUsedMeta);
+      closeModal('vaultModal');
+    };
+
+    window.deleteFromVault = function(idx) {
+      savedVault.splice(idx, 1);
+      try { localStorage.setItem(LS_VAULT, JSON.stringify(savedVault)); } catch (e) {}
+      updateTopBadges();
+      openSavedVault();
+    };
+
+    // Init
+    loadAll();
+    selectMethod(defaultMethods[0].id);
+  </script>
+</body>
+</html>

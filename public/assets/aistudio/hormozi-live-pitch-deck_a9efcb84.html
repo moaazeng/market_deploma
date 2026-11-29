@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عرض البيع الحي قدام العميل (Live Value Stack Pitch Deck) | أكاديمية هورموزي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060911;
+      --surface: #0d1322;
+      --surface-alt: #131b2e;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(245, 197, 66, 0.42);
+      --gold: #f5c542;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: radial-gradient(circle at top left, rgba(245,197,66,0.12), transparent 45%), #060911;
+      color: var(--text); min-height: 100vh; line-height: 1.75;
+    }
+    .en { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 800; }
+
+    .topbar {
+      background: rgba(10,15,28,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold); padding: 10px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: #fff;
+      padding: 7px 15px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.85rem;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn.gold { background: linear-gradient(135deg, #f5c542, #d97706); color: #060911; border-color: transparent; font-weight: 900; }
+    .btn.em { background: #10b981; color: #060911; border-color: transparent; font-weight: 900; }
+
+    /* Setup Form */
+    .prep-wrap { max-width: 1050px; margin: 28px auto; padding: 0 20px 60px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border-gold);
+      border-radius: 24px; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0; }
+    label { display: block; font-size: 0.84rem; font-weight: 800; color: var(--text-muted); margin-bottom: 5px; }
+    input, textarea {
+      width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: #fff; font-family: inherit; font-weight: 700; font-size: 0.9rem;
+    }
+
+    /* Live Presentation Deck Mode */
+    .deck-wrap {
+      display: none; max-width: 1080px; margin: 28px auto; padding: 0 20px 60px;
+    }
+    .deck-wrap.active { display: block; }
+    .prep-wrap.hidden { display: none; }
+
+    .slide {
+      display: none; min-height: 500px;
+      background: linear-gradient(145deg, #0d1322 0%, #111827 70%, #1f1608 100%);
+      border: 2px solid var(--border-gold); border-radius: 28px;
+      padding: 42px 36px; box-shadow: 0 25px 60px rgba(0,0,0,0.75);
+      flex-direction: column; justify-content: center; animation: fadeSlide 0.3s ease;
+    }
+    .slide.active { display: flex; }
+    .slide-tag {
+      display: inline-block; align-self: flex-start;
+      background: rgba(245,197,66,0.16); color: var(--gold); border: 1px solid var(--border-gold);
+      padding: 4px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 900; margin-bottom: 16px;
+    }
+    .slide h1 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 900; line-height: 1.3; margin-bottom: 14px; }
+
+    .pillar-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+    .p-item {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px; padding: 18px;
+    }
+    .p-item.pain { border-right: 4px solid var(--rose); }
+    .p-item.sol { border-top: 4px solid var(--emerald); }
+
+    /* Animated Value Stack */
+    .stack-list { display: grid; gap: 10px; margin: 16px 0; }
+    .stack-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
+      padding: 13px 18px; border-radius: 14px; font-weight: 800; animation: fadeSlide 0.25s ease;
+    }
+    .stack-price { font-family: 'Inter', sans-serif; color: var(--gold); font-size: 1.15rem; font-weight: 900; }
+    .total-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(16,185,129,0.14); border: 2px solid var(--emerald);
+      padding: 16px 20px; border-radius: 16px; margin-top: 10px;
+    }
+
+    /* Final Price Reveal Box */
+    .price-reveal {
+      background: rgba(245,197,66,0.12); border: 2px solid var(--gold);
+      border-radius: 22px; padding: 26px; text-align: center; margin-top: 18px;
+    }
+    .deck-controls {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 18px; flex-wrap: wrap; gap: 10px;
+    }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="font-weight:900; color:var(--gold); font-size:1rem;">🎬 عرض البيع الحي (<span class="en">Hormozi Live Pitch Deck</span>)</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn gold" id="modeToggleBtn" onclick="toggleMode()">▶️ بدء وضع العرض قدام العميل (Presentation)</button>
+      <a href="index.html" class="btn">🏠 العودة للبوابة الرئيسية</a>
+    </div>
+  </header>
+
+  <!-- PREP MODE -->
+  <main class="prep-wrap" id="prepWrap">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h1 style="font-size:1.5rem; font-weight:900;">⚙️ جهّز العرض في دقيقتين قبل مكالمة Zoom أو المقابلة</h1>
+          <p style="font-size:0.88rem; color:var(--text-muted);">املى البيانات واضغط "بدء وضع العرض" وشارك شاشتك مع العميل:</p>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn" onclick="loadPreset('clinic')">🏥 مثال عيادة</button>
+          <button class="btn" onclick="loadPreset('ecom')">🛍️ مثال متجر</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div><label>👤 اسم العميل / الشركة:</label><input id="inClient" value="د. كريم — عيادة النخبة للأسنان" /></div>
+        <div><label>💎 اسم العرض المغناطيسي (M.A.G.I.C.):</label><input id="inOffer" value="بروتوكول الـ 30 يوم لجلب 20 حالة زراعة بدون خصومات" /></div>
+      </div>
+
+      <div class="grid-2">
+        <div><label>🔴 مشكلة العميل #1:</label><input id="inP1" value="رسايل الإعلانات بتسأل بكام وتمشي بدون حجز" /></div>
+        <div><label>🔴 مشكلة العميل #2:</label><input id="inP2" value="إهدار وقت الفريق في الرد على حالات غير جادة" /></div>
+        <div><label>🔴 مشكلة العميل #3:</label><input id="inP3" value="خسارة 40,000ج شهرياً من حالات زراعة بتروح لمنافسين" /></div>
+      </div>
+
+      <div class="grid-2">
+        <div><label>🟢 عمود الحل #1:</label><input id="inS1" value="فيديو تأهيل VSSL يفلتر المرضى قبل الحجز" /></div>
+        <div><label>🟢 عمود الحل #2:</label><input id="inS2" value="نظام رد سريع في 60 ثانية يحجز الكرسي فوراً" /></div>
+        <div><label>🟢 عمود الحل #3:</label><input id="inS3" value="باكدج فحص وعلاج يرفع قيمة الزيارة 3 أضعاف" /></div>
+      </div>
+
+      <h3 style="margin:14px 0 6px; color:var(--gold); font-size:1rem;">🎁 بنود تكديس القيمة (Value Stack — 4 بنود بقيمتها):</h3>
+      <div class="grid-2">
+        <div><label>بند 1 (العرض الأساسي):</label><input id="st1" value="بناء منظومة الإعلانات والحجز بالكامل" /></div>
+        <div><label>قيمته الحقيقية (رقم فقط):</label><input type="number" id="sv1" value="40000" /></div>
+        <div><label>بونص 1:</label><input id="st2" value="سكريبتات واتساب ومكالمات موظفي الاستقبال" /></div>
+        <div><label>قيمته (رقم فقط):</label><input type="number" id="sv2" value="15000" /></div>
+        <div><label>بونص 2:</label><input id="st3" value="فيديو VSSL جاهز لرفع ثقة المريض قبل المجيء" /></div>
+        <div><label>قيمته (رقم فقط):</label><input type="number" id="sv3" value="20000" /></div>
+        <div><label>بونص 3 (Fast-Action):</label><input id="st4" value="متابعة وتعديل أسبوعي مجاني لمدة شهر كامل" /></div>
+        <div><label>قيمته (رقم فقط):</label><input type="number" id="sv4" value="25000" /></div>
+      </div>
+
+      <div class="grid-2">
+        <div><label>🏷️ سعرك الفعلي المطلوب (رقم فقط):</label><input type="number" id="inRealPrice" value="15000" /></div>
+        <div><label>🛡️ الضمان الحديدي:</label><input id="inGuarantee" value="لو مجبتلكش 15 حالة زراعة مؤهلة في 30 يوم بنكمل معاك مجاناً 100%!" /></div>
+      </div>
+
+      <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+        <button class="btn gold" style="padding:12px 26px; font-size:1rem;" onclick="toggleMode()">🎬 افتح العرض التفاعلي الآن</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- LIVE PRESENTATION DECK -->
+  <section class="deck-wrap" id="deckWrap">
+    <!-- Slide 1 -->
+    <div class="slide active" id="slide0">
+      <span class="slide-tag">خطة التحول المخصصة</span>
+      <h1 id="s1Client"></h1>
+      <p id="s1Offer" style="font-size:1.3rem; color:var(--gold); font-weight:800; margin-top:8px;"></p>
+      <p style="color:var(--text-muted); margin-top:14px;">مُصممة بناءً على أهدافك ومشاكلك الحالية لنقل النتائج بأسرع وقت وأقل مجهود منك.</p>
+    </div>
+
+    <!-- Slide 2: Pains -->
+    <div class="slide" id="slide1">
+      <span class="slide-tag" style="color:#fda4af; border-color:rgba(244,63,94,0.4);">التحدي الحالي وثمن التأخير</span>
+      <h1>لماذا تتوقف النتائج الحالية عند هذا السقف؟</h1>
+      <div class="pillar-cards" id="s2Pains"></div>
+    </div>
+
+    <!-- Slide 3: 3 Pillars -->
+    <div class="slide" id="slide2">
+      <span class="slide-tag" style="color:#34d399; border-color:rgba(16,185,129,0.4);">خريطة الطريق (3 خطوات)</span>
+      <h1>كيف سنصل للنتيجة في أسرع وقت بدون تعب؟</h1>
+      <div class="pillar-cards" id="s3Sols"></div>
+    </div>
+
+    <!-- Slide 4: Interactive Value Stack -->
+    <div class="slide" id="slide3">
+      <span class="slide-tag">تجميع القيمة الكاملة (Value Stack)</span>
+      <h1>كل ما تحصل عليه عند الانضمام اليوم:</h1>
+      <div class="stack-list" id="stackList"></div>
+      <div class="total-bar">
+        <strong style="font-size:1.15rem;">إجمالي القيمة الحقيقية للباقة:</strong>
+        <span class="stack-price" style="font-size:1.7rem; color:#34d399;" id="stackTotalDisp">0 جنيه</span>
+      </div>
+      <div style="margin-top:14px;">
+        <button class="btn gold" id="revealNextBtn" onclick="revealNextStackItem()">➕ اكشف البند التالي (Click During Call)</button>
+      </div>
+    </div>
+
+    <!-- Slide 5: Price Anchor & Guarantee -->
+    <div class="slide" id="slide4">
+      <span class="slide-tag">الاستثمار والضمان الحديدي</span>
+      <h1 style="text-align:center;">القيمة الإجمالية <span id="s5Total" style="text-decoration:line-through; color:#94a3b8;"></span>.. استثمارك اليوم فقط:</h1>
+      <div class="price-reveal">
+        <div class="en" id="s5RealPrice" style="font-size:3.2rem; color:var(--gold);"></div>
+        <div id="s5Anchor" style="color:#86efac; font-weight:800; font-size:1.05rem; margin-top:6px;"></div>
+      </div>
+      <div style="margin-top:18px; padding:18px; border-radius:16px; background:rgba(16,185,129,0.14); border:1px solid var(--emerald); text-align:center;">
+        <strong style="color:#34d399; font-size:1.08rem;">🛡️ ضماننا الملتزم:</strong>
+        <p id="s5Guarantee" style="font-weight:800; margin-top:4px; font-size:1rem;"></p>
+      </div>
+    </div>
+
+    <div class="deck-controls">
+      <button class="btn" onclick="prevSlide()">⬅️ الشريحة السابقة</button>
+      <span id="slideCounter" style="font-weight:900; color:var(--gold);">شريحة 1 / 5</span>
+      <button class="btn gold" onclick="nextSlide()">الشريحة التالية ➡️</button>
+    </div>
+  </section>
+
+  <script>
+    let inDeck = false;
+    let curSlide = 0;
+    let revealedCount = 0;
+
+    function loadPreset(type) {
+      if (type === 'clinic') {
+        document.getElementById('inClient').value = 'د. كريم — عيادة النخبة للأسنان';
+        document.getElementById('inOffer').value = 'بروتوكول الـ 30 يوم لجلب 20 حالة زراعة بدون خصومات';
+        document.getElementById('inP1').value = 'رسايل الإعلانات بتسأل بكام وتمشي بدون حجز';
+        document.getElementById('inP2').value = 'إهدار وقت الفريق في الرد على حالات غير جادة';
+        document.getElementById('inP3').value = 'خسارة 40,000ج شهرياً من حالات بتروح لمنافسين';
+        document.getElementById('inRealPrice').value = 15000;
+      } else {
+        document.getElementById('inClient').value = 'أ. عمر — براند أزياء كاجوال';
+        document.getElementById('inOffer').value = 'نظام مضاعفة قيمة الأوردر من 450ج إلى 1100ج في 21 يوم';
+        document.getElementById('inP1').value = 'تكلفة الإعلان والشحن بتاكل 60% من سعر التيشيرت';
+        document.getElementById('inP2').value = 'نسبة المرتجعات عالية ومفيش إعادة شراء من العميل';
+        document.getElementById('inP3').value = 'ثبات المبيعات عند 100 ألف وعدم القدرة على التوسع';
+        document.getElementById('inRealPrice').value = 12000;
+      }
+    }
+
+    function getDeckData() {
+      return {
+        client: document.getElementById('inClient').value,
+        offer: document.getElementById('inOffer').value,
+        pains: [document.getElementById('inP1').value, document.getElementById('inP2').value, document.getElementById('inP3').value],
+        sols: [document.getElementById('inS1').value, document.getElementById('inS2').value, document.getElementById('inS3').value],
+        stack: [
+          { title: document.getElementById('st1').value, val: Number(document.getElementById('sv1').value) || 0 },
+          { title: document.getElementById('st2').value, val: Number(document.getElementById('sv2').value) || 0 },
+          { title: document.getElementById('st3').value, val: Number(document.getElementById('sv3').value) || 0 },
+          { title: document.getElementById('st4').value, val: Number(document.getElementById('sv4').value) || 0 }
+        ],
+        realPrice: Number(document.getElementById('inRealPrice').value) || 10000,
+        guarantee: document.getElementById('inGuarantee').value
+      };
+    }
+
+    function populateDeck() {
+      const d = getDeckData();
+      document.getElementById('s1Client').textContent = `خطة العمل التنفيذية لـ: ${d.client}`;
+      document.getElementById('s1Offer').textContent = d.offer;
+
+      document.getElementById('s2Pains').innerHTML = d.pains.map((p, i) => `
+        <div class="p-item pain"><strong style="color:#fda4af;">التحدي #${i + 1}</strong><p style="margin-top:6px; font-weight:700;">${p}</p></div>
+      `).join('');
+
+      document.getElementById('s3Sols').innerHTML = d.sols.map((s, i) => `
+        <div class="p-item sol"><strong style="color:#34d399;">الركيزة #${i + 1}</strong><p style="margin-top:6px; font-weight:700;">${s}</p></div>
+      `).join('');
+
+      const totalVal = d.stack.reduce((acc, x) => acc + x.val, 0);
+      document.getElementById('s5Total').textContent = totalVal.toLocaleString() + ' ج';
+      document.getElementById('s5RealPrice').textContent = d.realPrice.toLocaleString() + ' EGP';
+      const ratio = (totalVal / d.realPrice).toFixed(1);
+      document.getElementById('s5Anchor').textContent = `تحصل على قيمة تساوي ${ratio}x ضعف ما تدفعه اليوم!`;
+      document.getElementById('s5Guarantee').textContent = d.guarantee;
+
+      revealedCount = 0;
+      renderStackProgress();
+    }
+
+    window.revealNextStackItem = function() {
+      if (revealedCount < 4) {
+        revealedCount++;
+        renderStackProgress();
+      }
+    };
+
+    function renderStackProgress() {
+      const d = getDeckData();
+      const shown = d.stack.slice(0, revealedCount);
+      const sum = shown.reduce((a, x) => a + x.val, 0);
+      document.getElementById('stackList').innerHTML = shown.map(item => `
+        <div class="stack-row">
+          <span>✅ ${item.title}</span>
+          <span class="stack-price">${item.val.toLocaleString()} ج</span>
+        </div>
+      `).join('') || '<p style="color:var(--text-muted); text-align:center;">اضغط على الزرار بالأسفل لكشف البند الأول قدام العميل...</p>';
+      document.getElementById('stackTotalDisp').textContent = sum.toLocaleString() + ' ج';
+      document.getElementById('revealNextBtn').style.display = revealedCount >= 4 ? 'none' : 'inline-block';
+    }
+
+    function showSlide(idx) {
+      curSlide = Math.max(0, Math.min(4, idx));
+      document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === curSlide));
+      document.getElementById('slideCounter').textContent = `شريحة ${curSlide + 1} / 5`;
+    }
+    window.nextSlide = () => showSlide(curSlide + 1);
+    window.prevSlide = () => showSlide(curSlide - 1);
+
+    window.toggleMode = function() {
+      inDeck = !inDeck;
+      if (inDeck) {
+        populateDeck();
+        showSlide(0);
+        document.getElementById('prepWrap').classList.add('hidden');
+        document.getElementById('deckWrap').classList.add('active');
+        document.getElementById('modeToggleBtn').textContent = '⚙️ العودة لتعديل البيانات';
+      } else {
+        document.getElementById('prepWrap').classList.remove('hidden');
+        document.getElementById('deckWrap').classList.remove('active');
+        document.getElementById('modeToggleBtn').textContent = '▶️ بدء وضع العرض قدام العميل (Presentation)';
+      }
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (!inDeck) return;
+      if (e.key === 'ArrowLeft') nextSlide();
+      if (e.key === 'ArrowRight') prevSlide();
+    });
+  </script>
+</body>
+</html>

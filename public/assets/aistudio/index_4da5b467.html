@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأكاديمية التنفيذية لأليكس وليلى هورموزي | $100M Master Academy OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#060911; --bg-rad:radial-gradient(circle at 15% 10%, rgba(212,175,55,0.14), transparent 40%), radial-gradient(circle at 85% 20%, rgba(59,130,246,0.1), transparent 40%);
+      --surface:#0d1322; --surface-elevated:#131b2e; --surface-glass:rgba(13,19,34,0.88);
+      --text:#f8fafc; --text-muted:#94a3b8; --border:rgba(255,255,255,0.09); --border-gold:rgba(212,175,55,0.35);
+      --gold:#f5c542; --gold-dim:rgba(245,197,66,0.14); --emerald:#10b981; --emerald-dim:rgba(16,185,129,0.14);
+      --blue:#3b82f6; --blue-dim:rgba(59,130,246,0.14); --shadow:0 20px 50px -12px rgba(0,0,0,0.65); --radius:22px;
+    }
+    body.light {
+      --bg:#f6f4ef; --bg-rad:none; --surface:#ffffff; --surface-elevated:#f1ede4; --surface-glass:rgba(255,255,255,0.92);
+      --text:#111827; --text-muted:#4b5563; --border:#e5dfd3; --border-gold:rgba(180,125,15,0.4);
+      --gold:#b45309; --gold-dim:rgba(180,83,9,0.1); --emerald:#047857; --emerald-dim:rgba(4,120,87,0.1);
+      --blue:#1d4ed8; --blue-dim:rgba(29,78,216,0.1); --shadow:0 16px 36px -10px rgba(17,24,39,0.1);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',system-ui,sans-serif; background:var(--bg-rad), var(--bg); background-attachment:fixed; color:var(--text); line-height:1.75; }
+    .en { font-family:'Inter',sans-serif; direction:ltr; unicode-bidi:isolate; display:inline-block; font-weight:800; }
+
+    .topbar { position:sticky; top:0; z-index:900; background:var(--surface-glass); backdrop-filter:blur(16px); border-bottom:1px solid var(--border-gold); padding:10px 20px; }
+    .topbar-inner { max-width:1320px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:1.05rem; }
+    .brand-crown { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,#f5c542,#b45309); color:#060911; display:flex; align-items:center; justify-content:center; font-size:1.15rem; }
+    .top-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .pomo-pill { display:flex; align-items:center; gap:8px; background:var(--surface-elevated); border:1px solid var(--border-gold); padding:5px 12px; border-radius:999px; font-size:0.84rem; font-weight:800; }
+    .pomo-time { font-family:'Inter',sans-serif; color:var(--gold); font-weight:900; direction:ltr; }
+    .mini-btn { background:transparent; border:none; color:var(--text); cursor:pointer; font-weight:800; padding:2px 6px; }
+    .btn-nav { background:var(--surface-elevated); border:1px solid var(--border); color:var(--text); padding:6px 13px; border-radius:999px; font-family:inherit; font-weight:800; font-size:0.82rem; cursor:pointer; }
+    .btn-nav:hover { border-color:var(--gold); color:var(--gold); }
+    .btn-nav.gold { background:linear-gradient(135deg,#f5c542,#d97706); color:#060911; border-color:transparent; font-weight:900; }
+
+    .container { max-width:1320px; margin:0 auto; padding:26px 20px 90px; }
+    .hero-grid { display:grid; grid-template-columns:1.55fr 1fr; gap:20px; margin-bottom:26px; }
+    @media(max-width:960px){ .hero-grid { grid-template-columns:1fr; } }
+    .hero-main, .kpi-panel { background:var(--surface); border:1px solid var(--border-gold); border-radius:26px; padding:28px; box-shadow:var(--shadow); }
+    .kpi-panel { border-color:var(--border); display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; background:var(--gold-dim); border:1px solid var(--border-gold); color:var(--gold); padding:5px 14px; border-radius:999px; font-size:0.84rem; font-weight:800; margin-bottom:12px; }
+    .hero-main h1 { font-size:clamp(1.7rem,3.2vw,2.5rem); font-weight:900; line-height:1.3; margin-bottom:10px; }
+    .resume-card { background:linear-gradient(135deg, rgba(245,197,66,0.14), rgba(16,185,129,0.08)); border:1px solid var(--border-gold); border-radius:18px; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:16px; }
+
+    .rank-badge { background:var(--gold-dim); color:var(--gold); border:1px solid var(--border-gold); padding:4px 12px; border-radius:999px; font-size:0.82rem; font-weight:900; }
+    .progress-track { height:12px; background:var(--surface-elevated); border-radius:999px; overflow:hidden; border:1px solid var(--border); margin-top:8px; }
+    .progress-fill { height:100%; width:0%; background:linear-gradient(90deg,#f5c542,#10b981); transition:width 0.35s ease; }
+    .mini-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .m-stat { background:var(--surface-elevated); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .m-stat strong { font-family:'Inter',sans-serif; font-size:1.35rem; color:var(--gold); display:block; }
+    .m-stat span { font-size:0.8rem; color:var(--text-muted); font-weight:700; }
+
+    /* Live Pro Tools Suite Section */
+    .tools-suite { background:var(--surface); border:2px solid var(--border-gold); border-radius:26px; padding:24px; box-shadow:var(--shadow); margin-bottom:28px; }
+    .tools-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-top:14px; }
+    .tool-tile {
+      display:flex; flex-direction:column; justify-content:space-between; gap:8px;
+      text-decoration:none; color:var(--text); background:var(--surface-elevated);
+      border:1px solid var(--border); border-radius:18px; padding:16px; transition:all 0.2s;
+    }
+    .tool-tile:hover { border-color:var(--gold); transform:translateY(-3px); background:var(--gold-dim); }
+    .tool-tile strong { font-size:0.98rem; font-weight:900; color:var(--gold); }
+    .tool-tile span { font-size:0.82rem; color:var(--text-muted); font-weight:700; }
+
+    .finder-box { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:24px; box-shadow:var(--shadow); margin-bottom:28px; }
+    .search-input { width:100%; padding:14px 18px; border-radius:16px; border:2px solid var(--border-gold); background:var(--surface-elevated); color:var(--text); font-family:inherit; font-weight:800; font-size:1rem; margin:12px 0; }
+    .chips-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { background:var(--surface-elevated); border:1px solid var(--border); color:var(--text); padding:7px 14px; border-radius:999px; font-family:inherit; font-weight:800; font-size:0.83rem; cursor:pointer; }
+    .chip:hover, .chip.active { background:var(--gold); color:#060911; border-color:var(--gold); }
+
+    .cards-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(355px, 1fr)); gap:20px; }
+    @media(max-width:480px){ .cards-grid { grid-template-columns:1fr; } }
+    .part-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); display:flex; flex-direction:column; justify-content:space-between; gap:14px; transition:0.2s; }
+    .part-card:hover { transform:translateY(-4px); border-color:var(--border-gold); }
+    .part-card.completed { border-color:rgba(16,185,129,0.55); }
+    .card-header { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .part-num { font-family:'Inter',sans-serif; font-weight:900; font-size:0.8rem; padding:4px 11px; border-radius:999px; background:var(--gold-dim); color:var(--gold); border:1px solid var(--border-gold); }
+    .status-pill { font-size:0.78rem; font-weight:800; padding:4px 10px; border-radius:999px; }
+    .st-not { background:var(--surface-elevated); color:var(--text-muted); }
+    .st-prog { background:var(--blue-dim); color:var(--blue); }
+    .st-done { background:var(--emerald-dim); color:var(--emerald); }
+    .part-title { font-size:1.16rem; font-weight:900; line-height:1.38; margin-top:4px; }
+    .part-desc { font-size:0.9rem; color:var(--text-muted); }
+    .kw { font-size:0.76rem; font-weight:700; padding:2px 9px; border-radius:8px; background:var(--surface-elevated); color:var(--text-muted); border:1px solid var(--border); display:inline-block; margin:2px; }
+    .card-meta-row { display:flex; justify-content:space-between; align-items:center; font-size:0.84rem; font-weight:800; padding-top:10px; border-top:1px dashed var(--border); }
+    .card-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+    .btn-open { text-decoration:none; text-align:center; background:linear-gradient(135deg,#f5c542,#d97706); color:#060911; font-weight:900; font-size:0.88rem; padding:10px 12px; border-radius:12px; }
+    .btn-work { background:var(--surface-elevated); border:1px solid var(--border); color:var(--text); font-family:inherit; font-weight:800; font-size:0.86rem; padding:10px 12px; border-radius:12px; cursor:pointer; }
+
+    .modal-backdrop { position:fixed; inset:0; background:rgba(4,7,17,0.82); backdrop-filter:blur(8px); z-index:2000; display:none; align-items:center; justify-content:center; padding:18px; }
+    .modal-backdrop.open { display:flex; }
+    .modal { background:var(--surface); border:1px solid var(--border-gold); border-radius:24px; max-width:720px; width:100%; max-height:90vh; overflow-y:auto; padding:28px; position:relative; }
+    .modal-close { position:absolute; top:18px; left:18px; background:var(--surface-elevated); border:1px solid var(--border); color:var(--text); width:36px; height:36px; border-radius:50%; font-weight:900; cursor:pointer; }
+    .star-btn { font-size:1.6rem; background:transparent; border:none; cursor:pointer; color:var(--text-muted); }
+    .star-btn.lit { color:#f5c542; }
+    .task-item { display:flex; align-items:flex-start; gap:10px; background:var(--surface-elevated); border:1px solid var(--border); padding:11px 14px; border-radius:12px; cursor:pointer; font-weight:700; font-size:0.9rem; margin-bottom:8px; }
+    textarea.notes-area { width:100%; min-height:110px; padding:12px; border-radius:14px; border:1px solid var(--border); background:var(--surface-elevated); color:var(--text); font-family:inherit; font-size:0.92rem; }
+    .flashcard { background:linear-gradient(135deg,#111827,#1e1b4b); color:#fff; border:2px solid var(--border-gold); border-radius:20px; padding:28px 22px; min-height:210px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; cursor:pointer; margin:16px 0; }
+    #printArea { display:none; }
+    @media print { body * { visibility:hidden; } #printArea, #printArea * { visibility:visible; } #printArea { display:block; position:absolute; top:0; right:0; width:100%; background:#fff; color:#000; padding:24px; direction:rtl; } }
+    footer { text-align:center; padding:34px 20px; border-top:1px solid var(--border); color:var(--text-muted); font-size:0.88rem; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-crown">👑</div>
+        <div><span>أكاديمية هورموزي التنفيذية</span><span class="en" style="font-size:0.74rem; color:var(--gold); display:block; line-height:1;">$100M MASTER ACADEMY OS</span></div>
+      </div>
+      <div class="top-actions">
+        <div class="pomo-pill"><span>⏱️ تركيز:</span><span class="pomo-time" id="pomoDisplay">25:00</span><button class="mini-btn" id="pomoToggle">▶️</button><button class="mini-btn" id="pomoReset">↺</button></div>
+        <button class="btn-nav" id="openFlashBtn">🧠 مراجعة علمية</button>
+        <button class="btn-nav" id="openLinksBtn">⚙️ ربط الملفات</button>
+        <button class="btn-nav gold" id="openExportBtn">📤 تصدير التقرير</button>
+        <button class="btn-nav" id="themeBtn">☀️ نهاري</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-grid">
+      <div class="hero-main">
+        <div class="hero-badge">🏛️ المنصة الكاملة: 12 جزءاً تعليمياً + 6 أدوات SaaS تنفيذية حية</div>
+        <h1>مرحباً بك في <span style="color:var(--gold);">نظام أليكس وليلى هورموزي</span> المتكامل</h1>
+        <p style="color:var(--text-muted); font-size:0.96rem;">اقرأ المنهج، طبّق <strong>36 مهمة عملية</strong>، تدرب في <strong>حلبة المحاكاة</strong>، استعمل <strong>وكيل Gemini الذكي</strong>، وسجّل تقييماتك وملاحظاتك.</p>
+        <div class="resume-card" id="resumeBanner"></div>
+      </div>
+
+      <aside class="kpi-panel">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:1rem;">📊 نسبة الإتقان والتنفيذ</strong><span class="rank-badge" id="rankBadge">المبتدئ الطموح</span></div>
+          <div style="display:flex; justify-content:space-between; margin-top:8px; font-weight:900; font-size:0.9rem;"><span id="masteryLabel">0% إتقان</span><span id="tasksLabel" style="color:var(--emerald);">0 / 36 مهمة</span></div>
+          <div class="progress-track"><div class="progress-fill" id="masteryBar"></div></div>
+        </div>
+        <div class="mini-stats">
+          <div class="m-stat"><strong id="statCompleted">0 / 12</strong><span>أجزاء مكتملة</span></div>
+          <div class="m-stat"><strong id="statAvgRate">0.0 ⭐</strong><span>متوسط التقييم</span></div>
+          <div class="m-stat"><strong id="statNotesCount">0</strong><span>أجزاء بملاحظات</span></div>
+          <div class="m-stat"><strong id="statFocusMins">0 دقيقة</strong><span>تركيز عميق</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 6 LIVE PRO TOOLS SUITE -->
+    <section class="tools-suite">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h2 style="font-size:1.28rem; font-weight:900;">🛠️ ترسانة الأدوات التنفيذية الحية (<span class="en">6 Interactive Pro Tools</span>)</h2>
+          <p style="font-size:0.86rem; color:var(--text-muted);">أدوات شغالة تطبق بيها المنهج وتكسب فلوس وتتدرب عملي كل يوم:</p>
+        </div>
+      </div>
+      <div class="tools-grid" id="proToolsGrid"></div>
+    </section>
+
+    <!-- QUICK SEARCH FINDER -->
+    <section class="finder-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="font-size:1.2rem; font-weight:900;">🧭 خريطة البحث السريعة: "بدور على إيه ⬅️ افتح الجزء الفلاني"</h2>
+        <span id="matchCount" style="font-size:0.85rem; font-weight:800; color:var(--gold);"></span>
+      </div>
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍 ابحث بأي كلمة (غالي، واتساب، VSL، 12 قصة، عيادة، رفع السعر، تسرّب، 0 جنيه)..." />
+      <div class="chips-row" id="quickChips">
+        <button class="chip active" data-q="">🌟 الكل (12 جزء)</button>
+        <button class="chip" data-q="غالي">💸 غالي / هفكر</button>
+        <button class="chip" data-q="0 جنيه">🌱 البداية بـ 0 جنيه</button>
+        <button class="chip" data-q="واتساب">💬 الشات / DM</button>
+        <button class="chip" data-q="كاش سريع">⚡ كاش في 48 ساعة</button>
+        <button class="chip" data-q="إعلانات">🎯 إعلانات و VSL</button>
+        <button class="chip" data-q="تسرّب">🔒 منع التسرّب</button>
+        <button class="chip" data-q="فريق">👥 فريق المبيعات</button>
+        <button class="chip" data-q="12 قصة">🏆 12 قصة نجاح</button>
+        <button class="chip" data-q="تقييم">🏦 بيع الشركة Exit</button>
+      </div>
+    </section>
+
+    <!-- 12 COURSE PARTS -->
+    <section class="cards-grid" id="cardsGrid"></section>
+  </main>
+
+  <footer><p><strong>Alex &amp; Leila Hormozi Executive Master Academy OS • 12 Parts + 6 Live Pro Tools (Local-First)</strong></p></footer>
+
+  <!-- WORKSPACE MODAL -->
+  <div class="modal-backdrop" id="workModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('workModal')">✕</button>
+      <span class="part-num" id="wmBadge"></span>
+      <h2 id="wmTitle" style="font-size:1.3rem; font-weight:900; margin:10px 0 6px;"></h2>
+      <p id="wmDesc" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;"></p>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div><strong style="font-size:0.88rem; display:block;">⭐ تقييمك:</strong><div id="wmStars"></div></div>
+        <div><strong style="font-size:0.88rem; display:block; margin-bottom:4px;">📌 الحالة:</strong><select id="wmStatus" style="padding:7px 12px; border-radius:10px; border:1px solid var(--border); background:var(--surface-elevated); color:var(--text); font-family:inherit; font-weight:800;"><option value="not_started">⏳ لم يبدأ</option><option value="in_progress">📖 قيد التطبيق</option><option value="completed">✅ مكتمل</option></select></div>
+      </div>
+      <strong style="font-size:0.92rem;">🛠️ المهام العملية:</strong>
+      <div id="wmTasks" style="margin:10px 0 16px;"></div>
+      <strong style="font-size:0.92rem; display:block; margin-bottom:6px;">📝 ملاحظاتك الشخصية:</strong>
+      <textarea class="notes-area" id="wmNotes" placeholder="اكتب تطبيقاتك وأفكارك..."></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; flex-wrap:wrap; gap:10px;">
+        <a id="wmOpenLink" href="#" target="_blank" class="btn-open" style="padding:9px 20px;">📖 فتح الجزء</a>
+        <button class="btn-nav gold" onclick="saveAndCloseWork()">💾 حفظ وإغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLASHCARDS MODAL -->
+  <div class="modal-backdrop" id="flashModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('flashModal')">✕</button>
+      <span class="part-num">🧠 Active Recall Flashcards</span>
+      <h2 style="font-size:1.28rem; font-weight:900; margin-top:10px;">بطاقات الاسترجاع السريع (12 قاعدة)</h2>
+      <div class="flashcard" id="flashcardBox"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center;"><span id="fcProgress" style="font-weight:800; color:var(--gold);">1/12</span><div style="display:flex; gap:8px;"><button class="btn-nav" onclick="prevCard()">⬅️ السابق</button><button class="btn-nav gold" onclick="nextCard()">التالي ➡️</button></div></div>
+    </div>
+  </div>
+
+  <!-- EXPORT MODAL -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('exportModal')">✕</button>
+      <span class="part-num">📤 تصدير شامل</span>
+      <h2 style="font-size:1.3rem; font-weight:900; margin:10px 0 14px;">صدّر كل ملاحظاتك وتقييماتك ومهامك</h2>
+      <div style="display:grid; gap:10px;">
+        <button class="btn-nav gold" style="padding:13px;" onclick="exportMarkdown()">📝 تحميل تقرير كامل (.md / نصي)</button>
+        <button class="btn-nav" style="padding:13px;" onclick="printFullReport()">🖨️ طباعة / حفظ التقرير PDF</button>
+        <button class="btn-nav" style="padding:13px;" onclick="exportJSON()">💾 نسخة احتياطية كاملة (.json)</button>
+        <label class="btn-nav" style="padding:13px; text-align:center; cursor:pointer;">📥 استعادة نسخة احتياطية (.json)<input type="file" id="importJsonInput" accept=".json" style="display:none;" /></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINKS MODAL -->
+  <div class="modal-backdrop" id="linksModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('linksModal')">✕</button>
+      <span class="part-num">⚙️ ربط الملفات</span>
+      <h2 style="font-size:1.25rem; font-weight:900; margin:10px 0 12px;">تعديل أسماء الملفات (الـ 12 جزء + الـ 6 أدوات)</h2>
+      <div id="linksEditor" style="display:grid; gap:8px;"></div>
+      <div style="margin-top:14px; text-align:left;"><button class="btn-nav gold" onclick="saveLinks()">💾 حفظ</button></div>
+    </div>
+  </div>
+
+  <div id="printArea"></div>
+
+  <script>
+    const proToolsCatalog = [
+      { id:'t_ai', file:'hormozi-ai-prompt-vault.html', title:'🤖 وكيل الـ AI (Gemini Smart Retry)', desc:'تحويل الـ 18 طريقة لبرومبتات ذكية وإجابات منسقة' },
+      { id:'t_role', file:'hormozi-roleplay-arena.html', title:'⚔️ حلبة محاكاة المكالمات الحية', desc:'تدرّب على 4 عملاء مصريين صعبين بتقييم لايف' },
+      { id:'t_pitch', file:'hormozi-live-pitch-deck.html', title:'🎬 عرض البيع الحي للعميل (Pitch Deck)', desc:'تكديس قيمة متحرك لمكالمات Zoom والمقابلات' },
+      { id:'t_funnel', file:'hormozi-funnel-warroom.html', title:'📊 غرفة الأرقام وكاشف التسريب', desc:'تحليل القمع وتنبيه مكان خسارة الفلوس + CSV' },
+      { id:'t_tycoon', file:'hormozi-millionaire-tycoon.html', title:'🎮 لعبة محاكاة الـ 100 مليون', desc:'12 شهر أزمات وقرارات بيزنس لحد التخارج' },
+      { id:'t_comp', file:'hormozi-competitor-teardown.html', title:'📡 رادار سحق المنافسين', desc:'مقارنة بصرية مع منافسيك وصناعة Category of One' }
+    ];
+
+    const partsCatalog = [
+      { id:1, file:'hormozi-sales-system.html', title:'الجزء 1: النظام الأساسي للعرض والبيع (80/20 + CLOSER)', desc:'قواعد 80/20، معادلة القيمة، اسم M-A-G-I-C، مكالمات C.L.O.S.E.R، وحل الاعتراضات Triple A.', keywords:['غالي','هفكر','معادلة القيمة','CLOSER','اعتراضات','Triple A'], tasks:['احسب معادلة القيمة وحدد 5 عقبات وحولها لبونصات.','صيغ اسم عرضك بـ M-A-G-I-C واكتب له ضمان واضح.','تدرب على أسئلة C-L-O والرد على السعر بـ Triple A.'] },
+      { id:2, file:'hormozi-part2-stories.html', title:'الجزء 2: القصص والتطبيقات بالأرقام الواقعية', desc:'قصة أرضية الجيم لـ 4.4M$/شهر، المخازن 127$، تحدي 6 أسابيع، Skool 15M، وإطلاق 106M$.', keywords:['قصص','جيم','مخازن','Skool','عيادة','متجر','فريلانسر'], tasks:['صمم Upsell فوري يتباع لحظة دخول العميل.','حدد عرضاً بديلاً Downsell لمن يرفض السعر الكامل.','طبّق نموذج التحدي المضمون على شغلك.'] },
+      { id:3, file:'hormozi-part3-mastery.html', title:'الجزء 3: التوسع، التسعير، التسرّب، ومعسكر المبيعات', desc:'مولد خطّافات الإعلانات، Crazy Eight، حاسبة الـ Churn، الـ 4 Lead Getters، ومعسكر 14 يوم.', keywords:['إعلانات','خطاف','تسعير','تسرّب','churn','فريق','مبيعات'], tasks:['اكتب 5 خطّافات جديدة للإعلانات بـ Call-Out + Value.','اختر رافعتين من Crazy Eight لرفع قيمة العميل.','صمم تجربة أول 48 ساعة لإيقاف تسرب العملاء.'] },
+      { id:4, file:'hormozi-part4-playbooks.html', title:'الجزء 4: الحزام الأسود (الـ 12 Playbooks Vault)', desc:'قائمة الإثبات الفوري، الكاش السريع في 48 ساعة، إعلانات 30 دقيقة، منع No-Show، و AI OS.', keywords:['كاش سريع','واتساب','9 كلمات','إثبات','إعلانات','Smokescreens','رفع السعر'], tasks:['اجمع 3 إثباتات خام (سكرين شوت بالموبايل + أرقام).','ابعت رسالة الـ 9 كلمات لـ 20 عميلاً قديماً.','جهز رسالة رفع السعر أو عرض VIP للعملاء الحاليين.'] },
+      { id:5, file:'hormozi-part5-founder-os.html', title:'الجزء 5: البداية بـ 0 جنيه، الـ 10 مراحل، والفصول المفقودة', desc:'تكتيك 10×10، خريطة النمو بـ 10 مراحل، الفصول المفقودة (Friction & Negative CAC)، وبطاقة 90 يوم.', keywords:['0 جنيه','بداية','صفر','مراحل','فصول مفقودة','90 يوم'], tasks:['تواصل مع 10 أشخاص لتنفيذ 10×10 وأخذ شهادات.','حدد مرحلتك الدقيقة على خريطة الـ 10 مراحل.','اكتب بطاقة المعركة لـ 90 يوم وحدد التضحية.'] },
+      { id:6, file:'hormozi-part6-ceo-exit.html', title:'الجزء 6: مستوى الـ CEO، العمولات، الـ EBITDA، وبيع الشركة', desc:'تقسيم 4/4/4، العمولات وحفل الأحزمة، جداول SDR/Closer، صافي الربح، تقييم البيع، والنقد الصريح.', keywords:['وقت','عمولات','فريق','EBITDA','تقييم','بيع الشركة','Exit'], tasks:['قسّم يومك وفق نموذج Maker vs. Manager (4/4/4).','احسب تكلفة المبيعات وحدد حافز Per-Show للـ SDR.','قيّم شركتك بحاسبة الـ Exit وفوض 3 مهام.'] },
+      { id:7, file:'hormozi-part7-precision-ops.html', title:'الجزء 7: هندسة الـ VSL، الشات (DM)، حيل التسعير، ونظام ليلى', desc:'سكريبت VSL السباعي، الرد على "بكام؟" في الشات، دورة 28 يوم (+8.3%)، نظام ليلى، و Anti-Avatar.', keywords:['VSL','واتساب','شات','dm','بكام','28 يوم','ليلى'], tasks:['سجل فيديو VSL من 3–5 دقائق يبدأ بألم العميل.','اعتمد سكريبت الـ 4 خطوات في الواتساب ولا ترمِ السعر.','طبق دورة 28 يوم واكتب قائمة "من لا نبيع له".'] },
+      { id:8, file:'hormozi-part8-content-deals.html', title:'الجزء 8: ماكينة المحتوى (250+/أسبوع)، الكتابة، والشراكات', desc:'شلال المحتوى من فيديو واحد، الحجم يغلب الحظ، طقوس الكتابة (6–8 ساعات)، وهندسة الصفقات.', keywords:['محتوى','فيديوهات','كتابة','شراكة','استثمار','حجم'], tasks:['سجل فيديو واحداً وقطّعه إلى 10–15 قطعة قصيرة.','راجع عناوينك لتصف مكسب العميل لا شغلك.','نظف حساباتك وعقودك لتكون جاهزاً للشراكة.'] },
+      { id:9, file:'hormozi-part9-analytics-influence.html', title:'الجزء 9: مصفوفة SPCL، ترموستات السعر، الـ 7 معادلات، والورشة المدفوعة', desc:'نفوذ SPCL، رفع السعر بنسبة التقفيل، الورشة المدفوعة وقمع 78%، كاليدوسكوب، و6 ألغام.', keywords:['SPCL','رفع السعر','ويبنار','ورشة','كاليدوسكوب','معادلات','غالي'], tasks:['قِس نسبة التقفيل عبر الترموستات وارفع السعر إذا تخطت 60%.','استبدل الندوة المجانية بورشة مدفوعة رمزية.','احسب الـ 7 معادلات المليونية لشركتك.'] },
+      { id:10, file:'hormozi-part10-turnarounds.html', title:'الجزء 10: تشريح شركات حقيقية (1.8x–4.7x) + Van Westendorp', desc:'5 قصص من Acquisition.com (أزمة 11 أسبوع، 2000 إيميل، IBC Global، Skool)، وتسعير Van Westendorp.', keywords:['قصص','Acquisition','Van Westendorp','تسعير','كاش','Bear'], tasks:['افحص الكاش الفعلي في البنك ضد الالتزامات لا الربح الورقي.','اسأل 10 عملاء أسئلة Van Westendorp الأربعة.','جهز فولدر 10 ملفات واختبر الصرف بـ Bear/Base/Bull.'] },
+      { id:11, file:'hormozi-part11-12-case-studies.html', title:'الجزء 11: 12 قصة نجاح ميدانية عبر كل القطاعات + ICE + التفكير العكسي', desc:'12 دراسة حالة بالأرقام (وكالات، مطاعم، عيادات، أثاث، مكملات، استوديوهات، فعاليات)، ICE، و Anchor.', keywords:['12 قصة','مطاعم','عيادة','وكالة','أثاث','ICE','رفع السعر','تسرّب'], tasks:['اختر أقرب 3 قصص لمجالك واستنسخ نقطة التحول.','قيّم أي تغيير بـ ICE قبل هبوط الـ 20% المؤقت.','طبق أسلوب Anchor Above Target للسعر.'] },
+      { id:12, file:'hormozi-part12-grand-finale.html', title:'الجزء 12 (الختام الأسطوري): ثمن التأخير، مصنع العرض الحي، ومتابع 100 يوم', desc:'حاسبة ثمن عدم التحرك، إنقاذ الشكاوى، مصنع Grand Slam، حل 16 أزمة فوراً، ومتابع الـ 100 يوم.', keywords:['غالي','شكاوى','استرجاع','مصنع العرض','100 يوم','أزمات','ثمن التأخير'], tasks:['ابنِ عرضك الكامل في مصنع Grand Slam واحفظه.','احسب ثمن عدم التحرك وأضفه في نهاية مكالماتك.','ابدأ اليوم الأول في متابع الـ 100 يوم.'] }
+    ];
+
+    const flashcardsData = [
+      { q:'ما هي معادلة القيمة (Value Equation)؟', a:'(الحلم × الثقة) ÷ (الوقت × المجهود). قلل الوقت والمجهود لأقرب ما يمكن للصفر!' },
+      { q:'ماذا يعني C.L.O.S.E.R.؟', a:'Clarify → Label → Overview → Sell the Vacation → Explain Concerns → Reinforce.' },
+      { q:'ما هي طريقة Triple A للاعتراضات؟', a:'Acknowledge (تفهم) → Associate/Isolate (اعزل السبب) → Ask (اسأل وقفّل).' },
+      { q:'ما هي الـ Core Four لجلب العملاء؟', a:'1. Warm Outreach • 2. Cold Outreach • 3. Free Content • 4. Paid Ads.' },
+      { q:'تسلسل عروض $100M Money Models؟', a:'Attraction → Upsell فوري → Downsell للرافض → Continuity اشتراك شهري.' },
+      { q:'متى ترفع سعرك حسب نسبة التقفيل؟', a:'فوق 80% اضرب 3–4x؛ 60–80% اضرب 2–3x؛ المثالي للإعلانات 20–40%.' },
+      { q:'فائدة دورة الـ 28 يوم في التسعير؟', a:'13 دفعة سنوياً بدل 12 = +8.3% دخل فوري بدون خسارة عملاء.' },
+      { q:'حلقة الرد في الشات (DM Setting)؟', a:'Rapport → Qualify → Pain → Book (لا ترمِ السعر في الفراغ!).' },
+      { q:'ما هي قاعدة الـ 10×10 للبدء من الصفر؟', a:'10 ساعات مجانية لـ 10 أشخاص مقابل إثبات خام وترشيح؛ العميل الـ 11 يدفع!' },
+      { q:'قاعدة ليلى هورموزي للفصل مقابل التدريب؟', a:'كسر القيم أو لوم الآخرين = فصل فوري. نقص مهارة مع التزام = تدريب Roleplay.' },
+      { q:'ما هي الـ Power في إطار SPCL؟', a:'تطابق القول والفعل (Say-Do): نصيحتك المجانية تنجح فيثقوا في عرضك المدفوع.' },
+      { q:'معادلة بيع الشركة (Exit Valuation)؟', a:'صافي الربح السنوي (EBITDA) × المعامل (Multiple). الاستقلالية والدخل المتكرر يرفعان المعامل 4x–8x!' }
+    ];
+
+    const STORAGE_KEY = 'hormozi_academy_os_v1';
+    let state = { theme:'dark', lastVisitedId:null, lastVisitedAt:null, focusMinutes:0, parts:{}, customTools:{} };
+    partsCatalog.forEach(p => { state.parts[p.id] = { status:'not_started', rating:0, notes:'', tasksDone:[], customFile:'' }; });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.theme = parsed.theme || 'dark';
+          state.lastVisitedId = parsed.lastVisitedId || null;
+          state.lastVisitedAt = parsed.lastVisitedAt || null;
+          state.focusMinutes = parsed.focusMinutes || 0;
+          state.customTools = parsed.customTools || {};
+          if (parsed.parts) partsCatalog.forEach(p => { if (parsed.parts[p.id]) state.parts[p.id] = { ...state.parts[p.id], ...parsed.parts[p.id] }; });
+        }
+      } catch(e){}
+    }
+    function saveState() { try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+    loadState();
+
+    const themeBtn = document.getElementById('themeBtn');
+    function applyTheme() {
+      document.body.classList.toggle('light', state.theme === 'light');
+      themeBtn.textContent = state.theme === 'light' ? '🌙 ليلي' : '☀️ نهاري';
+    }
+    themeBtn.addEventListener('click', () => { state.theme = state.theme==='dark'?'light':'dark'; applyTheme(); saveState(); });
+    applyTheme();
+
+    function getFileLink(part) { const c = state.parts[part.id].customFile; return (c && c.trim()) ? c.trim() : part.file; }
+    function getToolLink(t) { const c = state.customTools[t.id]; return (c && c.trim()) ? c.trim() : t.file; }
+
+    function renderTools() {
+      document.getElementById('proToolsGrid').innerHTML = proToolsCatalog.map(t => `
+        <a href="${getToolLink(t)}" target="_blank" class="tool-tile">
+          <strong>${t.title}</strong>
+          <span>${t.desc}</span>
+        </a>
+      `).join('');
+    }
+
+    window.recordVisit = function(id) {
+      state.lastVisitedId = id;
+      state.lastVisitedAt = new Date().toLocaleString('ar-EG', { dateStyle:'medium', timeStyle:'short' });
+      if (state.parts[id].status === 'not_started') state.parts[id].status = 'in_progress';
+      saveState(); renderAll();
+    };
+
+    function renderTelemetry() {
+      let comp=0, tDone=0, rSum=0, rCnt=0, nCnt=0;
+      partsCatalog.forEach(p => {
+        const st = state.parts[p.id];
+        if (st.status==='completed') comp++;
+        tDone += st.tasksDone.length;
+        if (st.rating>0) { rSum+=st.rating; rCnt++; }
+        if (st.notes && st.notes.trim()) nCnt++;
+      });
+      const pct = Math.round(((tDone/36)*0.7 + (comp/12)*0.3)*100);
+      document.getElementById('masteryBar').style.width = pct + '%';
+      document.getElementById('masteryLabel').textContent = pct + '% إتقان';
+      document.getElementById('tasksLabel').textContent = `${tDone} / 36 مهمة`;
+      document.getElementById('statCompleted').textContent = `${comp} / 12`;
+      document.getElementById('statAvgRate').textContent = rCnt ? (rSum/rCnt).toFixed(1)+' ⭐' : '0.0 ⭐';
+      document.getElementById('statNotesCount').textContent = nCnt;
+      document.getElementById('statFocusMins').textContent = state.focusMinutes + ' دقيقة';
+
+      const rk = document.getElementById('rankBadge');
+      rk.textContent = pct>=85?'👑 $100M CEO':(pct>=60?'⚔️ المايسترو':(pct>=30?'🏹 الصياد':(pct>0?'🔥 المتحرك':'🌱 المبتدئ')));
+
+      const rb = document.getElementById('resumeBanner');
+      const lp = partsCatalog.find(p => p.id === state.lastVisitedId);
+      if (lp) {
+        rb.innerHTML = `<div><span style="font-size:0.8rem; font-weight:800; color:var(--emerald);">⚡ استكمل من حيث توقفت (${state.lastVisitedAt||''})</span><h3 style="font-size:1.05rem; font-weight:900;">${lp.title}</h3></div><div style="display:flex; gap:8px; flex-wrap:wrap;"><a href="${getFileLink(lp)}" target="_blank" onclick="recordVisit(${lp.id})" class="btn-open" style="padding:9px 18px;">▶️ استكمال</a><button class="btn-work" onclick="openWorkspace(${lp.id})">📝 مهام وملاحظات</button></div>`;
+      } else {
+        rb.innerHTML = `<div><span style="font-size:0.8rem; font-weight:800; color:var(--gold);">🚀 ابدأ رحلتك</span><h3 style="font-size:1.05rem; font-weight:900;">ابدأ بالجزء الأول (قواعد 80/20 ونظام البيع)</h3></div><a href="${getFileLink(partsCatalog[0])}" target="_blank" onclick="recordVisit(1)" class="btn-open" style="padding:9px 20px;">🚀 ابدأ الجزء 1</a>`;
+      }
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const chips = document.querySelectorAll('#quickChips .chip');
+    function renderCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = partsCatalog.filter(p => !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.keywords.some(k=>k.toLowerCase().includes(q)) || p.tasks.some(t=>t.toLowerCase().includes(q)) || ('الجزء '+p.id).includes(q));
+      document.getElementById('matchCount').textContent = `عرض ${filtered.length} من 12 جزء`;
+      document.getElementById('cardsGrid').innerHTML = filtered.map(p => {
+        const st = state.parts[p.id];
+        const sMap = { not_started:['st-not','⏳ لم يبدأ'], in_progress:['st-prog','📖 قيد التطبيق'], completed:['st-done','✅ مكتمل'] };
+        const [sCls, sTxt] = sMap[st.status];
+        const stars = st.rating ? '★'.repeat(st.rating)+'☆'.repeat(5-st.rating) : 'غير مُقيَّم';
+        return `<article class="part-card ${st.status==='completed'?'completed':''}"><div><div class="card-header"><span class="part-num">PART ${String(p.id).padStart(2,'0')} ${state.lastVisitedId===p.id?'• 📍 آخر زيارة':''}</span><span class="status-pill ${sCls}">${sTxt}</span></div><h3 class="part-title">${p.title}</h3><p class="part-desc" style="margin-top:8px;">${p.desc}</p></div><div><div style="margin-bottom:10px;">${p.keywords.slice(0,5).map(k=>`<span class="kw">#${k}</span>`).join('')}</div><div class="card-meta-row"><span>🛠️ المهام: <strong style="color:var(--emerald);">${st.tasksDone.length}/3</strong> ${st.notes.trim()?'• 📝 ملاحظات':''}</span><span style="color:var(--gold);">${stars}</span></div><div class="card-actions"><a href="${getFileLink(p)}" target="_blank" onclick="recordVisit(${p.id})" class="btn-open">📖 افتح الجزء</a><button class="btn-work" onclick="openWorkspace(${p.id})">🛠️ مهام وتقييم (${st.tasksDone.length}/3)</button></div></div></article>`;
+      }).join('');
+    }
+    searchInput.addEventListener('input', () => { chips.forEach(c=>c.classList.remove('active')); renderCards(); });
+    chips.forEach(c => c.addEventListener('click', () => { chips.forEach(x=>x.classList.remove('active')); c.classList.add('active'); searchInput.value=c.dataset.q; renderCards(); }));
+
+    function renderAll() { renderTools(); renderTelemetry(); renderCards(); }
+    renderAll();
+
+    window.closeModal = id => document.getElementById(id).classList.remove('open');
+    document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if(e.target===bd) bd.classList.remove('open'); }));
+
+    let activeWorkId = 1;
+    window.openWorkspace = function(id) {
+      activeWorkId = id;
+      const p = partsCatalog.find(x=>x.id===id), st = state.parts[id];
+      document.getElementById('wmBadge').textContent = `PART ${String(p.id).padStart(2,'0')}`;
+      document.getElementById('wmTitle').textContent = p.title;
+      document.getElementById('wmDesc').textContent = p.desc;
+      document.getElementById('wmStatus').value = st.status;
+      document.getElementById('wmNotes').value = st.notes || '';
+      const a = document.getElementById('wmOpenLink'); a.href = getFileLink(p); a.onclick = () => recordVisit(id);
+      renderStars(st.rating);
+      document.getElementById('wmTasks').innerHTML = p.tasks.map((t,i)=>`<label class="task-item"><input type="checkbox" ${st.tasksDone.includes(i)?'checked':''} onchange="toggleTask(${i})"><span>${t}</span></label>`).join('');
+      document.getElementById('workModal').classList.add('open');
+    };
+    function renderStars(r) {
+      let h=''; for(let i=1;i<=5;i++) h+=`<button type="button" class="star-btn ${i<=r?'lit':''}" onclick="setRating(${i})">★</button>`;
+      document.getElementById('wmStars').innerHTML = h;
+    }
+    window.setRating = r => { state.parts[activeWorkId].rating=r; renderStars(r); saveState(); renderAll(); };
+    window.toggleTask = i => {
+      const st = state.parts[activeWorkId];
+      st.tasksDone = st.tasksDone.includes(i) ? st.tasksDone.filter(x=>x!==i) : [...st.tasksDone, i];
+      if(st.tasksDone.length===3){ st.status='completed'; document.getElementById('wmStatus').value='completed'; }
+      else if(st.tasksDone.length>0 && st.status==='not_started'){ st.status='in_progress'; document.getElementById('wmStatus').value='in_progress'; }
+      saveState(); renderAll();
+    };
+    window.saveAndCloseWork = () => {
+      const st = state.parts[activeWorkId];
+      st.status = document.getElementById('wmStatus').value;
+      st.notes = document.getElementById('wmNotes').value;
+      saveState(); renderAll(); closeModal('workModal');
+    };
+
+    // Pomodoro
+    let pSecs = 1500, pInt = null;
+    document.getElementById('pomoToggle').addEventListener('click', () => {
+      if(pInt){ clearInterval(pInt); pInt=null; document.getElementById('pomoToggle').textContent='▶️'; }
+      else {
+        document.getElementById('pomoToggle').textContent='⏸️';
+        pInt = setInterval(() => {
+          if(pSecs>0){ pSecs--; if(pSecs%60===0){ state.focusMinutes++; saveState(); renderTelemetry(); }
+            document.getElementById('pomoDisplay').textContent=`${String(Math.floor(pSecs/60)).padStart(2,'0')}:${String(pSecs%60).padStart(2,'0')}`;
+          } else { clearInterval(pInt); pInt=null; document.getElementById('pomoToggle').textContent='▶️'; alert('🔥 خلصت 25 دقيقة تركيز!'); }
+        }, 1000);
+      }
+    });
+    document.getElementById('pomoReset').addEventListener('click', () => { clearInterval(pInt); pInt=null; pSecs=1500; document.getElementById('pomoToggle').textContent='▶️'; document.getElementById('pomoDisplay').textContent='25:00'; });
+
+    // Flashcards
+    let fcIdx=0, fcFlip=false;
+    function renderFC() {
+      const c = flashcardsData[fcIdx];
+      document.getElementById('fcProgress').textContent=`${fcIdx+1} / ${flashcardsData.length}`;
+      document.getElementById('flashcardBox').innerHTML = !fcFlip
+        ? `<span style="color:var(--gold); font-size:0.8rem; font-weight:800;">❓ اضغط لإظهار الإجابة</span><h3 style="margin-top:8px;">${c.q}</h3>`
+        : `<span style="color:#34d399; font-size:0.8rem; font-weight:800;">💡 الإجابة</span><p style="color:#fde68a; font-weight:700; margin-top:8px;">${c.a}</p>`;
+    }
+    document.getElementById('flashcardBox').addEventListener('click', () => { fcFlip=!fcFlip; renderFC(); });
+    window.nextCard = () => { fcIdx=(fcIdx+1)%flashcardsData.length; fcFlip=false; renderFC(); };
+    window.prevCard = () => { fcIdx=(fcIdx-1+flashcardsData.length)%flashcardsData.length; fcFlip=false; renderFC(); };
+    document.getElementById('openFlashBtn').addEventListener('click', () => { fcFlip=false; renderFC(); document.getElementById('flashModal').classList.add('open'); });
+
+    // Links Editor (Parts + Tools)
+    document.getElementById('openLinksBtn').addEventListener('click', () => {
+      const pHtml = partsCatalog.map(p=>`<div style="display:flex; gap:8px; align-items:center;"><strong style="min-width:70px; color:var(--gold);">جزء ${p.id}:</strong><input id="lnk_p_${p.id}" value="${getFileLink(p)}" style="flex:1; padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface-elevated); color:var(--text); direction:ltr;"></div>`).join('');
+      const tHtml = proToolsCatalog.map(t=>`<div style="display:flex; gap:8px; align-items:center;"><strong style="min-width:70px; color:#34d399;">أداة:</strong><input id="lnk_t_${t.id}" value="${getToolLink(t)}" style="flex:1; padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface-elevated); color:var(--text); direction:ltr;"></div>`).join('');
+      document.getElementById('linksEditor').innerHTML = pHtml + '<hr style="margin:6px 0; border-color:var(--border);">' + tHtml;
+      document.getElementById('linksModal').classList.add('open');
+    });
+    window.saveLinks = () => {
+      partsCatalog.forEach(p => { state.parts[p.id].customFile = document.getElementById('lnk_p_'+p.id).value.trim(); });
+      proToolsCatalog.forEach(t => { state.customTools[t.id] = document.getElementById('lnk_t_'+t.id).value.trim(); });
+      saveState(); renderAll(); closeModal('linksModal');
+    };
+
+    // Export Suite
+    document.getElementById('openExportBtn').addEventListener('click', () => document.getElementById('exportModal').classList.add('open'));
+    function dl(name, content, mime) { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type:mime})); a.download=name; a.click(); }
+    window.exportMarkdown = () => {
+      let md = `# 👑 تقرير أكاديمية هورموزي\nتاريخ: ${new Date().toLocaleString('ar-EG')} | تركيز: ${state.focusMinutes} دقيقة\n\n`;
+      partsCatalog.forEach(p => { const st=state.parts[p.id]; md+=`## ${p.title}\n- الحالة: ${st.status} | التقييم: ${st.rating}/5\n`+p.tasks.map((t,i)=>`  - [${st.tasksDone.includes(i)?'x':' '}] ${t}`).join('\n')+`\n- ملاحظات: ${st.notes||'لا يوجد'}\n\n---\n\n`; });
+      dl('hormozi-academy-report.md', md, 'text/markdown;charset=utf-8');
+    };
+    window.exportJSON = () => dl('hormozi-academy-backup.json', JSON.stringify(state,null,2), 'application/json');
+    window.printFullReport = () => {
+      let h = `<h1>👑 التقرير التنفيذي — أكاديمية هورموزي</h1><p>التاريخ: ${new Date().toLocaleString('ar-EG')}</p><hr>`;
+      partsCatalog.forEach(p => { const st=state.parts[p.id]; h+=`<div style="margin:12px 0; padding:10px; border:1px solid #ccc; border-radius:8px; page-break-inside:avoid;"><h3>${p.title}</h3><p>الحالة: ${st.status} | التقييم: ${st.rating}/5</p><ul>`+p.tasks.map((t,i)=>`<li>${st.tasksDone.includes(i)?'✅':'⬜'} ${t}</li>`).join('')+`</ul>${st.notes?`<p><strong>ملاحظات:</strong> ${st.notes.replace(/\n/g,'<br>')}</p>`:''}</div>`; });
+      document.getElementById('printArea').innerHTML = h;
+      closeModal('exportModal'); setTimeout(()=>window.print(), 200);
+    };
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const f = e.target.files[0]; if(!f) return;
+      const r = new FileReader();
+      r.onload = ev => { try{ const d=JSON.parse(ev.target.result); if(d&&d.parts){ state={...state,...d}; saveState(); applyTheme(); renderAll(); closeModal('exportModal'); alert('✅ تمت الاستعادة!'); } }catch(err){ alert('❌ ملف غير صالح'); } };
+      r.readAsText(f);
+    });
+  </script>
+</body>
+</html>

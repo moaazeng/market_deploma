@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة القيادة الشخصية لإمبراطورية معاذ رشدي | نصائح وخطط هورموزي للمشاريع الأربعة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f0;
+      --grid-dot: rgba(17, 24, 39, 0.08);
+      --surface: rgba(255, 255, 255, 0.95);
+      --surface-alt: #f2ede2;
+      --ink: #0f172a;
+      --soft: #475569;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-gold: rgba(180, 125, 15, 0.45);
+      --gold: #b45309;
+      --gold-dim: rgba(217, 119, 6, 0.12);
+      --emerald: #047857;
+      --emerald-dim: rgba(4, 120, 87, 0.1);
+      --crimson: #be123c;
+      --crimson-dim: rgba(190, 18, 60, 0.1);
+      --royal: #1d4ed8;
+      --royal-dim: rgba(29, 78, 216, 0.1);
+      --purple: #6d28d9;
+      --purple-dim: rgba(109, 40, 217, 0.1);
+      --shadow: 0 20px 48px -12px rgba(15, 23, 42, 0.11);
+    }
+
+    body.obsidian {
+      --bg: #050811;
+      --grid-dot: rgba(245, 197, 66, 0.08);
+      --surface: rgba(12, 18, 32, 0.92);
+      --surface-alt: #131c30;
+      --ink: #f8fafc;
+      --soft: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(245, 197, 66, 0.42);
+      --gold: #f5c542;
+      --gold-dim: rgba(245, 197, 66, 0.14);
+      --emerald: #34d399;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --crimson: #fb7185;
+      --crimson-dim: rgba(244, 63, 94, 0.14);
+      --royal: #60a5fa;
+      --royal-dim: rgba(59, 130, 246, 0.14);
+      --purple: #c084fc;
+      --purple-dim: rgba(168, 85, 247, 0.14);
+      --shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid-dot) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .en { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 800; }
+
+    .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 1700; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #10b981, #3b82f6, #be123c); }
+    #markerCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1500; pointer-events: none; }
+    #markerCanvas.active { pointer-events: auto; cursor: crosshair; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 1600;
+      background: var(--surface); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold); padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 0.98rem; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #f5c542, #b45309); color: #060911;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: 'Inter', sans-serif;
+    }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-links a, .btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 12px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.8rem;
+      cursor: pointer; text-decoration: none; transition: all 0.18s;
+    }
+    .nav-links a:hover, .btn:hover { border-color: var(--gold); color: var(--gold); }
+    .btn.gold { background: linear-gradient(135deg, #f5c542, #d97706); color: #060911; border-color: transparent; font-weight: 900; }
+    .btn.active-pen { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .c-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; display: none; }
+    .c-dot.show { display: inline-block; }
+    .c-dot.sel { transform: scale(1.25); border-color: var(--ink); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 26px 18px 90px; }
+    .board {
+      background: var(--surface); border: 1.5px solid var(--border-gold);
+      border-radius: 26px; padding: 28px; box-shadow: var(--shadow); margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold-dim); color: var(--gold); border: 1px solid var(--border-gold);
+      padding: 4px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; margin-bottom: 12px;
+    }
+    .eyebrow.em { background: var(--emerald-dim); color: var(--emerald); border-color: rgba(4,120,87,0.35); }
+    .eyebrow.red { background: var(--crimson-dim); color: var(--crimson); border-color: rgba(190,18,60,0.3); }
+
+    .section { margin-top: 56px; scroll-margin-top: 76px; }
+    .sec-head {
+      display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px;
+      padding-bottom: 12px; border-bottom: 2px dashed var(--border-gold);
+    }
+    .sec-num {
+      font-family: 'Inter', sans-serif; font-weight: 900; font-size: 1.1rem;
+      width: 46px; height: 46px; border-radius: 14px;
+      background: var(--gold-dim); color: var(--gold); border: 1.5px solid var(--border-gold);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sec-head h2 { font-size: clamp(1.38rem, 2.7vw, 1.95rem); font-weight: 900; line-height: 1.35; }
+    .sec-head p { color: var(--soft); font-size: 0.94rem; margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
+    }
+    .card.red-r { border-right: 4px solid var(--crimson); }
+    .card.em-r { border-right: 4px solid var(--emerald); }
+    .card.gold-t { border-top: 4px solid var(--gold); }
+    .card h3 { font-size: 1.08rem; font-weight: 900; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--soft); }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+    .pill {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink);
+      padding: 8px 14px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+    }
+    .pill:hover { border-color: var(--gold); }
+    .pill.active { background: var(--gold); color: #060911; border-color: var(--gold); font-weight: 900; }
+    .pill.active-em { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .dark-box {
+      background: #0b1120; color: #f8fafc; border: 1.5px solid rgba(245,197,66,0.45);
+      border-radius: 18px; padding: 22px; margin-top: 12px;
+    }
+    .s-ar { color: #fde68a; font-weight: 700; font-size: 0.95rem; white-space: pre-line; }
+
+    /* Ecosystem Flow Diagram */
+    .eco-box {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px;
+    }
+    .eco-node {
+      background: #0b1120; color: #fff; border: 1.5px solid rgba(245,197,66,0.4);
+      border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .eco-link {
+      display: inline-block; text-align: center; text-decoration: none;
+      background: linear-gradient(135deg, #f5c542, #d97706); color: #060911;
+      font-weight: 900; font-size: 0.82rem; padding: 8px 12px; border-radius: 10px;
+    }
+
+    .slider-card { background: var(--surface-alt); padding: 13px; border-radius: 14px; border: 1px solid var(--border); }
+    .slider-card label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.84rem; margin-bottom: 6px; }
+    .slider-card input[type="range"] { width: 100%; accent-color: #d97706; cursor: pointer; }
+
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { background: var(--surface-alt); color: var(--gold); font-weight: 900; }
+
+    footer { text-align: center; padding: 38px 20px; border-top: 2px solid var(--border-gold); color: var(--soft); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="pBar"></div></div>
+  <canvas id="markerCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">AH</div>
+        <div>
+          <span>جلسة هورموزي الخاصة معك: إمبراطورية الـ 4 مشاريع</span>
+          <span class="en" style="font-size:0.72rem; color:var(--gold); display:block; line-height:1;">UNIFIED IMPACT + CASH + SCALE MASTERPLAN</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#truth">🔥 الحقيقة القاسية</a>
+        <a href="#unify">🕸️ دمج المشاريع الـ 4</a>
+        <a href="#sequence">🎯 أولوياتك اليوم</a>
+        <a href="#calc">💰 حاسبة الإمبراطورية</a>
+        <a href="#rules">📜 وصايا هورموزي لك</a>
+        <a href="#week">📅 جدول أسبوعك</a>
+        <button class="btn" id="penBtn" onclick="togglePen()">🖊️ قلم</button>
+        <span class="c-dot sel" style="background:#be123c;" onclick="setColor('#be123c',this)"></span>
+        <span class="c-dot" style="background:#d97706;" onclick="setColor('#d97706',this)"></span>
+        <span class="c-dot" style="background:#0f172a;" onclick="setColor('#0f172a',this)"></span>
+        <button class="btn" id="clrBtn" style="display:none;" onclick="clearPen()">🧹</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">🖤 ليلي</button>
+        <a href="index.html" class="btn gold">🏠 الأكاديمية</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO: DIRECT HORMOZI MENTORSHIP -->
+    <section class="board">
+      <span class="eyebrow">🎙️ <span class="en">1-ON-1 WITH ALEX HORMOZI</span> • جلسة صارحة ومباشرة</span>
+      <h1 style="font-size:clamp(1.75rem,3.6vw,2.65rem); font-weight:900; line-height:1.33; margin-bottom:12px;">
+        معاذ، أنت قعدت تبني أسلحة جبارة.. دلوقتي جه الوقت تبطل بناء 10% وتبدأ تبيع وتنشر 90%!
+      </h1>
+      <p style="font-size:1rem; color:var(--soft); max-width:920px;">
+        عندك 4 أصول حقيقية الناس بتقعد سنين عشان تبني واحد منها بس: <strong>(1) منصة بصائر</strong>، <strong>(2) تطبيق توفيق</strong>، <strong>(3) منتج مكمل الحديد</strong>، و<strong>(4) منظومة AI-ERPNext والاستشارات</strong>. عشان تفيد الناس بجد <em>وتكسب فلوس كتير جداً</em> <em>وتستفاد في حياتك</em> من غير ما تنهار من التشتت — دي الخريطة الواحدة اللي بتربطهم كلهم!
+      </p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: THE TWO TRUTHS (IMPACT + WEALTH + STOP BUILDING) -->
+    <!-- ========================================================= -->
+    <section id="truth" class="section">
+      <div class="sec-head">
+        <div class="sec-num">01</div>
+        <div>
+          <h2>أول كلام أقولهولك لو قعدنا على قهوة في القاهرة (<span class="en">Brutal Truths</span>)</h2>
+          <p>حاجتين لو غيرتهم في دماغك النهاردة، أرقامك بعد 90 يوم هتبقى في حتة تانية:</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card red-r">
+          <span class="eyebrow red">1. فخ البناء المفرط (Builder's Trap)</span>
+          <h3>الكود والمقالات مش هما اللي بيجيبوا الفلوس!</h3>
+          <p>أنت بتهرب من خوف البيع والرفض بإنك ترجع تبرمج صفحة جديدة أو تضيف ميزة جديدة في توفيق وبصائر! من بكرة الصبح: <strong>ممنوع تضيف ميزة جديدة</strong> قبل ما تكلم 100 بني آدم وتنشر 30 قطعة محتوى!</p>
+        </div>
+        <div class="card em-r">
+          <span class="eyebrow em">2. المال النظيف وقود الخير</span>
+          <h3>إزاي تفيد الناس وتكسب كتير بدون تأنيب ضمير؟</h3>
+          <p>أوعى تصدق إن العمل النافع لازم يبقى ببلاش وإن الغنى عيب! <strong>القيمة = فلوس = قدرة أكبر على العطاء</strong>. لما تكسب 200 ألف جنيه من ERPNext والحديد، هتقدر تصرف بسخاء على استضافة وكتابات <strong>بصائر</strong> المجانية لـ 100,000 مسلم!</p>
+        </div>
+        <div class="card gold-t">
+          <span class="eyebrow">3. قانون الكوبري الواحد</span>
+          <h3>4 كباري مش كاملين = صفر عبور!</h3>
+          <p>لو كل يوم اشتغلت ساعة في الحديد وساعة في توفيق وساعة في بصائر وساعة في ERP، هتقعد سنة محلك سر! السر في <strong>التسلسل والربط (Sequencing &amp; Ecosystem)</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: THE UNIFICATION MATRIX (CONNECTING ALL 4 PROJECTS) -->
+    <!-- ========================================================= -->
+    <section id="unify" class="section">
+      <div class="sec-head">
+        <div class="sec-num">02</div>
+        <div>
+          <h2>كيف تدمج مشاريعك الـ 4 في "إمبراطورية واحدة" تغذي بعضها؟ (<span class="en">The Unification Matrix</span>)</h2>
+          <p>بدل ما تشتغل في 4 جزر معزولة، ده الربط الذكي بين محركين اتنين بس — وكل خطة ليها صفحتها الجاهزة عندك في الفولدر:</p>
+        </div>
+      </div>
+
+      <div class="board">
+        <h3 style="color:var(--emerald); font-size:1.15rem; margin-bottom:6px;">🌿 المسار الأول: ماكينة الأثر والإنتاجية (بصائر ⬅️ توفيق ⬅️ الحديد للصحة)</h3>
+        <p style="font-size:0.88rem; color:var(--soft); margin-bottom:10px;">القارئ يجي مجاناً لبصائر (إصلاح قلبه) ⬅️ ينتقل لتطبيق توفيق (إصلاح يومه والتزامه) ⬅️ يكسب اشتراك/دفتر تدبر/صفقة B2B2C!</p>
+
+        <h3 style="color:var(--gold); font-size:1.15rem; margin:16px 0 6px;">💼 المسار الثاني: ماكينة الكاش الضخم السريع (AI-ERPNext &amp; Consulting + توزيع الحديد)</h3>
+        <p style="font-size:0.88rem; color:var(--soft); margin-bottom:14px;">صفقتين ERPNext في الشهر بيدخّلولك كاش يموّل إعلانات توفيق وتعيين مناديب LinkedIn لمكمل الحديد — فتتبني المشاريع الأربعة من أرباح بعض بدون ما تدفع مليم من جيبك!</p>
+
+        <div class="eco-box">
+          <div class="eco-node">
+            <div>
+              <strong style="color:#34d399;">1. 🌿 بصائر (المغناطيس المجاني)</strong>
+              <p style="font-size:0.84rem; color:#cbd5e1; margin-top:4px;">فك الـ SPA/SEO + انشر اختبار <code>/personality</code> + مقالات الألم (العفو، القيوم) + صب الزوار في توفيق ودفاتر التدبر.</p>
+            </div>
+            <a href="hormozi-basaer-growth-os.html" class="eco-link">افتح خطة بصائر كاملة ⬅️</a>
+          </div>
+
+          <div class="eco-node">
+            <div>
+              <strong style="color:#60a5fa;">2. 📱 توفيق (الإدمان + B2B2C)</strong>
+              <p style="font-size:0.84rem; color:#cbd5e1; margin-top:4px;">قوالب روتين بضغطة زر + برومبت مفتت 5 دقايق + باقة 499ج + بيع 200 حساب بـ 12,000ج للمدرسين والكوتشز + مايكرو-إنفلونسرز 40%.</p>
+            </div>
+            <a href="hormozi-tawfiq-app-os.html" class="eco-link">افتح خطة توفيق كاملة ⬅️</a>
+          </div>
+
+          <div class="eco-node">
+            <div>
+              <strong style="color:#fb7185;">3. 💊 مكمل الحديد (الأصل المتكرر)</strong>
+              <p style="font-size:0.84rem; color:#cbd5e1; margin-top:4px;">تحدي الـ 5 علب + فيديوهات حصان طروادة للدكاترة + كروت متابعة + مناديب LinkedIn بدون رشاوى + QR الـ 90 يوم.</p>
+            </div>
+            <a href="hormozi-iron-supplement-os.html" class="eco-link">افتح خطة الحديد كاملة ⬅️</a>
+          </div>
+
+          <div class="eco-node">
+            <div>
+              <strong style="color:#f5c542;">4. 🤖 AI-ERPNext (كاش سريع 120K)</strong>
+              <p style="font-size:0.84rem; color:#cbd5e1; margin-top:4px;">عرض 48h Profit Leak Audit + إدخال بالواتساب والفويس + محسن القرارات + عرض البيع الحي على الشاشة.</p>
+            </div>
+            <a href="erpnext-ai-hormozi-pitch.html" class="eco-link">افتح عرض ERPNext كامل ⬅️</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: INTERACTIVE PRIORITY ALLOCATOR ("WHAT SHOULD I FOCUS ON?") -->
+    <!-- ========================================================= -->
+    <section id="sequence" class="section">
+      <div class="sec-head">
+        <div class="sec-num">03</div>
+        <div>
+          <h2>لو أنا مكانك النهاردة: أبدأ بأيه وأركز وقتي إزاي؟ (<span class="en">Priority Engine</span>)</h2>
+          <p>اختار وضعك المالي والعملي دلوقتي عشان أقولك بالظبط توزع الـ 100% من وقتك إزاي:</p>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="pills" id="seqTabs">
+          <button class="pill active" onclick="showSeq('cash', this)">💸 1. محتاج كاش كبير وسريع أولاً (في 30–60 يوم)</button>
+          <button class="pill" onclick="showSeq('steady', this)">⚖️ 2. عندي دخل مستقر وعايز أكبر الأربعة بنظام</button>
+          <button class="pill" onclick="showSeq('impact', this)">🌱 3. أولويتي الأثر الجماهيري (بصائر + توفيق)</button>
+        </div>
+        <div class="dark-box" id="seqOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: COMBINED EMPIRE REVENUE & IMPACT SIMULATOR -->
+    <!-- ========================================================= -->
+    <section id="calc" class="section">
+      <div class="sec-head">
+        <div class="sec-num">04</div>
+        <div>
+          <h2>حاسبة إمبراطوريتك المجمّعة: الدخل + الأثر + قيمة التخارج (<span class="en">Combined Empire Math</span>)</h2>
+          <p>شوف الأرقام الواقعية في مصر لما تشغل الـ 4 أصول مع بعض بنظام هورموزي:</p>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="grid-3">
+          <div class="slider-card">
+            <label><span>🤖 صفقات AI-ERPNext / استشارات شهرياً (صافي ~70K)</span><span id="eErpV">1 صفقة</span></label>
+            <input type="range" id="eErp" min="0" max="6" step="1" value="1" oninput="calcEmpire()">
+          </div>
+          <div class="slider-card">
+            <label><span>💊 مبيعات مكمل الحديد شهرياً (صافي ~45ج بعد المندوب)</span><span id="eIronV">400 علبة</span></label>
+            <input type="range" id="eIron" min="0" max="5000" step="100" value="400" oninput="calcEmpire()">
+          </div>
+          <div class="slider-card">
+            <label><span>📱+🌿 مشتركين توفيق VIP / دفاتر بصائر / B2B2C شهرياً</span><span id="eAppV">60,000 ج</span></label>
+            <input type="range" id="eApp" min="0" max="400000" step="10000" value="60000" oninput="calcEmpire()">
+          </div>
+        </div>
+        <div class="dark-box" id="empireOut" style="border-color:#10b981;"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: HORMOZI'S 8 PRIVATE RULES FOR YOU PERSONALLY -->
+    <!-- ========================================================= -->
+    <section id="rules" class="section">
+      <div class="sec-head">
+        <div class="sec-num">05</div>
+        <div>
+          <h2>8 نصائح شخصية من هورموزي ليك أنت بالذات (<span class="en">Private Mentor Rules</span>)</h2>
+          <p>الفرق بين واحد عنده مشاريع على اللاب توب وواحد بيعمل ملايين ويفيد أمة:</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card gold-t"><h3>1. نسبة 80/20 الجديدة: 80% توزيع وبيع / 20% تحسين</h3><p>وقّف تحسين الموقع أو التطبيق لوحده. كل يوم لازم تطلع من إيدك: إما 2 فيديو ريلز، أو 50 رسالة لينكدإن/واتساب، أو 10 زيارات عيادة/شركة.</p></div>
+        <div class="card gold-t"><h3>2. بيع النتيجة مش الميزة ("المصيف مش الطيارة")</h3><p>الناس مش عايزة: "114 سورة" ولا "قائمة مهام" ولا "ERPNext" ولا "كبسولة حديد". عايزة: <strong>"قلب مطمئن"، "نهاية التسويف"، "كشف التسريبات"، و"نشاط بدون إمساك"</strong>.</p></div>
+        <div class="card gold-t"><h3>3. فوض التنفيذ بالعمولة المشروطة (لا للمرتبات الضخمة بدري!)</h3><p>مندوب الحديد على التحصيل الفعلي، مسوق توفيق بـ 40% عمولة عالكود، ومبرمج تحسين بصائر بالساعة أو المشروع. خلي مصاريفك الثابتة قليلة عشان تنام مرتاح.</p></div>
+        <div class="card gold-t"><h3>4. اجمع "إثبات خام" كل يوم جمعة (Screenshot Friday)</h3><p>أي رسالة شكر من قارئ لبصائر، مستخدم لتوفيق، مريض ارتفع هيموجلوبينه، أو مدير شركة وفّر فلوس بـ ERPNext — صورها بالموبايل وانشرها بدون تجميل!</p></div>
+        <div class="card gold-t"><h3>5. خليك صبور 3 سنين.. وعنيف في التنفيذ اليوم!</h3><p>المشاريع القوية بتاخد 12–36 شهر عشان تنفجر تراكمياً. متزعلش لو أول 30 يوم ردودهم بطيئة — الحجم (Volume) بيغلب الحظ دايماً.</p></div>
+        <div class="card gold-t"><h3>6. ارفض العميل الغلط فوراً (Anti-Avatar)</h3><p>الدكتور المرتزق، المشتري اللي بيفاصل في 50ج، أو العميل اللي عايز نتيجة من غير تطبيق — قولهم لأ باحترام عشان تحافظ على طاقتك للناس اللي بتستاهل.</p></div>
+        <div class="card gold-t"><h3>7. كل مشروع عندك يغذي التاني!</h3><p>توفيق يستخدمه دكاترة ومناديب الحديد، وبصائر يبعت زوار لتوفيق، وأرباح ERPNext تدفع لإعلانات الفيديوهات الممولة للدكاترة ولإصلاح SEO بصائر!</p></div>
+        <div class="card gold-t"><h3>8. البركة في الصدق قبل كل تكتيك</h3><p>كل حيل التسويق دي بتنجح 10 مرات أكتر لما المنتج نفسه يكون نافع بجد ونية صاحبها خالصة إنه يصلح حياة الناس قبل جيبه.</p></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: YOUR WEEKLY MASTER SCHEDULE (SAT -> THU) -->
+    <!-- ========================================================= -->
+    <section id="week" class="section">
+      <div class="sec-head">
+        <div class="sec-num">06</div>
+        <div>
+          <h2>جدول أسبوعك العملي (السبت ← الخميس) بدون احتراق أو تشتت</h2>
+          <p>لو مشيت على التقسيمة دي 90 يوم بس (حتى لو لوحدك)، الـ 4 مشاريع هيتحركوا في نفس الأسبوع بنظام!</p>
+        </div>
+      </div>
+
+      <div class="board" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>اليوم</th><th>تركيز الصبح (4 ساعات Maker/Hunting)</th><th>تركيز بعد الضهر (توزيع ومتابعة)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>السبت</strong></td><td>🤖 <strong>AI-ERPNext:</strong> بعت 30 رسالة LinkedIn/واتساب لمديري شركات + تجهيز عرضين Audit</td><td>🎥 تصوير 4 ريلز سريعة (2 لـ بصائر من مقالاتك + 2 لـ توفيق) للأسبوع كله</td></tr>
+            <tr><td><strong>الأحد</strong></td><td>💊 <strong>الحديد + LinkedIn:</strong> مقابلات أونلاين/متابعة المناديب أو زيارة 8 دكاترة وصيدليتين</td><td>🤖 متابعة مكالمات وعروض ERPNext (أسلوب C.L.O.S.E.R.)</td></tr>
+            <tr><td><strong>الاثنين</strong></td><td>📱 <strong>توفيق:</strong> مراسلة 20 مايكرو-إنفلونسر و10 مدرسين بعرض الـ 40% والـ B2B2C</td><td>🌿 <strong>بصائر:</strong> نشر اختبار الشخصية + 1 ريلز + متابعة تحسين الـ SEO/OG</td></tr>
+            <tr><td><strong>الثلاثاء</strong></td><td>🤖 <strong>AI-ERPNext:</strong> تنفيذ ديمو لايف أو تسليم Audit للعملاء الجداد</td><td>💊 متابعة صيدليات الحديد وحسابات التحصيل + تحضير فيديو حصان طروادة</td></tr>
+            <tr><td><strong>الأربعاء</strong></td><td>📱+🌿 مراجعة أرقام المستخدمين في توفيق وبصائر + الرد على تعليقات الجروب/الواتساب</td><td>🤖 متابعة قفل صفقات الأسبوع وتحصيل الكاش المقدم</td></tr>
+            <tr><td><strong>الخميس</strong></td><td>📊 مراجعة الأرقام في <strong>War Room</strong> + إعلان تقييم المناديب/الشغل الأسبوعي</td><td>📸 <strong>Screenshot Friday Prep:</strong> تجميع كل رسايل النجاح الخام للأسبوع الجاي!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>👑 خريطة إمبراطورية معاذ رشدي × نظام أليكس هورموزي — انطلق ونفذ الخطوة الأولى النهاردة ⚡</strong></p>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('pBar').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle('obsidian');
+      document.getElementById('themeBtn').textContent = document.body.classList.contains('obsidian') ? '📋 سبورة بيضاء' : '🖤 ليلي';
+    }
+
+    const canvas = document.getElementById('markerCanvas');
+    const ctx = canvas.getContext('2d');
+    let penOn = false, drawing = false, penColor = '#be123c';
+    function resizeC() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr; canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0); ctx.lineCap='round'; ctx.lineJoin='round';
+    }
+    resizeC(); window.addEventListener('resize', resizeC);
+    function togglePen() {
+      penOn = !penOn; canvas.classList.toggle('active', penOn);
+      const b = document.getElementById('penBtn'); b.classList.toggle('active-pen', penOn);
+      b.textContent = penOn ? '🛑 إيقاف' : '🖊️ قلم';
+      document.querySelectorAll('.c-dot').forEach(d=>d.classList.toggle('show', penOn));
+      document.getElementById('clrBtn').style.display = penOn ? 'inline-block' : 'none';
+    }
+    function setColor(c, el) { penColor = c; document.querySelectorAll('.c-dot').forEach(d=>d.classList.remove('sel')); el.classList.add('sel'); }
+    function clearPen() { ctx.clearRect(0,0,canvas.width,canvas.height); }
+    canvas.addEventListener('pointerdown', e => { if(!penOn)return; drawing=true; ctx.beginPath(); ctx.moveTo(e.clientX,e.clientY); });
+    canvas.addEventListener('pointermove', e => { if(!penOn||!drawing)return; ctx.strokeStyle=penColor; ctx.lineWidth=4; ctx.lineTo(e.clientX,e.clientY); ctx.stroke(); });
+    window.addEventListener('pointerup', () => { drawing = false; });
+
+    // Priority Allocator
+    const seqs = {
+      cash: `🔥 خطة هورموزي لو أولويتك كاش سريع في 30–60 يوم:\n\n1. خصص 70% من وقتك لـ AI-ERPNext (أسرع طريق لكاش 50K–120K من عميل واحد عبر عرض 48h Profit Leak Audit) + توظيف مندوب حديد بالعمولة من LinkedIn يزور الدكاترة وأنت مركز في الـ ERP!\n2. خصص 30% لإصلاح SEO بصائر + نشر 3 ريلز أسبوعياً تجيب مستخدمين لتوفيق.\n💡 السبب: كاش صفقتين ERPNext يغطيلك مصاريف حياتك ويمول إعلانات الحديد وتوفيق بالكامل!`,
+      steady: `⚖️ خطة التوازن والنمو المنظم للمشاريع الأربعة:\n\n1. عين 1–2 Medical Reps شاطرين من LinkedIn يمسكوا نزول مكمل الحديد اليومي (تحت إشرافك 15 دقيقة بليل فقط).\n2. اشتغل أنت الصبح على B2B (AI-ERPNext) + صفقات الجملة لتوفيق B2B2C.\n3. بالليل أو ساعتين في الأسبوع: حوّل مقالات بصائر لريلز وكاروسيلات تجيب مستخدمين جدد باستمرار!`,
+      impact: `🌱 خطة الأثر الجماهيري الواسع (بصائر + توفيق):\n\n1. الأولوية القصوى هذا الأسبوع: حل مشكلة الـ SPA/SEO في بصائر + وضع OpenGraph عشان كل شير يظهر شيك.\n2. إطلاق حملة "بوصلة الشخصية الـ 16 نمطاً" + 20 فيديو من مقالات العفو والقيوم والميزان.\n3. ربط كل القراء بتحميل "توفيق" + بيع باقة التحدي 499ج وبطاقات الميزان المطبوعة لتمويل الاستمرار!`
+    };
+    function showSeq(k, btn) {
+      if(btn){ document.querySelectorAll('#seqTabs .pill').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+      document.getElementById('seqOut').innerHTML = `<div class="s-ar">${seqs[k]}</div>`;
+    }
+    showSeq('cash');
+
+    // Empire Calculator
+    function calcEmpire() {
+      const erp = Number(document.getElementById('eErp').value);
+      const iron = Number(document.getElementById('eIron').value);
+      const app = Number(document.getElementById('eApp').value);
+      document.getElementById('eErpV').textContent = erp + ' صفقات';
+      document.getElementById('eIronV').textContent = iron.toLocaleString() + ' علبة';
+      document.getElementById('eAppV').textContent = app.toLocaleString() + ' ج';
+
+      const erpNet = erp * 70000;
+      const ironNet = iron * 45;
+      const totMo = erpNet + ironNet + app;
+      const totYr = totMo * 12;
+      const exitVal = Math.round(totYr * 4.5);
+
+      document.getElementById('empireOut').innerHTML = `
+        <div class="s-ar">📊 صافي أرباحك الشهرية المجمّعة:
+• من AI-ERPNext (${erp} صفقات): <strong style="color:#f5c542;">${erpNet.toLocaleString()} ج/شهر</strong>
+• من مكمل الحديد (${iron.toLocaleString()} علبة): <strong style="color:#fb7185;">${ironNet.toLocaleString()} ج/شهر</strong>
+• من منظومة بصائر + توفيق: <strong style="color:#60a5fa;">${app.toLocaleString()} ج/شهر</strong>
+
+🔥 إجمالي صافي ربحك الشهري: <strong style="color:#34d399; font-size:1.35rem;">${totMo.toLocaleString()} جنيه/شهر</strong> (${totYr.toLocaleString()} ج/سنة!)
+🏦 قيمة أصولك لو جهزتها للبيع بعد سنين (بمعامل 4.5x فقط): <strong style="color:#f5c542;">${exitVal.toLocaleString()} جنيه!</strong></div>
+      `;
+    }
+    calcEmpire();
+  </script>
+</body>
+</html>

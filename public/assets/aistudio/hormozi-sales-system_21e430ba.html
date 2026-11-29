@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موسوعة أليكس هورموزي الشاملة في البيع | Alex Hormozi Complete Sales System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --hero-bg: linear-gradient(135deg, #0b1120 0%, #1e293b 60%, #0f172a 100%);
+      --gold: #d97706;
+      --gold-bg: #fef3c7;
+      --gold-border: #fcd34d;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --blue-border: #93c5fd;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+      --green: #059669;
+      --green-bg: #d1fae5;
+      --green-border: #6ee7b7;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --purple-border: #c4b5fd;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 18px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --gold-bg: rgba(217, 119, 6, 0.16);
+      --gold-border: rgba(251, 191, 36, 0.4);
+      --blue-bg: rgba(37, 99, 235, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.4);
+      --red-bg: rgba(220, 38, 38, 0.16);
+      --red-border: rgba(248, 113, 113, 0.4);
+      --green-bg: rgba(5, 150, 105, 0.16);
+      --green-border: rgba(52, 211, 153, 0.4);
+      --purple-bg: rgba(124, 58, 237, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.4);
+      --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      z-index: 1000;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #2563eb, #10b981);
+      transition: width 0.1s linear;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 20px;
+      color: #fff;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fbbf24;
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 56px 24px 48px;
+      border-bottom: 4px solid #f59e0b;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .hero p.subtitle {
+      font-size: 1.12rem;
+      color: #cbd5e1;
+      max-width: 820px;
+      margin-bottom: 28px;
+    }
+
+    /* Big Picture Flow */
+    .big-picture {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .bp-step {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 16px;
+      position: relative;
+    }
+    .bp-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .bp-step h3 { font-size: 1.05rem; margin-bottom: 4px; color: #fff; }
+    .bp-step p { font-size: 0.88rem; color: #cbd5e1; }
+
+    /* Section Headers */
+    .section {
+      margin-top: 52px;
+      scroll-margin-top: 76px;
+    }
+    .sec-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+    .sec-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+    .sec-title h2 {
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .sec-title p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-top: 4px;
+    }
+
+    /* Color Themes for Sections */
+    .theme-gold .sec-icon { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .theme-blue .sec-icon { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .theme-red .sec-icon { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .theme-green .sec-icon { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .theme-purple .sec-icon { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-2px); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .tag-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .tag-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+
+    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px; }
+
+    /* Bilingual & Example Boxes */
+    .example-box {
+      background: var(--surface-alt);
+      border-right: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    .example-box.blue { border-right-color: var(--blue); }
+    .example-box.green { border-right-color: var(--green); }
+    .example-box.red { border-right-color: var(--red); }
+    .example-box.purple { border-right-color: var(--purple); }
+    .example-box strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+    .script-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      border: 1px solid #334155;
+    }
+    .script-box .en-line {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      color: #93c5fd;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(255,255,255,0.16);
+    }
+    .script-box .ar-line { color: #fde68a; font-weight: 600; }
+
+    /* Value Equation Visual + Interactive Simulator */
+    .equation-box {
+      background: var(--surface);
+      border: 2px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .formula-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      background: var(--surface-alt);
+      border-radius: 16px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .formula-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .formula-pill {
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .formula-divider {
+      width: min(560px, 95%);
+      height: 3px;
+      background: var(--text);
+      border-radius: 2px;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .slider-card {
+      background: var(--surface-alt);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .slider-card label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .slider-card input[type="range"] {
+      width: 100%;
+      accent-color: #d97706;
+      cursor: pointer;
+    }
+    .sim-result {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .sim-score {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fbbf24;
+    }
+
+    /* CLOSER Interactive Tabs */
+    .closer-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 768px) {
+      .closer-nav { grid-template-columns: repeat(3, 1fr); }
+    }
+    .closer-tab {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .closer-tab .letter {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1.1;
+    }
+    .closer-tab .word {
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: block;
+      margin-top: 4px;
+    }
+    .closer-tab.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+    .closer-tab.active .letter { color: #fde68a; }
+    .closer-panel {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--blue-border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .closer-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+    /* Do vs Don't */
+    .do-dont {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .do-box {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .dont-box {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    /* Objection Lab */
+    .obj-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .obj-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .obj-btn:hover { border-color: var(--red); }
+    .obj-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .obj-display {
+      background: var(--surface);
+      border: 2px solid var(--red-border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .triple-a-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .aaa-step {
+      background: var(--surface-alt);
+      padding: 16px;
+      border-radius: 14px;
+      border-top: 4px solid var(--red);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    /* Quiz */
+    .quiz-q {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .quiz-opt {
+      text-align: right;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--blue); }
+    .quiz-opt.correct { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+    .quiz-opt.wrong { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+    .quiz-feedback { margin-top: 10px; font-size: 0.88rem; font-weight: 700; display: none; }
+
+    /* Callout Banner */
+    .callout {
+      padding: 18px 22px;
+      border-radius: 16px;
+      margin: 20px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .callout.gold { background: var(--gold-bg); border: 1px solid var(--gold-border); }
+    .callout.blue { background: var(--blue-bg); border: 1px solid var(--blue-border); }
+    .callout.green { background: var(--green-bg); border: 1px solid var(--green-border); }
+    .callout.purple { background: var(--purple-bg); border: 1px solid var(--purple-border); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      border-top: 3px solid #f59e0b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reading Progress Bar -->
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">⚡ نظام هورموزي الشامل <span class="en" style="font-size:0.85rem; color:#94a3b8;">Hormozi OS</span></div>
+      <div class="nav-links">
+        <a href="#pareto">🔥 80/20 البداية</a>
+        <a href="#offers">💎 العروض (Offers)</a>
+        <a href="#closer">📞 البيع (CLOSER)</a>
+        <a href="#objections">🛡️ الاعتراضات</a>
+        <a href="#leads">🧲 العملاء (Leads)</a>
+        <a href="#money-models">💰 المضاعفة (Money)</a>
+        <a href="#execution">⚔️ التنفيذ اليومي</a>
+        <a href="#quiz">✅ اختبار الفهم</a>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 وضع ليلي</button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">📚 خلاصة 3 كتب ($100M Series) + أشهر فيديوهات البيع | عربي + <span class="en">English</span></div>
+      <h1>كل طرق بيع أليكس هورموزي ونظامه الكامل <span class="en" style="color:#fbbf24;">(Framework)</span> في مكان واحد</h1>
+      <p class="subtitle">
+        بدل ما تتوه في فيديوهات 4 ساعات ومصطلحات معقدة، دي الخريطة الكاملة 100% من <strong>كتب هورموزي التلاتة</strong> (<span class="en">$100M Offers</span>، <span class="en">$100M Leads</span>، <span class="en">$100M Money Models</span>) وأشهر فيديوهاته في تقفيل الصفقات (<span class="en">C.L.O.S.E.R. &amp; Triple A</span>). مشروحين بالبلدي والمصطلحات الإنجليزي جنبها عشان تفهم لوحدك من غير ما حد يشرحلك.
+      </p>
+
+      <!-- The 4-Piece Machine -->
+      <div class="big-picture">
+        <div class="bp-step">
+          <span class="bp-num" style="background:#fef3c7; color:#b45309;">1. تبيع إيه؟ ($100M Offers)</span>
+          <h3><span class="en">Grand Slam Offer</span></h3>
+          <p>تعمل عرض مغري جداً لدرجة إن العميل يحس إنه "غبي" لو قال لأ، وتقدر تبيعه بسعر عالي.</p>
+        </div>
+        <div class="bp-step">
+          <span class="bp-num" style="background:#d1fae5; color:#047857;">2. تجيب ناس منين؟ ($100M Leads)</span>
+          <h3><span class="en">The Core Four</span></h3>
+          <p>4 طرق واضحة تخلي الغرباء والمعارف يبعتولك رسايل ويطلبوا يشتروا منك كل يوم.</p>
+        </div>
+        <div class="bp-step">
+          <span class="bp-num" style="background:#dbeafe; color:#1d4ed8;">3. تقنعهم إزاي؟ (Sales Videos)</span>
+          <h3><span class="en">C.L.O.S.E.R. + Triple A</span></h3>
+          <p>نظام الأسئلة السحري في المكالمة والرسايل عشان تقفل البيعة وتفك أي اعتراض بهدوء.</p>
+        </div>
+        <div class="bp-step">
+          <span class="bp-num" style="background:#ede9fe; color:#6d28d9;">4. تكسب أكتر إزاي؟ ($100M Money Models)</span>
+          <h3><span class="en">Offer Sequence</span></h3>
+          <p>ترتيب ذكي للعروض يخلي العميل الواحد يدفعلك 3 أضعاف في أول 30 يوم فتكبر بلا توقف.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: THE 80/20 RULE -->
+    <!-- ========================================================= -->
+    <section id="pareto" class="section theme-gold">
+      <div class="sec-header">
+        <div class="sec-icon">🔥</div>
+        <div class="sec-title">
+          <h2>ابدأ هنا: أهم 20% من القواعد اللي بتجيب 80% من النتايج (<span class="en">The 80/20 Golden Core</span>)</h2>
+          <p>لو حفظت وطبقت الـ 6 قواعد دول بس، مستواك في البيع هيتغير 180 درجة حتى قبل ما تكمل باقي الصفحة.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <!-- Rule 1 -->
+        <div class="card">
+          <div class="card-top">
+            <span class="tag tag-gold">قاعدة #1 (الأهم على الإطلاق)</span>
+            <span class="en" style="font-size:0.82rem; color:var(--text-muted);">Starving Crowd</span>
+          </div>
+          <h3>بيع لجمهور "جعان" مش لجمهور شبعان</h3>
+          <p>البيع السهل مش شطارة إقناع، الشطارة إنك تبيع حاجة لناس <strong>بتتألم دلوقتي</strong>، معاها فلوس تدفع، وسهل توصلهم. لو بتبيع "ساندوتش برجر" لناس لسه خارجة من عزومة، هتفشل مهما كنت فنان؛ لو بتبيعه لناس في صحراء ميتة من الجوع، هيشتروا بأي سعر.</p>
+          <div class="example-box">
+            <strong>مثال مصري:</strong>
+            بدل ما تبيع "كورسات إنجليزي لكل الناس" (سوق زحمة ومش مستعجل)، بيع "تأهيل لاجتياز إنترفيو السفر للأطباء في 30 يوم" — دول ناس مستعجلة ومعاها فلوس وبتدور عليك.
+          </div>
+        </div>
+
+        <!-- Rule 2 -->
+        <div class="card">
+          <div class="card-top">
+            <span class="tag tag-gold">قاعدة #2</span>
+            <span class="en" style="font-size:0.82rem; color:var(--text-muted);">Sell the Vacation</span>
+          </div>
+          <h3>بيع "المصيف" مش "طيارة السفر"</h3>
+          <p>العميل مش عايز يعرف منتجك شغال إزاي ولا المميزات التقنية (<span class="en">Features</span>)، العميل عايز يعرف <strong>شكله وحياته هتبقى عاملة إزاي بعد ما يشتري</strong> (<span class="en">Outcome</span>). محدش بيشتري تذكرة طيران عشان الكرسي؛ بنشتريها عشان القعدة على البحر.</p>
+          <div class="example-box">
+            <strong>مثال عملي:</strong>
+            ❌ "هعملك 12 بوست وتصميم وكتابة محتوى في الشهر."<br>
+            ✅ "هخلي تليفون عيادتك مبيبطلش رن بحجوزات عملاء جاهزين للدفع في أول 30 يوم، من غير ما تفتح كاميرا أو تضيع وقتك."
+          </div>
+        </div>
+
+        <!-- Rule 3 -->
+        <div class="card">
+          <div class="card-top">
+            <span class="tag tag-gold">قاعدة #3</span>
+            <span class="en" style="font-size:0.82rem; color:var(--text-muted);">Questions > Pitching</span>
+          </div>
+          <h3>البياع الشاطر "دكتور" بيسأل، مش "راديو" بيرغي</h3>
+          <p>أكبر غلطة بيقع فيها المبتدئين إنهم أول ما العميل يدخل، يفضلوا يحكوا عن نفسهم. قاعدة هورموزي: <strong>العميل يتكلم 80% وإنت تسأل وتسمع، وإنت تشرح العرض في 20% بس</strong>. كل ما العميل يشرح وجعه بلسانه، هو اللي بيقنع نفسه يشتري!</p>
+          <div class="example-box">
+            <strong>القاعدة الذهبية:</strong>
+            لو دخلت لدكتور وكتبلك الدواء قبل ما يكشف عليك ويسألك إيه اللي بيوجعك، هتهرب منه! العميل بيعمل نفس الحاجة لو عرضت سعرك قبل ما تفهم مشكلته.
+          </div>
+        </div>
+
+        <!-- Rule 4 -->
+        <div class="card">
+          <div class="card-top">
+            <span class="tag tag-gold">قاعدة #4</span>
+            <span class="en" style="font-size:0.82rem; color:var(--text-muted);">Speed to Lead</span>
+          </div>
+          <h3>السرعة بتكسب الشطارة (قاعدة الـ 60 ثانية)</h3>
+          <p>لما عميل يبعت رسالة أو يملى فورم، هو في قمة حماسه دلوقتي. الأبحاث اللي بيستشهد بيها هورموزي بتقول إنك لو كلمت العميل <strong>في أول 5 دقايق (والأفضل في أول دقيقة)</strong> فرصتك إنه يرد ويشتري بتزيد من <strong>21 لـ 100 ضعف</strong> عن لو كلمته بعد نص ساعة (بيكون نسي أو اشترى من غيرك).</p>
+          <div class="example-box">
+            <strong>الخلاصة:</strong>
+            سرعة ردك على الواتساب أو التليفون ممكن ترفع مبيعاتك الضعف من غير ما تغير كلمة واحدة في كلامك!
+          </div>
+        </div>
+
+        <!-- Rule 5 -->
+        <div class="card">
+          <div class="card-top">
+            <span class="tag tag-gold">قاعدة #5</span>
+            <span class="en" style="font-size:0.82rem; color:var(--text-muted);">Value > Price</span>
+          </div>
+          <h3>العميل مبيشتريش الرخيص.. بيشتري اللي قيمته أكبر من سعره بكتير</h3>
+          <p>كلمة "غالي" معناها إن العميل شايف القيمة قد السعر أو أقل. لو بعتلك عربية مرسيدس زيرو بـ 200 ألف جنيه، هتستلف عشان تشتريها ومش هتقول غالية! ليه؟ لأن <strong>فجوة القيمة</strong> (<span class="en">Price-to-Value Discrepancy</span>) ضخمة. هدفك تخلي قيمة العرض 10 أضعاف سعره.</p>
+          <div class="example-box">
+            <strong>قاعدة 10x:</strong>
+            لو بتبيع حاجة بـ 10,000 جنيه، لازم تخلي العميل حاسس إن العائد أو التوفير أو الراحة اللي هياخدها تساوي 100,000 جنيه على الأقل.
+          </div>
+        </div>
+
+        <!-- Rule 6 -->
+        <div class="card">
+          <div class="card-top">
+            <span class="tag tag-gold">قاعدة #6</span>
+            <span class="en" style="font-size:0.82rem; color:var(--text-muted);">Conviction &amp; Tonality</span>
+          </div>
+          <h3>اقتناعك ونبرة صوتك أهم من السكريبت</h3>
+          <p>هورموزي بيقول: "ممكن تحفظ أحسن كلام في الدنيا، بس لو مش مقتنع إن منتجك هيغير حياة العميل، صوتك هيفضحك". البيع هو <strong>نقل قناعة</strong> (<span class="en">Transfer of Conviction</span>). اتكلم بهدوء، وبنبرة واثقة بتنزل لتحت في آخر الجملة (مش بترفعها كأنك بتسأل أو خايف).</p>
+          <div class="example-box">
+            <strong>سر بسيط:</strong>
+            لو مش قادر تبيع منتجك لأقرب صحابك وأهلك وإنت ضميرك مرتاح، يبقى المشكلة في المنتج مش في مهارات البيع. حسّن المنتج الأول!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: $100M OFFERS -->
+    <!-- ========================================================= -->
+    <section id="offers" class="section theme-gold">
+      <div class="sec-header">
+        <div class="sec-icon">💎</div>
+        <div class="sec-title">
+          <h2>النظام الأول: إزاي تصنع عرض لا يُرفض (<span class="en">$100M Offers — Grand Slam Offer</span>)</h2>
+          <p>البيع بيبقى سهل جداً لما يكون معاك عرض مستحيل مقارنته بالمنافسين (<span class="en">Category of One</span>).</p>
+        </div>
+      </div>
+
+      <!-- Value Equation Interactive -->
+      <div class="equation-box">
+        <h3 style="font-size:1.3rem; font-weight:900; margin-bottom:8px;">⚖️ معادلة القيمة لهورموزي (<span class="en">The Value Equation</span>) — جربها بنفسك!</h3>
+        <p style="color:var(--text-muted); margin-bottom:18px;">ليه كتاب تخسيس بـ 10 دولار، وعملية شفط دهون بـ 20,000 دولار مع إن النتيجة واحدة (جسم رفيع)؟ الإجابة في المعادلة دي:</p>
+
+        <div class="formula-display">
+          <div class="formula-row">
+            <span class="formula-pill tag-green">1. حلم العميل (<span class="en">Dream Outcome</span>) ⬆️ كبره</span>
+            <span style="font-weight:900; font-size:1.3rem;">×</span>
+            <span class="formula-pill tag-green">2. ثقته إن النتيجة هتحصل (<span class="en">Perceived Likelihood</span>) ⬆️ كبرها</span>
+          </div>
+          <div class="formula-divider"></div>
+          <div class="formula-row">
+            <span class="formula-pill tag-red">3. الوقت والانتظار (<span class="en">Time Delay</span>) ⬇️ صغره للصفر</span>
+            <span style="font-weight:900; font-size:1.3rem;">×</span>
+            <span class="formula-pill tag-red">4. المجهود والتعب (<span class="en">Effort &amp; Sacrifice</span>) ⬇️ صغره للصفر</span>
+          </div>
+        </div>
+
+        <p style="font-weight:800; margin-bottom:6px;">🎛️ حرك المؤشرات وشوف قيمة عرضك بتتضاعف إزاي (كل ما تقلل الوقت والمجهود، القيمة بتنفجر حتى لو نفس النتيجة!):</p>
+        <div class="sim-grid">
+          <div class="slider-card">
+            <label><span>🎯 حلم العميل (Dream Outcome)</span><span id="vDream">8</span></label>
+            <input type="range" id="sDream" min="1" max="10" value="8">
+          </div>
+          <div class="slider-card">
+            <label><span>🛡️ الضمان والإثبات (Likelihood)</span><span id="vLike">7</span></label>
+            <input type="range" id="sLike" min="1" max="10" value="7">
+          </div>
+          <div class="slider-card">
+            <label><span>⏳ وقت الانتظار (Time Delay)</span><span id="vTime">3</span></label>
+            <input type="range" id="sTime" min="1" max="10" value="3">
+          </div>
+          <div class="slider-card">
+            <label><span>😓 تعب العميل (Effort)</span><span id="vEffort">2</span></label>
+            <input type="range" id="sEffort" min="1" max="10" value="2">
+          </div>
+        </div>
+        <div class="sim-result">
+          <div>
+            <div style="font-size:0.9rem; color:#94a3b8;">نسبة القيمة المدركة عند العميل (<span class="en">Perceived Value Score</span>):</div>
+            <div id="simVerdict" style="font-weight:800; font-size:1.05rem; color:#86efac; margin-top:4px;">عرض ممتاز! (تقدر تبيع بسعر عالي)</div>
+          </div>
+          <div class="sim-score" id="simScore">9.3 / 10+</div>
+        </div>
+      </div>
+
+      <!-- 4 Steps to build Grand Slam Offer -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-top"><span class="tag tag-gold">خطوات بناء العرض (4 خطوات)</span></div>
+          <h3>إزاي تبني <span class="en">Grand Slam Offer</span> من الصفر؟</h3>
+          <p><strong>1. حدد الحلم (Dream Outcome):</strong> العميل عايز يوصل لإيه؟ (مثال: خسارة 10 كيلو قبل فرحه).</p>
+          <p><strong>2. اكتب كل العقبات (List Every Obstacle):</strong> ليه ممكن يفشل أو يخاف؟ ("معنديش وقت أطبخ"، "بزهق من الجيم"، "مش بعرف أطلب أكل في المطاعم"، "أهلي بيبوظولي الدايت").</p>
+          <p><strong>3. حوّل كل عقبة لهدية أو حل (Obstacle → Solution):</strong></p>
+          <ul style="padding-right:18px; color:var(--text-muted); font-size:0.92rem; margin-bottom:10px;">
+            <li>عقبة الطبخ ⬅️ دليل وجبات سريعة في 5 دقايق أو اشتراك أكل.</li>
+            <li>عقبة المطاعم ⬅️ قائمة "تطلب إيه من أشهر 20 مطعم في مصر من غير ما تتخن".</li>
+            <li>عقبة الزهق ⬅️ متابعة يومية على الواتساب.</li>
+          </ul>
+          <p><strong>4. رتبها وزوّد الهدايا (Value Stack):</strong> الهدايا دي مش بتكلفك فلوس (ملفات PDF أو فيديوهات أو قوالب جاهزة)، بس قيمتها عند العميل ضخمة جداً وبتقضي على كل أعذاره!</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="tag tag-gold">تسمية العرض + الضمانات</span></div>
+          <h3>معادلة الاسم المغناطيسي (<span class="en">M.A.G.I.C. Formula</span>)</h3>
+          <p>الاسم الصح لوحده بيضاعف المبيعات مرتين. ركّب اسم عرضك من 5 حروف:</p>
+          <ul style="padding-right:18px; color:var(--text-muted); font-size:0.92rem; margin-bottom:12px;">
+            <li><span class="en">M - Magnet</span> (سبب العرض): "عرض الصيف" / "مجاناً" / "لأول 10 عملاء".</li>
+            <li><span class="en">A - Avatar</span> (العميل المستهدف): "لأصحاب العيادات" / "للموظفين".</li>
+            <li><span class="en">G - Goal</span> (الهدف بالأرقام): "تزود مبيعاتك 50%" / "تخس 8 كيلو".</li>
+            <li><span class="en">I - Interval</span> (المدة الزمنية): "في 42 يوم".</li>
+            <li><span class="en">C - Container</span> (كلمة احترافية): "تحدي" / "نظام" / "بروتوكول" / "معسكر".</li>
+          </ul>
+          <div class="example-box">
+            <strong>مثال جاهز:</strong>
+            "بروتوكول الـ 28 يوم لأصحاب المطاعم لمضاعفة طلبات الدليفري بدون خصومات"
+          </div>
+          <div class="example-box green" style="margin-top:10px;">
+            <strong>أقوى ضمانات هورموزي (<span class="en">Guarantees</span>):</strong>
+            1. <strong>غير مشروط (Unconditional):</strong> استرد فلوسك كاملة خلال 30 يوم لو معجبكش.<br>
+            2. <strong>مشروط (Conditional - الأقوى للخدمات الغالية):</strong> "لو طبقت الـ 3 خطوات دول ومحصلتش على النتيجة، هنرجعلك فلوسك + نشتغل معاك مجاناً لحد ما توصلها".
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: HOW TO SELL (CLOSER & INTRO-DISCO-PITCH-CLOSE) -->
+    <!-- ========================================================= -->
+    <section id="closer" class="section theme-blue">
+      <div class="sec-header">
+        <div class="sec-icon">📞</div>
+        <div class="sec-title">
+          <h2>النظام الثاني: إزاي تبيع في المكالمة أو الشات (<span class="en">C.L.O.S.E.R. Framework</span>)</h2>
+          <p>ملحوظة مهمة: نظام <strong>C.L.O.S.E.R.</strong> ونظام <strong>Intro-Disco-Pitch-Close</strong> (اللي في الفيديو الطويل) هما نفس الحاجة! ده الربط بينهم خطوة بخطوة.</p>
+        </div>
+      </div>
+
+      <!-- Link between Video Framework & CLOSER -->
+      <div class="callout blue">
+        <div style="font-size:1.5rem;">🔗</div>
+        <div>
+          <strong>إيه الفرق بين <span class="en">Intro-Disco-Pitch-Close</span> و <span class="en">C.L.O.S.E.R.</span>؟</strong>
+          <p style="font-size:0.93rem; margin-top:4px;">
+            الأول هو التقسيمة العامة للمكالمة (مقدمة ← أسئلة اكتشاف ← عرض الحل ← تقفيل)، والتاني (<span class="en">C.L.O.S.E.R.</span>) هو التفصيل الدقيق لكل خطوة جواهم واللي هورموزي درّب عليه أكتر من 116 بيّاع وباع بيه من أول 500$ لحد 100,000$.
+            <strong>اضغط على كل حرف تحت عشان تشوف السكريبت الجاهز بتاعه:</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive CLOSER Tabs -->
+      <div class="closer-nav" id="closerNav">
+        <button class="closer-tab active" data-step="c"><span class="letter">C</span><span class="word">Clarify<br>(توضيح السبب)</span></button>
+        <button class="closer-tab" data-step="l"><span class="letter">L</span><span class="word">Label<br>(تسمية المشكلة)</span></button>
+        <button class="closer-tab" data-step="o"><span class="letter">O</span><span class="word">Overview<br>(الماضي الفاشل)</span></button>
+        <button class="closer-tab" data-step="s"><span class="letter">S</span><span class="word">Sell Vacation<br>(بيع النتيجة)</span></button>
+        <button class="closer-tab" data-step="e"><span class="letter">E</span><span class="word">Explain<br>(حل الاعتراضات)</span></button>
+        <button class="closer-tab" data-step="r"><span class="letter">R</span><span class="word">Reinforce<br>(تثبيت القرار)</span></button>
+      </div>
+
+      <!-- Panels -->
+      <div class="closer-panel active" id="panel-c">
+        <span class="tag tag-blue">مرحلة Intro + بداية Discovery</span>
+        <h3 style="margin-top:10px;">C — <span class="en">Clarify Why They Are Here</span> (افهم هو جاي ليه بالظبط)</h3>
+        <p>العميل مش بيشتري غير لما يحس إن عنده مشكلة عاجلة. مهمتك هنا تعرف <strong>إيه اللي وجعه وخلاه يكلمك النهاردة تحديداً</strong> (مش من شهر فات ولا شهر جاي).</p>
+        <div class="script-box">
+          <div class="en-line">"What made you reach out today?" / "What's your biggest goal right now, and why is now the right time?"</div>
+          <div class="ar-line">بالعامية: "أهلاً يا فندم، مبسوط إني بتكلم معاك. إيه اللي شجعك تتواصل معانا النهاردة بالذات؟ وإيه النتيجة اللي نفسك توصلها خلال الفترة الجاية؟"</div>
+        </div>
+        <div class="do-dont">
+          <div class="do-box">✅ <strong>اعمل كده:</strong> لو قالك "بتفرج بس / بعرف الأسعار"، اسأله تاني: "ممتاز، بس إيه المشكلة اللي خلتك تدور على حاجة زي دي أصلاً؟"</div>
+          <div class="dont-box">❌ <strong>أوعى تعمل كده:</strong> أوعى تقول سعر أو تشرح منتجك قبل ما العميل يعترف إن عنده مشكلة أو هدف واضح!</div>
+        </div>
+      </div>
+
+      <div class="closer-panel" id="panel-l">
+        <span class="tag tag-blue">قلب مرحلة Discovery (البياع الطبيب)</span>
+        <h3 style="margin-top:10px;">L — <span class="en">Label Them With a Problem</span> (سمّي المشكلة على لسانه)</h3>
+        <p>أهم قاعدة عند هورموزي: <strong>"لازم تحدد المرض للعميل وتخليه يوافق عليه قبل ما تكتبله الدواء"</strong>. بتلخص كلامه بصياغة أدق من كلامه عشان يحس إنك فاهمه أكتر من نفسه.</p>
+        <div class="script-box">
+          <div class="en-line">"So it sounds like you're getting plenty of clicks, but nobody is booking calls, and it's costing you time and ad money. Does that sound about right?"</div>
+          <div class="ar-line">بالعامية: "يعني لو فهمتك صح، مشكلتك الأساسية مش إن المنتج وحش، مشكلتك إنك بتصرف على الإعلانات وتجيب رسايل بس مفيش تقفيل مبيعات فبتخسر وقت وفلوس.. صح كده؟"</div>
+        </div>
+        <div class="do-dont">
+          <div class="do-box">✅ <strong>السر:</strong> استنى لما العميل يقول كلمة <strong>"أيوة بالظبط هو ده!"</strong> ساعتها هو فتحلك باب الثقة بالكامل.</div>
+          <div class="dont-box">❌ <strong>أوعى:</strong> متكملش بيع لو قالك "لأ مش ده قصدي"، ارجع اسأله تاني لحد ما يتفق معاك على المشكلة.</div>
+        </div>
+      </div>
+
+      <div class="closer-panel" id="panel-o">
+        <span class="tag tag-blue">نهاية Discovery (حفر الألم وبناء الحاجة)</span>
+        <h3 style="margin-top:10px;">O — <span class="en">Overview Their Past Pain</span> (اسأله جرب إيه قبل كده وفشل)</h3>
+        <p>أي عميل عنده مشكلة أكيد حاول يحلها قبل ما يكلمك وفشل. لو مسألتوش هو جرب إيه، هيفتكر إنك بتبيعله نفس الحاجة اللي خسر فيها فلوسه قبل كده! هنا بتخليه يحكي تجاربه الفاشلة، وبعدين <strong>تبرّئه من الغلط</strong>.</p>
+        <div class="script-box">
+          <div class="en-line">"What have you tried so far to fix this? How long did you do it? Why didn't it work? ... Honestly, it's not your fault—you were just missing [X]."</div>
+          <div class="ar-line">بالعامية: "وقبل ما تكلمني، جربت إيه عشان تحل المشكلة دي؟ وقعدت قد إيه؟ ولما منفعش كان السبب إيه في رأيك؟ ... بصراحة الغلط مكنش عليك، إنت عملت اللي عليك بس كان ناقصك [الحتة اللي أنا بقدمها]."</div>
+        </div>
+        <div class="do-dont">
+          <div class="do-box">✅ <strong>النتيجة:</strong> لما تحسسه إن فشله اللي فات كان بسبب نقص أداة أو خطة معينة (مش عيب فيه)، بيتحمس يجرب حلك إنت!</div>
+          <div class="dont-box">❌ <strong>أوعى:</strong> تشتم في المنافسين أو تلوم العميل إنه اشتغل غلط؛ خليك متعاطف وحيادي.</div>
+        </div>
+      </div>
+
+      <div class="closer-panel" id="panel-s">
+        <span class="tag tag-blue">مرحلة Pitch (الـ 20% اللي بتتكلم فيها)</span>
+        <h3 style="margin-top:10px;">S — <span class="en">Sell Them the Vacation</span> (بيع النتيجة في 3 نقط بس)</h3>
+        <p>دلوقتي بس مسموحلك تتكلم عن منتجك! بس أوعى تشرح تفاصيل مملة (زي كرسي الطيارة والوقود). اشرح <strong>3 أعمدة رئيسية</strong> بس يوروا العميل إزاي هتحل مشكلته اللي لسه قايلها، وورّيله حياته هتبقى عاملة إزاي لما المشكلة تتحل.</p>
+        <div class="script-box">
+          <div class="en-line">"Remember you mentioned [Problem 1, 2, 3]? Our system solves that in 3 simple pillars: First [A] so you get [Benefit]. Second [B]... Third [C]. Picture yourself 60 days from now with [Dream Outcome]."</div>
+          <div class="ar-line">بالعامية: "فاكر لما قولتلي إنك بتتعب من [مشكلة 1 و 2]؟ إحنا بنحل ده في 3 خطوات بسيطة: أولاً بنعملك [كذا] عشان ترتاح من [كذا]، ثانياً...، ثالثاً... فتخيل بعد 60 يوم من دلوقتي وإنت معاك [النتيجة اللي بيحلم بيها]."</div>
+        </div>
+        <div class="do-dont">
+          <div class="do-box">✅ <strong>التكنيك:</strong> اربط كل ميزة في كلامك بحاجة هو اشتكى منها في خطوة (C) و (L) و (O).</div>
+          <div class="dont-box">❌ <strong>أوعى:</strong> ترغي أكتر من 5 دقايق في الشرح! الشرح الطويل بيقتل الرغبة وبيفتح باب للتشتت.</div>
+        </div>
+      </div>
+
+      <div class="closer-panel" id="panel-e">
+        <span class="tag tag-blue">مرحلة Close + Looping</span>
+        <h3 style="margin-top:10px;">E — <span class="en">Explain Away Their Concerns</span> (فك القلق والاعتراضات)</h3>
+        <p>العميل الطبيعي عنده مخاوف في الآخر (السعر، الوقت، الثقة). هورموزي مبيسميش دي "خناقة"، بيسميها <strong>"أسئلة مش واضحة"</strong>. هنا بتستخدم طريقة <strong>Triple A</strong> والـ <strong>Looping</strong> (وهتجربها عملي في القسم اللي جاي فوراً!).</p>
+        <div class="script-box">
+          <div class="en-line">"On a scale of 1-10, how confident are you that this solves your problem? ... What makes it not a 10?"</div>
+          <div class="ar-line">بالعامية: "لو سألتك من 1 لـ 10، حاسس بنسبة كام إن النظام ده هو اللي هيحل مشكلتك؟ (لو قالك 7 أو 8) ➡️ إيه الحاجة اللي مخلياه 7 ومش 10؟"</div>
+        </div>
+        <div class="do-dont">
+          <div class="do-box">✅ <strong>العبقرية هنا:</strong> السؤال ده بيخلي العميل يطلعلك الاعتراض الحقيقي المستخبي من غير ما يحس إنك بتضغط عليه!</div>
+          <div class="dont-box">❌ <strong>أوعى:</strong> لما يرفض تسيب المكالمة وتقوله "تمام فكر وكلمني" — كده خسرت 90% من الصفقة.</div>
+        </div>
+      </div>
+
+      <div class="closer-panel" id="panel-r">
+        <span class="tag tag-blue">ما بعد التقفيل (سر الحفاظ على العميل)</span>
+        <h3 style="margin-top:10px;">R — <span class="en">Reinforce Their Decision</span> (تأكيد القرار ومحاربة الندم)</h3>
+        <p>هورموزي زود حرف الـ <strong>R</strong> ده بعد سنين شغل لما لاحظ إن العميل ممكن يدفع وهو متحمس، وتاني يوم يجيله "ندم المشتري" (<span class="en">Buyer's Remorse</span>) ويطلب يسترد فلوسه! الحل إنك تهنيه فوراً، تبعتله فيديو ترحيب، وتخليه ياخد أول خطوة سريعة في أول 24 ساعة.</p>
+        <div class="script-box">
+          <div class="en-line">"Congrats! You just made the hardest decision. Here is your immediate next step in the next 15 minutes..."</div>
+          <div class="ar-line">بالعامية: "ألف مبروك يا بطل! إنت لسه واخد أهم قرار هيفرق معاك السنة دي. دلوقتي حالا هنبعتلك رسالة على الواتساب فيها خطوة واحدة بسيطة تخلصها في 5 دقايق عشان نبدأ شغل!"</div>
+        </div>
+        <div class="do-dont">
+          <div class="do-box">✅ <strong>سر من الفيديو (VSSL Sandwich):</strong> ابعتله فيديو مدته دقيقتين بعد الدفع بيطمنه ويباركله ويشرحله هيحصل إيه بكره — ده بيمنع الإلغاء بنسبة ضخمة.</div>
+          <div class="dont-box">❌ <strong>أوعى:</strong> تاخد الفلوس وتختفي أسبوع لحد ما تبدأ الشغل؛ السكوت بيخلي العميل يندم!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: OBJECTION LAB (LOOPING & TRIPLE A) -->
+    <!-- ========================================================= -->
+    <section id="objections" class="section theme-red">
+      <div class="sec-header">
+        <div class="sec-icon">🛡️</div>
+        <div class="sec-title">
+          <h2>معمل تفكيك الاعتراضات (<span class="en">Looping Stage &amp; Triple A Method</span>)</h2>
+          <p>أي اعتراض في الدنيا بيرجع لـ 3 جذور بس: <strong>الظروف</strong> (فلوس/وقت)، <strong>الآخرين</strong> (شريك/زوجة)، أو <strong>النفس</strong> (خوف من الفشل). دوس على أي اعتراض تحت وشوف الرد!</p>
+        </div>
+      </div>
+
+      <div class="callout purple" style="margin-top:0;">
+        <div style="font-size:1.5rem;">🔁</div>
+        <div>
+          <strong>إيه هي طريقة <span class="en">Triple A</span> + الـ <span class="en">Looping</span>؟</strong>
+          <p style="font-size:0.92rem; margin-top:4px;">
+            1. <strong><span class="en">Acknowledge</span> (تفهم واتفق):</strong> متعارضش العميل أبداً! قوله "عندك حق تماماً".<br>
+            2. <strong><span class="en">Associate / Isolate</span> (اربط واعزل):</strong> اعرف هل ده السبب الوحيد؟ ("بعيداً عن الفلوس، لو السعر مناسب هتبدأ النهاردة؟").<br>
+            3. <strong><span class="en">Ask</span> (اسأل سؤال):</strong> اللي بيسأل هو اللي بيتحكم في المحادثة! رد دايماً بسؤال يرجّع الكورة في ملعب العميل.
+          </p>
+        </div>
+      </div>
+
+      <div class="obj-buttons" id="objButtons">
+        <button class="obj-btn active" data-obj="price">💸 "السعر غالي / معيش فلوس"</button>
+        <button class="obj-btn" data-obj="think">🤔 "محتاج أفكر وأرد عليك"</button>
+        <button class="obj-btn" data-obj="partner">👥 "لازم أسأل شريكي / زوجتي"</button>
+        <button class="obj-btn" data-obj="time">⏰ "معنديش وقت دلوقتي"</button>
+        <button class="obj-btn" data-obj="burned">😟 "جربت قبل كده ومنفعش"</button>
+      </div>
+
+      <div class="obj-display" id="objDisplay">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: $100M LEADS -->
+    <!-- ========================================================= -->
+    <section id="leads" class="section theme-green">
+      <div class="sec-header">
+        <div class="sec-icon">🧲</div>
+        <div class="sec-title">
+          <h2>النظام الثالث: إزاي تجيب عملاء مستمرين (<span class="en">$100M Leads</span>)</h2>
+          <p>لو معاك أحسن عرض في العالم ومحدش يعرفه، مش هتبيع. هورموزي لخص التسويق كله في <strong>4 طرق بس (<span class="en">The Core Four</span>)</strong>.</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-top"><span class="tag tag-green">1. معارفك (الأسرع)</span></div>
+          <h3><span class="en">Warm Outreach</span></h3>
+          <p>تبعت للناس اللي تعرفك أصلاً (أصحاب، قرايب، عملاء قدامى، متابعين). مش بتبيعهم غصب، إنت بتبدأ محادثة ودودة وتطلب ترشيحات.</p>
+          <div class="example-box green">
+            <strong>قاعدة الـ 100 (<span class="en">Rule of 100</span>):</strong>
+            ابعت 100 رسالة يومياً لمدة 100 يوم. استخدم أسلوب: "إزيك يا فلان، أنا بدأت أقدم [خدمة X] ومحتاج آراء ناس أثق فيها.. تعرف حد مهتم بـ[النتيجة]؟"
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="tag tag-green">2. الغرباء (مباشر)</span></div>
+          <h3><span class="en">Cold Outreach</span></h3>
+          <p>تتواصل مع ناس متعرفكش (مكالمات، واتساب، لينكدإن، إيميل). السر هنا في التخصيص + إنك تعرض <strong>حاجة مجانية قيمة</strong> الأول (<span class="en">Lead Magnet</span>) بدل ما تطلب فلوس في أول رسالة.</p>
+          <div class="example-box green">
+            <strong>مثال:</strong>
+            بدل "أنا بعمل سوشيال ميديا بـ 5000ج"، قول: "سجلتلك فيديو دقيقتين بوضحلك فيه 3 أخطاء في إعلاناتك دلوقتي بتضيع عليك عملاء، تحب أبعتهولك؟"
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="tag tag-green">3. المحتوى (تأثير مضاعف)</span></div>
+          <h3><span class="en">Free Content</span></h3>
+          <p>فيديوهات وبوستات تجذب العميل وهو اللي يجيلك. كل محتوى ناجح عند هورموزي بيتكون من 3 أجزاء:</p>
+          <div class="example-box green">
+            <strong><span class="en">Hook → Retain → Reward</span></strong>
+            <strong>Hook:</strong> خطّاف يوقف السكرول في أول 3 ثواني.<br>
+            <strong>Retain:</strong> قصة أو خطوات تخليه يكمل.<br>
+            <strong>Reward:</strong> قيمة حقيقية تحلله مشكلة + دعوة يتواصل معاك.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="tag tag-green">4. الإعلانات (أسرع توسع)</span></div>
+          <h3><span class="en">Paid Ads</span></h3>
+          <p>تدفع فلوس لمنصات زي ميتا وجوجل وتيك توك عشان توصل رسالتك لآلاف الأشخاص في اليوم. بس أوعى تعمل إعلانات قبل ما تجرب رسالتك مجاناً الأول وتتاكد إنها بتبيع!</p>
+          <div class="example-box green">
+            <strong>معادلة الإعلان الناجح:</strong>
+            صورة/فيديو يلفت نظر العميل المستهدف + هدية مجانية تحل مشكلة عاجلة + سرعة رد في أول دقيقة!
+          </div>
+        </div>
+      </div>
+
+      <div class="callout green">
+        <div style="font-size:1.5rem;">🎁</div>
+        <div>
+          <strong>سر الـ <span class="en">Lead Magnet</span> (الطُعم المجاني الذكي):</strong>
+          <p style="font-size:0.93rem; margin-top:4px;">
+            أحسن هدية مجانية هي اللي <strong>بتحل مشكلة كاملة للعميل، وفي نفس اللحظة بتخلق عنده المشكلة اللي بعدها</strong> (واللي منتجك المدفوع هو حلها!). مثال: تدّي صاحب جيم كتيّب مجاني "إزاي تجيب 50 عميل في 7 أيام" ← لما يجيبهم، هيتزنق في "إزاي أقفل معاهم اشتراكات سنوية؟" ← وهنا يشتري خدمتك المدفوعة!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6: $100M MONEY MODELS -->
+    <!-- ========================================================= -->
+    <section id="money-models" class="section theme-purple">
+      <div class="sec-header">
+        <div class="sec-icon">💰</div>
+        <div class="sec-title">
+          <h2>النظام الرابع: إزاي تضاعف مكسبك في 30 يوم (<span class="en">$100M Money Models</span>)</h2>
+          <p>أحدث كتاب لهورموزي: ليه شركات بتفلس رغم إن عندها عملاء؟ لأنها بتبيع "بيعة واحدة" وخلاص. السر في <strong>تسلسل العروض (<span class="en">Offer Sequence</span>)</strong>.</p>
+        </div>
+      </div>
+
+      <div class="callout purple" style="margin-top:0;">
+        <div style="font-size:1.5rem;">🚗</div>
+        <div>
+          <strong>قصة شركة تأجير العربيات (اللي بتلخص الكتاب كله):</strong>
+          <p style="font-size:0.93rem; margin-top:4px;">
+            هورموزي حجز عربية إيجارها <strong>19$ في اليوم</strong> بس! لما راح يستلمها، خرج وهو دافع <strong>100$ في اليوم</strong> ومبسوط! إزاي؟
+            الـ 19$ كانت بس عشان تدخّله الباب (<span class="en">Attraction</span>)، وبعدين عرضوا عليه عربية أكبر (<span class="en">Upsell</span>)، وبعدين تأمين شامل؛ ولما رفض التأمين الشامل، عرضوا عليه تأمين اقتصادي (<span class="en">Downsell</span>)، وبعدين دفع بنزين مقدم عشان ميرجعش يقف في البنزينة! <strong>نفس العميل، بس التسلسل ضاعف الفلوس 5 مرات.</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-top"><span class="tag tag-purple">1. عرض الجذب</span></div>
+          <h3><span class="en">Attraction Offer</span></h3>
+          <p>الهدف هنا مش المكسب الكبير، الهدف <strong>كسر حاجز الخوف</strong> وتحويل الغريب لعميل اشترى منك أول مرة.</p>
+          <div class="example-box purple">
+            <strong>حيلة "اكسب فلوسك تاني":</strong>
+            "ادفع 3000ج لتحدي الـ 6 أسابيع، ولو خسيت الـ 8 كيلو والتزمت بالخطة، هنرجعلك الـ 3000ج كاش أو كرصيد للاشتراك السنوي!"
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="tag tag-purple">2. البيع الإضافي</span></div>
+          <h3><span class="en">Upsell Offer</span></h3>
+          <p>مبني على قاعدة: <strong>"حل كل مشكلة، بيخلق مشكلة جديدة"</strong>. بمجرد ما العميل يشتري خطوة 1، اعرض عليه الحل الأسرع أو الأسهل للخطوة 2.</p>
+          <div class="example-box purple">
+            <strong>مثال:</strong>
+            اشترى كورس تصميم مواقع (1000ج) ⬅️ اعرض عليه فوراً باقة القوالب الجاهزة والرفع على الاستضافة بـ (2000ج) عشان يخلص في ساعة بدل شهر!
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="tag tag-purple">3. العرض البديل</span></div>
+          <h3><span class="en">Downsell Offer</span></h3>
+          <p>لما العميل يقول <strong>"لأ"</strong> على السعر الكامل، متسيبوش يمشي فاضي! اديله بديل يناسب ميزانيته أو نظام تقسيط.</p>
+          <div class="example-box purple">
+            <strong>مثال:</strong>
+            رفض الباقة الـ VIP بـ 10,000ج (اللي بتعمله الشغل بالكامل DFY) ⬅️ اعرض عليه الباقة الأساسية بـ 3,000ج (بإشراف فقط DWY) أو تقسيط على دفعتين.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top"><span class="tag tag-purple">4. الاستمرارية</span></div>
+          <h3><span class="en">Continuity Offer</span></h3>
+          <p>الاشتراك الشهري (<span class="en">Subscription / Retainer</span>). ده اللي بيخليك تبدأ كل شهر وإنت ضامن مصاريفك ومرتباتك قبل ما تعمل أي إعلان.</p>
+          <div class="example-box purple">
+            <strong>قاعدة الـ 30 يوم:</strong>
+            لو جبت العميل بـ 500ج إعلانات، وقدرت تطلع منه 1500ج في أول 30 يوم (بالتسلسل ده)، كده العميل الواحد بيدفع تمن جلب <strong>عميلين جداد</strong>، وشركتك هتكبر بلا حدود!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7: VIDEO CONCEPTS & EXECUTION -->
+    <!-- ========================================================= -->
+    <section id="execution" class="section theme-blue">
+      <div class="sec-header">
+        <div class="sec-icon">⚔️</div>
+        <div class="sec-title">
+          <h2>التنفيذ اليومي وفهم مصطلحات الفيديوهات (<span class="en">Sales Mastery &amp; Team Ops</span>)</h2>
+          <p>عشان لو فتحت الفيديو بتاع الـ 3 ساعات تاني أو أي فيديو لهورموزي، تبقى فاهم كل كلمة فيه 100%.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المصطلح بالإنجليزي (<span class="en">Term</span>)</th>
+              <th>المعنى بالبلدي من غير تعقيد</th>
+              <th>تستفيد منه إيه عملياً النهاردة؟</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="en">VSSL Sandwich</span></td>
+              <td>فيديوهات مبيعات قصيرة بتتبعت للعميل <strong>قبل</strong> المكالمة و<strong>بعد</strong> المكالمة.</td>
+              <td>سجل فيديو دقيقتين على تليفونك تشرح فيه إنت بتعمل إيه ولمين، وابعته للعميل قبل ما تكلمه؛ هيوفر عليك نص المجهود!</td>
+            </tr>
+            <tr>
+              <td><span class="en">Hunting vs. Killing</span></td>
+              <td><strong>Hunting (الصيد):</strong> تجيب عملاء وتتابع القديم.<br><strong>Killing (التقفيل):</strong> تقفل البيعة في المكالمة.</td>
+              <td>افصل وقتك! خصص ساعتين الصبح للمتابعة وجلب العملاء، ووقت تاني للمكالمات والتركيز على التقفيل.</td>
+            </tr>
+            <tr>
+              <td><span class="en">60-Min Daily Roleplay</span></td>
+              <td>تمثيل مكالمات البيع كل يوم لمدة ساعة مع زميل أو قدام المراية.</td>
+              <td>أنت بتتلعثم مع العميل عشان بتجرب الكلام لأول مرة في المكالمة الحقيقية! اتدرب على الاعتراضات قبل ما تكلم العميل.</td>
+            </tr>
+            <tr>
+              <td><span class="en">DFY / DWY / DIY</span></td>
+              <td><strong>DFY:</strong> أعملك كل حاجة (أغلى سعر).<br><strong>DWY:</strong> نعملها سوا (سعر متوسط).<br><strong>DIY:</strong> كورس تعمله لوحدك (أرخص سعر).</td>
+              <td>دايماً قدم 3 مستويات لخدمتك عشان العميل يختار منهم بدل ما يختار "آه أو لأ".</td>
+            </tr>
+            <tr>
+              <td><span class="en">Tonality &amp; Word Concision</span></td>
+              <td>التحكم في نبرة الصوت واختصار الكلام (متقولش 50 كلمة في حاجة تخلص في 10).</td>
+              <td>لما توصل للسعر أو الطلب المهم، اتكلم أبطأ شوية ونزّل نبرة صوتك لتحت بثقة، واسكت! <strong>أول واحد يتكلم بعد السعر بيخسر.</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 8: QUICK INTERACTIVE QUIZ -->
+    <!-- ========================================================= -->
+    <section id="quiz" class="section theme-green">
+      <div class="sec-header">
+        <div class="sec-icon">✅</div>
+        <div class="sec-title">
+          <h2>اختبار سريع (5 أسئلة) تتأكد بيه إنك فهمت نظام هورموزي 100%</h2>
+          <p>اختار الإجابة الصح وشوف التفسير الفوري:</p>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-answer="1">
+        <h3>1. لو عميل سألك عن السعر في أول 30 ثانية من المكالمة قبل ما يحكي مشكلته، إيه التصرف الصح حسب نظام C.L.O.S.E.R.؟</h3>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-idx="0">أقوله السعر فوراً عشان موقتش وقته وأعمله خصم 10%</button>
+          <button class="quiz-opt" data-idx="1">أستأذنه بلطف أسأله سؤالين الأول عشان أفهم مشكلته وأشوف أصلاً هل خدمتنا تناسبه ولا لأ</button>
+          <button class="quiz-opt" data-idx="2">أبعتله ملف PDF فيه كل المميزات والأسعار وأقفل معاه</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-q" data-answer="2">
+        <h3>2. حسب "معادلة القيمة" (<span class="en">Value Equation</span>)، ليه عملية جراحية سعرها أغلى بـ 1000 مرة من كتاب رياضة مع إن الاتنين هدفهم نفس النتيجة؟</h3>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-idx="0">عشان الدكاترة بيعرفوا يتكلموا كويس في التسويق</button>
+          <button class="quiz-opt" data-idx="1">عشان الإعلانات بتاعتها أغلى</button>
+          <button class="quiz-opt" data-idx="2">لأنها بتقلل "وقت الانتظار" و"المجهود والتعب" على العميل لأقل درجة ممكنة</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-q" data-answer="0">
+        <h3>3. لما عميل يقولك "بصراحة السعر غالي عليا"، إيه أول خطوة في طريقة Triple A؟</h3>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-idx="0">أتفق معاه وأتفهّم وجهة نظره (Acknowledge) وبعدين أسأله سؤال أعرف بيه هل دي المشكلة الوحيدة ولا مش مقتنع بالقيمة</button>
+          <button class="quiz-opt" data-idx="1">أجادله وأقنعه إن السعر رخيص مقارنة بالمنافسين</button>
+          <button class="quiz-opt" data-idx="2">أنزل السعر للنص فوراً عشان ميروحش مني</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-q" data-answer="1">
+        <h3>4. إيه فايدة حرف الـ R في نهاية C.L.O.S.E.R. (Reinforce) بعد ما العميل يدفع الفلوس؟</h3>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-idx="0">عشان تبيعله حاجة تانية في نفس الدقيقة بالعافية</button>
+          <button class="quiz-opt" data-idx="1">عشان تحارب "ندم ما بعد الشراء" وتثبت قراره بإنك تهنيه وتديله خطوة سريعة يبدأ بيها</button>
+          <button class="quiz-opt" data-idx="2">عشان تطلب منه يكتب تقييم 5 نجوم قبل ما يجرب الخدمة</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-q" data-answer="2">
+        <h3>5. إيه الهدف الأساسي من "تتابع العروض" (<span class="en">Money Model: Attraction → Upsell → Downsell → Continuity</span>)؟</h3>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-idx="0">تشتت العميل بعروض كتير لحد ما يدفع غصب عنه</button>
+          <button class="quiz-opt" data-idx="1">تبيع أرخص حاجة عندك بس عشان تكسب تعاطف الناس</button>
+          <button class="quiz-opt" data-idx="2">تغطي تكلفة جذب العميل في أول 30 يوم وتخلي ربحك منه يمول جلب عملاء جداد بلا حدود</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>ملخص نظام أليكس هورموزي المتكامل ($100M Offers • $100M Leads • $100M Money Models • CLOSER Framework)</strong></p>
+    <p style="font-size:0.82rem; color:#94a3b8; margin-top:6px;">احفظ الصفحة دي عندك وارجعلها قبل أي مكالمة بيع أو قبل ما تصمم عرض جديد ⚡</p>
+  </footer>
+
+  <script>
+    // 1. Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    // 2. Dark Mode Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    });
+
+    // 3. Value Equation Interactive Simulator
+    const sDream = document.getElementById('sDream');
+    const sLike = document.getElementById('sLike');
+    const sTime = document.getElementById('sTime');
+    const sEffort = document.getElementById('sEffort');
+
+    function updateEquation() {
+      const d = Number(sDream.value);
+      const l = Number(sLike.value);
+      const t = Number(sTime.value);
+      const e = Number(sEffort.value);
+
+      document.getElementById('vDream').textContent = d;
+      document.getElementById('vLike').textContent = l;
+      document.getElementById('vTime').textContent = t;
+      document.getElementById('vEffort').textContent = e;
+
+      const raw = (d * l) / (t * e);
+      const score = raw.toFixed(1);
+      document.getElementById('simScore').textContent = score;
+
+      const verdictEl = document.getElementById('simVerdict');
+      if (raw >= 12) {
+        verdictEl.textContent = '🔥 Grand Slam Offer! عرض أسطوري العميل هيحس إنه غبي لو رفضه';
+        verdictEl.style.color = '#fbbf24';
+      } else if (raw >= 5) {
+        verdictEl.textContent = '✅ عرض قوي جداً! تقدر تطلب فيه سعر ممتاز';
+        verdictEl.style.color = '#86efac';
+      } else if (raw >= 2) {
+        verdictEl.textContent = '⚠️ عرض عادي (المنافسة فيه عالية).. حاول تقلل وقت الانتظار وتعب العميل!';
+        verdictEl.style.color = '#fcd34d';
+      } else {
+        verdictEl.textContent = '❌ عرض ضعيف! العميل حاسس إن التعب والوقت أكتر من النتيجة. زوّد الضمانات وقلل المجهود.';
+        verdictEl.style.color = '#fca5a5';
+      }
+    }
+    [sDream, sLike, sTime, sEffort].forEach(el => el.addEventListener('input', updateEquation));
+    updateEquation();
+
+    // 4. CLOSER Interactive Tabs
+    const closerTabs = document.querySelectorAll('.closer-tab');
+    const closerPanels = document.querySelectorAll('.closer-panel');
+    closerTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        closerTabs.forEach(t => t.classList.remove('active'));
+        closerPanels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.step).classList.add('active');
+      });
+    });
+
+    // 5. Objection Destroyer Lab (Triple A + Looping)
+    const objectionsData = {
+      price: {
+        title: '💸 اعتراض: "السعر غالي / معيش المبلغ ده دلوقتي"',
+        root: 'الجذر الحقيقي: غالباً ده اعتراض "تغطية"، يعني لسه مش مقتنع إن القيمة 10 أضعاف السعر، أو محتاج خطة دفع مريحة.',
+        ack: 'متفهم جداً يا فندم، الفلوس دي فعلاً مبلغ محتاج يتحط في مكانه الصح، ومينفعش ترمي فلوسك في حاجة غير مضمونة.',
+        assoc: 'بعيداً عن الفلوس ثانية واحدة.. لو الميزانية مش عائق خالص دلوقتي، هل إنت مقتنع 100% إن النظام ده هو اللي هيوصلك لهدفك؟ (لو قال لأ ⬅️ ارجع اشرح القيمة! لو قال آه ⬅️ كمل للسؤال التالت).',
+        ask: 'ممتاز! يعني المشكلة بس في توقيت الكاش دلوقتي. لو قسمنا المبلغ على دفعتين أو عملنا خطة تبدأ بـ [X] وتدفع الباقي لما تشوف النتيجة، ده يناسبك نبدأ بيه النهاردة؟',
+        en: '"I totally get it—it is a real investment. Putting price aside for a second, do you feel 100% confident this solves your problem? ... Got it. So it\'s just cashflow timing—if we split it into two payments, would that work?"'
+      },
+      think: {
+        title: '🤔 اعتراض: "محتاج أفكر شوية وهرد عليك"',
+        root: 'الجذر الحقيقي: مفيش حاجة اسمها "أفكر"، ده معناه إنه خايف من حاجة معينة ومكسوف يقولها (السعر، النتيجة، أو شريكه).',
+        ack: 'أكيد طبعاً، القرار ده مهم ومحدش بيحب يتسرع. أنا كمان مبحبش حد ياخد قرار وهو مش مرتاح.',
+        assoc: 'بما إنك أكيد مش هتقعد في البيت تفكر في الفاضي، إنت هتفكر في حاجة محددة.. عشان أساعدك تقرر صح، إيه الحاجة اللي مقلقاك بالظبط: هل الفكرة نفسها، ولا التوقيت، ولا الميزانية؟',
+        ask: 'قولي بصراحة عشان أوفر عليك حيرة الأيام الجاية: لو لقينا حل لـ [السبب اللي قاله]، ناوي تبدأ امتى؟',
+        en: '"Makes total sense. Usually when someone wants to think about it, it\'s either the fit, the timing, or the money—which one is on your mind right now so I can help clarify it?"'
+      },
+      partner: {
+        title: '👥 اعتراض: "لازم أرجع لشريكي / زوجتي الأول"',
+        root: 'الجذر الحقيقي: ساعات بيبقى حقيقي وساعات هروب مهذب. لو حقيقي، المشكلة إنه مش هيعرف يشرح العرض لشريكه بنفس قوتك!',
+        ack: 'ده طبيعي جداً ومحترم إنكم بتاخدوا القرارات الكبيرة سوا في البيت / الشغل.',
+        assoc: 'سؤال بسيط بس عشان منضيعش وقتك: لو شريكك قالك "اعمل اللي تشوفه صح"، إنت بنفسك مقتنع 100% وعايز تبدأ؟ (لو قال آه ⬅️ اتنقل للسؤال التالت).',
+        ask: 'حلو أوي! طيب لما تروح تحكيله، أكيد هيسألك "هندفع كام وهناخد إيه وإيه الضمان؟" — إيه رأيك نعمل مكالمة سريعة 10 دقايق بكرة وإحنا التلاتة أو تاخد ضمان الاسترداد وتبدأ النهاردة بحيث لو معجبوش تلغي وتاخد فلوسك؟',
+        en: '"I respect that you make big decisions together. If your partner said \'do whatever you think is best,\' would you do it today? ... Great, what do you think their #1 concern will be?"'
+      },
+      time: {
+        title: '⏰ اعتراض: "أنا مضغوط جداً ومعنديش وقت أبدأ دلوقتي"',
+        root: 'الجذر الحقيقي: شايف إن شغلك هيزوّد عليه عبء جديد (Effort عالي في معادلة القيمة)، مش هيوفر وقته.',
+        ack: 'بصراحة عندك حق، أغلب عملائنا قبل ما يبدأوا كانوا بيشتكوا من نفس الضغط ده بالظبط.',
+        assoc: 'بس خليني أسألك: لو فضلت مستني لما الدنيا تفضى، هل الشهور اللي فاتت الدنيا فضيت لوحدها؟ ولا السبب في الزحمة أصلاً هو إن المشكلة لسه متحلتش؟',
+        ask: 'نظامنا مصمم للناس المضغوطة: مش هياخد منك غير 20 دقيقة في الأسبوع لأننا بنعمل [كذا] جاهز. لو وقتك المطلوب 20 دقيقة بس في الأسبوع، ده يحل المشكلة؟',
+        en: '"That\'s actually why most of our best clients joined—they were drowning in work. If we only needed 20 minutes a week from you because we handle the heavy lifting, could you spare 20 minutes to save 10 hours?"'
+      },
+      burned: {
+        title: '😟 اعتراض: "جربت كورسات/شركات قبل كده وخسرت فلوسي"',
+        root: 'الجذر الحقيقي: خوف نفسي (Self-Doubt) إنه يطلع غبي تاني أو يضيع فلوسه على الفاضي.',
+        ack: 'أنا متفهم وجعك ده جداً، ومحدش يحب يتلدغ من نفس الجحر مرتين. بصراحة لو مكانك كنت هبقى حذر جداً زيك.',
+        assoc: 'فاكر في كلامنا لما حكتلي عن التجربة اللي فاتت؟ السبب إنها فشلت إنهم سابوك لوحدك من غير متابعة ولا ضمان، يعني الفشل مكنش عيب فيك إنت!',
+        ask: 'الفرق عندنا إننا حاطين ضمان [تذكر الضمان بتاعك] على الترابيزة. لو شلنا عنك كل المخاطرة بالضمان ده، إيه اللي فاضل يمنعك تجرب وتوصل للنتيجة المرة دي؟',
+        en: '"I\'d be skeptical too if I went through what you did. They left you without support—that wasn\'t your fault. With our guarantee taking all the risk off your shoulders, what\'s holding you back?"'
+      }
+    };
+
+    const objBtns = document.querySelectorAll('.obj-btn');
+    const objDisplay = document.getElementById('objDisplay');
+
+    function renderObjection(key) {
+      const d = objectionsData[key];
+      objDisplay.innerHTML = `
+        <h3 style="font-size:1.25rem; color:var(--red); margin-bottom:6px;">${d.title}</h3>
+        <p style="font-weight:700; color:var(--text-muted); margin-bottom:10px;">🔎 ${d.root}</p>
+        <div class="triple-a-grid">
+          <div class="aaa-step">
+            <span class="tag tag-red" style="margin-bottom:8px; display:inline-block;">1. Acknowledge (تفهم)</span>
+            <p style="font-size:0.93rem; color:var(--text);">${d.ack}</p>
+          </div>
+          <div class="aaa-step">
+            <span class="tag tag-red" style="margin-bottom:8px; display:inline-block;">2. Associate / Isolate (اعزل السبب)</span>
+            <p style="font-size:0.93rem; color:var(--text);">${d.assoc}</p>
+          </div>
+          <div class="aaa-step">
+            <span class="tag tag-red" style="margin-bottom:8px; display:inline-block;">3. Ask (اسأل وقفّل)</span>
+            <p style="font-size:0.93rem; color:var(--text);">${d.ask}</p>
+          </div>
+        </div>
+        <div class="script-box" style="margin-top:16px;">
+          <div class="en-line">${d.en}</div>
+          <div class="ar-line">💡 القاعدة الذهبية: أوعى تهاجم العميل أو تدافع عن نفسك. اللي بيهدا ويسأل أسئلة هو اللي بياخد الكاش في الآخر!</div>
+        </div>
+      `;
+    }
+
+    objBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        objBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderObjection(btn.dataset.obj);
+      });
+    });
+    renderObjection('price');
+
+    // 6. Interactive Quiz
+    const quizExplanations = [
+      "بالظبط! لو قلت السعر قبل ما العميل يحكي وجعه (Clarify & Label)، هيشوف السعر غالي مهما كان رخيص.",
+      "ممتاز! العملية بتقلل الوقت والمجهود لأقل حاجة (المقام في المعادلة)، فالقيمة والسعر بيطيروا للسما.",
+      "صح 100%! الموافقة بتهدي العميل، وبعدين السؤال بيعزلك هل المشكلة فلوس فعلاً ولا عدم اقتناع.",
+      "عاش! أول 48 ساعة هي أخطر وقت لندم العميل، التهنئة والخطوة السريعة بيقفلوا الباب ده تماماً.",
+      "صح جداً! ده جوهر كتاب $100M Money Models: تخلي العميل يغطي تكلفة تسويقه ويمول نمو شركتك خلال 30 يوم."
+    ];
+
+    document.querySelectorAll('.quiz-q').forEach((qBlock, qIdx) => {
+      const correctIdx = Number(qBlock.dataset.answer);
+      const opts = qBlock.querySelectorAll('.quiz-opt');
+      const fb = qBlock.querySelector('.quiz-feedback');
+
+      opts.forEach(opt => {
+        opt.addEventListener('click', () => {
+          opts.forEach(o => o.classList.remove('correct', 'wrong'));
+          const chosen = Number(opt.dataset.idx);
+          fb.style.display = 'block';
+          if (chosen === correctIdx) {
+            opt.classList.add('correct');
+            fb.style.color = 'var(--green)';
+            fb.textContent = '✅ إجابة ممتازة! ' + quizExplanations[qIdx];
+          } else {
+            opt.classList.add('wrong');
+            opts[correctIdx].classList.add('correct');
+            fb.style.color = 'var(--red)';
+            fb.textContent = '❌ مش دي! الصح هي المتلونة بالأخضر: ' + quizExplanations[qIdx];
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

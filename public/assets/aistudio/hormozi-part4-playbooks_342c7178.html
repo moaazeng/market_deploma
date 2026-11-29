@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجزء الرابع (الحزام الأسود): أسرار الـ $100M Playbooks | Alex Hormozi Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --gold: #d97706;
+      --gold-bg: #fef3c7;
+      --gold-border: #fcd34d;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --blue-border: #93c5fd;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+      --green: #059669;
+      --green-bg: #d1fae5;
+      --green-border: #6ee7b7;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --purple-border: #c4b5fd;
+      --pink: #db2777;
+      --pink-bg: #fce7f3;
+      --pink-border: #f9a8d4;
+      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.09);
+      --radius: 20px;
+    }
+
+    body.dark {
+      --bg: #070b14;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --gold-bg: rgba(217, 119, 6, 0.16);
+      --gold-border: rgba(251, 191, 36, 0.35);
+      --blue-bg: rgba(37, 99, 235, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.35);
+      --red-bg: rgba(220, 38, 38, 0.16);
+      --red-border: rgba(248, 113, 113, 0.35);
+      --green-bg: rgba(5, 150, 105, 0.16);
+      --green-border: rgba(52, 211, 153, 0.35);
+      --purple-bg: rgba(124, 58, 237, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.35);
+      --pink-bg: rgba(219, 39, 119, 0.16);
+      --pink-border: rgba(244, 114, 182, 0.35);
+      --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      position: fixed; top: 0; left: 0; width: 100%; height: 5px;
+      background: rgba(15, 23, 42, 0.2); z-index: 1001;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6, #10b981);
+      transition: width 0.12s linear;
+    }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(10, 15, 30, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 18px; color: #fff;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; font-size: 1rem; color: #f472b6; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background: #f472b6; color: #0f172a; }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+      padding: 5px 13px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top left, #2e1065 0%, #090d16 70%);
+      color: #fff; padding: 62px 24px 50px;
+      border-bottom: 4px solid #ec4899;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(236, 72, 153, 0.18); border: 1px solid rgba(244, 114, 182, 0.45);
+      color: #fbcfe8; padding: 6px 16px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 900; line-height: 1.3; margin-bottom: 14px; }
+    .hero p.lead { font-size: 1.1rem; color: #cbd5e1; max-width: 850px; margin-bottom: 26px; }
+
+    .vault-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
+    }
+    .vault-item {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px; padding: 14px;
+    }
+    .vault-item strong { color: #f472b6; display: block; font-size: 0.95rem; }
+    .vault-item span { color: #cbd5e1; font-size: 0.84rem; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 30px 20px 90px; }
+
+    /* Sections */
+    .section { margin-top: 62px; scroll-margin-top: 78px; }
+    .sec-header {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--border);
+    }
+    .sec-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.55rem; flex-shrink: 0; font-weight: 800;
+    }
+    .sec-title h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 900; line-height: 1.3; }
+    .sec-title p { color: var(--text-muted); font-size: 0.98rem; margin-top: 4px; }
+
+    .theme-pink .sec-icon { background: var(--pink-bg); color: var(--pink); border: 1px solid var(--pink-border); }
+    .theme-gold .sec-icon { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .theme-blue .sec-icon { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .theme-green .sec-icon { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .theme-purple .sec-icon { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .theme-red .sec-icon { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 10px; }
+
+    .tag { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+    .tag-pink { background: var(--pink-bg); color: var(--pink); border: 1px solid var(--pink-border); }
+    .tag-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .tag-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .tag-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+    .example-box {
+      background: var(--surface-alt); border-right: 4px solid var(--pink);
+      border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    }
+    .example-box.gold { border-right-color: var(--gold); }
+    .example-box.blue { border-right-color: var(--blue); }
+    .example-box.green { border-right-color: var(--green); }
+    .example-box.purple { border-right-color: var(--purple); }
+    .example-box.red { border-right-color: var(--red); }
+
+    /* Interactive Tool Boxes */
+    .tool-box {
+      background: var(--surface); border: 2px solid var(--pink-border);
+      border-radius: 20px; padding: 24px; box-shadow: var(--shadow); margin: 20px 0;
+    }
+    .tool-box.gold { border-color: var(--gold-border); }
+    .tool-box.blue { border-color: var(--blue-border); }
+    .tool-box.red { border-color: var(--red-border); }
+
+    /* Proof Checklist Interactive */
+    .proof-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; margin: 16px 0;
+    }
+    .proof-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 12px 14px; border-radius: 12px; cursor: pointer; font-size: 0.9rem; font-weight: 700;
+      transition: all 0.18s;
+    }
+    .proof-item:hover { border-color: var(--pink); }
+    .proof-item input { margin-top: 5px; accent-color: var(--pink); transform: scale(1.2); cursor: pointer; }
+    .score-banner {
+      background: linear-gradient(135deg, #0f172a, #3b0764);
+      color: #fff; border-radius: 14px; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* Buttons & Script Output */
+    .pill-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+    .pill-btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-family: inherit;
+      font-weight: 800; font-size: 0.86rem; cursor: pointer; transition: all 0.2s;
+    }
+    .pill-btn.active-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    .script-card {
+      background: #0f172a; color: #f8fafc; border-radius: 14px;
+      padding: 18px; border: 1px solid #334155; position: relative;
+    }
+    .script-en { font-family: 'Inter', sans-serif; direction: ltr; text-align: left; color: #93c5fd; font-size: 0.86rem; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed rgba(255,255,255,0.16); }
+    .script-ar { color: #fde68a; font-weight: 700; font-size: 0.96rem; white-space: pre-line; }
+    .copy-btn {
+      margin-top: 12px; background: #f59e0b; color: #0f172a; border: none;
+      padding: 7px 16px; border-radius: 999px; font-family: inherit; font-weight: 900; font-size: 0.85rem; cursor: pointer;
+    }
+    .copy-btn:hover { background: #fbbf24; }
+
+    /* GOATed Ads Matrix */
+    .matrix-selectors {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 16px 0;
+    }
+    .sel-group label { display: block; font-weight: 800; font-size: 0.9rem; margin-bottom: 6px; }
+    .sel-group select {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text); font-family: inherit; font-weight: 700; font-size: 0.9rem;
+    }
+
+    /* Closer Self Audit Sliders */
+    .audit-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0;
+    }
+    .slider-card {
+      background: var(--surface-alt); padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .slider-card label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.88rem; margin-bottom: 8px; }
+    .slider-card input[type="range"] { width: 100%; accent-color: var(--red); cursor: pointer; }
+
+    .callout {
+      padding: 18px 22px; border-radius: 16px; margin: 18px 0;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .callout.purple { background: var(--purple-bg); border: 1px solid var(--purple-border); }
+    .callout.green { background: var(--green-bg); border: 1px solid var(--green-border); }
+
+    footer {
+      text-align: center; padding: 42px 20px;
+      background: #090d16; color: #cbd5e1; border-top: 3px solid #ec4899;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">🥋 الحزام الأسود: أسرار الـ Playbooks <span class="en" style="font-size:0.82rem; color:#94a3b8;">Part 4: Final Vault</span></div>
+      <div class="nav-links">
+        <a href="#proof">📸 قائمة الإثبات</a>
+        <a href="#fastcash">⚡ الكاش السريع</a>
+        <a href="#goated">🎥 إعلانات 30 دقيقة</a>
+        <a href="#nurture">📩 منع الـ No-Show</a>
+        <a href="#smokescreens">🕵️ كشف الخدع</a>
+        <a href="#branding">👑 البراند والـ AI</a>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 وضع ليلي</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">💎 الجزء الرابع (الأخير): خلاصة كتيبات الـ 6,000$ (<span class="en">$100M Playbooks Vault</span>)</div>
+      <h1>الأسرار التكتيكية اللي مفيش في كتب السوق: كيف تصنع الثقة الفورية وتطبع كاش من لا شيء!</h1>
+      <p class="lead">
+        في الختام، دي الأدوات العملية اللي أليكس هورموزي بيعملها جوه شركاته لما يحتاج <strong>فلوس سريعة في 48 ساعة</strong>، أو لما يحب يخلي غريب يثق فيه فوراً، أو لما يحب يكشف إن العميل بيقوله "هفكر" كذبة مهذبة!
+      </p>
+
+      <div class="vault-grid">
+        <div class="vault-item"><strong>1. Proof Checklist</strong><span>الـ 12 قاعدة عشان العميل يصدقك فوراً</span></div>
+        <div class="vault-item"><strong>2. Fast Cash Plays</strong><span>توليد كاش فوري من قائمة عملائك الحالية</span></div>
+        <div class="vault-item"><strong>3. GOATed Ads Matrix</strong><span>صناعة 20 إعلان من جلسة تصوير 30 دقيقة</span></div>
+        <div class="vault-item"><strong>4. Lead Nurture &amp; Rubric</strong><span>منع طيران المواعيد وتقييم مكالماتك بذكاء</span></div>
+        <div class="vault-item"><strong>5. Branding &amp; AI OS</strong><span>تحويل شغلك لبراند وأتمتته بالذكاء الاصطناعي</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: $100M PROOF CHECKLIST -->
+    <!-- ========================================================= -->
+    <section id="proof" class="section theme-pink">
+      <div class="sec-header">
+        <div class="sec-icon">📸</div>
+        <div class="sec-title">
+          <h2>1. قائمة الإثبات الفوري (<span class="en">$100M Proof Checklist</span>)</h2>
+          <p>هورموزي: <strong>"أي نصاب يقدر يوعد نفس الوعد بتاعك.. لكن محدش يقدر ينسخ إثباتاتك!"</strong></p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-pink">القاعدة الذهبية للإثبات</span>
+          <h3><span class="en">Raw &gt; Processed</span></h3>
+          <p>الصورة اللي متصورة بالموبايل أو سكرين شوت الواتساب الطبيعي (<span class="en">Raw</span>) بتجيب مبيعات <strong>أضعاف</strong> التصميم الجرافيك الاحترافي اللي مكتوب عليه رأي عميل! ليه؟ لأن الناس بقت تشك في الديزاين المتفبرك، وبتثق في الحقيقة الخام.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-pink">تطابق العميل</span>
+          <h3><span class="en">Identical to Them &gt; Famous</span></h3>
+          <p>لو بتبيع لدكتور أسنان في القاهرة، شهادة دكتور أسنان شبهه في المنصورة كسب 100 ألف جنيه <strong>أقوى 10 مرات</strong> من شهادة ممثل مشهور! العميل بيدور على "حد شبهي وظروفه زي ظروفي ونجح".</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-pink">الوريك ولا تحكي</span>
+          <h3><span class="en">Show &gt; Tell + Numbers</span></h3>
+          <p>❌ "العملاء مبسوطين جداً بخدمتنا."<br>
+          ✅ "دكتور أحمد زادت حجوزاته من 8 لـ 31 حالة في الأسبوع الرابع — وادي سكرين شوت جدول عيادته النهاردة الصبح."</p>
+        </div>
+      </div>
+
+      <!-- Interactive Proof Grader -->
+      <div class="tool-box">
+        <h3 style="font-size:1.22rem; font-weight:900;">🧪 اختبر قوة إثباتاتك الحالية (<span class="en">Proof Strength Grader</span>)</h3>
+        <p style="color:var(--text-muted); font-size:0.93rem;">علّم على الحاجات اللي بتعرضها لعملائك دلوقتي في صفحتك أو مكالماتك، وشوف الغريب هيثق فيك بنسبة كام:</p>
+
+        <div class="proof-list" id="proofList">
+          <label class="proof-item"><input type="checkbox" value="15" checked> عرض إثبات بأرقام محددة وتاريخ حديث (مش كلام عام)</label>
+          <label class="proof-item"><input type="checkbox" value="15"> صور وفيديوهات خام بالموبايل / سكرين شوت طبيعي (Raw)</label>
+          <label class="proof-item"><input type="checkbox" value="15"> شهادات ناس شبه العميل المستهدف تماماً في نفس مجاله</label>
+          <label class="proof-item"><input type="checkbox" value="15" checked> كلام عملاء آخرين عنك (Other People) مش مدحك لنفسك</label>
+          <label class="proof-item"><input type="checkbox" value="10"> عرض النتيجة لايف أو أونلاين قدام عينه (Show &gt; Tell)</label>
+          <label class="proof-item"><input type="checkbox" value="10"> توثيق من طرف ثالث (تقييمات جوجل / إثبات حساب بنكي / صحافة)</label>
+          <label class="proof-item"><input type="checkbox" value="10"> تشبيهات بسيطة (Metaphors) بدل المصطلحات الفنية المعقدة</label>
+          <label class="proof-item"><input type="checkbox" value="10"> حطيت إثباتات كتير متنوعة مش شهادة واحدة يتيمة</label>
+        </div>
+
+        <div class="score-banner">
+          <div>
+            <span style="font-size:0.88rem; color:#f9a8d4;">قوة ثقة الغريب في عرضك:</span>
+            <div id="proofAdvice" style="font-weight:800; font-size:1rem; margin-top:2px;"></div>
+          </div>
+          <div style="font-family:'Inter',sans-serif; font-size:2rem; font-weight:900; color:#fde68a;" id="proofScore">30%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: $100M FAST CASH & PRICE RAISE PLAYBOOK -->
+    <!-- ========================================================= -->
+    <section id="fastcash" class="section theme-gold">
+      <div class="sec-header">
+        <div class="sec-icon">⚡</div>
+        <div class="sec-title">
+          <h2>2. تكتيكات الكاش السريع ورفع الأسعار (<span class="en">Fast Cash &amp; Price Raise Plays</span>)</h2>
+          <p>محتاج سيولة في خلال 48 ساعة؟ هورموزي بيعمل كده في شركاته من غير ما يصرف مليم إضافي على الإعلانات!</p>
+        </div>
+      </div>
+
+      <div class="tool-box gold">
+        <h3 style="font-size:1.22rem; font-weight:900;">💸 اختار حملة الكاش السريع المناسبة ليك (وخد الرسالة جاهزة للنسخ):</h3>
+        <div class="pill-btns" id="fastCashBtns">
+          <button class="pill-btn active-gold" data-fc="priceRaise">📈 1. رسالة رفع الأسعار (بتجيب مبيعات فورية!)</button>
+          <button class="pill-btn" data-fc="deadLeads">🧟 2. إحياء العملاء القدامى (رسالة الـ 9 كلمات)</button>
+          <button class="pill-btn" data-fc="vipFlash">👑 3. عرض الـ VIP السريع لعملائك الحاليين</button>
+        </div>
+
+        <div class="script-card" id="fcOutput"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: GOATed ADS PLAYBOOK (30-MIN AD MATRIX) -->
+    <!-- ========================================================= -->
+    <section id="goated" class="section theme-blue">
+      <div class="sec-header">
+        <div class="sec-icon">🎥</div>
+        <div class="sec-title">
+          <h2>3. مصفوفة إعلانات الـ 30 دقيقة (<span class="en">$100M GOATed Ads Playbook</span>)</h2>
+          <p>بدل ما تضيع أسبوع عشان تصور إعلان واحد.. هورموزي بيصور أجزاء منفصلة (<span class="en">Hooks × Meat × CTAs</span>) ويجمع منها 20+ إعلان في نص ساعة!</p>
+        </div>
+      </div>
+
+      <div class="tool-box blue">
+        <h3 style="font-size:1.2rem; font-weight:900;">🎬 ركّب إعلانك المربح في 10 ثواني (اختار من الـ 3 قوائم):</h3>
+        <div class="matrix-selectors">
+          <div class="sel-group">
+            <label>1️⃣ اختار الخطّاف (أول 3 ثواني):</label>
+            <select id="selHook">
+              <option value="callout">نداء مباشر: "لو إنت [صاحب بيزنس] ولسه بتعاني من [المشكلة]، اسمع الـ 30 ثانية دول..."</option>
+              <option value="myth">كسر خرافة: "بطّل تعمل [الطريقة القديمة الغلط] لو عايز توصل لـ [الهدف] في 2027..."</option>
+              <option value="proof">إثبات بالرقم: "إزاي عميلنا [فلان] ضاعف مبيعاته 3 مرات في 40 يوم باستخدام خطوة واحدة..."</option>
+            </select>
+          </div>
+          <div class="sel-group">
+            <label>2️⃣ اختار جسم الإعلان (Meat - 25 ثانية):</label>
+            <select id="selMeat">
+              <option value="gap">شرح السبب الحقيقي للمشكلة: "السبب إنك بتدفع إعلانات ومفيش نتايج مش إن المنتج وحش، المشكلة إن..."</option>
+              <option value="three">الطريقة في 3 خطوات بسيطة: "إحنا بنحل ده في 3 خطوات جاهزين: أولاً.. ثانياً.. ثالثاً.. ومن غير أي تعب عليك."</option>
+              <option value="demo">عرض عملي قدام الكاميرا: "بص معايا على الشاشة دي، ده اللي غيرناه في الحساب وقلب النتايج في أسبوع..."</option>
+            </select>
+          </div>
+          <div class="sel-group">
+            <label>3️⃣ اختار الخطوة الجاية (CTA - 5 ثواني):</label>
+            <select id="selCta">
+              <option value="dm">رسالة كلمة سر: "ابعتلي كلمة [خطة] في الرسايل وهبعتلك التفاصيل والفيديو المجاني فوراً."</option>
+              <option value="form">سجل وخد هدية: "دوس على الزرار تحت، املى الفورم في 30 ثانية وخد استشارة تشخيص مجانية."</option>
+              <option value="scarcity">عرض محدود العدد: "فاضل 4 أماكن بس بالضمان ده الشهر ده، اضغط احجز معادك دلوقتي."</option>
+            </select>
+          </div>
+        </div>
+        <div class="script-card" id="adMatrixOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: LEAD NURTURE & SHOW RATE PLAYBOOK -->
+    <!-- ========================================================= -->
+    <section id="nurture" class="section theme-green">
+      <div class="sec-header">
+        <div class="sec-icon">📩</div>
+        <div class="sec-title">
+          <h2>4. تغذية العملاء ومنع الـ No-Show (<span class="en">$100M Lead Nurture Playbook</span>)</h2>
+          <p>نصف مبيعاتك بتضيع لأن العميل بيبرد بين لحظة ما بيسأل ولحظة المكالمة! إزاي تخلي نسبة الحضور 85%+؟</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="tag tag-green">الركيزة 1: التوافر</span>
+          <h3><span class="en">Availability</span></h3>
+          <p>متسبش العميل يختار معاد بعد أسبوع! خليه يختار <strong>اليوم أو بكره بالكتير</strong>، لأن الحماس بيموت بعد 48 ساعة.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green">الركيزة 2: السرعة والتأكيد</span>
+          <h3><span class="en">Speed + Double Confirm</span></h3>
+          <p>أول ما يحجز، ابعتله رسالة واتساب صوتية بـ اسمه: "أهلاً يا أحمد، أنا شفت حجزك بكرة الساعة 5، متحمس أساعدك في [هدفه]. أكد عليا إن الميعاد تمام".</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green">الركيزة 3: سندوتش الـ VSSL</span>
+          <h3><span class="en">Pre-Call Proof</span></h3>
+          <p>قبل المكالمة بيوم، ابعتله فيديو 3 دقايق بيشرح طريقتك + 2 سكرين شوت نجاح. كده هيدخل المكالمة مبهور ومستعد يسمعك!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green">الركيزة 4: المتابعة الطويلة</span>
+          <h3><span class="en">50% After Day 7</span></h3>
+          <p>أكتر من 50% من العملاء اللي هيدفعولك مبيشتروش في أول أسبوع! ابعت قصة نجاح أو نصيحة مفيدة مرة كل أسبوع لمدة 90 يوم (<span class="en">Give before Ask</span>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: SMOKESCREENS & THE 31-ROW CLOSER RUBRIC -->
+    <!-- ========================================================= -->
+    <section id="smokescreens" class="section theme-red">
+      <div class="sec-header">
+        <div class="sec-icon">🕵️</div>
+        <div class="sec-title">
+          <h2>5. كشف الاعتراضات الوهمية + تقييم مكالماتك (<span class="en">Smokescreens &amp; Closer Rubric</span>)</h2>
+          <p>في باقة الـ <span class="en">$100M Closing Playbook</span>، هورموزي بيفرق بين <strong>الاعتراض الحقيقي</strong> و<strong>الدخان الوهمي (<span class="en">Smokescreen</span>)</strong>.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag tag-red">إزاي تكشف الكدبة المهذبة؟</span>
+          <h3>تكتيك "الدخول ورا الدخان" (<span class="en">Clearing Smokescreens</span>)</h3>
+          <p>لما العميل يقولك "محتاج أفكر" أو "هسأل شريكي"، غالباً ده ستار دخان عشان ميحرجكش. اكشفه بهدوء بسؤال واحد:</p>
+          <div class="example-box red">
+            <strong>السؤال الكاشف:</strong>
+            "يا أحمد، أنا واثق إن شريكك رأيه مهم، بس خلينا نكون صرحاء ثانية.. هل ده فعلاً السبب الوحيد، ولا في حاجة جوه العرض أو السعر لسه مش مقنعاك؟ متتكسفش تقولي!"
+          </div>
+        </div>
+        <div class="card">
+          <span class="tag tag-red">نفسية المكالمة الناجحة</span>
+          <h3>قاعدة <span class="en">Off-The-Call Habits</span></h3>
+          <p>فريق هورموزي بيعمل جدول تقييم من <strong>31 نقطة</strong> للمكالمة، ومعاه جدول تاني لعادات البيّاع بره المكالمة: نومه، شربه للمية، تحديث الـ CRM، والرد على العملاء المعلقين. البياع المشتت بيخسر 30% من مبيعاته قبل ما يفتح بقه!</p>
+        </div>
+      </div>
+
+      <!-- Interactive Closer Self-Audit Tool -->
+      <div class="tool-box red">
+        <h3 style="font-size:1.22rem; font-weight:900;">📋 بطاقة التشخيص الذاتي لمكالمتك الأخيرة (<span class="en">Closer Rubric Audit</span>)</h3>
+        <p style="color:var(--text-muted); font-size:0.93rem;">قيّم أداءك في آخر 3 مكالمات بيع من 1 لـ 10 (بصراحة!)، والأداة هتطلعلك <strong>النقطة الواحدة</strong> اللي لو صلحتها الأسبوع ده مبيعاتك هتقفز:</p>
+
+        <div class="audit-grid">
+          <div class="slider-card">
+            <label><span>1. البداية وكسر الجليد (Intro)</span><span id="a1v">8</span></label>
+            <input type="range" id="a1" min="1" max="10" value="8">
+          </div>
+          <div class="slider-card">
+            <label><span>2. أسئلة اكتشاف الألم (Discovery)</span><span id="a2v">5</span></label>
+            <input type="range" id="a2" min="1" max="10" value="5">
+          </div>
+          <div class="slider-card">
+            <label><span>3. شرح النتيجة باختصار (Pitch)</span><span id="a3v">7</span></label>
+            <input type="range" id="a3" min="1" max="10" value="7">
+          </div>
+          <div class="slider-card">
+            <label><span>4. حل الاعتراضات والثبات (Closing)</span><span id="a4v">4</span></label>
+            <input type="range" id="a4" min="1" max="10" value="4">
+          </div>
+          <div class="slider-card">
+            <label><span>5. ما بعد البيع والـ VSSL (Nurture)</span><span id="a5v">6</span></label>
+            <input type="range" id="a5" min="1" max="10" value="6">
+          </div>
+        </div>
+
+        <div class="score-banner" style="background:linear-gradient(135deg,#0f172a,#450a0a);">
+          <div>
+            <span style="font-size:0.86rem; color:#fca5a5;">🎯 أضعف حلقة في مكالماتك (صلّح دي بس الأسبوع ده!):</span>
+            <div id="auditPrescription" style="font-weight:800; font-size:0.98rem; margin-top:4px; color:#fde68a;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 6: BRANDING PLAYBOOK & AI OPERATING SYSTEM -->
+    <!-- ========================================================= -->
+    <section id="branding" class="section theme-purple">
+      <div class="sec-header">
+        <div class="sec-icon">👑</div>
+        <div class="sec-title">
+          <h2>6. البراند الشخصي ونظام الذكاء الاصطناعي (<span class="en">Branding &amp; Hormozi AI OS</span>)</h2>
+          <p>إزاي تخلي اسمك علامة تجارية الناس تدور عليها بالاسم (<span class="en">Pull Marketing</span>)، وإزاي تستخدم الذكاء الاصطناعي زي <span class="en">Acquisition.com</span>.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag tag-purple">$100M Branding Playbook</span>
+          <h3>إزاي تبني براند يطبع فلوس من غير رقص وتفاهة؟</h3>
+          <p><strong>1. ركّز على الصدق العملي (<span class="en">Show Your Work</span>):</strong> متعملش فيديوهات تحفيز فارغة، شارك الدروس الحقيقية من شغلك وأرقامك وإخفاقاتك (<span class="en">Document, Don't Create</span>).</p>
+          <p><strong>2. سلسلة الإيمان الواحدة (<span class="en">One Belief Chain</span>):</strong> لازم إعلانك، وصفحة الهبوط، والرسايل، ومكالمة البيع يقولوا <strong>نفس الفكرة الأساسية ونفس الوعد</strong> من غير تناقض.</p>
+          <p><strong>3. العائد التراكمي للبراند:</strong> مع الوقت، سعر الإعلان بينخفض، ومعدل القبول في المكالمات بيعلى لأن العميل جايلك وهو "فان" ليك أصلاً!</p>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-purple">Hormozi AI Integration OS</span>
+          <h3>نظام هورموزي الـ 3 طبقات لاستخدام الـ AI في البيع</h3>
+          <p>شركة <span class="en">Acquisition.com</span> مبقتش بتسأل الـ AI أسئلة عامة، بقت تشغله بـ 3 ملفات أساسية:</p>
+          <div class="example-box purple">
+            <strong>1. ملف السياق (Business Context 101+201):</strong> تكتب للـ AI كل تفاصيل عميلك، مخاوفه، عرضك، وأسلوب كلامك قبل ما تطلب منه أي حاجة.<br>
+            <strong>2. تحويل المكالمات لسكريبتات (Prompts = SOPs):</strong> ترفع نصوص أحسن 5 مكالمات ليك وتطلب منه يطلع منها إعلانات وصفحة هبوط وأسئلة اعتراضات.<br>
+            <strong>3. تقييم الجودة (Call Grading):</strong> ترفعله نص مكالمة خسرتها وتخليه يقيمها على جدول الـ 5 مراحل ويطلعلك أضعف جملة قولتها!
+          </div>
+        </div>
+      </div>
+
+      <div class="callout green" style="margin-top:24px;">
+        <div style="font-size:1.6rem;">🏆</div>
+        <div>
+          <strong>كلمة الختام من أليكس هورموزي (عقليتك وأنت بتبدأ التطبيق):</strong>
+          <p style="font-size:0.95rem; margin-top:4px;">
+            <em>"الشك في النفس بيتعالج بالفعل الضخم (<span class="en">Outwork your self-doubt</span>). لو فضلت تعمل حاجة واحدة صح 100 مرة يومياً، مستحيل تفضل في مكانك!"</em><br>
+            دلوقتي معاك <strong>الأجزاء الأربعة كاملة</strong> (الأساس ← القصص ← التوسع ← الحزام الأسود). اختار أداة واحدة من الجزء الرابع ده ونفذها في شغلك النهاردة!
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>🎉 تم إكمال الموسوعة الرباعية لنظام أليكس هورموزي 100% (Books + Videos + 12 Playbooks)</strong></p>
+    <p style="font-size:0.84rem; color:#94a3b8; margin-top:6px;">الجزء 1 (النظام) • الجزء 2 (القصص) • الجزء 3 (التوسع) • الجزء 4 (الحزام الأسود والـ Playbooks) ⚡</p>
+  </footer>
+
+  <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    // 2. Dark Mode Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    });
+
+    // 3. Proof Strength Grader
+    const proofChecks = document.querySelectorAll('#proofList input[type="checkbox"]');
+    function updateProofScore() {
+      let total = 0;
+      proofChecks.forEach(c => { if (c.checked) total += Number(c.value); });
+      document.getElementById('proofScore').textContent = total + '%';
+      const advice = document.getElementById('proofAdvice');
+      if (total >= 80) {
+        advice.textContent = '🔥 ثقة صاروخية! الغريب هيصدقك من غير مجهود إقناع كبير.';
+        advice.style.color = '#86efac';
+      } else if (total >= 50) {
+        advice.textContent = '👍 كويس! بس لو زودت صور خام بالموبايل + أرقام محددة مبيعاتك هتزيد فوراً.';
+        advice.style.color = '#fde68a';
+      } else {
+        advice.textContent = '⚠️ ضعيف! العميل حاسس إن كلامك وعود بس. ابدأ بتجميع 3 سكرين شوت خام من عملاء شبهه.';
+        advice.style.color = '#fca5a5';
+      }
+    }
+    proofChecks.forEach(c => c.addEventListener('change', updateProofScore));
+    updateProofScore();
+
+    // 4. Fast Cash & Price Raise Generator
+    const fcScripts = {
+      priceRaise: {
+        en: 'Subject: Price adjustment notice (locked-in rate expires Friday)\n"Hey [Name], starting next month our package goes from [Old Price] to [New Price]. Before it changes for everyone, you can lock in the old rate for the next 6 months if you grab it before Friday at 5 PM. Want me to send the link?"',
+        ar: '📌 متى تستخدمها؟ لما تحتاج كاش سريع وتكافئ العملاء والمتابعين القدامى:\n\n"أهلاً يا [الاسم]، حبيت أبلغك قبل الإعلان العام: بداية من يوم 1 في الشهر الجاي، سعر باقة [اسم الخدمة] هيرتفع من [السعر القديم] إلى [السعر الجديد] عشان ضغط الشغل وإضافة مميزات جديدة.\nبس عشان إنت عميلنا/متابعنا القديم، متاح ليك تثبت السعر القديم لـ 3 أو 6 شهور لو حجزت قبل يوم الخميس الساعة 6 مساءً. تحب أبعتلك لينك التثبيت؟"'
+      },
+      deadLeads: {
+        en: '"Hey [Name], are you still looking to [achieve Dream Outcome]?"',
+        ar: '📌 رسالة الـ 9 كلمات الشهيرة (تتبعت لكل شخص سألك في آخر 6 شهور ومشترتش):\n\n"أهلاً يا [الاسم]، طمني عليك.. هل لسه مهتم توصل لـ [الهدف اللي سأل عليه زمان] ولا خلاص حليت الموضوع؟"\n\n💡 السر: قصيرة، مفيهاش بيع مباشر، فبتاخد نسبة رد فوق 40% وبتطلع منها صفقات جاهزة خلال 48 ساعة!'
+      },
+      vipFlash: {
+        en: '"We\'re opening 5 spots for a 1-on-1 Done-For-You Sprint this month so you get [Result] in half the time. Since you\'re already a client, your past payment counts as a credit. Want the details?"',
+        ar: '📌 بيع نسخة VIP سريعة لعملائك الحاليين (بيع أكتر للي بيحبوك أصلاً):\n\n"أهلاً يا [الاسم]، مبسوط جداً بالتقدم اللي عملناه في [الخدمة الأساسية]. الشهر ده فتحنا 5 أماكن فقط لباقة الـ VIP التنفيذية اللي بنعملك فيها [الخطوة الجاية] جاهزة بالكامل في أسبوعين.\nعشان إنت عميل حالي، هنخصم اللي دفعته قبل كده كرصيد ليك! تحب أحجزلك مكان قبل ما الـ 5 أماكن يكملوا؟"'
+      }
+    };
+
+    const fcBtns = document.querySelectorAll('#fastCashBtns .pill-btn');
+    const fcOutput = document.getElementById('fcOutput');
+    let currentFcText = '';
+
+    function renderFc(key) {
+      const s = fcScripts[key];
+      currentFcText = s.ar;
+      fcOutput.innerHTML = `
+        <div class="script-en">${s.en.replace(/\n/g, '<br>')}</div>
+        <div class="script-ar">${s.ar}</div>
+        <button class="copy-btn" onclick="copyScript()">📋 نسخ الرسالة للواتساب</button>
+        <span id="copyStatus" style="margin-right:10px; font-size:0.85rem; color:#86efac; font-weight:700;"></span>
+      `;
+    }
+    window.copyScript = function() {
+      navigator.clipboard.writeText(currentFcText).then(() => {
+        document.getElementById('copyStatus').textContent = '✅ تم النسخ بنجاح!';
+        setTimeout(() => {
+          const st = document.getElementById('copyStatus');
+          if (st) st.textContent = '';
+        }, 2000);
+      });
+    };
+    fcBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        fcBtns.forEach(b => b.classList.remove('active-gold'));
+        btn.classList.add('active-gold');
+        renderFc(btn.dataset.fc);
+      });
+    });
+    renderFc('priceRaise');
+
+    // 5. GOATed Ads Matrix Combinator
+    const hooksMap = {
+      callout: '"لو إنت [صاحب بيزنس] ولسه بتعاني من [المشكلة]، اسمع الـ 30 ثانية دول لإنهم هيوفروا عليك شهور من الخسارة..."',
+      myth: '"بطّل تعمل [الطريقة التقليدية الغلط] لو عايز توصل لـ [الهدف] السنة دي.. وده السبب الحقيقي..."',
+      proof: '"إزاي عميلنا [فلان] ضاعف نتايجه 3 مرات في 40 يوم باستخدام خطوة واحدة بس من غير تعقيد..."'
+    };
+    const meatsMap = {
+      gap: '"السبب إنك بتصرف وقت وفلوس ومفيش نتايج مش إن شغلك وحش، المشكلة إن كان ناقصك [النظام الناقص]. أول ما تضبطه، العملاء هم اللي بيجولك."',
+      three: '"إحنا بنحل المشكلة دي في 3 خطوات بسيطة ومضمونة: أولاً بنعملك [1]، ثانياً [2]، وتالتاً [3].. يعني بتوصل للنتيجة بأقل مجهود منك."',
+      demo: '"بص معايا على الشاشة دي.. ده الحساب قبل ما نعدل العرض، وده الحساب بعد التعديل في أسبوع واحد بس!"'
+    };
+    const ctasMap = {
+      dm: '"ابعتلي كلمة [خطة] في الرسايل دلوقتي وهبعتلك الفيديو التفصيلي المجاني فوراً."',
+      form: '"اضغط على الزرار تحت، سجل بياناتك في 30 ثانية واحجز مكالمة تشخيص مجانية لبيزنسك."',
+      scarcity: '"فاضل 4 أماكن بس بالضمان ده الشهر ده — اضغط تحت واحجز مكانك قبل ما يقفل."'
+    };
+
+    function updateAdMatrix() {
+      const h = hooksMap[document.getElementById('selHook').value];
+      const m = meatsMap[document.getElementById('selMeat').value];
+      const c = ctasMap[document.getElementById('selCta').value];
+      document.getElementById('adMatrixOut').innerHTML = `
+        <div style="font-size:0.85rem; color:#7dd3fc; font-weight:800; margin-bottom:8px;">🎙️ سكريبت التصوير الجاهز (مدة الفيديو ~35 ثانية):</div>
+        <div class="script-ar"><strong>[0:00 - 0:03 Hook]:</strong> ${h}\n\n<strong>[0:04 - 0:28 Meat]:</strong> ${m}\n\n<strong>[0:29 - 0:35 CTA]:</strong> ${c}</div>
+      `;
+    }
+    ['selHook', 'selMeat', 'selCta'].forEach(id => document.getElementById(id).addEventListener('change', updateAdMatrix));
+    updateAdMatrix();
+
+    // 6. Closer Rubric Self-Audit
+    const auditInputs = ['a1', 'a2', 'a3', 'a4', 'a5'];
+    const auditFixes = {
+      a1: 'تركيزك الأسبوع ده: (Intro) — متدخلش في البيع فوراً! ابدأ بسؤال دافي + وضح للعميل هدف المكالمة واطمنه إن هدفك تعرف إذا كنت تقدر تساعده أصلاً ولا لأ.',
+      a2: 'تركيزك الأسبوع ده: (Discovery / C-L-O) — إنت بتتكلم كتير وبتشخص بدري! اسأل 80% عن وجعه الحالي وتجاربه الفاشلة قبل ما تفتح بقك عن منتجك.',
+      a3: 'تركيزك الأسبوع ده: (Pitch / Sell the Vacation) — كلامك تقني وممل! لخص الحل في 3 أعمدة بس، واربط كل عمود بمشكلة هو لسه حاكيهالك.',
+      a4: 'تركيزك الأسبوع ده: (Closing & Triple A) — لما يقولك غالي أو هفكر بتستسلم بسرعة! اتدرب 30 دقيقة يومياً قدام المراية على: Agree + Isolate Smokescreen + Ask.',
+      a5: 'تركيزك الأسبوع ده: (Nurture & Reinforce) — ابعت فيديو VSSL قصير قبل المكالمة عشان تزود الحضور، وفيديو ترحيب بعد الدفع عشان تمنع الندم والإلغاء.'
+    };
+
+    function updateAudit() {
+      let minKey = 'a1';
+      let minVal = 11;
+      auditInputs.forEach(id => {
+        const val = Number(document.getElementById(id).value);
+        document.getElementById(id + 'v').textContent = val;
+        if (val < minVal) {
+          minVal = val;
+          minKey = id;
+        }
+      });
+      document.getElementById('auditPrescription').textContent = auditFixes[minKey] + ` (تقييمك الحالي فيها: ${minVal}/10)`;
+    }
+    auditInputs.forEach(id => document.getElementById(id).addEventListener('input', updateAudit));
+    updateAudit();
+  </script>
+</body>
+</html>

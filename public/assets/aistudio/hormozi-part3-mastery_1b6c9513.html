@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجزء الثالث: الإعلانات، التسعير، الاحتفاظ بالعملاء، وفريق المبيعات | Alex Hormozi Mastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --gold: #d97706;
+      --gold-bg: #fef3c7;
+      --gold-border: #fcd34d;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --blue-border: #93c5fd;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+      --green: #059669;
+      --green-bg: #d1fae5;
+      --green-border: #6ee7b7;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --purple-border: #c4b5fd;
+      --cyan: #0891b2;
+      --cyan-bg: #cffafe;
+      --cyan-border: #67e8f9;
+      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius: 20px;
+    }
+
+    body.dark {
+      --bg: #070b14;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --gold-bg: rgba(217, 119, 6, 0.16);
+      --gold-border: rgba(251, 191, 36, 0.35);
+      --blue-bg: rgba(37, 99, 235, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.35);
+      --red-bg: rgba(220, 38, 38, 0.16);
+      --red-border: rgba(248, 113, 113, 0.35);
+      --green-bg: rgba(5, 150, 105, 0.16);
+      --green-border: rgba(52, 211, 153, 0.35);
+      --purple-bg: rgba(124, 58, 237, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.35);
+      --cyan-bg: rgba(8, 145, 178, 0.16);
+      --cyan-border: rgba(103, 232, 249, 0.35);
+      --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 5px;
+      background: rgba(15, 23, 42, 0.2); z-index: 1001;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #8b5cf6, #f59e0b, #10b981);
+      transition: width 0.12s linear;
+    }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(10, 15, 30, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 18px; color: #fff;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; font-size: 1rem; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background: #38bdf8; color: #0f172a; }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+      padding: 5px 13px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #1e1b4b 0%, #090d16 70%);
+      color: #fff; padding: 62px 24px 50px;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd; padding: 6px 16px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 900; line-height: 1.3; margin-bottom: 14px; }
+    .hero p.lead { font-size: 1.1rem; color: #cbd5e1; max-width: 850px; margin-bottom: 28px; }
+
+    .trilogy-map {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+    }
+    .tri-box {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px; padding: 16px;
+    }
+    .tri-box.current { border-color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 30px 20px 90px; }
+
+    /* Sections */
+    .section { margin-top: 60px; scroll-margin-top: 78px; }
+    .sec-header {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--border);
+    }
+    .sec-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.55rem; flex-shrink: 0; font-weight: 800;
+    }
+    .sec-title h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 900; line-height: 1.3; }
+    .sec-title p { color: var(--text-muted); font-size: 0.98rem; margin-top: 4px; }
+
+    .theme-cyan .sec-icon { background: var(--cyan-bg); color: var(--cyan); border: 1px solid var(--cyan-border); }
+    .theme-gold .sec-icon { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .theme-green .sec-icon { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .theme-purple .sec-icon { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .theme-blue .sec-icon { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .theme-red .sec-icon { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 10px; }
+
+    .tag { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+    .tag-cyan { background: var(--cyan-bg); color: var(--cyan); border: 1px solid var(--cyan-border); }
+    .tag-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .tag-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .tag-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+    .callout {
+      padding: 18px 22px; border-radius: 16px; margin: 18px 0;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .callout.cyan { background: var(--cyan-bg); border: 1px solid var(--cyan-border); }
+    .callout.gold { background: var(--gold-bg); border: 1px solid var(--gold-border); }
+    .callout.green { background: var(--green-bg); border: 1px solid var(--green-border); }
+    .callout.red { background: var(--red-bg); border: 1px solid var(--red-border); }
+    .callout.purple { background: var(--purple-bg); border: 1px solid var(--purple-border); }
+
+    .example-box {
+      background: var(--surface-alt); border-right: 4px solid var(--cyan);
+      border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    }
+    .example-box.gold { border-right-color: var(--gold); }
+    .example-box.green { border-right-color: var(--green); }
+    .example-box.purple { border-right-color: var(--purple); }
+    .example-box.blue { border-right-color: var(--blue); }
+
+    /* Hook Generator UI */
+    .tool-box {
+      background: var(--surface); border: 2px solid var(--cyan-border);
+      border-radius: 20px; padding: 24px; box-shadow: var(--shadow); margin: 20px 0;
+    }
+    .pill-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+    .pill-btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-family: inherit;
+      font-weight: 800; font-size: 0.86rem; cursor: pointer; transition: all 0.2s;
+    }
+    .pill-btn.active { background: var(--cyan); color: #fff; border-color: var(--cyan); }
+    .pill-btn.active-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .hook-output {
+      background: #0f172a; color: #f8fafc; border-radius: 14px;
+      padding: 18px; border: 1px solid #334155;
+    }
+    .hook-item {
+      padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.14);
+    }
+    .hook-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .hook-en { font-family: 'Inter', sans-serif; direction: ltr; text-align: left; color: #7dd3fc; font-size: 0.86rem; margin-bottom: 4px; }
+    .hook-ar { color: #fde68a; font-weight: 700; font-size: 0.96rem; }
+
+    /* Crazy Eight Grid */
+    .eight-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px;
+    }
+    .lever-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 4px solid var(--gold); border-radius: 16px; padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .lever-num { font-family: 'Inter', sans-serif; font-weight: 900; color: var(--gold); font-size: 0.84rem; }
+
+    /* Churn Simulator */
+    .churn-box {
+      background: var(--surface); border: 2px solid var(--green-border);
+      border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .slider-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 16px 0;
+    }
+    .slider-card {
+      background: var(--surface-alt); padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .slider-card label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.9rem; margin-bottom: 8px; }
+    .slider-card input[type="range"] { width: 100%; accent-color: var(--green); cursor: pointer; }
+    .compare-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 16px;
+    }
+    .cmp-bad { background: var(--red-bg); border: 1px solid var(--red-border); border-radius: 14px; padding: 16px; }
+    .cmp-good { background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 14px; padding: 16px; }
+    .big-num { font-family: 'Inter', sans-serif; font-size: 1.7rem; font-weight: 900; display: block; margin: 6px 0; direction: ltr; text-align: right; }
+
+    /* Bootcamp & Sales Team Tabs */
+    .tab-panel { display: none; background: var(--surface); border: 2px solid var(--blue-border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+    /* Diagnostic Tool */
+    .diag-box {
+      background: var(--surface); border: 2px solid var(--purple-border);
+      border-radius: 20px; padding: 26px; box-shadow: var(--shadow);
+    }
+    .diag-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 16px 0; }
+    .diag-btn {
+      text-align: right; padding: 14px 16px; border-radius: 14px;
+      background: var(--surface-alt); border: 2px solid var(--border);
+      color: var(--text); font-family: inherit; font-weight: 800; font-size: 0.93rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .diag-btn:hover { border-color: var(--purple); }
+    .diag-btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .diag-result {
+      background: linear-gradient(135deg, #0f172a, #1e1b4b); color: #fff;
+      border-radius: 16px; padding: 20px; margin-top: 14px;
+    }
+
+    /* Landing Page Blueprint */
+    .lp-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+    }
+    .lp-step {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 13px; font-size: 0.88rem;
+    }
+    .lp-step strong { color: var(--cyan); display: block; margin-bottom: 3px; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    footer {
+      text-align: center; padding: 40px 20px;
+      background: #090d16; color: #cbd5e1; border-top: 3px solid #38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">🚀 إتقان نظام هورموزي <span class="en" style="font-size:0.82rem; color:#94a3b8;">Part 3: Scale &amp; Mastery</span></div>
+      <div class="nav-links">
+        <a href="#hooks">🎣 الخطّاف والإعلان</a>
+        <a href="#pricing">💲 التسعير و LTV</a>
+        <a href="#retention">🔒 الاحتفاظ بالعملاء</a>
+        <a href="#leadgetters">🤝 جيش التسويق</a>
+        <a href="#salesteam">👥 فريق المبيعات</a>
+        <a href="#bottleneck">🧭 تشخيص عُقدتك</a>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 وضع ليلي</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">🎓 الجزء الثالث والأخير: الترسانة المتقدمة (<span class="en">$100M Playbooks &amp; Scaling</span>)</div>
+      <h1>ما بعد البيعة الأولى: إزاي تضاعف السعر، توقف نزيف العملاء، وتبني جيش يبيع مكانك!</h1>
+      <p class="lead">
+        الجزء ده بيكمّل كل اللي فات عشان يبقى معاك <strong>كورس أليكس هورموزي كامل 100%</strong> من غير أي قطعة ناقصة: أسرار كتابة الإعلان وصفحة الهبوط، استراتيجيات التسعير ومضاعفة قيمة العميل (<span class="en">LTV</span>)، محاربة تسرب العملاء (<span class="en">Churn</span>)، نظام <span class="en">Lead Getters</span>، وخريطة بناء فريق المبيعات في 14 يوم.
+      </p>
+
+      <div class="trilogy-map">
+        <div class="tri-box">
+          <span class="tag tag-gold" style="margin-bottom:4px;">✅ الجزء الأول (الأساس)</span>
+          <p style="font-size:0.86rem; color:#cbd5e1;">قواعد 80/20، العرض المغري، الـ Core Four، طريقة C.L.O.S.E.R. والاعتراضات.</p>
+        </div>
+        <div class="tri-box">
+          <span class="tag tag-green" style="margin-bottom:4px;">✅ الجزء الثاني (الواقع)</span>
+          <p style="font-size:0.86rem; color:#cbd5e1;">قصص الإفلاس والنجاح بالأرقام، المخازن (127$)، تحدي الجيم، وSkool.</p>
+        </div>
+        <div class="tri-box current">
+          <span class="tag tag-cyan" style="margin-bottom:4px;">🔥 الجزء الثالث (التوسع والإتقان — هنا)</span>
+          <p style="font-size:0.86rem; color:#e0f2fe;">الإعلانات والخطّافات، التسعير والـ Crazy 8، تقليل التسرّب، الـ 4 Lead Getters، وفريق المبيعات.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: HOOKS, ADS & LANDING PAGE COPY -->
+    <!-- ========================================================= -->
+    <section id="hooks" class="section theme-cyan">
+      <div class="sec-header">
+        <div class="sec-icon">🎣</div>
+        <div class="sec-title">
+          <h2>1. فن الخطّاف والإعلان وصفحة الهبوط (<span class="en">Hooks, Ads &amp; Landing Pages</span>)</h2>
+          <p>هورموزي بيقول: "90% من الإعلانات الفاشلة بتموت في أول 3 ثواني — المشكلة مش في العرض، المشكلة إن محدش وقف يسمع!"</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-cyan">هيكل الإعلان (3 أجزاء)</span>
+          <h3><span class="en">Hook → Meat → CTA</span></h3>
+          <p><strong>1. Hook (الخطّاف - 80% من الأهمية):</strong> نداء للعميل المحدد + وعد بقيمة. لو الخطّاف فشل، محدش هيشوف باقي الإعلان أصلاً.</p>
+          <p><strong>2. Meat (المحتوى):</strong> حل المشكلة أو قصة سريعة تثبت كلامك.</p>
+          <p><strong>3. CTA (الأمر المباشر):</strong> اطلب خطوة واحدة واضحة ("ابعت كلمة كذا" / "دوس احجز").</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">مكونات الخطّاف القوي</span>
+          <h3><span class="en">Call-Out + Value Condition</span></h3>
+          <p>عشان تخلي دماغ العميل يفرمل وهو بيعمل سكرول (<span class="en">Cocktail Party Effect</span>)، لازم جملتك الأولى تعمل حاجتين:</p>
+          <div class="example-box">
+            <strong>1. Call-Out (تنده عليه باسمه/حالته):</strong> "لو إنت صاحب عيادة أسنان..."<br>
+            <strong>2. Value (وعد مشروط):</strong> "...شوف إزاي ملينا 22 كرسي زراعة في 30 يوم من غير خصومات."
+          </div>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">قاعدة توسيع الإعلانات</span>
+          <h3><span class="en">More → Better → New</span></h3>
+          <p>أكبر غلطة إنك تنط من تيك توك لجوجل لإنستجرام قبل ما تخلص طاقة قناة واحدة! القاعدة:</p>
+          <p><strong>More:</strong> اعمل نفس الإعلان الناجح بكمية أكتر (صرف أو رسايل أكتر).<br>
+          <strong>Better:</strong> غير أول 3 ثواني (الخطّاف) بس في نفس الفيديو 10 مرات!<br>
+          <strong>New:</strong> افتح منصة جديدة فقط لما القناة الأولى تتشبع.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Hook Generator -->
+      <div class="tool-box">
+        <h3 style="font-size:1.25rem; font-weight:900;">⚡ مولد خطّافات هورموزي التفاعلي (<span class="en">Hormozi Hook Generator</span>)</h3>
+        <p style="color:var(--text-muted); font-size:0.93rem;">اختار نوع الخطّاف + اختار مجال تطبيق سريع عشان تشوف أمثلة جاهزة بالإنجليزي والمصري:</p>
+
+        <div class="pill-btns" id="hookNicheBtns">
+          <button class="pill-btn active" data-niche="clinic">🏥 عيادات / دكاترة</button>
+          <button class="pill-btn" data-niche="ecom">🛍️ متجر إلكتروني / ملابس</button>
+          <button class="pill-btn" data-niche="service">💻 فريلانسر / خدمات شركات</button>
+          <button class="pill-btn" data-niche="coach">🏋️ مدرب / كورس تعليمي</button>
+        </div>
+
+        <div class="hook-output" id="hookOutput"></div>
+      </div>
+
+      <!-- 12-Block Landing Page Blueprint -->
+      <div class="card" style="margin-top:20px;">
+        <span class="tag tag-cyan">تشريح صفحة الهبوط التي تبيع لوحدها</span>
+        <h3>خريطة الـ 8 أقسام لأقوى <span class="en">Landing Page</span> بأسلوب هورموزي</h3>
+        <div class="lp-grid" style="margin-top:12px;">
+          <div class="lp-step"><strong>1. Callout (نداء علوي)</strong>"إلى [أصحاب البيزنس] اللي بيعانوا من [المشكلة]..."</div>
+          <div class="lp-step"><strong>2. M-A-G-I-C Headline</strong>وعد النتيجة الضخمة في وقت محدد + بدون أكبر تعب.</div>
+          <div class="lp-step"><strong>3. Problem Agitation</strong>تسمية وجع العميل وليه الحلول القديمة فشلت معاه.</div>
+          <div class="lp-step"><strong>4. Mechanism + Proof</strong>الطريقة الجديدة في 3 خطوات + صور أرقام ونتائج عملاء.</div>
+          <div class="lp-step"><strong>5. The Value Stack</strong>كل اللي هياخده العميل مكتوب بقيمته المنفصلة (إجمالي 10x).</div>
+          <div class="lp-step"><strong>6. Objection Bonuses</strong>3 هدايا مجانية كل هدية بتقتل اعتراض معين (الوقت/المال/الخوف).</div>
+          <div class="lp-step"><strong>7. Price Anchor &amp; Guarantee</strong>مقارنة القيمة بالسعر + بوكس الضمان الصريح.</div>
+          <div class="lp-step"><strong>8. Scarcity &amp; FAQ</strong>العدد المحدود المتاح + إجابة صريحة لأهم 6 مخاوف.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: PRICING & THE CRAZY EIGHT LTV -->
+    <!-- ========================================================= -->
+    <section id="pricing" class="section theme-gold">
+      <div class="sec-header">
+        <div class="sec-icon">💲</div>
+        <div class="sec-title">
+          <h2>2. علم التسعير ومضاعفة قيمة العميل (<span class="en">$100M Pricing &amp; LTV Playbook</span>)</h2>
+          <p>قاعدة هورموزي الحديدية: <strong>"السعر ميزة (<span class="en">Price is a Feature</span>)"</strong> — اللي يدفع أكتر بيلتزم أكتر، وبيسمحلك تديله خدمة أحسن!</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-gold">قانون التسعير الحي</span>
+          <h3><span class="en">"Gasp Pricing"</span></h3>
+          <p>مبتحددش السعر من دماغك أو بحساب التكلفة + هامش ربح. القاعدة: سعّر بنسبة <strong>10% لـ 20% من القيمة المالية اللي هتدخّلها للعميل</strong>. وارفع سعرك كل <strong>5 إلى 10 عملاء</strong> لحد ما تسمع شهقة بسيطة من العميل لما يسمع الرقم!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-gold">قاعدة الـ 3:1</span>
+          <h3><span class="en">LTV to CAC Ratio</span></h3>
+          <p><strong>LTV:</strong> صافي الربح اللي العميل بيدخلهولك طول حياته معاك.<br>
+          <strong>CAC:</strong> تكلفة إنك تجيب العميل ده.<br>
+          لازم الـ LTV يبقى على الأقل <strong>3 أضعاف الـ CAC</strong>! والهدف إنك تطلع تمن الـ CAC كاش في <strong>أول 30 يوم</strong>.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-gold">تثبيت السعر ذهنياً</span>
+          <h3><span class="en">Price Anchoring</span></h3>
+          <p>عمرك ما تقول السعر في الفراغ! دايماً قارن سعرك بـ 3 حاجات قبله: (1) خسارة إنه يفضل في مشكلته سنة كمان، (2) تكلفة تعيين موظف أو شركة تقليدية، (3) إجمالي قيمة الـ Value Stack.</p>
+        </div>
+      </div>
+
+      <h3 style="margin:26px 0 12px; font-weight:900; font-size:1.3rem;">⚡ الـ 8 رافعات المجنونة لمضاعفة ربحك من نفس العميل (<span class="en">The Crazy Eight</span>)</h3>
+      <div class="eight-grid">
+        <div class="lever-card">
+          <span class="lever-num">01 • Raise Prices</span>
+          <h4>ارفع السعر</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted);">رفع السعر 20% بيزود صافي ربحك غالباً بنسبة 100% من غير ولا موظف زيادة!</p>
+        </div>
+        <div class="lever-card">
+          <span class="lever-num">02 • Lower Delivery Cost</span>
+          <h4>قلل تكلفة التنفيذ</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted);">استبدل الاجتماعات الفردية الطويلة بقوالب جاهزة، فيديوهات مسجلة، أو أتمتة بالذكاء الاصطناعي.</p>
+        </div>
+        <div class="lever-card">
+          <span class="lever-num">03 • Increase Frequency</span>
+          <h4>زود تكرار الشراء</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted);">حوّل الشراء المتقطع لاشتراك شهري، أو ابعت رسايل تذكير ومتابعة دورية للعملاء القدامى.</p>
+        </div>
+        <div class="lever-card">
+          <span class="lever-num">04 • Cross-Sell</span>
+          <h4>بيع منتج مكمّل</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted);">باعلك جيم؟ بيعله مكملات. بعتله موقع؟ بيعله إعلانات أو استضافة.</p>
+        </div>
+        <div class="lever-card">
+          <span class="lever-num">05 • Increase Quantity</span>
+          <h4>زود الكمية (Bundles)</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted);">بدل علبة واحدة، بيع باكدج 3 شهور أو 6 شهور بخصم بسيط.</p>
+        </div>
+        <div class="lever-card">
+          <span class="lever-num">06 • Upsell Quality (VIP)</span>
+          <h4>بيع النسخة الفاخرة</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted);">دايماً 10–20% من عملائك مستعدين يدفعوا 3–5 أضعاف السعر عشان ياخدوا خدمة VIP أسرع.</p>
+        </div>
+        <div class="lever-card">
+          <span class="lever-num">07 • Downsell Quantity</span>
+          <h4>قلل الكمية للي رفض</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted);">مقدرش على اشتراك السنة؟ اعرضله شهر واحد أو تقسيط مريح.</p>
+        </div>
+        <div class="lever-card">
+          <span class="lever-num">08 • Downsell Quality</span>
+          <h4>نسخة أبسط</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted);">مقدرش يدفع عشان تعمله الشغل (DFY)؟ بيعله الكورس والقوالب يعملها بنفسه (DIY).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: RETENTION & CHURN PLAYBOOK -->
+    <!-- ========================================================= -->
+    <section id="retention" class="section theme-green">
+      <div class="sec-header">
+        <div class="sec-icon">🔒</div>
+        <div class="sec-title">
+          <h2>3. إيقاف نزيف العملاء (<span class="en">$100M Retention Playbook</span>)</h2>
+          <p>هورموزي: <strong>"لو الجردل مخروم من تحت، متصرفش على صب مية زيادة من فوق!"</strong> تسرّب العملاء (<span class="en">Churn</span>) هو مشكلة تنفيذ (<span class="en">Delivery</span>) مش مشكلة بيع.</p>
+        </div>
+      </div>
+
+      <div class="churn-box">
+        <h3 style="font-size:1.25rem; font-weight:900;">📊 حاسبة تسرّب العملاء (<span class="en">The Churn Multiplier</span>) — جربها وشوف السحر!</h3>
+        <p style="color:var(--text-muted); font-size:0.93rem;">لو بتجيب عملاء باشتراك شهري، شوف الفرق في إجمالي أرباحك لما تقلل نسبة اللي بيلغوا الاشتراك (<span class="en">Churn Rate</span>):</p>
+
+        <div class="slider-grid">
+          <div class="slider-card">
+            <label><span>👥 عملاء جدد كل شهر</span><span id="cNewVal">20</span></label>
+            <input type="range" id="cNew" min="5" max="100" step="5" value="20">
+          </div>
+          <div class="slider-card">
+            <label><span>💵 قيمة الاشتراك الشهري (جنيه/$)</span><span id="cPriceVal">2000</span></label>
+            <input type="range" id="cPrice" min="500" max="10000" step="250" value="2000">
+          </div>
+          <div class="slider-card">
+            <label><span>📉 نسبة الإلغاء الحالية (Churn %)</span><span id="cBadVal">15%</span></label>
+            <input type="range" id="cBad" min="8" max="30" step="1" value="15">
+          </div>
+          <div class="slider-card">
+            <label><span>🛡️ نسبة الإلغاء بعد التحسين (%)</span><span id="cGoodVal">5%</span></label>
+            <input type="range" id="cGood" min="2" max="10" step="1" value="5">
+          </div>
+        </div>
+
+        <div class="compare-cards">
+          <div class="cmp-bad">
+            <strong style="color:var(--red);">❌ الوضع الحالي (جردل مخروم)</strong>
+            <span class="big-num" id="resBadRev">266,667</span>
+            <p style="font-size:0.88rem; font-weight:700;">أقصى دخل شهري هتقف عنده (<span id="resBadLife">6.7</span> شهور متوسط بقاء العميل)</p>
+          </div>
+          <div class="cmp-good">
+            <strong style="color:var(--green);">✅ بعد تطبيق نظام الـ Retention</strong>
+            <span class="big-num" id="resGoodRev">800,000</span>
+            <p style="font-size:0.88rem; font-weight:700;">أقصى دخل شهري لنفس عدد الإعلانات! (<span id="resGoodLife">20.0</span> شهر بقاء للعميل = <strong id="resMult">3.0x</strong> أرباح!)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:20px;">
+        <div class="card">
+          <span class="tag tag-green">سر #1: أول 48 ساعة</span>
+          <h3><span class="en">Fast-Start Quick Win</span></h3>
+          <p>العميل بيكمل معاك لو حس بنجاح صغير سريع في أول يومين! أوعى تحط دروس طويلة في البداية؛ اديله خطوة تخلص في 20 دقيقة تجيبله نتيجة فورية.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green">سر #2: محطات الإنجاز</span>
+          <h3><span class="en">Micro-Milestones</span></h3>
+          <p>لو الهدف الكبير هياخد 6 شهور، قسّم الطريق لمحطات كل أسبوعين أو شهر (شهادة، تيشيرت، مكالمة تهنئة، فتح مستوى جديد) عشان حماسه ميبردش.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green">سر #3: مكالمة الإنقاذ</span>
+          <h3><span class="en">Exit &amp; Save Loop</span></h3>
+          <p>لو عميل طلب يلغي، متقفلوش في الوش! اعمل معاه مكالمة 5 دقايق افهم ليه (لو موصلش للنتيجة، اديله جلسة مجانية توقفه على رجله أو نزله لباقة أقل).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: THE 4 LEAD GETTERS -->
+    <!-- ========================================================= -->
+    <section id="leadgetters" class="section theme-purple">
+      <div class="sec-header">
+        <div class="sec-icon">🤝</div>
+        <div class="sec-title">
+          <h2>4. جيش التسويق المجاني (<span class="en">The 4 Lead Getters — $100M Leads</span>)</h2>
+          <p>في الجزء الأول عرفت الـ 4 طرق اللي <strong>إنت</strong> بتجيب بيهم عملاء (<span class="en">Core Four</span>). دلوقتي إزاي تخلي <strong>غيرك</strong> يطبق الـ Core Four ويجيبلك عملاء وإنت نايم!</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="tag tag-purple">1. عملاؤك</span>
+          <h3><span class="en">Customer Referrals</span></h3>
+          <p>اطلب الترشيحات <strong>في لحظة الذروة</strong> (أول ما العميل يحقق نتيجة ويشكرك)، مش بعد 6 شهور! وادّي مكافأة للطرفين: "رشّح صاحبك، هو ياخد خصم/هدية وإنت تاخد شهر مجاني أو كاش باك".</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple">2. موظفينك</span>
+          <h3><span class="en">Employees</span></h3>
+          <p>أي موظف عندك (حتى خدمة العملاء أو الاستقبال) عنده دايرة معارف وسوشيال ميديا. علّمهم يبعتوا ليدز واعملهم بونص مالي على كل عميل ييجي من طرفهم.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple">3. الوكالات</span>
+          <h3><span class="en">Agencies</span></h3>
+          <p>متسلمش دقنك لوكالة تسويق وإنت مش فاهم أساسيات الإعلان! اتعلم إزاي الحملة بتشتغل الأول على صغير، وبعدين هات وكالة تنفذلك أسرع مع احتفاظك بملكية الحساب الإعلاني والبيانات.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple">4. المسوقون بالعمولة</span>
+          <h3><span class="en">Affiliates &amp; Partners</span></h3>
+          <p>اتفق مع أصحاب بيزنس بيخدموا نفس عميلك ومش بينافسوك (مثلاً: مصور فساتين الأفراح مع قاعات الأفراح). ادفع عمولة متدرجة (25% عند التسجيل ⬅️ 50% عند التفعيل ⬅️ 100% عند الاستمرار).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: BUILDING THE $100M SALES TEAM -->
+    <!-- ========================================================= -->
+    <section id="salesteam" class="section theme-blue">
+      <div class="sec-header">
+        <div class="sec-icon">👥</div>
+        <div class="sec-title">
+          <h2>5. بناء وإدارة فريق المبيعات (<span class="en">The $100M Sales Team Playbook</span>)</h2>
+          <p>ده الكنز الكامل اللي في فيديو هورموزي الطويل (3 ساعات ونص): إزاي تخرّج نفسك من المكالمات وتبني فريق يقفّل صفقات مكانك!</p>
+        </div>
+      </div>
+
+      <div class="callout red" style="margin-top:0;">
+        <div style="font-size:1.5rem;">⚠️</div>
+        <div>
+          <strong>القاعدة الذهبية قبل التعيين (<span class="en">Prove It Yourself First</span>):</strong>
+          <p style="font-size:0.93rem; margin-top:4px;">
+            أوعى تعين بيّاع يكتشفلك طريقة البيع! الموظف وظيفته <strong>ينسخ نظام شغال أصلاً</strong> مش يخترع نظام. لازم إنت تقفّل أول 20–50 صفقة بنفسك، تكتب السكريبت، وتسجل أحسن 3 مكالمات كـ "مرجع"، وبعدها تعين!
+          </p>
+        </div>
+      </div>
+
+      <div class="pill-btns" id="teamTabs">
+        <button class="pill-btn active-blue" data-team="hire">1️⃣ إزاي تختار وتعيّن الصح؟</button>
+        <button class="pill-btn" data-team="bootcamp">2️⃣ معسكر التدريب في 14 يوم</button>
+        <button class="pill-btn" data-team="manage">3️⃣ الإدارة اليومية والـ KPIs</button>
+      </div>
+
+      <div class="tab-panel active" id="team-hire">
+        <h3>🎯 تعيين المحترفين: بتختار إيه بالظبط؟</h3>
+        <p style="color:var(--text-muted); margin-bottom:12px;">هورموزي مبيهتمش بالـ CV الطويل، بيعمل <strong>مقابلات جماعية وتجارب عملية</strong> ويدور على 3 صفات بس:</p>
+        <div class="grid-3">
+          <div class="example-box blue">
+            <strong>1. قابلية التعلم (Coachability):</strong>
+            في المقابلة بيقوله: "بيعلي القلم ده"، وبعدين يديله ملاحظة واحدة ويقوله "عيدها تاني". لو سمع الكلام وطبق الملاحظة فوراً ⬅️ يتقبل! لو جادل ⬅️ يترفض!
+          </div>
+          <div class="example-box blue">
+            <strong>2. التنافسية والجوع (Competitiveness):</strong>
+            البياع الشاطر بيحب الأرقام ولوحة الصدارة (<span class="en">Leaderboard</span>) وعايز يكسب فلوس أكتر، مش جاي يقعد 8 ساعات ياخد مرتب ثابت وينام.
+          </div>
+          <div class="example-box blue">
+            <strong>3. تقسيم الأدوار (SDR vs. Closer):</strong>
+            <strong>SDR (Hunter):</strong> بيرد بسرعة، يفلتر العملاء، ويحجز المكالمات.<br>
+            <strong>Closer (Killer):</strong> بيدخل مكالمات جاهزة ويقفل البيع بس!
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="team-bootcamp">
+        <h3>🏕️ معسكر الـ 14 يوم (<span class="en">Stranger to Sales Rep in 14 Days</span>)</h3>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="example-box blue">
+            <strong>الأيام 1 – 4: حفظ وتسميع + تشريح المكالمات</strong>
+            المتدرب بيسمع مكالماتك الناجحة، يحفظ سكريبت C.L.O.S.E.R. صم، ويبدأ يمتحن فيه قدام المدير مع التركيز على نبرة الصوت (<span class="en">Tonality</span>).
+          </div>
+          <div class="example-box blue">
+            <strong>الأيام 5 – 9: 60 دقيقة Roleplay يومياً + البوابة الأولى</strong>
+            تمثيل مكالمات ضغط عالي بالاعتراضات الصعبة. لو عدى التقييم (على جدول تقييم من 31 نقطة <span class="en">Closer Rubric</span>)، ياخد أول مكالمات حقيقية بمراقبة حية!
+          </div>
+          <div class="example-box blue">
+            <strong>الأيام 10 – 14: البوابة التانية (Ramp or Cut)</strong>
+            ياخد جدول مكالمات جزئي. لو حقق الأرقام المبدئية ⬅️ يتفتحله الجدول كامل (Full Calendar). لو مستجابش للتوجيه في 14 يوم ⬅️ يمشي بدري أفضل للطرفين!
+          </div>
+          <div class="example-box blue">
+            <strong>السر اللي خلى فريق هورموزي ميفصلش موظف لمدة سنة:</strong>
+            المشكلة غالباً مش في الموظف، المشكلة إن التدريب كان كلام نظري من غير Roleplay يومي ومن غير تقييم واضح!
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="team-manage">
+        <h3>📊 إيقاع الإدارة اليومي (<span class="en">Daily Management Cadence</span>)</h3>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="example-box blue">
+            <strong>اجتماع الصبح (15 دقيقة Daily Huddle):</strong>
+            مراجعة أرقام إمبارح + تهنئة الأعلى مبيعاً + لقطة صوتية مدتها دقيقتين لمكالمة ناجحة أو غلطة واحدة تتصلح النهاردة + شحن حماس.
+          </div>
+          <div class="example-box blue">
+            <strong>أهم 4 أرقام بتراقبها (KPIs):</strong>
+            1. سرعة الرد (<span class="en">Speed to Lead</span>).<br>
+            2. نسبة الحضور للمكالمة (<span class="en">Show Rate</span> — لو قليلة، حط فيديو VSSL قبل المكالمة!).<br>
+            3. نسبة التقفيل (<span class="en">Close Rate</span>).<br>
+            4. الكاش المحصل مقدم (<span class="en">Cash Collected</span>).
+          </div>
+          <div class="example-box blue">
+            <strong>اجتماع 1:1 أسبوعي:</strong>
+            المدير بيسمع مكالمة واحدة خسرها البياع، ويحددله <strong>حاجة واحدة بس</strong> يركز عليها الأسبوع كله لحد ما يتقنها، مش 10 ملاحظات تتوهه!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 6: BOTTLENECK FINDER DIAGNOSTIC -->
+    <!-- ========================================================= -->
+    <section id="bottleneck" class="section theme-purple">
+      <div class="sec-header">
+        <div class="sec-icon">🧭</div>
+        <div class="sec-title">
+          <h2>6. بوصلة التنفيذ: إيه "العُقدة الواحدة" اللي توقّفلك شغلك دلوقتي؟ (<span class="en">Scaling Roadmap</span>)</h2>
+          <p>هورموزي في خريطة <span class="en">$100M Scaling Roadmap</span> بيقول: عمرك ما تحاول تصلح كل حاجة مع بعض. اختار مشكلتك الأساسية دلوقتي عشان تعرف تعمل إيه بكره الصبح:</p>
+        </div>
+      </div>
+
+      <div class="diag-box">
+        <h3 style="font-size:1.18rem; font-weight:900;">👇 اختار أكتر جملة بتوصف وضعك النهاردة:</h3>
+        <div class="diag-opts" id="diagOpts">
+          <button class="diag-btn active" data-stage="leads">1️⃣ "شغلي ممتاز بس مفيش ناس كفاية بتكلمني أصلاً!" (قلة عملاء)</button>
+          <button class="diag-btn" data-stage="sales">2️⃣ "ناس كتير بتسألني وتكلمني.. بس مبيدفعوش وبيقولوا غالي أو هفكر!" (مشكلة بيع وعرض)</button>
+          <button class="diag-btn" data-stage="ltv">3️⃣ "ببيع بس المكسب قليل أوي والفلوس يدوب مكفية المصاريف والإعلانات!" (مشكلة تسعير و Money Model)</button>
+          <button class="diag-btn" data-stage="scale">4️⃣ "العملاء بيشتروا بس بيمشوا بسرعة، أو أنا غرقان في الشغل ومش عارف أكبر!" (مشكلة تثبيت وتوسع)</button>
+        </div>
+        <div class="diag-result" id="diagResult"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>🎉 مبروك! كده معاك ثلاثية أليكس هورموزي الكاملة (الجزء 1: النظام • الجزء 2: القصص والأرقام • الجزء 3: التوسع والإتقان)</strong></p>
+    <p style="font-size:0.84rem; color:#94a3b8; margin-top:6px;">القوة الحقيقية مش في قراءة الـ 3 أجزاء.. القوة في تطبيق خطوة واحدة النهاردة!</p>
+  </footer>
+
+  <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    // 2. Dark Mode Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    });
+
+    // 3. Hormozi Hook Generator
+    const hooksByNiche = {
+      clinic: [
+        { type: 'Call-Out + Outcome (نداء + نتيجة)', en: '"Dentists: How we added 22 implant patients in 30 days without discounting a single crown."', ar: '"لو إنت دكتور أسنان: شوف إزاي دخلنا 22 حالة زراعة جديدة في 30 يوم من غير ما ننزل جنيه في سعر الكشف!"' },
+        { type: 'Contrarian / Myth-Buster (عكس السائد)', en: '"Stop running 50% off cleaning ads if you want high-paying patients."', ar: '"بطّل تعمل إعلانات خصم 50% على التنضيف لو عايز مرضى بيدفعوا في الزراعات والتجميل.. والسبب هو..."' },
+        { type: 'Cost-of-Inaction (ثمن التأخير)', en: '"Why dental clinics lose $10,000/month in the first 5 minutes after a lead messages them."', ar: '"ليه العيادات بتخسر أكتر من 50 ألف جنيه كل شهر في أول 5 دقايق بعد ما المريض يبعت رسالة على الواتساب؟"' },
+        { type: 'Lead Magnet Gift (هدية مجانية)', en: '"Steal the exact 3-message WhatsApp script that turns cold inquiries into booked clinic chairs."', ar: '"خد سكريبت الـ 3 رسايل واتساب الجاهز اللي بيحول أي استفسار بـ (بكام الكشف؟) لحجز مؤكد في عيادتك."' }
+      ],
+      ecom: [
+        { type: 'Specific Numbers / Proof (أرقام محددة)', en: '"How this local clothing brand tripled its average order value from 400 EGP to 1,250 EGP in 14 days."', ar: '"إزاي براند ملابس محلي ضاعف قيمة الأوردر الواحد من 400 جنيه لـ 1,250 جنيه في أسبوعين بنفس ميزانية الإعلانات!"' },
+        { type: 'Negative / Anti-Pitch (تحذير)', en: '"Don\'t boost another Instagram post until you fix these 3 things on your product page."', ar: '"أوعى تعمل إعلان ممول تاني لبراندك قبل ما تصلح الـ 3 غلطات دول في صورة وسعر المنتج."' },
+        { type: 'Curiosity / Secret Mechanism (فضول)', en: '"The \'One-Click Upsell\' trick that pays for 100% of your Facebook ads before you even ship."', ar: '"الحيلة اللي بتخلي صفحة الدفع تغطي تمن إعلانات فيسبوك بالكامل قبل ما شركة الشحن تستلم الأوردر!"' },
+        { type: 'Before / After Bridge (قبل وبعد)', en: '"3 months ago we had 40% ad costs eating our profits. Today our ads are basically free."', ar: '"من 3 شهور الإعلانات والشحن كانوا بياكلوا كل مكسبنا.. النهاردة كل أوردر بيجيب تمن إعلانات 3 أوردرات غيره."' }
+      ],
+      service: [
+        { type: 'Call-Out + Time Compressed (سرعة)', en: '"B2B agency owners: Get 15 qualified sales calls in 28 days without sending a single cold email."', ar: '"لأصحاب شركات الخدمات: إزاي تحجز 15 مكالمة بيع مع عملاء كبار في 28 يوم من غير ما تقعد تبعت إيميلات عشوائية."' },
+        { type: 'Identity Challenge (تحدي الهوية)', en: '"Two types of freelancers exist: those charging by the hour, and those selling guaranteed outcomes."', ar: '"في نوعين من الفريلانسرز النهاردة: واحد بيبيع ساعته بـ 100 جنيه، وواحد بيبيع النتيجة بـ 30 ألف جنيه.. الفرق بينهم كلمة واحدة!"' },
+        { type: 'Anti-Industry (ضد المنافسين)', en: '"Why paying retainers before seeing a single lead is dead—and what smart businesses demand instead."', ar: '"ليه نظام المرتب الشهري المقدم لشركات التسويق مات، وإيه النظام الجديد اللي بيخلي العميل يوافق فوراً؟"' },
+        { type: 'Direct Gift (طُعم مجاني)', en: '"I recorded a 3-minute video audit showing 3 leaks in your sales funnel—want me to send it?"', ar: '"سجلتلك فيديو 3 دقايق بشرح فيه 3 تسريبات بتضيع عملاءك دلوقتي.. تحب أبعتهولك مجاناً؟"' }
+      ],
+      coach: [
+        { type: 'Dream Outcome Without Pain (نتيجة بلا معاناة)', en: '"Drop 8 kg in 42 days without giving up family dinners or spending 2 hours at the gym."', ar: '"انزل 8 كيلو في 42 يوم من غير ما تتحرم من أكل البيت ولا تضيع ساعتين كل يوم في الجيم."' },
+        { type: 'Risk Reversal Hook (عكس المخاطرة)', en: '"Pay for our 6-week program—and if you follow the plan and don\'t hit your goal, win 100% back."', ar: '"اشترك في معسكر الـ 6 أسابيع، ولو التزمت ومحصلتش على النتيجة، هترجعلك فلوسك كاملة بنسبة 100%."' },
+        { type: 'Myth Buster (كسر خرافة)', en: '"Stop buying $10 recorded courses nobody finishes. Here is why 85% of students fail alone."', ar: '"بطّل تشتري كورسات مسجلة بـ 200 جنيه ومحدش بيكملها.. ده السبب الحقيقي اللي بيخلي 85% يبطلوا في الأسبوع التاني."' },
+        { type: 'Time-Compressed How-To (أسرع طريق)', en: '"The 20-minute daily habit that helped 120+ working professionals pass their exam on the first try."', ar: '"روتين الـ 20 دقيقة يومياً اللي خلّى أكتر من 120 موظف ينجحوا في الامتحان من أول مرة."' }
+      ]
+    };
+
+    const nicheBtns = document.querySelectorAll('#hookNicheBtns .pill-btn');
+    const hookOutput = document.getElementById('hookOutput');
+    function renderHooks(niche) {
+      hookOutput.innerHTML = hooksByNiche[niche].map(h => `
+        <div class="hook-item">
+          <span class="tag tag-cyan" style="margin-bottom:4px;">${h.type}</span>
+          <div class="hook-en">${h.en}</div>
+          <div class="hook-ar">${h.ar}</div>
+        </div>
+      `).join('');
+    }
+    nicheBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        nicheBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderHooks(btn.dataset.niche);
+      });
+    });
+    renderHooks('clinic');
+
+    // 4. Retention / Churn Calculator
+    const cNew = document.getElementById('cNew');
+    const cPrice = document.getElementById('cPrice');
+    const cBad = document.getElementById('cBad');
+    const cGood = document.getElementById('cGood');
+
+    function updateChurn() {
+      const n = Number(cNew.value);
+      const p = Number(cPrice.value);
+      const badRate = Number(cBad.value) / 100;
+      const goodRate = Number(cGood.value) / 100;
+
+      document.getElementById('cNewVal').textContent = n;
+      document.getElementById('cPriceVal').textContent = p.toLocaleString();
+      document.getElementById('cBadVal').textContent = cBad.value + '%';
+      document.getElementById('cGoodVal').textContent = cGood.value + '%';
+
+      // Hormozi steady-state formula: Max Customers = New Customers / Churn Rate
+      const badCustomers = n / badRate;
+      const goodCustomers = n / goodRate;
+      const badRev = Math.round(badCustomers * p);
+      const goodRev = Math.round(goodCustomers * p);
+      const mult = (goodRev / badRev).toFixed(1);
+
+      document.getElementById('resBadRev').textContent = badRev.toLocaleString();
+      document.getElementById('resGoodRev').textContent = goodRev.toLocaleString();
+      document.getElementById('resBadLife').textContent = (1 / badRate).toFixed(1);
+      document.getElementById('resGoodLife').textContent = (1 / goodRate).toFixed(1);
+      document.getElementById('resMult').textContent = mult + 'x';
+    }
+    [cNew, cPrice, cBad, cGood].forEach(el => el.addEventListener('input', updateChurn));
+    updateChurn();
+
+    // 5. Sales Team Tabs
+    const teamBtns = document.querySelectorAll('#teamTabs .pill-btn');
+    const teamPanels = document.querySelectorAll('#salesteam .tab-panel');
+    teamBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        teamBtns.forEach(b => b.classList.remove('active-blue'));
+        teamPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active-blue');
+        document.getElementById('team-' + btn.dataset.team).classList.add('active');
+      });
+    });
+
+    // 6. Scaling Bottleneck Diagnostic
+    const diagData = {
+      leads: {
+        stage: 'مرحلة: Advertise (عُقدتك = نقص العملاء المحتملين)',
+        fix: 'أنت مش محتاج تعدل اللوجو ولا تبني موقع معقد! طبق قاعدة الـ Rule of 100 من كتاب $100M Leads: خصص أول 4 ساعات كل يوم لطريقة واحدة بس من الـ Core Four (مثلاً 100 رسالة Cold/Warm Outreach أو فيديو يومي بـ Hook قوي + Lead Magnet لا يقاوم).',
+        focus: '🎯 هدفك الأسبوع ده: تكلم 100 شخص مستهدف وتديهم هدية مجانية تحل مشكلة حقيقية.'
+      },
+      sales: {
+        stage: 'مرحلة: Convert (عُقدتك = العرض أو أسلوب المكالمة)',
+        fix: 'الناس بتجيلك بس مبتشتريش! المشكلة حاجة من اتنين: (1) إما بتقول السعر بدري قبل ما تسأل أسئلة C-L-O وتفهم وجعهم، (2) أو عرضك شكله زي المنافسين ومفهوش Value Stack وضمان يشيل الخوف.',
+        focus: '🎯 هدفك الأسبوع ده: اعمل مراجعة لعرضك بمعادلة القيمة، وطبق C.L.O.S.E.R. + Triple A في الرد على "غالي وهفكر".'
+      },
+      ltv: {
+        stage: 'مرحلة: Optimize / Productize (عُقدتك = ربح العميل الواحد قليل)',
+        fix: 'لو الإعلانات غالية والهامش ضعيف، الحل مش إنك تعيط من سعر الإعلان! الحل في الـ Money Models + Crazy Eight: ارفع سعرك، ضيف Upsell فوري بعد الشراء يحل المشكلة التانية، وضيف اشتراك شهري أو باكدج أكبر تغطي تكلفة الإعلان في أول 30 يوم.',
+        focus: '🎯 هدفك الأسبوع ده: صمم Upsell واحد يتعرض فوراً بعد الشراء الأول يرفع قيمة العميل 2x.'
+      },
+      scale: {
+        stage: 'مرحلة: Stabilize &amp; Delegate (عُقدتك = التسرّب أو الاعتماد عليك لوحدك)',
+        fix: 'إنت نجحت في البيع بس مش قادر تشيل لوحدك أو العملاء بيمشوا! أولاً: صلح أول 48 ساعة في تسليم الخدمة (Fast-Start Win) عشان توقف الـ Churn. ثانياً: اكتب خطوات البيع والتنفيذ، واعمل معسكر 14 يوم لتعيين أول SDR أو Closer يشتغل مكانك.',
+        focus: '🎯 هدفك الأسبوع ده: حسّن تجربة أول يومين للعميل واكتب سكريبت البيع على ورق عشان تبدأ تفوض.'
+      }
+    };
+
+    const diagBtns = document.querySelectorAll('#diagOpts .diag-btn');
+    const diagResult = document.getElementById('diagResult');
+    function renderDiag(key) {
+      const d = diagData[key];
+      diagResult.innerHTML = `
+        <span class="tag tag-purple" style="background:rgba(167,139,250,0.2); color:#ddd6fe; border-color:rgba(167,139,250,0.4);">${d.stage}</span>
+        <p style="font-size:1rem; margin-top:8px; color:#f8fafc;">${d.fix}</p>
+        <p style="font-size:0.98rem; margin-top:10px; font-weight:900; color:#fde68a;">${d.focus}</p>
+      `;
+    }
+    diagBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        diagBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderDiag(btn.dataset.stage);
+      });
+    });
+    renderDiag('leads');
+  </script>
+</body>
+</html>

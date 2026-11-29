@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجزء 11: 12 قصة نجاح حقيقية في مجالات مختلفة بالأرقام + إطار ICE ونظام رفع السعر | Alex Hormozi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --gold-border: #fcd34d;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --emerald-border: #6ee7b7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --blue-border: #93c5fd;
+      --rose: #be123c;
+      --rose-bg: #ffe4e6;
+      --rose-border: #fda4af;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --purple-border: #c4b5fd;
+      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.09);
+      --radius: 20px;
+    }
+
+    body.dark {
+      --bg: #050811;
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --gold-bg: rgba(217, 119, 6, 0.16);
+      --gold-border: rgba(251, 191, 36, 0.35);
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --emerald-border: rgba(110, 231, 183, 0.35);
+      --blue-bg: rgba(37, 99, 235, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.35);
+      --rose-bg: rgba(244, 63, 94, 0.16);
+      --rose-border: rgba(253, 164, 175, 0.35);
+      --purple-bg: rgba(124, 58, 237, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.35);
+      --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      position: fixed; top: 0; left: 0; width: 100%; height: 5px;
+      background: rgba(15, 23, 42, 0.2); z-index: 1001;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #10b981, #3b82f6, #8b5cf6);
+      transition: width 0.12s linear;
+    }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(9, 13, 24, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 18px; color: #fff;
+    }
+    .nav-inner {
+      max-width: 1220px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; font-size: 1rem; color: #fbbf24; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background: #fbbf24; color: #0f172a; }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+      padding: 5px 13px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #451a03 0%, #090d16 72%);
+      color: #fff; padding: 64px 24px 52px;
+      border-bottom: 4px solid #f59e0b;
+    }
+    .hero-inner { max-width: 1140px; margin: 0 auto; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a; padding: 6px 16px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 900; line-height: 1.3; margin-bottom: 14px; }
+    .hero p.lead { font-size: 1.1rem; color: #cbd5e1; max-width: 880px; margin-bottom: 24px; }
+
+    .ind-badges {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .ind-b {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; color: #fde68a;
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 30px 20px 90px; }
+
+    .section { margin-top: 62px; scroll-margin-top: 78px; }
+    .sec-header {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--border);
+    }
+    .sec-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.55rem; flex-shrink: 0; font-weight: 800;
+    }
+    .sec-title h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 900; line-height: 1.3; }
+    .sec-title p { color: var(--text-muted); font-size: 0.98rem; margin-top: 4px; }
+
+    .theme-gold .sec-icon { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .theme-blue .sec-icon { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .theme-emerald .sec-icon { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .theme-purple .sec-icon { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px;
+      background: var(--surface); padding: 14px; border-radius: 16px; border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .f-btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 16px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.87rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .f-btn:hover { border-color: var(--gold); }
+    .f-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    /* 12 Case Study Cards */
+    .cases-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px;
+    }
+    .story-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 22px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px;
+      border-top: 5px solid var(--gold);
+    }
+    .story-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;
+    }
+    .story-num {
+      font-family: 'Inter', sans-serif; font-weight: 900; font-size: 0.82rem;
+      background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .story-cat {
+      font-size: 0.78rem; font-weight: 800; color: var(--blue);
+      background: var(--blue-bg); border: 1px solid var(--blue-border);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .story-box h3 { font-size: 1.15rem; font-weight: 900; line-height: 1.4; }
+    .blk {
+      padding: 10px 12px; border-radius: 12px; font-size: 0.89rem;
+    }
+    .blk strong { display: block; margin-bottom: 2px; font-size: 0.85rem; }
+    .blk-before { background: var(--rose-bg); border-right: 4px solid var(--rose); }
+    .blk-pivot { background: var(--blue-bg); border-right: 4px solid var(--blue); }
+    .blk-after { background: var(--emerald-bg); border-right: 4px solid var(--emerald); }
+    .blk-why { background: var(--surface-alt); border-right: 4px solid var(--purple); font-weight: 700; }
+
+    /* Interactive Tools */
+    .tool-box {
+      background: var(--surface); border: 2px solid var(--blue-border);
+      border-radius: 22px; padding: 24px; box-shadow: var(--shadow); margin: 20px 0;
+    }
+    .tool-box.emerald { border-color: var(--emerald-border); }
+
+    .slider-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin: 16px 0;
+    }
+    .slider-card {
+      background: var(--surface-alt); padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .slider-card label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.87rem; margin-bottom: 8px; }
+    .slider-card input[type="range"] { width: 100%; cursor: pointer; accent-color: var(--blue); }
+
+    .result-banner {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff; border-radius: 16px; padding: 20px; margin-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+    .big-stat {
+      font-family: 'Inter', sans-serif; font-size: 1.95rem; font-weight: 900;
+      color: #fbbf24; direction: ltr; text-align: right;
+    }
+
+    .script-card {
+      background: #0f172a; color: #f8fafc; border-radius: 16px;
+      padding: 20px; border: 1px solid #334155; margin-top: 14px;
+    }
+    .input-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+    .input-row input {
+      padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text); font-family: inherit; font-weight: 800; font-size: 1rem; width: 180px;
+    }
+
+    /* Inversion Cards */
+    .inv-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+    }
+    .inv-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; box-shadow: var(--shadow); cursor: pointer;
+      transition: transform 0.18s;
+    }
+    .inv-card:hover { transform: translateY(-2px); border-color: var(--purple); }
+    .inv-poor { color: var(--rose); font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; }
+    .inv-rich { color: var(--emerald); font-weight: 800; font-size: 0.92rem; padding-top: 8px; border-top: 1px dashed var(--border); }
+
+    footer {
+      text-align: center; padding: 44px 20px;
+      background: #090d16; color: #cbd5e1; border-top: 3px solid #f59e0b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">📚 أرشيف الـ 12 قصة الميدانية <span class="en" style="font-size:0.82rem; color:#94a3b8;">Part 11: Field Proof &amp; ICE</span></div>
+      <div class="nav-links">
+        <a href="#stories12">🏆 12 قصة بالأرقام</a>
+        <a href="#ice">🧊 إطار ICE و 20%</a>
+        <a href="#price4">💲 نظام رفع السعر</a>
+        <a href="#inversion">🔄 التفكير العكسي (28 قاعدة)</a>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 وضع ليلي</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">🗂️ الجزء الحادي عشر: 12 قصة نجاح حقيقية 100% عبر قطاعات مختلفة + آخر أدوات هورموزي</div>
+      <h1>12 شركة ومجال مختلف بالأرقام الميدانية: إيه العُقدة، وإيه نقطة التحول الفعلي، وليه نجحوا؟</h1>
+      <p class="lead">
+        كل القواعد والكتب كلام جميل.. بس الدليل الحقيقي هو الأرض! هنا <strong>12 دراسة حالة حقيقية وموثقة</strong> من كتب ومحاضرات أليكس هورموزي ومحفظة <span class="en">Acquisition.com</span> ووكالات طبقت نظامه، متقسمة بالقطاع وبالأرقام الدقيقة:
+      </p>
+      <div class="ind-badges">
+        <span class="ind-b">🏋️ جيم ومكملات</span>
+        <span class="ind-b">📣 وكالات PR ومقاولات</span>
+        <span class="ind-b">💃 استوديوهات تدريب</span>
+        <span class="ind-b">🛏️ تجارة إلكترونية</span>
+        <span class="ind-b">🍕 مطاعم وأغذية</span>
+        <span class="ind-b">🦷 عيادات وأسنان</span>
+        <span class="ind-b">💻 SaaS وسوفتوير</span>
+        <span class="ind-b">👜 براندات فاخرة ومؤتمرات</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: 12 REAL FIELD CASE STUDIES -->
+    <!-- ========================================================= -->
+    <section id="stories12" class="section theme-gold">
+      <div class="sec-header">
+        <div class="sec-icon">🏆</div>
+        <div class="sec-title">
+          <h2>1. مكتبة الـ 12 قصة الميدانية (<span class="en">12 Real Multi-Industry Case Studies</span>)</h2>
+          <p>استخدم الفلتر عشان تستعرض قصص قطاع معين أو اقرأ الـ 12 قصة كلهم بالتفصيل الميداني:</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="f-btn active" data-cat="all">🌟 الكل (12 قصة كاملة)</button>
+        <button class="f-btn" data-cat="b2b">💼 وكالات و B2B و SaaS (4)</button>
+        <button class="f-btn" data-cat="local">🏥 محلي: عيادات، مطاعم، جيم، استوديو (5)</button>
+        <button class="f-btn" data-cat="ecom">🛍️ تجارة، مكملات، وفعاليات (3)</button>
+      </div>
+
+      <div class="cases-grid" id="casesContainer"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: ICE FRAMEWORK & THE 20% DROP RULE -->
+    <!-- ========================================================= -->
+    <section id="ice" class="section theme-blue">
+      <div class="sec-header">
+        <div class="sec-icon">🧊</div>
+        <div class="sec-title">
+          <h2>2. إطار اتخاذ القرار <span class="en">ICE</span> وقاعدة هبوط الـ 20% (<span class="en">Ep 893 / May 2025</span>)</h2>
+          <p>ليه التغييرات المستمرة بتقتل الشركات؟ هورموزي كشف إن <strong>أي تغيير كبير بتعمله في شركتك بيوقع المبيعات فوراً 20% مؤقتاً</strong> قبل ما تطلع!</p>
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <h3 style="font-size:1.2rem; font-weight:900;">⚖️ قيّم أي فكرة تغيير جديدة بـ ICE قبل ما تخسر الـ 20% عالفاضي:</h3>
+        <div class="slider-grid">
+          <div class="slider-card">
+            <label><span>💥 Impact (التأثير: هل هتضاعف الشركة؟)</span><span id="iceIV">8</span></label>
+            <input type="range" id="iceI" min="1" max="10" value="8">
+          </div>
+          <div class="slider-card">
+            <label><span>🎯 Confidence (ثقتك إن الفكرة هتنجح)</span><span id="iceCV">7</span></label>
+            <input type="range" id="iceC" min="1" max="10" value="7">
+          </div>
+          <div class="slider-card">
+            <label><span>⚡ Ease (سهولة وسرعة التنفيذ)</span><span id="iceEV">6</span></label>
+            <input type="range" id="iceE" min="1" max="10" value="6">
+          </div>
+        </div>
+        <div class="result-banner">
+          <div>
+            <div style="font-size:0.9rem; color:#bfdbfe;">نتيجة تقييم ICE للفكرة (مقابل تكلفة هبوط 20% مؤقت):</div>
+            <div id="iceMsg" style="font-weight:800; font-size:0.98rem; margin-top:4px; color:#fde68a;"></div>
+          </div>
+          <div class="big-stat" id="iceScore">7.0 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: THE 4-PRINCIPLE PRICE INCREASE SYSTEM -->
+    <!-- ========================================================= -->
+    <section id="price4" class="section theme-emerald">
+      <div class="sec-header">
+        <div class="sec-icon">💲</div>
+        <div class="sec-title">
+          <h2>3. نظام رفع السعر بـ 4 مبادئ (<span class="en">Anchor Above Target → Prepay Lands at Target</span>)</h2>
+          <p>مشكلة كل صاحب شركة: "لو رفعت السعر، فريق المبيعات هيخاف يطلبه والعملاء هتهرب!" ده الحل النفسي العبقري من أرشيف هورموزي:</p>
+        </div>
+      </div>
+
+      <div class="tool-box emerald">
+        <h3 style="font-size:1.2rem; font-weight:900;">🎯 اكتب السعر المستهدف اللي نفسك تاخده كاش النهاردة، وخد سكريبت هورموزي الجاهز:</h3>
+        <div class="input-row">
+          <label style="font-weight:800;">السعر المستهدف اللي عايز تقفله كاش:</label>
+          <input type="number" id="targetP" value="3000" step="500" />
+        </div>
+        <div class="script-card" id="priceScriptOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: REVERSE THINKING — 28 WAYS TO STAY POOR -->
+    <!-- ========================================================= -->
+    <section id="inversion" class="section theme-purple">
+      <div class="sec-header">
+        <div class="sec-icon">🔄</div>
+        <div class="sec-title">
+          <h2>4. التفكير العكسي: كيف تضمن الفقر؟ (<span class="en">Inversion — "28 Ways to Stay Poor"</span>)</h2>
+          <p>مستوحى من تشارلي مانجر: بدل ما تدور إزاي تنجح، اكتب القواعد اللي تضمنلك الفشل والفقر واعمل عكسها بالظبط! أهم 8 قواعد:</p>
+        </div>
+      </div>
+
+      <div class="inv-grid">
+        <div class="inv-card">
+          <div class="inv-poor">❌ 1. أجّل التنفيذ لبكرة ("لما أبقى جاهز")</div>
+          <div class="inv-rich">✅ العكس: الجاهزية قرار مش شعور. ابدأ بنسخة ناقصة النهاردة.</div>
+        </div>
+        <div class="inv-card">
+          <div class="inv-poor">❌ 2. اقرأ 50 كتاب واتفرج على كورسات من غير تطبيق</div>
+          <div class="inv-rich">✅ العكس: طبق فكرة واحدة بس من كل فصل قبل ما تفتح اللي بعده.</div>
+        </div>
+        <div class="inv-card">
+          <div class="inv-poor">❌ 3. خد نصيحة في البيزنس من ناس مفلسة أو موظفين خايفين</div>
+          <div class="inv-rich">✅ العكس: اسمع فقط من شخص حقق النتيجة اللي عايز توصلها فعلاً.</div>
+        </div>
+        <div class="inv-card">
+          <div class="inv-poor">❌ 4. ارتبط بشريك أو أصحاب يحسسوك بالذنب لما تشتغل بجد</div>
+          <div class="inv-rich">✅ العكس: احط نفسك بناس طموحة بتشجع نجاحك ومابتشدكش لتحت.</div>
+        </div>
+        <div class="inv-card">
+          <div class="inv-poor">❌ 5. استسلم بعد أول فشل وقول "المجال ده مش ليا"</div>
+          <div class="inv-rich">✅ العكس: الفشل الأول هو تذكرة الدخول والدرس اللي بيظبط البوصلة.</div>
+        </div>
+        <div class="inv-card">
+          <div class="inv-poor">❌ 6. صدّق إن العالم عادل وإن حقك هيجيلك وإنت ساكت</div>
+          <div class="inv-rich">✅ العكس: تحمل مسؤولية 100%؛ القيمة اللي بتقدمها هي اللي بتنتزع حقك.</div>
+        </div>
+        <div class="inv-card">
+          <div class="inv-poor">❌ 7. اللوم الدائم للظروف والاقتصاد والحكومة والسوق</div>
+          <div class="inv-rich">✅ العكس: اعزل بس الحاجات اللي في إيدك تغيرها النهاردة واشتغل عليها.</div>
+        </div>
+        <div class="inv-card">
+          <div class="inv-poor">❌ 8. اختيار مجال صعب ومليان تعقيد وهامش ربحه 5%</div>
+          <div class="inv-rich">✅ العكس: اختار نموذج بيزنس رفيع المستوى، رقمي أو قابل للتكرار بهامش عالي.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>🏆 الجزء 11 مكتمل • 12 قصة نجاح حقيقية بالأرقام عبر كل المجالات + إطار ICE + رفع السعر + التفكير العكسي</strong></p>
+    <p style="font-size:0.84rem; color:#94a3b8; margin-top:6px;">موسوعة أليكس وليلى هورموزي الكاملة (Parts 1 → 11) ⚡</p>
+  </footer>
+
+  <script>
+    // 1. Scroll Progress & Dark Mode
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    });
+
+    // 2. 12 Real Verified Multi-Industry Case Studies
+    const stories = [
+      {
+        num: 'قصة #1',
+        cat: 'local',
+        catName: 'اللياقة والترخيص (Gym Launch)',
+        title: 'من 380,000$ إلى 1.76 مليون$/شهر في 6 شهور (و 4,500+ جيم!)',
+        before: 'الجيمات كانت بتكسب من تحدي الـ 6 أسابيع بس العملاء يمشوا بعدها؛ ومبيعات Gym Launch كانت 380K$/شهر من غير استمرارية عالية.',
+        pivot: 'تطبيق Bonus Continuity: الجيم يدي مكافأة قيمتها أعلى من أول اشتراك بشرط العميل يحوّل لاشتراك شهري دائم + تحويل التحدي لرصيد سنوي.',
+        after: 'قفزت الشركة من 380K$ لـ 1.76M$/شهر في 6 شهور، ثم 4.4M$/شهر! وساعدت 4,500+ جيم في 13 دولة بمتوسط زيادة +240,000$/سنة و 3.1x ربح!',
+        why: 'السبب: بيع العميل مرة واحدة بيخليك تبدا من الصفر كل شهر؛ ربط الهدية بالاستمرارية بنى دخل تراكمي فوري.'
+      },
+      {
+        num: 'قصة #2',
+        cat: 'b2b',
+        catName: 'وكالات العلاقات العامة (PR Agency)',
+        title: 'نفس الفريق، نفس المهارة، نفس الساعات ⬅️ السعر اتضرب في 10x!',
+        before: 'شركة PR بتخدم كل أصحاب المشاريع الصغيرة؛ المبيعات حلوة لكن 85% من العملاء بيلغوا التعاقد بعد 3–4 شهور، بينما 15% بس بياخدوا أغلى باقة ويكملوا سنين.',
+        pivot: 'مطوروش مهارة الـ PR ولا زودوا موظفين! رفضوا تماماً خدمة الـ 85% الصغيرين وركزوا عرضهم بالكامل على الـ 15% الكبار (Hyper-Niche Specificity).',
+        after: 'السعر ارتفع 10 أضعاف، والعملاء بقوا يجددوا بالسنين من غير تعب إضافي للفريق.',
+        why: 'السبب: التخصيص لفئة واحدة غنية بيكبّر كل عناصر معادلة القيمة (النتيجة والثقة) مع نفس المجهود.'
+      },
+      {
+        num: 'قصة #3',
+        cat: 'local',
+        catName: 'استوديوهات الرقص والتدريب (Dance Studio)',
+        title: 'استوديو بـ 650,000$/سنة وهامش 50%: إيقاف نزيف الـ 6 شهور',
+        before: 'مبيعات 650K$/سنة وهامش ممتاز 50%، لكن صاحب الاستوديو مهووس بنسبة تقفيل المبيعات بينما 50% من المتدربين بيمشوا كل 6 شهور (LTV ميت).',
+        pivot: 'هورموزي قالهم في جلسة لايف: "انسوا التقفيل دلوقتي وصلحوا الجردل المخروم!" عملوا نظام ترقية تلقائي (Rollover من مبتدئ لمتوسط) لخفض التسرّب لـ 3% شهرياً.',
+        after: 'متوسط بقاء العميل قفز من 6 شهور إلى 38 شهر (أكثر من 3 سنين) = مضاعفة قيمة العميل بأكتر من 6 أضعاف بنفس الإعلانات!',
+        why: 'السبب: لما العميل يفضل معاك 3 سنين بدل 6 شهور، تقدر تصرف 6 أضعاف على جلب عملاء جداد وتكسب السوق.'
+      },
+      {
+        num: 'قصة #4',
+        cat: 'ecom',
+        catName: 'التجارة الإلكترونية والأثاث (Murphy Beds)',
+        title: 'براند أثاث بـ 48 مليون$/سنة ونمو 60%: رفع الأوردر بـ 600$!',
+        before: 'الشركة بتعمل 48M$/سنة ومتحيرة تفتح قنوات إعلانات جديدة ومنتجات جديدة عشان تكبر أكتر ولا تركز في الموجود؟',
+        pivot: 'طبقوا قاعدة "More Before New" (كبر القناة الكسبانة قبل ما تفتح غيرها) + أضافوا فريق مبيعات تليفوني لمساعدة مشتري الأثاث عالي السعر.',
+        after: 'ارتفع متوسط الطلب (AOV) من 2,200$ إلى 2,800$ (+600$ لكل عميل) مما ضاعف ربحية نفس الإعلانات.',
+        why: 'السبب: في المنتجات الغالية، اللمسة البشرية (فريق تليفون + Upsell) بترفع الأوردر أكتر بكتير من فتح 5 منصات جديدة.'
+      },
+      {
+        num: 'قصة #5',
+        cat: 'local',
+        catName: 'المطاعم والأغذية (Pizza Restaurant)',
+        title: 'التوسع بفروع مطاعم بيتزا بتكلفة تأسيس شبه معدومة!',
+        before: 'صاحب مطعم بيتزا ناجح كان متشتت وعايز يغير مجاله لـ "بيزنس أونلاين" عشان شاف ناس بتكسب أسرع، وخايف من تكلفة فتح فرع جديد.',
+        pivot: 'خطة هورموزي: استمر في النموذج الكسبان، وعشان تفتح فروع جديدة بأقل كاش، استحوذ على محلات آيس كريم بتقفل (جاهزة بالتراخيص والتكييف والتجهيزات)!',
+        after: 'فتح فروع إضافية برأس مال منخفض جداً وحوّل كل فرع لماكينة كاش مستقرة.',
+        why: 'السبب: النجاح في البيزنس المحلي مش في اختراع مجال جديد، بل في تقليل تكلفة التوسع (Capex) لنموذج شغال.'
+      },
+      {
+        num: 'قصة #6',
+        cat: 'ecom',
+        catName: 'المعلومات والبيع المباشر (Portfolio Split Test)',
+        title: 'تغيير رقم واحد (47$ ⬅️ 97$) = +891$ زيادة في ربح كل عميل!',
+        before: 'شركة في محفظة Acquisition.com بتبيع عرض البداية بـ 47$ وخايفة ترفع السعر عشان متخسرش مشترين.',
+        pivot: 'اختبار Split Test علمي بين 47$ و 97$ على نفس الإعلان بالظبط، مع قياس أرباح العميل لحد يوم 180.',
+        after: 'بنفس تكلفة الإعلان تقريباً، اللي دفعوا 97$ طلعوا عملاء أغنى وأجدّ، فصرفوا في الـ Upsells +891$ زيادة لكل عميل!',
+        why: 'السبب: السعر الأعلى بيعمل فلترة تلقائية للعميل الجاد اللي عنده قدرة مالية يشتري باقي عروضك.'
+      },
+      {
+        num: 'قصة #7',
+        cat: 'b2b',
+        catName: 'وكالات التسويق (Scaling Past $3M)',
+        title: 'وكالة تجاوزت فخ الـ 60 عميل وقفزت لـ 8 أرقام (10M$+)',
+        before: 'وكالة اتزنقت في سقف 1–3M$ بسبب تشتتها في تأسيس شركة SaaS وشركة محاسبة جانبية! ولما عدوا 60 عميل، التسرّب نط من 8% إلى 16%!',
+        pivot: 'قفلوا الشركتين الجانبيتين ورجعوا 100% للوكالة، سلموا المبيعات لفريق بسكريبت، وحطوا بونص ربع سنوي 10,000$ لمديري الحسابات بشرط بقاء التسرّب تحت 6%!',
+        after: 'تخطوا سقف الـ 60 عميل بأمان ووصلوا لـ 8 أرقام سنوياً (10M$+) بهامش ربح قوي.',
+        why: 'السبب: ربط حوافز الموظفين برقم "الاحتفاظ بالعميل" (<6% churn) مش برقم "تقفيل عملاء جداد وخلاص".'
+      },
+      {
+        num: 'قصة #8',
+        cat: 'ecom',
+        catName: 'المكملات والتجزئة (Prestige Labs)',
+        title: 'تحويل مدربين الجيم الرافضين للبيع لأقوى بائعي مكملات',
+        before: 'أصحاب الجيمات والمدربين كانوا مكسوفين يبيعوا المكملات الغذائية للعملاء، فالبضاعة مركونة والمبيعات بطيئة.',
+        pivot: 'هورموزي مغيرش المنتج؛ علمهم طريقة Menu Upsell: ابدأ بأنك تمنع العميل يشتري الحاجات اللي مش محتاجها (Unselling لبناء الثقة)، وبعدين اكتبله روشتة بالحاجتين اللي محتاجهم فعلاً!',
+        after: 'تحولت المبيعات الميتة لتدفق ضخم، وكانت جزءاً رئيسياً من صفقة التخارج بقيمة 46.2 مليون دولار!',
+        why: 'السبب: لما تقول للعميل "متشتريش ده"، بيصدقك بنسبة 100% لما تقوله "خد ده عشان نتيجتك".'
+      },
+      {
+        num: 'قصة #9',
+        cat: 'b2b',
+        catName: 'البرمجيات والسوفتوير (ALAN SaaS)',
+        title: 'أتمتة قاعدة "الـ 60 ثانية" لشركات الخدمات والبيع الاستراتيجي',
+        before: 'آلاف العملاء المحتملين من إعلانات فيسبوك كانوا بيبردوا ويضيعوا عشان الموظفين بيردوا بعد 4 ساعات أو تاني يوم.',
+        pivot: 'أليكس بنى سوفتوير ALAN ليعمل Speed-to-Lead تلقائي بالرسائل خلال ثوانٍ وحجز المواعيد بالذكاء/الأتمتة قبل ما العميل يمسك تليفون غيره.',
+        after: 'انتشر بين آلاف العملاء واتباع في 2021 في صفقة استحواذ استراتيجية كاملة (All-Stock Deal).',
+        why: 'السبب: حل مشكلة موحدة في السوق بأتمتة ترفع عائد إعلانات العميل من اليوم الأول.'
+      },
+      {
+        num: 'قصة #10',
+        cat: 'local',
+        catName: 'عيادات الأسنان والتجميل (Cash-Per-Show)',
+        title: 'مضاعفة عائد الزيارة الواحدة بنظام الـ 4 أرباع (Bolt-On Model)',
+        before: 'عيادات أسنان وعلاج طبيعي ومراكز تجميل بتكسب يدوب تمن الكشف (50–100$) فمش قادرة تصرف على إعلانات تجيب حالات جديدة.',
+        pivot: 'إضافة نظام Bolt-On عند نقطة الخدمة: مخدات طبية في عيادات العلاج الطبيعي، سيروم/ماسكات طبية في التجميل، وتقويم شفاف مدفوع مقدم في الأسنان + حزم جلسات مسبقة الدفع.',
+        after: 'تضاعف صافي الكاش اللي بيدخل من كل مريض يفتح باب العيادة، وبقت الإعلانات تموّل نفسها فوراً.',
+        why: 'السبب: المريض وهو في العيادة ثقته في قمتها؛ عرض الحل التكميلي لحظتها بيضاعف الفاتورة بدون تكلفة إعلان جديدة.'
+      },
+      {
+        num: 'قصة #11',
+        cat: 'b2b',
+        catName: 'وكالات المقاولات (Fence & Deck / Land Clearing)',
+        title: 'وكالة متخصصة قفزت من 10,000$ إلى 160,000$/شهر (و 350K$/شهر!)',
+        before: 'وكالات التسويق العامة بتعاني عند 10K$/شهر عشان بتحارب 1000 وكالة تانية على نفس العملاء.',
+        pivot: 'تطبيق قاعدة هورموزي (Specificity + Identical Proof): اختيار مهنة واحدة محددة جداً (مقاولي الأسوار Fence & Deck، ووكالة أخرى لتنظيف الأراضي Land Clearing)، وإثبات النتيجة لحالة واحدة وتكرارها!',
+        after: 'قفزت وكالة Fence & Deck من 10K$ إلى 160K$/شهر، ووكالة Land Clearing وصلت لـ 350K$/شهر (160 عميل)!',
+        why: 'السبب: العميل بيثق في اللي بيتكلم لغته وبيوريله شهادة مقاول شبهه بالظبط.'
+      },
+      {
+        num: 'قصة #12',
+        cat: 'ecom',
+        catName: 'الفعاليات والندرة الفاخرة (Charity Event & Chanel)',
+        title: 'تأثير الندرة المصنوعة ورفع السعر في إيفنت شوارزنيجر (1M$ في ليلة!)',
+        before: 'أغلب المنظمين والبراندات بيخافوا يقللوا الكمية أو يرفعوا سعر التذكرة لحسن الناس متجيش.',
+        pivot: 'كما تفعل شانيل بإرسال شنطة أو اتنين فقط للمحل بشكل مفاجئ لصناعة الندرة، تم تطبيق سعر دخول أعلى وحصرية صارمة في إيفنت خيري بمنزل أرنولد شوارزنيجر.',
+        after: 'نفس الأكل ونفس المكان.. لكن السعر الأعلى والحصرية جذبوا مشترين أكتر جمعوا مليون دولار تبرعات في سهرة واحدة!',
+        why: 'السبب: الندرة والسعر العالي مش مجرد أرقام؛ دول علامات نفسية بتصنع المكانة (Status) وتجذب أصحاب الكاش.'
+      }
+    ];
+
+    const casesContainer = document.getElementById('casesContainer');
+    const filterBtns = document.querySelectorAll('#filterBar .f-btn');
+
+    function renderStories(cat) {
+      const list = cat === 'all' ? stories : stories.filter(s => s.cat === cat);
+      casesContainer.innerHTML = list.map(s => `
+        <article class="story-box">
+          <div class="story-head">
+            <span class="story-num">${s.num}</span>
+            <span class="story-cat">${s.catName}</span>
+          </div>
+          <h3>${s.title}</h3>
+          <div class="blk blk-before"><strong>🔴 قبل / العُقدة بالأرقام:</strong>${s.before}</div>
+          <div class="blk blk-pivot"><strong>🔵 نقطة التحول الفعلي:</strong>${s.pivot}</div>
+          <div class="blk blk-after"><strong>🟢 النتيجة الميدانية:</strong>${s.after}</div>
+          <div class="blk blk-why"><strong>💡 لماذا نجحت؟</strong> ${s.why}</div>
+        </article>
+      `).join('');
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderStories(btn.dataset.cat);
+      });
+    });
+    renderStories('all');
+
+    // 3. ICE Framework Calculator
+    const iceI = document.getElementById('iceI');
+    const iceC = document.getElementById('iceC');
+    const iceE = document.getElementById('iceE');
+
+    function updateICE() {
+      const i = Number(iceI.value);
+      const c = Number(iceC.value);
+      const e = Number(iceE.value);
+      document.getElementById('iceIV').textContent = i;
+      document.getElementById('iceCV').textContent = c;
+      document.getElementById('iceEV').textContent = e;
+
+      const avg = ((i + c + e) / 3).toFixed(1);
+      document.getElementById('iceScore').textContent = avg + ' / 10';
+      const msg = document.getElementById('iceMsg');
+      if (Number(avg) >= 7.5 && i >= 7) {
+        msg.textContent = '✅ توكل على الله ونفّذ! التأثير ضخم جداً ويستاهل تتحمل هبوط الـ 20% المؤقت أثناء التغيير.';
+        msg.style.color = '#86efac';
+      } else if (i < 6) {
+        msg.textContent = '✋ ارفض الفكرة دي دلوقتي! تأثيرها (Impact) أقل من إنك تخاطر بسببه بهبوط 20% مؤقت في شغلك.';
+        msg.style.color = '#fca5a5';
+      } else {
+        msg.textContent = '⚠️ فكرة متوسطة — أوعى تشتت تركيزك عن المنتج الأساسي غير لما تتأكد إنها سهلة ومضمونة أكتر.';
+        msg.style.color = '#fde68a';
+      }
+    }
+    [iceI, iceC, iceE].forEach(el => el.addEventListener('input', updateICE));
+    updateICE();
+
+    // 4. 4-Principle Price Increase Script Generator
+    const targetP = document.getElementById('targetP');
+    function updatePriceScript() {
+      const t = Math.max(500, Number(targetP.value) || 3000);
+      const anchor = Math.round(t * 1.33 / 100) * 100;
+      const half = Math.round(anchor / 2);
+      const saved = anchor - t;
+
+      document.getElementById('priceScriptOut').innerHTML = `
+        <div style="color:#86efac; font-weight:800; margin-bottom:8px;">🎙️ السكريبت المطبّق (الهدف الحقيقي = ${t.toLocaleString()} كاش):</div>
+        <div style="font-size:0.96rem; color:#fde68a; line-height:1.9;">
+          1. <strong>ارفع المرساة فوق هدفك (Anchor Above Target):</strong> "الاستثمار العادي في الباقة دي هو <strong>${anchor.toLocaleString()}</strong> على دفعتين: تدفع ${half.toLocaleString()} النهاردة و ${half.toLocaleString()} الشهر الجاي."<br>
+          2. <strong>خصم الدفع الفوري يوقع العميل عند هدفك بالظبط (Prepay Lands at Target):</strong> "بس لو حابب تقفّل الاشتراك كامل النهاردة كاش، هنشيل عنك <strong>${saved.toLocaleString()}</strong> وتدفع <strong>${t.toLocaleString()} فقط</strong>!"<br>
+          <span style="color:#93c5fd; font-size:0.88rem;">💡 النتيجة: العميل حاسس إنه كسب خصم ${saved.toLocaleString()}، وفريق مبيعاتك حاسس إنه مبيغصبهوش، وإنت خدت الـ ${t.toLocaleString()} بتوعك كاملين كاش من أول يوم!</span>
+        </div>
+      `;
+    }
+    targetP.addEventListener('input', updatePriceScript);
+    updatePriceScript();
+  </script>
+</body>
+</html>

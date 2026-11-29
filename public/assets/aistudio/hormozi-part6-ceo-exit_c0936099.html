@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجزء السادس (مستوى الـ CEO): الإنتاجية، العمولات، الـ EBITDA، وتقييم وبيع الشركة | Alex Hormozi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+      --indigo: #4338ca;
+      --indigo-bg: #e0e7ff;
+      --indigo-border: #a5b4fc;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --emerald-border: #6ee7b7;
+      --rose: #be123c;
+      --rose-bg: #ffe4e6;
+      --rose-border: #fda4af;
+      --sky: #0369a1;
+      --sky-bg: #e0f2fe;
+      --sky-border: #7dd3fc;
+      --slate: #334155;
+      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.09);
+      --radius: 20px;
+    }
+
+    body.dark {
+      --bg: #050811;
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --amber-bg: rgba(217, 119, 6, 0.16);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --indigo-bg: rgba(99, 102, 241, 0.16);
+      --indigo-border: rgba(165, 180, 252, 0.35);
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --emerald-border: rgba(110, 231, 183, 0.35);
+      --rose-bg: rgba(244, 63, 94, 0.16);
+      --rose-border: rgba(253, 164, 175, 0.35);
+      --sky-bg: rgba(14, 165, 233, 0.16);
+      --sky-border: rgba(125, 211, 252, 0.35);
+      --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      position: fixed; top: 0; left: 0; width: 100%; height: 5px;
+      background: rgba(15, 23, 42, 0.2); z-index: 1001;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #6366f1, #10b981, #f43f5e);
+      transition: width 0.12s linear;
+    }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(9, 13, 24, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 18px; color: #fff;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; font-size: 1rem; color: #fbbf24; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background: #fbbf24; color: #0f172a; }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+      padding: 5px 13px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top left, #1e1b4b 0%, #090d16 72%);
+      color: #fff; padding: 64px 24px 52px;
+      border-bottom: 4px solid #f59e0b;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a; padding: 6px 16px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 900; line-height: 1.3; margin-bottom: 14px; }
+    .hero p.lead { font-size: 1.1rem; color: #cbd5e1; max-width: 860px; margin-bottom: 26px; }
+
+    .ceo-pillars {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px;
+    }
+    .cp-card {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px; padding: 12px 14px; font-size: 0.84rem;
+    }
+    .cp-card strong { display: block; color: #fbbf24; margin-bottom: 2px; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 30px 20px 90px; }
+
+    /* Sections */
+    .section { margin-top: 62px; scroll-margin-top: 78px; }
+    .sec-header {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--border);
+    }
+    .sec-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.55rem; flex-shrink: 0; font-weight: 800;
+    }
+    .sec-title h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 900; line-height: 1.3; }
+    .sec-title p { color: var(--text-muted); font-size: 0.98rem; margin-top: 4px; }
+
+    .theme-amber .sec-icon { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .theme-indigo .sec-icon { background: var(--indigo-bg); color: var(--indigo); border: 1px solid var(--indigo-border); }
+    .theme-sky .sec-icon { background: var(--sky-bg); color: var(--sky); border: 1px solid var(--sky-border); }
+    .theme-emerald .sec-icon { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .theme-rose .sec-icon { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 10px; }
+
+    .tag { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+    .tag-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .tag-indigo { background: var(--indigo-bg); color: var(--indigo); border: 1px solid var(--indigo-border); }
+    .tag-sky { background: var(--sky-bg); color: var(--sky); border: 1px solid var(--sky-border); }
+    .tag-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .tag-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+
+    .example-box {
+      background: var(--surface-alt); border-right: 4px solid var(--amber);
+      border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    }
+    .example-box.indigo { border-right-color: var(--indigo); }
+    .example-box.sky { border-right-color: var(--sky); }
+    .example-box.emerald { border-right-color: var(--emerald); }
+    .example-box.rose { border-right-color: var(--rose); }
+
+    /* Interactive Tools */
+    .tool-box {
+      background: var(--surface); border: 2px solid var(--amber-border);
+      border-radius: 22px; padding: 24px; box-shadow: var(--shadow); margin: 20px 0;
+    }
+    .tool-box.indigo { border-color: var(--indigo-border); }
+    .tool-box.emerald { border-color: var(--emerald-border); }
+
+    .pill-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .pill-btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 15px; border-radius: 999px; font-family: inherit;
+      font-weight: 800; font-size: 0.87rem; cursor: pointer; transition: all 0.2s;
+    }
+    .pill-btn.active-amber { background: var(--amber); color: #fff; border-color: var(--amber); }
+    .pill-btn.active-sky { background: var(--sky); color: #fff; border-color: var(--sky); }
+
+    /* Schedule Blocks */
+    .sched-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+    }
+    .sched-block {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; border-top: 4px solid var(--amber);
+    }
+    .sched-time { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 0.84rem; color: var(--amber); display: block; margin-bottom: 4px; direction: ltr; text-align: right; }
+
+    /* Sliders & Outputs */
+    .slider-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0;
+    }
+    .slider-card {
+      background: var(--surface-alt); padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .slider-card label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.88rem; margin-bottom: 8px; }
+    .slider-card input[type="range"] { width: 100%; cursor: pointer; accent-color: var(--emerald); }
+    .slider-card.indigo input[type="range"] { accent-color: var(--indigo); }
+
+    .result-banner {
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      color: #fff; border-radius: 16px; padding: 20px; margin-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .big-stat {
+      font-family: 'Inter', sans-serif; font-size: 1.95rem; font-weight: 900;
+      color: #fbbf24; direction: ltr; text-align: right;
+    }
+
+    /* Role Calendar Table */
+    .table-wrap {
+      overflow-x: auto; border-radius: 16px; border: 1px solid var(--border);
+      box-shadow: var(--shadow); background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { padding: 13px 16px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.91rem; }
+    th { background: var(--surface-alt); font-weight: 900; }
+
+    /* Blind Spots */
+    .blind-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
+    }
+    .blind-card {
+      background: var(--surface); border: 1px solid var(--rose-border);
+      border-right: 5px solid var(--rose); border-radius: 16px; padding: 18px; box-shadow: var(--shadow);
+    }
+
+    .callout {
+      padding: 18px 22px; border-radius: 16px; margin: 18px 0;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .callout.emerald { background: var(--emerald-bg); border: 1px solid var(--emerald-border); }
+    .callout.rose { background: var(--rose-bg); border: 1px solid var(--rose-border); }
+
+    footer {
+      text-align: center; padding: 44px 20px;
+      background: #090d16; color: #cbd5e1; border-top: 3px solid #f59e0b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">🏛️ مستوى الـ CEO: الإدارة والتقييم <span class="en" style="font-size:0.82rem; color:#94a3b8;">Part 6: Master Executive</span></div>
+      <div class="nav-links">
+        <a href="#time">⏱️ وقتك والـ 4/4/4</a>
+        <a href="#comp">💰 العمولات والـ A-Players</a>
+        <a href="#calendars">📅 جداول الفريق</a>
+        <a href="#ebitda">📊 صافي الربح (EBITDA)</a>
+        <a href="#exit">🏦 بيع الشركة (Exit)</a>
+        <a href="#blindspots">⚠️ متى تحذر؟</a>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 وضع ليلي</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">👑 الجزء السادس: مستوى إدارة الإمبراطورية (<span class="en">Time, Comp, EBITDA &amp; Exits</span>)</div>
+      <h1>كيف تدير يومك كـ CEO، تدفع العمولات بذكاء، وتبني شركة تتباع بملايين الدولارات!</h1>
+      <p class="lead">
+        في الأجزاء 1 لـ 5 بقيت معاك مهارات التسويق، البيع، العروض، وعقلية النمو. الجزء السادس ده بيقفل آخر 6 أبواب في جامعة أليكس هورموزي: <strong>إدارة الوقت، هيكل العمولات، الجداول الساعية للفريق، صافي الربح الحقيقي (<span class="en">EBITDA</span>)، تقييم الشركة للبيع (<span class="en">Exit</span>)، ونقد صريح لنقاط الضعف</strong>!
+      </p>
+
+      <div class="ceo-pillars">
+        <div class="cp-card"><strong>1. Maker vs. Manager</strong>نظام الـ 4/4/4 وتنظيم الوقت</div>
+        <div class="cp-card"><strong>2. Compensation</strong>العمولات وترقية الـ A-Players</div>
+        <div class="cp-card"><strong>3. Hourly Ops</strong>جداول المدير والـ SDR والكلوزر</div>
+        <div class="cp-card"><strong>4. EBITDA Math</strong>تنظيف التعقيد وزيادة الهامش</div>
+        <div class="cp-card"><strong>5. Exit Multiples</strong>تحويل 3M$ لـ 40M$ عند البيع</div>
+        <div class="cp-card"><strong>6. Blind Spots</strong>تكييف النظام للسوق العربي</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: PRODUCTIVITY, MAKER VS MANAGER & 4/4/4 -->
+    <!-- ========================================================= -->
+    <section id="time" class="section theme-amber">
+      <div class="sec-header">
+        <div class="sec-icon">⏱️</div>
+        <div class="sec-title">
+          <h2>1. نظام الإنتاجية الخارق (<span class="en">Maker vs. Manager &amp; The 4/4/4 Method</span>)</h2>
+          <p>هورموزي: "مفيش مدير ناجح بيشتغل من To-Do List! القوائم بتدمر تركيزك كل ما تخلص مهمة وتفكر في اللي بعدها."</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-amber">تقويم الصانع vs. المدير</span>
+          <h3><span class="en">Maker vs. Manager Schedule</span></h3>
+          <p><strong>• وقت الصانع (Maker Time):</strong> بلوكات طويلة (3–4 ساعات) بدون موبايل ولا اجتماعات للتركيز العميق (كتابة عرض، تسجيل فيديوهات، بناء منتج).<br>
+          <strong>• وقت المدير (Manager Time):</strong> بلوكات صغيرة متلاصقة (15–30 دقيقة) للاجتماعات ومتابعة الفريق.<br>
+          ⚠️ <strong>القاتل الصامت:</strong> اجتماع نص ساعة في وسط وقت الصانع بيبوّظلك 3 ساعات تركيز (<span class="en">Context Switching</span>)!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-amber">اختبار الـ 15 دقيقة</span>
+          <h3><span class="en">15-Min Awareness Audit</span></h3>
+          <p>لمدة أسبوع واحد، اضبط منبه كل 15 دقيقة واكتب عملت إيه بالظبط. هتصدم إن 8 ساعات في المكتب طلعوا 90 دقيقة شغل حقيقي والباقي "انشغال مزيف" (<span class="en">Fake Busyness</span>: رد عشوائي، شاي، فتح سوشيال).</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-amber">خريطة طاقتك</span>
+          <h3><span class="en">Energy Heat Map</span></h3>
+          <p>الساعة 9 الصبح مخك بيساوي <strong>500 دولار في الساعة</strong> (حط فيها أصعب شغل إبداعي وبيع). الساعة 4 العصر مخك بيساوي <strong>10 دولار</strong> (حط فيها الفواتير، المراجعة الروتينية، والإيميلات).</p>
+        </div>
+      </div>
+
+      <!-- Interactive Daily 4/4/4 Schedule Planner -->
+      <div class="tool-box">
+        <h3 style="font-size:1.22rem; font-weight:900;">📅 مولّد الجدول اليومي على طريقة هورموزي (<span class="en">4/4/4 vs. Manager Mode</span>)</h3>
+        <p style="color:var(--text-muted); font-size:0.93rem;">اختار وضعك الحالي عشان تشوف تقسيمة اليوم المثالية اللي تمنع التشتت:</p>
+        <div class="pill-btns" id="schedBtns">
+          <button class="pill-btn active-amber" data-mode="solo">🚀 شغال لوحدي / فريق صغير (طريقة 4/4/4)</button>
+          <button class="pill-btn" data-mode="hybrid">🏗️ مؤسس بيدير فريق (Maker Morning + Manager Afternoon)</button>
+        </div>
+        <div class="sched-grid" id="schedOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: COMPENSATION, A-PLAYERS & BELT CEREMONY -->
+    <!-- ========================================================= -->
+    <section id="comp" class="section theme-indigo">
+      <div class="sec-header">
+        <div class="sec-icon">💰</div>
+        <div class="sec-title">
+          <h2>2. فلسفة المرتبات والعمولات وترقية الفريق (<span class="en">Compensation &amp; A-Players</span>)</h2>
+          <p>هورموزي: "الموظف السوبر (A-Player) بيكلفك 25% مرتب زيادة عن الموظف المتوسط، بس بينتجلك <strong>5 أضعاف</strong>!"</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-indigo">قاعدة الدفع الذكي</span>
+          <h3><span class="en">Pay For What You Want</span></h3>
+          <p>أوعى تدفع لمسؤول المواعيد (SDR) عمولة على عدد المكالمات اللي رنها! ليه؟ هيرن على أرقام غلط عشان يكمل العدد! ادفعله مكافأة على <strong>عدد العملاء اللي حضروا المكالمة فعلاً (<span class="en">Per-Show Bonus</span>)</strong>، وادفع للبيّاع (Closer) نسبة على <strong>الكاش المحصل فعلياً</strong> مش الوعود بالتقسيط!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-indigo">تشبيه البيسبول والترقيات</span>
+          <h3><span class="en">Double-A → Triple-A → The Bigs</span></h3>
+          <p>متحطش الموظف الجديد قدام أغلى عملائك من أول يوم! خليه يبدأ في دوري الدرجة التانية (مكالمات باردة وتنضيف قوائم <strong>BDR</strong>) ← يترقى لـ <strong>SDR</strong> ← لما يثبت كفاءته، يترقى لـ <strong>Closer</strong> على العملاء الجاهزين!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-indigo">حفل الأحزمة الشهري</span>
+          <h3><span class="en">Belt Ceremony &amp; Over-Titling</span></h3>
+          <p>• <strong>حفل الأحزمة:</strong> كل شهر، في اجتماع الفريق، البيّاعين بياخدوا أحزمة أو دروع رمزية (أبيض ← أزرق ← أسود) حسب أرقامهم؛ التقدير والمكانة بيحفزوا المحترفين أكتر من الفلوس!<br>
+          • <strong>أوعى توزع ألقاب فخمة بدري:</strong> عيّن الأول بصفتهم "مشرف" أو "مدير" عشان تسيب مساحة تجيب مدراء تنفيذيين كبار لما تكبر!</p>
+        </div>
+      </div>
+
+      <!-- Interactive Commission Simulator -->
+      <div class="tool-box indigo">
+        <h3 style="font-size:1.22rem; font-weight:900;">🧮 حاسبة عمولات المبيعات الآمنة (<span class="en">Safe Pay-Plan Simulator</span>)</h3>
+        <p style="color:var(--text-muted); font-size:0.93rem;">احسب هتدي البيّاع ومسؤول الحجز كام بالظبط من غير ما تضر هامش ربح شركتك:</p>
+        <div class="slider-grid">
+          <div class="slider-card indigo">
+            <label><span>💵 سعر الصفقة المحصل كاش</span><span id="pPriceV">20,000</span></label>
+            <input type="range" id="pPrice" min="2000" max="100000" step="1000" value="20000">
+          </div>
+          <div class="slider-card indigo">
+            <label><span>📦 هامش ربحك قبل المبيعات (%)</span><span id="pMarginV">75%</span></label>
+            <input type="range" id="pMargin" min="30" max="90" step="5" value="75">
+          </div>
+          <div class="slider-card indigo">
+            <label><span>🤝 عمولة الكلوزر (% من الكاش)</span><span id="pCloseV">10%</span></label>
+            <input type="range" id="pClose" min="5" max="20" step="1" value="10">
+          </div>
+          <div class="slider-card indigo">
+            <label><span>📅 حافز الـ SDR على كل حضور</span><span id="pShowV">250</span></label>
+            <input type="range" id="pShow" min="50" max="1000" step="50" value="250">
+          </div>
+        </div>
+        <div class="result-banner">
+          <div>
+            <div style="font-size:0.9rem; color:#c7d2fe;">تحليل الأمان المالي للصفقة (بافتراض تقفيل 1 من كل 4 مكالمات حضور = 25%):</div>
+            <div id="payVerdict" style="font-weight:800; font-size:1.02rem; margin-top:4px; color:#86efac;"></div>
+          </div>
+          <div class="big-stat" id="payNet">+12,000</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: EXACT HOURLY ROLE CALENDARS (NOV 2026 VIDEO) -->
+    <!-- ========================================================= -->
+    <section id="calendars" class="section theme-sky">
+      <div class="sec-header">
+        <div class="sec-icon">📅</div>
+        <div class="sec-title">
+          <h2>3. الجدول الفعلي لفريق المبيعات ساعة بساعة (<span class="en">Nov 2026 Training Breakdown</span>)</h2>
+          <p>ده بالظبط اللي في الساعة الأخيرة من فيديو هورموزي الطويل (من 2:29 لـ 3:21): كل دور في الفريق يومه ماشي إزاي!</p>
+        </div>
+      </div>
+
+      <div class="pill-btns" id="roleBtns">
+        <button class="pill-btn active-sky" data-role="closer">🗡️ جدول الـ Closer (التقفيل)</button>
+        <button class="pill-btn" data-role="sdr">🏹 جدول الـ SDR (الصيد)</button>
+        <button class="pill-btn" data-role="manager">🧠 جدول مدير المبيعات</button>
+      </div>
+
+      <div class="table-wrap" id="roleTableWrap"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: UNIT ECONOMICS & KILL COMPLEXITY (EBITDA) -->
+    <!-- ========================================================= -->
+    <section id="ebitda" class="section theme-emerald">
+      <div class="sec-header">
+        <div class="sec-icon">📊</div>
+        <div class="sec-title">
+          <h2>4. اقتصاديات الوحدة وصافي الربح (<span class="en">EBITDA &gt; Revenue</span>)</h2>
+          <p>هورموزي: "المبيعات العالية للتباهي (<span class="en">Vanity</span>)، أما الكاش الصافي اللي بيتبقى آخر السنة (<span class="en">EBITDA</span>) فهو الحقيقة!"</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-emerald">اقتل التعقيد فوراً</span>
+          <h3><span class="en">Complexity is a Wealth-Killer</span></h3>
+          <p>لو عندك خدمة بتجيب فلوس بس متعبة جداً ومحتاجة وقتك ومشاكلك كلها جاية منها — <strong>وقف بيعها النهاردة!</strong> راجع قائمة عملائك: مين الـ 20% اللي بيدوك 80% من الأرباح بأقل وجع دماغ؟ ركّز عليهم وودّع الباقي.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-emerald">فخ الشخص الواحد</span>
+          <h3><span class="en">Key-Role Dependency Risk</span></h3>
+          <p>لو في خطوة حيوية في شغلك (إعلانات، مبيعات، أو تنفيذ) شخص واحد بس هو اللي فاهمها ومحدش غيره يعرف يعملها (أو إنت شخصياً!) — فقيمة شركتك في السوق بتقرب من <strong>الصفر</strong>، لأن لو الشخص ده مشي الشركة هتقف تاني يوم!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-emerald">تظبيط الكاش المسبق</span>
+          <h3><span class="en">AR vs. AP Cash Cycle</span></h3>
+          <p>الشركة الشاطرة بتحصل فلوسها من العملاء <strong>قبل</strong> ما تدفع فواتير الموردين والمرتبات (<span class="en">Negative Working Capital</span>). لما تبيع باقات 3–6 شهور مقدم، كاش العملاء بيمول توسعك من غير قروض بنكية ولا فوايد!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: EXIT VALUATION & MULTIPLES -->
+    <!-- ========================================================= -->
+    <section id="exit" class="section theme-emerald">
+      <div class="sec-header">
+        <div class="sec-icon">🏦</div>
+        <div class="sec-title">
+          <h2>5. إزاي تتباع الشركة بعشرات الملايين؟ (<span class="en">Exit Valuation &amp; Two Plans</span>)</h2>
+          <p>في ورشة هورموزي (وبعد بيع شركاته بـ 46.2 مليون$) شرح سر الـ <strong>Multiples</strong> اللي بيحوّل 3 مليون ربح لـ 40+ مليون بيع!</p>
+        </div>
+      </div>
+
+      <div class="callout emerald" style="margin-top:0;">
+        <div style="font-size:1.5rem;">💎</div>
+        <div>
+          <strong>السر المالي اللي محدش بيقولهولك (<span class="en">Profit × Multiple = Exit Price</span>):</strong>
+          <p style="font-size:0.94rem; margin-top:4px;">
+            الشركة مش بتتباع بقيمة مبيعاتها.. بتتباع بـ <strong>(صافي الربح السنوي EBITDA × معامل التقييم Multiple)</strong>!<br>
+            لو ربحك السنوي صغير ومعتمِد عليك شخصياً، المستثمر ممكن يشتريها بـ <strong>1x لـ 2x</strong> بس. لكن لما توصل لربح أكبر + نظام مستقل + دخل متكرر، معامل التقييم بينط من <strong>1x لـ 4x–8x</strong>! يعني زيادة ربحك 3 أضعاف بترفع سعر بيع الشركة <strong>13 ضعف!</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Business Valuation Calculator -->
+      <div class="tool-box emerald">
+        <h3 style="font-size:1.22rem; font-weight:900;">🏢 حاسبة تقييم قيمة شركتك عند البيع (<span class="en">Exit Valuation Simulator</span>)</h3>
+        <div class="slider-grid">
+          <div class="slider-card">
+            <label><span>💰 صافي الربح السنوي (EBITDA)</span><span id="eProfitV">1,000,000</span></label>
+            <input type="range" id="eProfit" min="200000" max="10000000" step="200000" value="1000000">
+          </div>
+          <div class="slider-card">
+            <label><span>🏃‍♂️ استقلالية الشركة عنك (1=بتقف لوحدك، 10=شغالة بدونك)</span><span id="eIndV">4</span></label>
+            <input type="range" id="eInd" min="1" max="10" value="4">
+          </div>
+          <div class="slider-card">
+            <label><span>🔁 نسبة الدخل الشهري المتكرر (Continuity %)</span><span id="eRecV">20%</span></label>
+            <input type="range" id="eRec" min="0" max="90" step="10" value="20">
+          </div>
+        </div>
+        <div class="result-banner" style="background:linear-gradient(135deg,#064e3b,#0f172a);">
+          <div>
+            <div style="font-size:0.9rem; color:#a7f3d0;">معامل التقييم المتوقع (<span id="eMultLabel">2.2x EBITDA</span>):</div>
+            <div id="eAdvice" style="font-weight:800; font-size:0.96rem; margin-top:4px; color:#fde68a;"></div>
+          </div>
+          <div class="big-stat" id="eTotalVal">2,200,000</div>
+        </div>
+      </div>
+
+      <div class="example-box emerald">
+        <strong>📌 خطتي هورموزي قبل ما تبيع شركتك (نوفمبر 2026):</strong>
+        1. <strong>خطة الصفقة:</strong> متستناش لما تزهق وتبيع! ابنِ الشركة من اليوم الأول كأنك هتبيعها كمان 3 سنين (حسابات نضيفة + فريق كامل + SOPs) — فساعتها حتى لو مبعتش، هتكسب منها فلوس وإنت مرتاح!<br>
+        2. <strong>خطة ما بعد البيع:</strong> اعرف هتعمل إيه تاني يوم بعد ما الفلوس تنزل في حسابك عشان متدخلش في فراغ واكتئاب ما بعد النجاح!
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 6: HONEST BLIND SPOTS (EGYPT & ARAB MARKET ADAPTATION) -->
+    <!-- ========================================================= -->
+    <section id="blindspots" class="section theme-rose">
+      <div class="sec-header">
+        <div class="sec-icon">⚠️</div>
+        <div class="sec-title">
+          <h2>6. نقاط عمياء: إمتى <em>متطبقش</em> كلام هورموزي بالحرف في سوقنا؟ (<span class="en">Blind Spots</span>)</h2>
+          <p>عشان الكورس يبقى أمين معاك 100%، دي الـ 3 حاجات اللي النقاد وخبراء السوق حذروا منها في أسلوب هورموزي وإزاي تعدلها بذكاء:</p>
+        </div>
+      </div>
+
+      <div class="blind-grid">
+        <div class="blind-card">
+          <span class="tag tag-rose">1. أسلوب الـ "تيلي-شوبينج" في البراندات الفاخرة</span>
+          <h3><span class="en">Infomercial Maximalism</span></h3>
+          <p style="font-size:0.91rem; color:var(--text-muted);">
+            كدس 10 بونصات بأرقام ضخمة + تايمر عد تنازلي + خصومات صارخة بيشتغل ممتاز في الكورسات والجيم، لكنه ممكن يرخص شكلك لو بتبيع استشارات هندسية لشركات كبرى أو منتجات فاخرة (<span class="en">Luxury</span>) أو خدمات طبية حساسة.
+            <br><strong>التعديل الذكي:</strong> حافظ على <em>زيادة القيمة الحقيقية</em>، بس قدمها بأسلوب هادئ وراقي من غير صريخ تسويقي!
+          </p>
+        </div>
+
+        <div class="blind-card">
+          <span class="tag tag-rose">2. فخ الضمانات المالية الخطرة</span>
+          <h3><span class="en">Dangerous Cash Guarantees</span></h3>
+          <p style="font-size:0.91rem; color:var(--text-muted);">
+            هورموزي بيشجع ضمانات جريئة، لكن لو شركتك صغيرة ومعندكش احتياطي كاش كبير، ضمان "ندفعلك تعويض لو منجحش" ممكن يفلسك لو 3 عملاء متدلعين استغلوا الثغرة!
+            <br><strong>التعديل الذكي:</strong> استخدم <strong>ضمان الخدمة المشروط</strong>: "لو طبقت الـ 3 شروط دول وموصلتش، هنكمل شغل معاك مجاناً" — ده بيدي ثقة قوية ومش بيسحب كاش من جيبك!
+          </p>
+        </div>
+
+        <div class="blind-card">
+          <span class="tag tag-rose">3. التوسع قبل إثبات الوحدة</span>
+          <h3><span class="en">Premature Scaling Trap</span></h3>
+          <p style="font-size:0.91rem; color:var(--text-muted);">
+            بعض الناس بتشوف قصص هورموزي فيروح يدخل في ديون على إعلانات أو يعيّن 4 بياعين وهو لسه مقفلش 10 صفقات بنفسه!
+            <br><strong>التعديل الذكي:</strong> افتكر دايماً المرحلة 0 و 1: اثبت إن عرضك بيكسب بـ 500ج إعلانات أو رسايل مجانية الأول، وبعدين كبر!
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>🎓 تمت السلسلة السداسية الكاملة لمنهج أليكس هورموزي (Parts 1 → 6: Complete $100M Ecosystem)</strong></p>
+    <p style="font-size:0.84rem; color:#94a3b8; margin-top:6px;">الأساس (1) • القصص (2) • التوسع (3) • الـ Playbooks (4) • الـ 10 مراحل والفصول المفقودة (5) • الـ CEO والعمولات والـ Exit (6) ⚡</p>
+  </footer>
+
+  <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    // 2. Dark Mode Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    });
+
+    // 3. 4/4/4 vs Hybrid Schedule Planner
+    const schedData = {
+      solo: [
+        { t: '08:00 – 12:00 (4 ساعات BUILD)', title: '🏗️ وقت الصانع (ممنوع الموبايل!)', desc: 'تطوير عرضك، تسجيل الفيديوهات، تجهيز ملفات الهدايا والقوالب، وتحسين خدمة العملاء.' },
+        { t: '12:00 – 16:00 (4 ساعات PROMOTE)', title: '📣 وقت الصيد والتسويق', desc: 'تنفيذ قاعدة الـ 100 (رسايل Warm/Cold)، الرد على الاستفسارات في أقل من دقيقة، ومكالمات البيع.' },
+        { t: '16:00 – 20:00 (4 ساعات DELIVER)', title: '📦 وقت التنفيذ والمتابعة', desc: 'تسليم شغل العملاء الحاليين بأعلى جودة، أخد شهادات النجاح، وإرسال خطوات الترحيب للعملاء الجداد.' }
+      ],
+      hybrid: [
+        { t: '08:00 – 12:00 (Maker Morning)', title: '🧠 تركيز عميق على العُقدة #1', desc: 'بدون ولا اجتماع! حل أكبر مشكلة في البيزنس، كتابة إعلان جديد، أو تصميم عرض Money Model.' },
+        { t: '12:30 – 13:00 (Huddles)', title: '⚡ اجتماعات الصباح السريعة', desc: 'اجتماع 15 دقيقة مع فريق المبيعات + 15 دقيقة مع فريق التسليم لمراجعة أرقام إمبارح.' },
+        { t: '13:00 – 17:00 (Manager Afternoon)', title: '📋 اجتماعات 1:1 والمراجعات', desc: 'تجميع كل المكالمات والمراجعات والمقابلات في بلوك واحد متلاصق عشان متضيعش تركيز الصبح.' }
+      ]
+    };
+
+    const schedBtns = document.querySelectorAll('#schedBtns .pill-btn');
+    const schedOut = document.getElementById('schedOut');
+    function renderSched(mode) {
+      schedOut.innerHTML = schedData[mode].map(b => `
+        <div class="sched-block">
+          <span class="sched-time">${b.t}</span>
+          <h4 style="font-size:1rem; margin-bottom:4px;">${b.title}</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted);">${b.desc}</p>
+        </div>
+      `).join('');
+    }
+    schedBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        schedBtns.forEach(b => b.classList.remove('active-amber'));
+        btn.classList.add('active-amber');
+        renderSched(btn.dataset.mode);
+      });
+    });
+    renderSched('solo');
+
+    // 4. Safe Pay-Plan Simulator
+    const pPrice = document.getElementById('pPrice');
+    const pMargin = document.getElementById('pMargin');
+    const pClose = document.getElementById('pClose');
+    const pShow = document.getElementById('pShow');
+
+    function updatePay() {
+      const price = Number(pPrice.value);
+      const margin = Number(pMargin.value) / 100;
+      const closePct = Number(pClose.value) / 100;
+      const showBonus = Number(pShow.value);
+
+      document.getElementById('pPriceV').textContent = price.toLocaleString();
+      document.getElementById('pMarginV').textContent = pMargin.value + '%';
+      document.getElementById('pCloseV').textContent = pClose.value + '%';
+      document.getElementById('pShowV').textContent = showBonus.toLocaleString();
+
+      const grossProfit = price * margin;
+      const closerPay = price * closePct;
+      // Assuming 25% close rate -> 4 shows per closed deal
+      const sdrCostPerDeal = showBonus * 4;
+      const netAfterSales = Math.round(grossProfit - closerPay - sdrCostPerDeal);
+
+      document.getElementById('payNet').textContent = (netAfterSales >= 0 ? '+' : '') + netAfterSales.toLocaleString();
+      const salesPctOfRev = ((closerPay + sdrCostPerDeal) / price) * 100;
+
+      const verdict = document.getElementById('payVerdict');
+      if (netAfterSales > price * 0.45 && salesPctOfRev <= 20) {
+        verdict.textContent = `✅ ممتاز وآمن! تكلفة فريق البيع = ${salesPctOfRev.toFixed(1)}% فقط من سعر الصفقة (متوازن جداً).`;
+        verdict.style.color = '#86efac';
+      } else if (netAfterSales > 0) {
+        verdict.textContent = `⚠️ مقبول بس احذر: تكلفة البيع وصلت ${salesPctOfRev.toFixed(1)}% — افتكر إن لسه في تكلفة إعلانات!`;
+        verdict.style.color = '#fde68a';
+      } else {
+        verdict.textContent = `❌ خطر! العمولة وحافز الحضور بياكلوا كل ربحك. ارفع سعر الصفقة أو قلل النسبة!`;
+        verdict.style.color = '#fca5a5';
+      }
+    }
+    [pPrice, pMargin, pClose, pShow].forEach(el => el.addEventListener('input', updatePay));
+    updatePay();
+
+    // 5. Exact Hourly Role Schedules (Nov 2026 Video)
+    const roleData = {
+      closer: [
+        ['08:45 – 09:00', 'تحضير وتنظيف جدول اليوم + مراجعة ملاحظات العملاء اللي هيدخلوا النهاردة'],
+        ['09:00 – 09:15', 'اجتماع الصباح (Daily Huddle): أرقام إمبارح + لقطة صوتية للتصحيح + شحن طاقة'],
+        ['09:15 – 10:00', 'Hunting / Follow-up: متابعة الصفقات المعلقة ("هفكر") + طلب ترشيحات من اللي اشتروا'],
+        ['10:00 – 16:00', 'Killing Blocks: مكالمات البيع المباشرة بنظام C.L.O.S.E.R. + تدوين الملاحظات فوراً'],
+        ['16:00 – 17:00', '60-Min Roleplay & Pipeline Hygiene: تمثيل مكالمات صعبة + تحديث الـ CRM قبل الخروج']
+      ],
+      sdr: [
+        ['09:00 – 09:15', 'اجتماع الصباح: معرفة عدد العملاء الجداد وأعلى نسبة حضور (Show Rate)'],
+        ['09:15 – 12:00', 'Speed to Lead & Power Hour 1: الاتصال بكل ليد جديد في أول 60 ثانية + تصفية المواعيد'],
+        ['12:00 – 14:00', 'Double Confirm & VSSL Sandwich: إرسال رسايل التأكيد الصوتية وفيديو ما قبل المكالمة لمنع الـ No-Show'],
+        ['14:00 – 16:30', 'Power Hour 2 (Reschedules & Dead Leads): إعادة جدولة اللي طنشوا + إرسال رسالة الـ 9 كلمات'],
+        ['16:30 – 17:00', 'تقرير نهاية اليوم (EOD): كم مكالمة، كم حجز مؤكد، كم حضور فعلي']
+      ],
+      manager: [
+        ['08:30 – 09:00', 'مراجعة لوحة الأرقام (KPI Dashboard): سرعة الرد، الحضور، التقفيل، والكاش المحصل'],
+        ['09:00 – 09:30', 'إدارة اجتماع الصباح لكل من الكلوزرز والـ SDRs + إعلان التحدي اليومي'],
+        ['09:30 – 12:00', 'تقييم مكالمات مسجلة (Call Grading) على جدول الـ 31 نقطة لتحديد نقطة ضعف كل فرد'],
+        ['13:00 – 15:30', 'جلسات تدريب 1:1 (15 دقيقة لكل شخص على مهارة واحدة بس) + مقابلات تعيين مستمرة'],
+        ['آخر جمعة في الشهر', 'حفل الأحزمة الشهري (Belt Ceremony): تكريم الفائزين + ترقيات الدرجات + توزيع المكافآت']
+      ]
+    };
+
+    const roleBtns = document.querySelectorAll('#roleBtns .pill-btn');
+    const roleWrap = document.getElementById('roleTableWrap');
+    function renderRole(r) {
+      roleWrap.innerHTML = `
+        <table>
+          <thead><tr><th>التوقيت اليومي</th><th>المهمة المطلوبة بالظبط (بدون تشتيت)</th></tr></thead>
+          <tbody>
+            ${roleData[r].map(row => `<tr><td><span class="en">${row[0]}</span></td><td>${row[1]}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+    roleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        roleBtns.forEach(b => b.classList.remove('active-sky'));
+        btn.classList.add('active-sky');
+        renderRole(btn.dataset.role);
+      });
+    });
+    renderRole('closer');
+
+    // 6. Exit Valuation Simulator
+    const eProfit = document.getElementById('eProfit');
+    const eInd = document.getElementById('eInd');
+    const eRec = document.getElementById('eRec');
+
+    function updateExit() {
+      const profit = Number(eProfit.value);
+      const ind = Number(eInd.value);
+      const rec = Number(eRec.value);
+
+      document.getElementById('eProfitV').textContent = profit.toLocaleString();
+      document.getElementById('eIndV').textContent = ind + '/10';
+      document.getElementById('eRecV').textContent = rec + '%';
+
+      // Educational valuation multiple heuristic reflecting Hormozi's scale/independence/recurring rules
+      let mult = 1.0;
+      if (profit >= 3000000) mult += 1.5;
+      else if (profit >= 1000000) mult += 0.6;
+      mult += (ind / 10) * 2.2;
+      mult += (rec / 100) * 1.8;
+
+      const total = Math.round(profit * mult);
+      document.getElementById('eMultLabel').textContent = mult.toFixed(1) + 'x EBITDA';
+      document.getElementById('eTotalVal').textContent = total.toLocaleString();
+
+      const adv = document.getElementById('eAdvice');
+      if (ind < 5) {
+        adv.textContent = '⚠️ الشركة لسه معتمدة عليك شخصياً! لو فوضت المبيعات والتسليم لمدراء، سعر بيعها هيتضاعف فوراً.';
+        adv.style.color = '#fca5a5';
+      } else if (rec < 40) {
+        adv.textContent = '💡 استقلاليتك حلوة، بس المستثمرين بيدفعوا أرقام فلكية لما تزود الاشتراكات المتكررة فوق 50%!';
+        adv.style.color = '#fde68a';
+      } else {
+        adv.textContent = '🚀 أصل استثماري مغري جداً! نظام مستقل + دخل متكرر = أعلى Multiple في السوق.';
+        adv.style.color = '#86efac';
+      }
+    }
+    [eProfit, eInd, eRec].forEach(el => el.addEventListener('input', updateExit));
+    updateExit();
+  </script>
+</body>
+</html>

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجزء الثامن: ماكينة المحتوى (250+/أسبوع)، أسرار الكتابة، وهندسة الشراكات | Alex Hormozi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --orange: #c2410c;
+      --orange-bg: #ffedd5;
+      --orange-border: #fdba74;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --blue-border: #93c5fd;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --purple-border: #c4b5fd;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --emerald-border: #6ee7b7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+      --rose: #be123c;
+      --rose-bg: #ffe4e6;
+      --rose-border: #fda4af;
+      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.09);
+      --radius: 20px;
+    }
+
+    body.dark {
+      --bg: #050811;
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --orange-bg: rgba(234, 88, 12, 0.16);
+      --orange-border: rgba(251, 146, 60, 0.35);
+      --blue-bg: rgba(37, 99, 235, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.35);
+      --purple-bg: rgba(124, 58, 237, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.35);
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --emerald-border: rgba(110, 231, 183, 0.35);
+      --amber-bg: rgba(217, 119, 6, 0.16);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --rose-bg: rgba(244, 63, 94, 0.16);
+      --rose-border: rgba(253, 164, 175, 0.35);
+      --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      position: fixed; top: 0; left: 0; width: 100%; height: 5px;
+      background: rgba(15, 23, 42, 0.2); z-index: 1001;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #f97316, #eab308, #3b82f6, #10b981);
+      transition: width 0.12s linear;
+    }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(9, 13, 24, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 18px; color: #fff;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; font-size: 1rem; color: #fb923c; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background: #fb923c; color: #0f172a; }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+      padding: 5px 13px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top left, #431407 0%, #090d16 72%);
+      color: #fff; padding: 64px 24px 52px;
+      border-bottom: 4px solid #f97316;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(249, 115, 22, 0.2); border: 1px solid rgba(251, 146, 60, 0.45);
+      color: #fed7aa; padding: 6px 16px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 900; line-height: 1.3; margin-bottom: 14px; }
+    .hero p.lead { font-size: 1.1rem; color: #cbd5e1; max-width: 860px; margin-bottom: 26px; }
+
+    .p8-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;
+    }
+    .p8-box {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px; padding: 12px 14px; font-size: 0.84rem;
+    }
+    .p8-box strong { display: block; color: #fdba74; margin-bottom: 2px; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 30px 20px 90px; }
+
+    /* Sections */
+    .section { margin-top: 62px; scroll-margin-top: 78px; }
+    .sec-header {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--border);
+    }
+    .sec-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.55rem; flex-shrink: 0; font-weight: 800;
+    }
+    .sec-title h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 900; line-height: 1.3; }
+    .sec-title p { color: var(--text-muted); font-size: 0.98rem; margin-top: 4px; }
+
+    .theme-orange .sec-icon { background: var(--orange-bg); color: var(--orange); border: 1px solid var(--orange-border); }
+    .theme-blue .sec-icon { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .theme-purple .sec-icon { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .theme-emerald .sec-icon { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .theme-amber .sec-icon { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 10px; }
+
+    .tag { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+    .tag-orange { background: var(--orange-bg); color: var(--orange); border: 1px solid var(--orange-border); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .tag-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .tag-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .tag-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+
+    .example-box {
+      background: var(--surface-alt); border-right: 4px solid var(--orange);
+      border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    }
+    .example-box.blue { border-right-color: var(--blue); }
+    .example-box.purple { border-right-color: var(--purple); }
+    .example-box.emerald { border-right-color: var(--emerald); }
+    .example-box.amber { border-right-color: var(--amber); }
+
+    /* Interactive Tools */
+    .tool-box {
+      background: var(--surface); border: 2px solid var(--orange-border);
+      border-radius: 22px; padding: 24px; box-shadow: var(--shadow); margin: 20px 0;
+    }
+    .tool-box.blue { border-color: var(--blue-border); }
+    .tool-box.purple { border-color: var(--purple-border); }
+    .tool-box.emerald { border-color: var(--emerald-border); }
+
+    .input-row {
+      display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0;
+    }
+    .input-row input {
+      flex: 1; min-width: 240px; padding: 11px 15px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      font-family: inherit; font-weight: 700; font-size: 0.94rem;
+    }
+    .btn-orange {
+      background: #ea580c; color: #fff; border: none; padding: 10px 20px;
+      border-radius: 12px; font-family: inherit; font-weight: 900; cursor: pointer; font-size: 0.92rem;
+    }
+    .btn-orange:hover { background: #c2410c; }
+
+    .waterfall-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px;
+    }
+    .wf-card {
+      background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 15px;
+      border: 1px solid #334155;
+    }
+    .wf-card strong { color: #fdba74; display: block; margin-bottom: 6px; font-size: 0.95rem; }
+    .wf-card ul { padding-right: 16px; font-size: 0.86rem; color: #e2e8f0; }
+
+    /* Volume Simulator */
+    .slider-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 16px 0;
+    }
+    .slider-card {
+      background: var(--surface-alt); padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .slider-card label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.88rem; margin-bottom: 8px; }
+    .slider-card input[type="range"] { width: 100%; cursor: pointer; accent-color: var(--blue); }
+
+    .result-banner {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff; border-radius: 16px; padding: 20px; margin-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+    .big-stat {
+      font-family: 'Inter', sans-serif; font-size: 1.95rem; font-weight: 900;
+      color: #fbbf24; direction: ltr; text-align: right;
+    }
+
+    /* Headline Tester */
+    .hl-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .pill-btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-family: inherit;
+      font-weight: 800; font-size: 0.86rem; cursor: pointer; transition: all 0.2s;
+    }
+    .pill-btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .vs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 12px;
+    }
+    .vs-bad { background: var(--rose-bg); border: 1px solid var(--rose-border); border-radius: 14px; padding: 15px; }
+    .vs-good { background: var(--emerald-bg); border: 1px solid var(--emerald-border); border-radius: 14px; padding: 15px; }
+
+    /* Deal Readiness Checklist */
+    .check-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 14px 0;
+    }
+    .check-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 12px 14px; border-radius: 12px; cursor: pointer; font-size: 0.9rem; font-weight: 700;
+    }
+    .check-card input { margin-top: 5px; accent-color: var(--emerald); transform: scale(1.2); cursor: pointer; }
+
+    .callout {
+      padding: 18px 22px; border-radius: 16px; margin: 18px 0;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .callout.orange { background: var(--orange-bg); border: 1px solid var(--orange-border); }
+    .callout.amber { background: var(--amber-bg); border: 1px solid var(--amber-border); }
+
+    footer {
+      text-align: center; padding: 44px 20px;
+      background: #090d16; color: #cbd5e1; border-top: 3px solid #f97316;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">🏭 ماكينة المحتوى والصفقات <span class="en" style="font-size:0.82rem; color:#94a3b8;">Part 8: Media &amp; Deals</span></div>
+      <div class="nav-links">
+        <a href="#content">🎥 ماكينة 250+/أسبوع</a>
+        <a href="#volume">🎲 الحجم يغلب الحظ</a>
+        <a href="#writing">✍️ أسرار الكتابة</a>
+        <a href="#bridge">🌉 جسر المشترين</a>
+        <a href="#deals">🤝 الشراكات والصفقات</a>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 وضع ليلي</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">📡 الجزء الثامن: ماكينة الانتشار، طقوس الكتابة، وهندسة الشراكات (<span class="en">Content, Volume &amp; Deals</span>)</div>
+      <h1>إزاي تنشر 250+ قطعة محتوى في الأسبوع، تغلب الحظ بالرياضيات، وتجذب المستثمرين لحد بابك!</h1>
+      <p class="lead">
+        تخيل تنام وتصحى تلاقي محتواك جاب <strong>40 ضعف الانتشار</strong>، ومنافسيك بيجروا ورا العملاء بينما العملاء والشركاء الكبار هم اللي بيبعتولك طلبات شراكة! الجزء التامن ده بيكشف ماكينة المحتوى والكتابة والصفقات اللي ورا نجاح <span class="en">Acquisition.com</span>.
+      </p>
+
+      <div class="p8-strip">
+        <div class="p8-box"><strong>1. Content Waterfall</strong>فيديو واحد ⬅️ 250 قطعة في الأسبوع</div>
+        <div class="p8-box"><strong>2. Volume Negates Luck</strong>تحويل الحظ لمعادلة رياضية مضمونة</div>
+        <div class="p8-box"><strong>3. Writing OS</strong>البلوك 6–8 ساعات واختبار الـ Headline</div>
+        <div class="p8-box"><strong>4. Loyalty Bridge</strong>تحويل المشاهدات المجانية لكاش حقيقي</div>
+        <div class="p8-box"><strong>5. Acquisition Deals</strong>عكس القوة وشروط الشراكة الناجحة</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: CONTENT STACKING WATERFALL (250+/WEEK) -->
+    <!-- ========================================================= -->
+    <section id="content" class="section theme-orange">
+      <div class="sec-header">
+        <div class="sec-icon">🎥</div>
+        <div class="sec-title">
+          <h2>1. ماكينة المحتوى المتسلسل (<span class="en">Content Stacking: 0 → 7.8M+ Followers</span>)</h2>
+          <p>هورموزي موصلش لـ 10 مليون متابع عشان بيتعب أكتر في التصوير.. وصل لأن نظامه بيطلع من الحلقة الواحدة <strong>40 ضعف الوصول</strong>!</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-orange">المراحل الـ 5 للمحتوى (Ep 428)</span>
+          <h3>ليست كل المراحل بتجيب فلوس فوراً!</h3>
+          <p>1. الإنشاء (Create) ← 2. الاستمرار (Consistent) ← 3. الاعتمادية (Reliability) ← 4. الانتظام (Regularity) ← 5. إعادة التدوير (Repurposing).<br>
+          💡 <strong>المفاجأة:</strong> المرحلتين 1 و 2 بيجيبوا متابعين فقط؛ <strong>المبيعات الحقيقية بتنفجر في المراحل 3–5</strong> لما الناس تتعود على وجودك!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-orange">نموذج الأكورديون</span>
+          <h3><span class="en">The Accordion Model</span></h3>
+          <p>إزاي تعرف المحتوى اللي هيكسّر الدنيا؟<br>
+          <strong>1. وسّع (Expand):</strong> انشر كمية كبيرة منوعّة.<br>
+          <strong>2. نقّي (Refine):</strong> شوف <strong>أحسن 10%</strong> جابوا تفاعل ومبيعات.<br>
+          <strong>3. وسّع تاني:</strong> كرّر الـ 10% دول بـ 20 زاوية مختلفة!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-orange">قاعدة الـ 30 ثانية الأولى</span>
+          <h3>أوعى تقول "أنا مين" في البداية!</h3>
+          <p>لو بدأت الفيديو بـ "أهلاً أنا دكتور فلان وخبرة 15 سنة"، إنت خسرت نص المشاهدين في 10 ثواني! ادخل في <strong>المعلومة أو الإثبات الصادم</strong> خلال أول 20 ثانية (<span class="en">Show Proof, Don't Say Credentials</span>). وكمان استخدم فيديوهات قصيرة (<span class="en">Videograms</span>) بدل الصور الصوتية المملة (<span class="en">Audiograms</span>).</p>
+        </div>
+      </div>
+
+      <!-- Interactive Content Waterfall Tool -->
+      <div class="tool-box">
+        <h3 style="font-size:1.22rem; font-weight:900;">🏭 آلة تقطيع المحتوى (<span class="en">1-to-15 Content Waterfall Generator</span>)</h3>
+        <p style="color:var(--text-muted); font-size:0.93rem;">اكتب فكرة فيديو واحد مدته 10 دقايق، ودوس توليد عشان تشوف إزاي هورموزي بيطلع منه 15 قطعة محتوى جاهزة في نفس اليوم:</p>
+        <div class="input-row">
+          <input type="text" id="wfTopic" value="إزاي تضاعف مبيعاتك من غير خصومات" />
+          <button class="btn-orange" id="wfBtn">⚡ ولّد شلال المحتوى</button>
+        </div>
+        <div class="waterfall-grid" id="wfOutput"></div>
+      </div>
+
+      <div class="callout orange">
+        <div style="font-size:1.5rem;">🎙️</div>
+        <div>
+          <strong>تكتيك ذكي لو لسه مش خبير (<span class="en">"What Should We Do About X?" Format</span>):</strong>
+          <p style="font-size:0.93rem; margin-top:4px;">
+            مكسوف تتكلم قدام الكاميرا عشان لسه بتتعلم؟ هات ضيف أخبر منك في مجالك، اسأله الأسئلة اللي كان نفسك تسألها في استشارة مدفوعة، وسجّل المكالمة! كده عملت محتوى بمستوى عبقري من غير ما تدّعي إنك خبير!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: VOLUME NEGATES LUCK -->
+    <!-- ========================================================= -->
+    <section id="volume" class="section theme-blue">
+      <div class="sec-header">
+        <div class="sec-icon">🎲</div>
+        <div class="sec-title">
+          <h2>2. قانون: الحجم يغلب الحظ (<span class="en">"Volume Negates Luck"</span>)</h2>
+          <p>هورموزي: "أنت معندكش مشكلة موهبة.. إنت عندك مشكلة عدد محاولات! الكسلان بيسمي التكرار الكتير موهبة."</p>
+        </div>
+      </div>
+
+      <div class="tool-box blue">
+        <h3 style="font-size:1.22rem; font-weight:900;">📈 محاكي رياضيات الحجم (<span class="en">Why Quantity Creates Quality</span>)</h3>
+        <p style="color:var(--text-muted); font-size:0.93rem;">قارن بين شخص "مثالي" بيبعت 5 رسايل/فيديوهات ممتازين في اليوم، وبين شخص بيطبق قانون هورموزي بعدد كبير وتعلم مستمر:</p>
+
+        <div class="slider-grid">
+          <div class="slider-card">
+            <label><span>🔁 محاولاتك اليومية (رسايل/محتوى/مكالمات)</span><span id="vRepsV">100</span></label>
+            <input type="range" id="vReps" min="10" max="250" step="10" value="100">
+          </div>
+          <div class="slider-card">
+            <label><span>🎯 نسبة النجاح كمبتدئ (%)</span><span id="vRateV">2%</span></label>
+            <input type="range" id="vRate" min="1" max="15" step="1" value="2">
+          </div>
+          <div class="slider-card">
+            <label><span>📅 مدة الاستمرار (أيام)</span><span id="vDaysV">100</span></label>
+            <input type="range" id="vDays" min="30" max="180" step="10" value="100">
+          </div>
+        </div>
+
+        <div class="result-banner">
+          <div>
+            <div style="font-size:0.9rem; color:#bfdbfe;">النتائج المؤكدة بالرياضيات (مقابل 5 محاولات/يوم لشخص خايف من الرفض):</div>
+            <div id="vCompare" style="font-weight:800; font-size:0.98rem; color:#86efac; margin-top:4px;"></div>
+          </div>
+          <div class="big-stat" id="vTotalWins">200 عميل!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: ALEX HORMOZI'S WRITING & HEADLINE OS -->
+    <!-- ========================================================= -->
+    <section id="writing" class="section theme-purple">
+      <div class="sec-header">
+        <div class="sec-icon">✍️</div>
+        <div class="sec-title">
+          <h2>3. طقوس الكتابة العميقة لهورموزي (<span class="en">Deep Writing &amp; Headline Test</span>)</h2>
+          <p>إزاي كتب كتباً باعت أكتر من 4 مليون نسخة؟ الموضوع كله في حماية دماغه من التشتت وفلتر القسوة في التعديل!</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-purple">تأثير زيجارنيك (Open Loop)</span>
+          <h3>بلوك 6–8 ساعات بدون أي موعد!</h3>
+          <p>أليكس بيقول: "مبعرفش أكتب لو ورايا اجتماع الساعة 4 العصر! عشان عقلي بيفضل مفتوح (<span class="en">Zeigarnik Effect</span>) ومتوتر إني لازم أخلص." عشان كده بيقفل الشبابيك، يحط سدادات أذن + سماعات، ومبيكتبش غير في أيام فاضية تماماً من الاجتماعات!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple">الفائدة قبل الجمالية</span>
+          <h3>الكتابة لاكتشاف الفكرة.. والتعديل لقتل الحشو</h3>
+          <p>بيكتب المسودة بحرية عشان يكتشف الفكرة، وبعدين بيدخل بمقص جراح: أي جملة مش مفيدة أو غير مثبتة بالواقع بتتمسح فوراً! الهدف إن القارئ ياخد <strong>أكبر فائدة في أقل عدد كلمات</strong>.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple">اختبار "مَن هو البطل؟"</span>
+          <h3>هل بتوصف شغلك ولا مكسب العميل؟</h3>
+          <p>اقرأ عنوان إعلانك أو بوستك بصوت عالي: لو بيشرح <strong>إنت بتعمل إيه</strong> (شركتنا بتقدم خدمات تصميم)، امسحه فوراً! اكتبه بحيث يشرح <strong>العميل هياخد إيه</strong> (إزاي تزود مبيعات متجرك 40%).</p>
+        </div>
+      </div>
+
+      <!-- Interactive Headline Tester -->
+      <div class="tool-box purple">
+        <h3 style="font-size:1.2rem; font-weight:900;">🔎 اختبار العنوان القاتل (<span class="en">DOES vs. GETS Headline Checker</span>)</h3>
+        <div class="hl-btns" id="hlBtns">
+          <button class="pill-btn active" data-hl="agency">🏢 عنوان شركة تسويق</button>
+          <button class="pill-btn" data-hl="fitness">🏋️ عنوان مدرب / جيم</button>
+          <button class="pill-btn" data-hl="saas">💻 عنوان برنامج / تطبيق</button>
+        </div>
+        <div class="vs-grid" id="hlOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: CONTENT-TO-OFFER BRIDGE & 4 LOYALTY STEPS -->
+    <!-- ========================================================= -->
+    <section id="bridge" class="section theme-amber">
+      <div class="sec-header">
+        <div class="sec-icon">🌉</div>
+        <div class="sec-title">
+          <h2>4. جسر تحويل المشاهدات لفلوس (<span class="en">Content-to-Offer Bridge</span>)</h2>
+          <p>هورموزي: "صاحب الـ 3 مليون متابع للترفيه ممكن ميعرفش يبيع 15 تيشيرت! اترك الترفيه وابنِ ثقة المشترين."</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag tag-amber">الجمهور المثالي لمحتواك</span>
+          <h3>جمهورك هو "أنت قبل 3 سنين"</h3>
+          <p>متحاولش تخاطب كل الناس! اتكلم للنسخة القديمة من نفسك قبل ما تحل المشكلة دي. إنت عارف وجعهم، خوفهم، والمصطلحات اللي بيقولوها لبعض بليل، فكلامك هيدخل قلبهم فوراً.</p>
+          <div class="example-box amber">
+            <strong>هرم المحتوى المربح:</strong>
+            • <strong>أعلى القمع (TOF):</strong> وجع عام يوقف السكرول.<br>
+            • <strong>وسط القمع (MOF):</strong> خطوات عملية مجانية تنجح فعلاً ("كشف الأسرار مجاناً").<br>
+            • <strong>أسفل القمع (BOF):</strong> قصص نجاح + دعوة مباشرة لعرضك ("بيع التنفيذ").
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-amber">خطوات الولاء الـ 4 عند هورموزي</span>
+          <h3>إزاي تبقى "المرجع الوحيد" عند جمهورك (<span class="en">Be a Reinforcer</span>)؟</h3>
+          <ol style="padding-right:18px; color:var(--text-muted); font-size:0.93rem;">
+            <li style="margin-bottom:6px;"><strong>اثبت إن معاك النتيجة اللي عايزينها</strong> (إظهار الواقع العملي، مش الاستعراض المزيف).</li>
+            <li style="margin-bottom:6px;"><strong>ادّيهم تعليمات مجانية تشتغل فعلاً:</strong> لما يجربوا نصيحتك المجانية وتنجح، بياخدوا فلوس ويعرفوا إن كلامك ذهب!</li>
+            <li style="margin-bottom:6px;"><strong>وثّق نجاح غيرهم</strong> بتطبيق نفس التعليمات.</li>
+            <li><strong>خليك شبههم وبسيط:</strong> متتكلمش من برج عاجي.. البساطة بتبني ولاء يدوم سنين!</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: PARTNERSHIPS, EQUITY & ACQUISITION.COM DEALS -->
+    <!-- ========================================================= -->
+    <section id="deals" class="section theme-emerald">
+      <div class="sec-header">
+        <div class="sec-icon">🤝</div>
+        <div class="sec-title">
+          <h2>5. هندسة الشراكات والاستثمار (<span class="en">Acquisition.com Deal-Making</span>)</h2>
+          <p>أليكس خسر كل فلوسه مرتين زمان بسبب شراكات غلط.. وبعدين بنى محفظة بـ 250M$+ بأقوى قواعد لاختيار الشركاء والصفقات!</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-emerald">عكس القوة في الصفقات</span>
+          <h3><span class="en">Inverted Leverage</span></h3>
+          <p>شركات الاستثمار العادية بتدفع ملايين لوسطاء يجروا ورا أصحاب الشركات عشان يقنعوهم يبيعوا. هورموزي عمل العكس: نشر كل علمه ببلاش، فأصحاب الشركات كبروا بيه وبقوا <strong>هم اللي بيجروا وراه عشان يشاركهم!</strong></p>
+        </div>
+        <div class="card">
+          <span class="tag tag-emerald">قاعدة: أبني ولا أشتري؟</span>
+          <h3><span class="en">Build vs. Buy Rule</span></h3>
+          <p>• <strong>اشتري أو شارك (Buy/Acquire):</strong> لما تكون <strong>السرعة</strong> مهمة جداً والحاجة دي <em>مش هي جوهر شركتك</em> الأساسي.<br>
+          • <strong>ابني بنفسك (Build):</strong> لما الحاجة دي تكون <strong>جوهر مستقبلك</strong> وميزتك التنافسية!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-emerald">نموذج محفظة Acquisition.com</span>
+          <h3>لماذا يأخذ 20% إلى 100% أسهم؟</h3>
+          <p>هورموزي مبيستثمرش في "فكرة لسه على ورق"! بيستثمر (عبر <span class="en">Acquisition.com</span> أو <span class="en">ACQ Ventures</span>) في مؤسسين عندهم <strong>إثبات مبيعات حقيقي</strong>، وقابلية للتعلم، ورغبة في تطبيق أنظمته، ومستعدين يتقسموا النجاح على المدى الطويل.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Deal-Readiness Checker -->
+      <div class="tool-box emerald">
+        <h3 style="font-size:1.22rem; font-weight:900;">🏛️ اختبار "جاهزية مشروعك لشريك/مستثمر كبير" (<span class="en">Deal-Readiness Audit</span>)</h3>
+        <p style="color:var(--text-muted); font-size:0.93rem;">علّم على الشروط المتوفرة في مشروعك دلوقتي وشوف لو هورموزي أو مستثمر شاطر هيوافق يشاركك ولا لأ:</p>
+
+        <div class="check-grid" id="dealChecks">
+          <label class="check-card"><input type="checkbox" value="20" checked> اقتصاديات وحدة رابحة (LTV أكبر بـ 3 مرات من CAC)</label>
+          <label class="check-card"><input type="checkbox" value="20"> حسابات مالية واضحة ونضيفة (فصل مصاريفك الشخصية عن الشركة)</label>
+          <label class="check-card"><input type="checkbox" value="20"> فريق تنفيذ شغال بـ SOPs والشركة مبتقفش على وجودك 100%</label>
+          <label class="check-card"><input type="checkbox" value="20"> عقد شراكة مكتوب وواضح (من يملك ماذا، ولو حد مشي إيه اللي يحصل؟)</label>
+          <label class="check-card"><input type="checkbox" value="20"> قناة عملاء متوقعة (تقدر تحط جنيه إعلانات وترجعه 3 جنيه)</label>
+        </div>
+
+        <div class="result-banner" style="background:linear-gradient(135deg,#064e3b,#0f172a);">
+          <div>
+            <div style="font-size:0.9rem; color:#a7f3d0;">تقييم جاذبية مشروعك للشركاء والمستثمرين:</div>
+            <div id="dealAdvice" style="font-weight:800; font-size:0.98rem; color:#fde68a; margin-top:4px;"></div>
+          </div>
+          <div class="big-stat" id="dealScore">20%</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>🔥 تم إكمال الجزء الثامن بنجاح — ماكينة المحتوى (250+/أسبوع)، الحجم، الكتابة، والشراكات!</strong></p>
+    <p style="font-size:0.84rem; color:#94a3b8; margin-top:6px;">دلوقتي معاك 8 ملفات HTML كاملة متكاملة تغطي كل ركن في جامعة أليكس وليلى هورموزي ⚡</p>
+  </footer>
+
+  <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    // 2. Dark Mode Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    });
+
+    // 3. 1-to-15 Content Waterfall Generator
+    function generateWaterfall() {
+      const t = document.getElementById('wfTopic').value.trim() || 'موضوعك الأساسي';
+      document.getElementById('wfOutput').innerHTML = `
+        <div class="wf-card">
+          <strong>🎬 1. فيديو طويل (YouTube)</strong>
+          <ul>
+            <li>فيديو 10 دقايق يشرح "${t}" بالتفصيل والأمثلة.</li>
+            <li>ابدأ بالنتيجة في أول 20 ثانية (بدون مقدمة طويلة!).</li>
+          </ul>
+        </div>
+        <div class="wf-card">
+          <strong>📱 5 فيديوهات قصيرة (Reels / TikTok)</strong>
+          <ul>
+            <li>قص أقوى 5 جمل صادمة أو نصايح من الفيديو الطويل.</li>
+            <li>اربطهم بكابشن فيه حركة + نداء (CTA) في الآخر.</li>
+          </ul>
+        </div>
+        <div class="wf-card">
+          <strong>🖼️ 3 كاروسيل (Instagram / LinkedIn)</strong>
+          <ul>
+            <li>حول الخطوات الـ 3 أو الـ 5 لـ 6 سلايدات بسيطة.</li>
+            <li>سلايد 1 = عنوان يوعد بمكسب العميل.</li>
+          </ul>
+        </div>
+        <div class="wf-card">
+          <strong>✍️ 6 منشورات نصية ورسايل</strong>
+          <ul>
+            <li>3 تويتات/ثريدز قصيرة من أقوى اقتباساتك.</li>
+            <li>فيديو 30 ثانية قدام الكاميرا يلخص الحلقة + رسالة واتساب لعملائك القدامى!</li>
+          </ul>
+        </div>
+      `;
+    }
+    document.getElementById('wfBtn').addEventListener('click', generateWaterfall);
+    generateWaterfall();
+
+    // 4. Volume Negates Luck Simulator
+    const vReps = document.getElementById('vReps');
+    const vRate = document.getElementById('vRate');
+    const vDays = document.getElementById('vDays');
+
+    function updateVolume() {
+      const r = Number(vReps.value);
+      const p = Number(vRate.value) / 100;
+      const d = Number(vDays.value);
+
+      document.getElementById('vRepsV').textContent = r;
+      document.getElementById('vRateV').textContent = vRate.value + '%';
+      document.getElementById('vDaysV').textContent = d + ' يوم';
+
+      const total = Math.round(r * d * p);
+      const timid = Math.round(5 * d * p);
+      const mult = (r / 5).toFixed(0);
+
+      document.getElementById('vTotalWins').textContent = total.toLocaleString() + ' نتيجة!';
+      document.getElementById('vCompare').textContent = `إنت عملت ${total.toLocaleString()} نتيجة/عميل، بينما الشخص الخايف (5/يوم) جاب ${timid} بس! (يعني سبقته بـ ${mult} ضعف من غير حظ!)`;
+    }
+    [vReps, vRate, vDays].forEach(el => el.addEventListener('input', updateVolume));
+    updateVolume();
+
+    // 5. DOES vs GETS Headline Checker
+    const hlData = {
+      agency: {
+        bad: '❌ عنوان ضعيف (بيوصف شغلك إنت): "وكالة متخصصة في إدارة حسابات السوشيال ميديا وتصميم الإعلانات باحترافية."',
+        good: '✅ عنوان هورموزي (بيوصف مكسب العميل): "لأصحاب العيادات: نجيبلك 20 مريض جاهز للحجز في 30 يوم من غير ما تفتح كاميرا أو تدفع مليم زيادة في الإدارة لو موصلناش!"'
+      },
+      fitness: {
+        bad: '❌ عنوان ضعيف (بيوصف شغلك إنت): "نقدم برامج تدريبية وخطط تغذية شاملة للمبتدئين والمحترفين."',
+        good: '✅ عنوان هورموزي (بيوصف مكسب العميل): "انزل 8 كيلو دهون في 42 يوم وإنت بتاكل أكل البيت.. ولو التزمت ومحصلتش على النتيجة، خد فلوسك كاملة!"'
+      },
+      saas: {
+        bad: '❌ عنوان ضعيف (بيوصف شغلك إنت): "منصة سحابية لإدارة المبيعات وأتمتة رسائل العملاء بالذكاء الاصطناعي."',
+        good: '✅ عنوان هورموزي (بيوصف مكسب العميل): "رد على كل عميل واتساب في 15 ثانية (حتى وإنت نايم) وحول استفسارات الإعلانات لمواعيد مؤكدة بمضاعفة 3x!"'
+      }
+    };
+    const hlBtns = document.querySelectorAll('#hlBtns .pill-btn');
+    const hlOut = document.getElementById('hlOut');
+    function renderHl(k) {
+      const d = hlData[k];
+      hlOut.innerHTML = `
+        <div class="vs-bad"><p style="font-weight:800; font-size:0.93rem;">${d.bad}</p></div>
+        <div class="vs-good"><p style="font-weight:800; font-size:0.93rem;">${d.good}</p></div>
+      `;
+    }
+    hlBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        hlBtns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderHl(b.dataset.hl);
+      });
+    });
+    renderHl('agency');
+
+    // 6. Deal Readiness Audit
+    const dealChecks = document.querySelectorAll('#dealChecks input[type="checkbox"]');
+    function updateDeal() {
+      let score = 0;
+      dealChecks.forEach(c => { if (c.checked) score += Number(c.value); });
+      document.getElementById('dealScore').textContent = score + '%';
+      const adv = document.getElementById('dealAdvice');
+      if (score >= 80) {
+        adv.textContent = '🏆 جاهز تماماً لشركاء ومستثمرين كبار! أنت في موقع قوة وتقدر تطلب أعلى تقييم.';
+        adv.style.color = '#86efac';
+      } else if (score >= 40) {
+        adv.textContent = '👍 في الطريق الصح! ركّز على فصل حساباتك وكتابة SOPs عشان الشريك يشوف سيستم مش شخص.';
+        adv.style.color = '#fde68a';
+      } else {
+        adv.textContent = '⚠️ لسه بدري على الشراكات! أثبت اقتصاديات الوحدة الأول، ونضّف حساباتك وعقودك قبل ما تدخل حد معاك.';
+        adv.style.color = '#fca5a5';
+      }
+    }
+    dealChecks.forEach(c => c.addEventListener('change', updateDeal));
+    updateDeal();
+  </script>
+</body>
+</html>

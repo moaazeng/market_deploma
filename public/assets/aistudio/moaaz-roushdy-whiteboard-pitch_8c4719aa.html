@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moaaz Roushdy | معاذ رشدي — السبورة التنفيذية وقصة التوسع إلى 403 مليون جنيه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Luxury Architect's Alabaster Whiteboard Theme */
+      --bg: #faf7f0;
+      --grid-dot: rgba(20, 24, 38, 0.08);
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --surface-alt: #f2ede2;
+      --ink: #111827;
+      --soft: #4b5563;
+      --border: rgba(17, 24, 39, 0.11);
+      --border-gold: rgba(180, 125, 15, 0.45);
+      --gold: #b45309;
+      --gold-bright: #d97706;
+      --gold-dim: rgba(217, 119, 6, 0.11);
+      --crimson: #be123c;
+      --crimson-dim: rgba(190, 18, 60, 0.09);
+      --emerald: #047857;
+      --emerald-dim: rgba(4, 120, 87, 0.09);
+      --royal: #1d4ed8;
+      --royal-dim: rgba(29, 78, 216, 0.09);
+      --shadow: 0 22px 50px -14px rgba(17, 24, 39, 0.12);
+      --glass-rim: rgba(255, 255, 255, 0.8);
+    }
+
+    body.obsidian {
+      --bg: #070a12;
+      --grid-dot: rgba(245, 197, 66, 0.08);
+      --surface: rgba(13, 19, 34, 0.86);
+      --surface-solid: #0d1322;
+      --surface-alt: #131b2e;
+      --ink: #f8fafc;
+      --soft: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(245, 197, 66, 0.42);
+      --gold: #f5c542;
+      --gold-bright: #fbbf24;
+      --gold-dim: rgba(245, 197, 66, 0.14);
+      --crimson: #fb7185;
+      --crimson-dim: rgba(244, 63, 94, 0.14);
+      --emerald: #34d399;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --royal: #60a5fa;
+      --royal-dim: rgba(59, 130, 246, 0.14);
+      --shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.75);
+      --glass-rim: rgba(255, 255, 255, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid-dot) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.8;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+    .serif-ar { font-family: 'Amiri', serif; letter-spacing: 0; }
+
+    /* Word-mask reveal (RTL Arabic Safe: word-level ONLY, zero letter splitting!) */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.16em;
+      margin-bottom: -0.16em;
+    }
+    .word-mask > span {
+      display: inline-block;
+      transform: translateY(110%);
+      opacity: 0;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+    .revealed .word-mask > span {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .word-mask > span { transform: none; opacity: 1; transition: none; }
+      .draw-stroke { stroke-dashoffset: 0 !important; animation: none !important; }
+    }
+
+    /* Live Interactive Whiteboard Marker Overlay Canvas */
+    #markerCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1500;
+      pointer-events: none;
+    }
+    #markerCanvas.drawing-active {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* Top Luxury Whiteboard Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1600;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 10px 20px;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1rem;
+    }
+    .brand-seal {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #f5c542, #b45309);
+      color: #070a12; display: flex; align-items: center; justify-content: center;
+      font-family: 'Inter', sans-serif; font-weight: 900; font-size: 0.95rem;
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .tb-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .tb-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .tb-btn.active-pen { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .tb-btn.gold-cta {
+      background: linear-gradient(135deg, #f5c542, #d97706);
+      color: #070a12; border-color: transparent; font-weight: 900;
+    }
+    .color-dot {
+      width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border);
+      cursor: pointer; display: none;
+    }
+    .color-dot.show { display: inline-block; }
+    .color-dot.sel { transform: scale(1.25); border-color: var(--ink); }
+
+    /* Liquid Glass Specular Rim Card */
+    .liquid-card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(12px) saturate(1.15);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .liquid-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.3px;
+      background: linear-gradient(160deg, var(--glass-rim) 0%, transparent 40%, transparent 60%, var(--border-gold) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 100px; }
+
+    /* Hero Whiteboard Canvas */
+    .hero-board {
+      margin-top: 10px;
+      padding: 44px 36px;
+      border: 2px solid var(--border-gold);
+      position: relative;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold-dim); color: var(--gold); border: 1px solid var(--border-gold);
+      padding: 5px 15px; border-radius: 999px; font-size: 0.85rem; font-weight: 900; margin-bottom: 16px;
+    }
+    .hero-h1 {
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+    .marker-highlight {
+      position: relative;
+      display: inline-block;
+      color: var(--crimson);
+      padding: 0 6px;
+    }
+    .marker-svg-underline {
+      position: absolute;
+      left: 0; bottom: -4px; width: 100%; height: 12px;
+      pointer-events: none;
+    }
+    .draw-stroke {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawInk 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawInk { to { stroke-dashoffset: 0; } }
+
+    .bilingual-sub {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
+      margin: 20px 0 26px;
+      padding: 18px;
+      background: var(--surface-alt);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+    }
+
+    /* Section Header */
+    .section { margin-top: 64px; scroll-margin-top: 76px; }
+    .sec-head {
+      display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px;
+      padding-bottom: 14px; border-bottom: 2px dashed var(--border-gold);
+    }
+    .sec-num {
+      font-family: 'Inter', sans-serif; font-weight: 900; font-size: 1.15rem;
+      width: 48px; height: 48px; border-radius: 14px;
+      background: var(--gold-dim); color: var(--gold); border: 1.5px solid var(--border-gold);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sec-head h2 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 900; line-height: 1.35; }
+    .sec-head p { color: var(--soft); font-size: 0.96rem; margin-top: 3px; }
+
+    /* Whiteboard Equation Box */
+    .eq-board {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 28px 20px; background: var(--surface-alt); border-radius: 20px; border: 1px solid var(--border);
+    }
+    .eq-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .eq-pill {
+      padding: 10px 18px; border-radius: 14px; font-weight: 900; font-size: 0.94rem;
+    }
+    .eq-top { background: var(--emerald-dim); color: var(--emerald); border: 1.5px solid var(--emerald); }
+    .eq-bot { background: var(--crimson-dim); color: var(--crimson); border: 1.5px solid var(--crimson); }
+    .eq-line { width: min(580px, 94%); height: 4px; background: var(--ink); border-radius: 4px; margin: 14px 0; }
+
+    /* 4-Step Mechanism Flow */
+    .flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .flow-card {
+      background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--gold);
+      border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
+      transition: transform 0.22s ease;
+    }
+    .flow-card:hover { transform: translateY(-4px); }
+
+    /* Interactive Value Stack Board */
+    .stack-wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 900px) { .stack-wrap { grid-template-columns: 1fr; } }
+
+    .stack-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 13px 16px; border-radius: 14px; background: var(--surface-alt);
+      border: 1px solid var(--border); margin-bottom: 9px; font-weight: 800; font-size: 0.92rem;
+    }
+    .stack-val { font-family: 'Inter', sans-serif; color: var(--gold); font-weight: 900; white-space: nowrap; }
+
+    .offer-ticket {
+      background: linear-gradient(155deg, #0b1120 0%, #1e1b4b 60%, #451a03 100%);
+      color: #fff; border: 2px solid #f5c542; border-radius: 24px; padding: 26px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.35);
+    }
+    .tier-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tier-btn {
+      flex: 1; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06); color: #e2e8f0; font-family: inherit;
+      font-weight: 800; font-size: 0.84rem; cursor: pointer;
+    }
+    .tier-btn.active { background: #f5c542; color: #070a12; border-color: #f5c542; font-weight: 900; }
+
+    /* Future Timeline (2026 -> 2031) */
+    .tl-nav {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 20px;
+    }
+    @media (max-width: 720px) { .tl-nav { grid-template-columns: repeat(2, 1fr); } }
+    .tl-year-btn {
+      background: var(--surface); border: 2px solid var(--border); color: var(--ink);
+      border-radius: 16px; padding: 12px 10px; text-align: center; cursor: pointer;
+      font-family: inherit; transition: all 0.2s;
+    }
+    .tl-year-btn strong { font-family: 'Inter', sans-serif; display: block; font-size: 1.2rem; color: var(--gold); }
+    .tl-year-btn span { font-size: 0.78rem; font-weight: 800; color: var(--soft); }
+    .tl-year-btn.active { border-color: var(--gold); background: var(--gold-dim); transform: translateY(-2px); }
+
+    .tl-stage-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: stretch; }
+    @media (max-width: 900px) { .tl-stage-grid { grid-template-columns: 1fr; } }
+
+    .feelings-card {
+      background: linear-gradient(145deg, #0f172a, #2e1065);
+      color: #f8fafc; border: 1.5px solid rgba(245, 197, 66, 0.5);
+      border-radius: 22px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .num-strip {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0;
+    }
+    .num-pill {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px;
+    }
+    .num-pill strong { font-family: 'Inter', sans-serif; font-size: 1.25rem; color: var(--emerald); display: block; direction: ltr; text-align: right; }
+    .num-pill span { font-size: 0.78rem; color: var(--soft); font-weight: 700; }
+
+    /* SVG Trajectory Graph */
+    .chart-shell {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; margin-bottom: 20px;
+    }
+
+    /* Why Customers Chose Moaaz */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .reason-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-right: 4px solid var(--gold); border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    /* Application Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(7,10,18,0.82); backdrop-filter: blur(8px);
+      z-index: 2000; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface-solid); border: 2px solid var(--border-gold);
+      border-radius: 24px; max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 26px; position: relative;
+    }
+    .m-close {
+      position: absolute; top: 14px; left: 14px; background: var(--surface-alt);
+      border: 1px solid var(--border); color: var(--ink); width: 34px; height: 34px;
+      border-radius: 50%; cursor: pointer; font-weight: 900;
+    }
+    .inp {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--ink); font-family: inherit; font-weight: 700; font-size: 0.9rem; margin: 5px 0 12px;
+    }
+
+    footer {
+      text-align: center; padding: 42px 20px; margin-top: 60px;
+      border-top: 2px solid var(--border-gold); color: var(--soft); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LIVE WHITEBOARD MARKER DRAWING LAYER -->
+  <canvas id="markerCanvas"></canvas>
+
+  <!-- TOP LUXURY TOOLBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-seal">MR</div>
+        <div>
+          <span>معاذ رشدي • <span class="en">Moaaz Roushdy</span></span>
+          <span class="en" style="font-size:0.72rem; color:var(--gold); display:block; line-height:1;">$100M EGYPT WHITEBOARD &amp; EXIT VISION</span>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <button class="tb-btn" id="penToggleBtn" onclick="toggleMarkerMode()">🖊️ قلم السبورة (ارسم على الشاشة)</button>
+        <span class="color-dot sel" style="background:#be123c;" onclick="setPenColor('#be123c', this)" title="أحمر"></span>
+        <span class="color-dot" style="background:#d97706;" onclick="setPenColor('#d97706', this)" title="ذهبي"></span>
+        <span class="color-dot" style="background:#111827;" onclick="setPenColor('#111827', this)" title="أسود"></span>
+        <button class="tb-btn" id="clearPenBtn" style="display:none;" onclick="clearMarker()">🧹 مسح الرسم</button>
+        <button class="tb-btn" id="themeBtn" onclick="toggleTheme()">🖤 وضع أوبسيديان ليلي</button>
+        <button class="tb-btn gold-cta" onclick="openApplyModal()">⚡ احجز نسختك / استشارتك</button>
+        <a href="index.html" class="tb-btn">🏠 البوابة الرئيسية</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- HERO WHITEBOARD: CALL-OUT + PROMISE + BILINGUAL HOOK -->
+    <!-- ========================================================= -->
+    <section class="liquid-card hero-board revealed" id="heroSection">
+      <div class="eyebrow">📋 <span class="en">HORMOZI WHITEBOARD PITCH</span> • مصر والشرق الأوسط | عربي + <span class="en">English</span></div>
+
+      <h1 class="hero-h1" data-word-reveal>
+        إزاي تحوّل شركتك في مصر لـ
+        <span class="marker-highlight">
+          ماكينة مبيعات بـ 10x قيمة
+          <svg class="marker-svg-underline" viewBox="0 0 300 12" preserveAspectRatio="none">
+            <path class="draw-stroke" d="M2,8 Q150,2 298,9" fill="none" stroke="#be123c" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        بنظام الـ 19 ملف والاستشارات التنفيذية — من غير حرق فلوس في إعلانات عشوائية!
+      </h1>
+
+      <div class="bilingual-sub">
+        <div>
+          <strong style="color:var(--gold);">🇪🇬 بالعربي (الخلاصة ليك):</strong>
+          <p style="font-size:0.95rem; margin-top:4px;">
+            إحنا مبنبعلكش فيديوهات نظرية تقعد تتفرج عليها! إنت بتاخد <strong>منظومة هورموزي المصرية الكاملة (12 جزء + 6 أدوات ذكاء اصطناعي وتشغيل)</strong> ومعاها بناء فعلي لعرضك وسكريبتاتك مع <strong>معاذ رشدي</strong> عشان عميلك يحس إنه غبي لو قال "لأ".
+          </p>
+        </div>
+        <div style="direction:ltr; text-align:left;">
+          <strong class="en" style="color:var(--gold);">🇬🇧 In English (The Thesis):</strong>
+          <p class="en" style="font-weight:500; font-size:0.9rem; color:var(--soft); margin-top:4px;">
+            Stop buying $10 theory courses nobody finishes. Get the complete 19-file <span style="color:var(--ink); font-weight:800;">$100M Arabic &amp; English Sales OS</span> + live AI tools + direct implementation with <span style="color:var(--ink); font-weight:800;">Moaaz Roushdy</span>—engineered specifically for Egyptian &amp; MENA unit economics.
+          </p>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="#offer" class="tb-btn gold-cta" style="padding:12px 26px; font-size:1rem;">💎 شوف العرض وقيمة الـ Value Stack</a>
+        <a href="#timeline" class="tb-btn" style="padding:12px 22px; font-size:0.95rem;">⏳ قصة شركة معاذ رشدي (2026 → 403M EGP)</a>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: WHITEBOARD VALUE EQUATION & MECHANISM -->
+    <!-- ========================================================= -->
+    <section id="whiteboard" class="section">
+      <div class="sec-head">
+        <div class="sec-num">01</div>
+        <div>
+          <h2>رسم السبورة الأول: لماذا تفشل 90% من الشركات؟ (<span class="en">The Whiteboard Equation</span>)</h2>
+          <p>Why Egyptian businesses struggle at 50K–100K EGP/mo — and how we flip the equation in 14 days.</p>
+        </div>
+      </div>
+
+      <div class="liquid-card">
+        <div class="eq-board">
+          <div class="eq-row">
+            <span class="eq-pill eq-top">1. الحلم الواضح (<span class="en">Dream Outcome</span>) ⬆️ 10x</span>
+            <span style="font-weight:900; font-size:1.4rem;">×</span>
+            <span class="eq-pill eq-top">2. الإثبات والضمان (<span class="en">Certainty</span>) ⬆️ 100%</span>
+          </div>
+          <div class="eq-line"></div>
+          <div class="eq-row">
+            <span class="eq-pill eq-bot">3. الانتظار (<span class="en">Time Delay</span>) ⬇️ 14–30 يوم فقط</span>
+            <span style="font-weight:900; font-size:1.4rem;">×</span>
+            <span class="eq-pill eq-bot">4. التعب (<span class="en">Effort</span>) ⬇️ أدوات AI جاهزة!</span>
+          </div>
+          <p style="margin-top:16px; font-weight:800; color:var(--soft); max-width:760px;">
+            المنافسين بيدوك "معلومات" تزوّد تعبك ووقتك. إحنا بنديك <strong>الماكينة جاهزة (AI + Pitch Deck + Roleplay + Funnel War Room)</strong> فتقلل المقام للصفر وتضرب القيمة في السما!
+          </p>
+        </div>
+
+        <div class="flow-grid" style="margin-top:22px;">
+          <div class="flow-card">
+            <span class="en" style="color:var(--gold); font-size:0.8rem;">STEP 1 • GRAND SLAM</span>
+            <h3 style="margin:4px 0;">هندسة العرض المغري</h3>
+            <p style="font-size:0.88rem; color:var(--soft);">تحويل خدمتك من مقارنة الأسعار الرخيصة لـ <span class="en">Category of One</span> بـ M-A-G-I-C وضمان يزيل المخاطرة.</p>
+          </div>
+          <div class="flow-card">
+            <span class="en" style="color:var(--royal); font-size:0.8rem;">STEP 2 • LEADS &amp; DM</span>
+            <h3 style="margin:4px 0;">جلب العملاء والشات</h3>
+            <p style="font-size:0.88rem; color:var(--soft);">نظام الـ <span class="en">Core Four</span> + ردود واتساب تحول "بكام؟" لحجز مؤكد في 60 ثانية.</p>
+          </div>
+          <div class="flow-card">
+            <span class="en" style="color:var(--crimson); font-size:0.8rem;">STEP 3 • C.L.O.S.E.R + AI</span>
+            <h3 style="margin:4px 0;">تقفيل الصفقات لايف</h3>
+            <p style="font-size:0.88rem; color:var(--soft);">حلبة محاكاة مكالمات + <span class="en">Triple A</span> + عرض البيع المباشر على الشاشة أمام العميل.</p>
+          </div>
+          <div class="flow-card">
+            <span class="en" style="color:var(--emerald); font-size:0.8rem;">STEP 4 • MONEY MODELS</span>
+            <h3 style="margin:4px 0;">مضاعفة الكاش 3x</h3>
+            <p style="font-size:0.88rem; color:var(--soft);">ترتيب <span class="en">Upsell + Downsell + 28-Day Billing</span> لتغطية الإعلانات في أول أسبوع!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: THE GRAND SLAM OFFER & VALUE STACK + COI -->
+    <!-- ========================================================= -->
+    <section id="offer" class="section">
+      <div class="sec-head">
+        <div class="sec-num">02</div>
+        <div>
+          <h2>العرض الذي تشعر بالغباء لو رفضته (<span class="en">The Grand Slam Value Stack</span>)</h2>
+          <p>كل ما ستحصل عليه لرفع مبيعاتك فوراً — قارنه بثمن بقائك مكانك شهراً واحداً إضافياً (<span class="en">Cost of Inaction</span>).</p>
+        </div>
+      </div>
+
+      <div class="stack-wrap">
+        <!-- Left: Full Value Stack -->
+        <div class="liquid-card">
+          <h3 style="font-size:1.25rem; font-weight:900; margin-bottom:14px;">📦 ماذا يوجد داخل الباقة التنفيذية؟ (<span class="en">Total Value = 240,000 EGP</span>)</h3>
+
+          <div class="stack-row"><span>1. موسوعة الـ 12 جزءاً الكاملة (كتب + Playbooks + 12 قصة ميدانية)</span><span class="stack-val">35,000 EGP</span></div>
+          <div class="stack-row"><span>2. وكيل الذكاء الاصطناعي بعقل هورموزي (Gemini Smart Multi-Retry AI OS)</span><span class="stack-val">45,000 EGP</span></div>
+          <div class="stack-row"><span>3. حلبة محاكاة مكالمات البيع والواتساب الحية (Live Roleplay Arena)</span><span class="stack-val">25,000 EGP</span></div>
+          <div class="stack-row"><span>4. أداة عرض البيع على الشاشة + غرفة الأرقام War Room + رادار المنافسين</span><span class="stack-val">40,000 EGP</span></div>
+          <div class="stack-row"><span>5. [بونص #1] سكريبتات الواتساب والاعتراضات المصرية الجاهزة (Copy &amp; Paste)</span><span class="stack-val">20,000 EGP</span></div>
+          <div class="stack-row"><span>6. [بونص #2] مراجعة وبناء عرضك الشخصي 1-on-1 مع معاذ رشدي (في الباقة التنفيذية)</span><span class="stack-val">50,000 EGP</span></div>
+          <div class="stack-row"><span>7. [بونص #3] متابع التنفيذ 100 يوم + خطة رفع السعر لعملائك الحاليين</span><span class="stack-val">25,000 EGP</span></div>
+
+          <div style="margin-top:14px; padding:14px 18px; border-radius:14px; background:var(--emerald-dim); border:1.5px solid var(--emerald); display:flex; justify-content:space-between; align-items:center;">
+            <strong>إجمالي القيمة الموثقة (<span class="en">Total Real Value</span>):</strong>
+            <span class="en" style="font-size:1.35rem; color:var(--emerald);">240,000 EGP</span>
+          </div>
+
+          <!-- Interactive Cost of Inaction Mini-Calc -->
+          <div style="margin-top:16px; padding:16px; border-radius:16px; background:var(--crimson-dim); border:1px solid var(--crimson);">
+            <strong style="color:var(--crimson); font-size:0.92rem;">🔥 احسب ثمن تأخيرك (<span class="en">Cost of Inaction</span>): لو بتضيع كام عميل شهرياً؟</strong>
+            <div style="display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap;">
+              <input type="range" id="coiSlider" min="10000" max="150000" step="5000" value="40000" style="flex:1; accent-color:#be123c; cursor:pointer;" />
+              <span id="coiOut" style="font-weight:900; font-size:0.9rem; color:var(--ink);"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Pricing Anchor Ticket -->
+        <div class="offer-ticket">
+          <div class="tier-tabs">
+            <button class="tier-btn active" id="tBtn1" onclick="selectTier('os')">💎 نظام الأكاديمية + AI OS</button>
+            <button class="tier-btn" id="tBtn2" onclick="selectTier('vip')">👑 الاستشارة وبناء النظام مع معاذ</button>
+          </div>
+
+          <div id="tierBox"></div>
+
+          <div style="margin-top:16px; padding:14px; border-radius:14px; background:rgba(16,185,129,0.16); border:1px solid #34d399;">
+            <strong style="color:#34d399; font-size:0.92rem;">🛡️ الضمان المزدوج (Zero Risk Guarantee):</strong>
+            <p style="font-size:0.86rem; color:#e2e8f0; margin-top:4px;">
+              1) طبق الخطوات الـ 3 في أول 30 يوم — لو مبيعاتك مزادتش على الأقل قيمة اشتراكك، <strong>نكمل شغل معاك مجاناً 1-on-1</strong>.<br>
+              2) ولو جربت المنظومة في أول 7 أيام ومحستش إنها أقوى نظام عملي شفته، تسترد أموالك فوراً!
+            </p>
+          </div>
+
+          <button class="tb-btn gold-cta" style="width:100%; padding:14px; font-size:1.05rem; margin-top:16px;" onclick="openApplyModal()">🚀 ابدأ الآن واحجز مكانك</button>
+          <p style="text-align:center; font-size:0.8rem; color:#fde68a; margin-top:8px;">⚠️ متاح فقط 7 مقاعد استشارية شهرياً لضمان جودة المتابعة مع معاذ رشدي</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: FUTURE TIMELINE STORY OF MOAAZ ROUSHDY (2026 -> 2031) -->
+    <!-- ========================================================= -->
+    <section id="timeline" class="section">
+      <div class="sec-head">
+        <div class="sec-num">03</div>
+        <div>
+          <h2>القصة المستقبلية لشركة معاذ رشدي في مصر (<span class="en">2026 → 2031: The 403M EGP Exit Story</span>)</h2>
+          <p>الأرقام الواقعية لمسار الشركة في السوق المصري والخليجي، وكيف يشعر <strong>معاذ رشدي (<span class="en">Moaaz Roushdy</span>)</strong> في كل محطة حتى لحظة البيع الكبرى:</p>
+        </div>
+      </div>
+
+      <div class="liquid-card">
+        <!-- SVG Growth Trajectory Chart -->
+        <div class="chart-shell">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong style="font-size:0.95rem;">📈 منحنى النمو الحقيقي في مصر (<span class="en">Annual Revenue &amp; EBITDA Trajectory: 2026 → 2031</span>)</strong>
+            <span class="en" style="font-size:0.82rem; color:var(--emerald);">Exit Valuation: 403,000,000 EGP (~$8.0M+ USD)</span>
+          </div>
+          <svg viewBox="0 0 800 160" style="width:100%; height:130px; overflow:visible;">
+            <defs>
+              <linearGradient id="gFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M20,142 Q190,138 220,124 T400,92 T600,45 T780,14 L780,145 L20,145 Z" fill="url(#gFill)"/>
+            <path class="draw-stroke" d="M20,142 Q190,138 220,124 T400,92 T600,45 T780,14" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="20" cy="142" r="6" fill="#be123c"/>
+            <circle cx="215" cy="124" r="6" fill="#d97706"/>
+            <circle cx="400" cy="92" r="6" fill="#1d4ed8"/>
+            <circle cx="595" cy="45" r="6" fill="#047857"/>
+            <circle cx="780" cy="14" r="8" fill="#f5c542" stroke="#111827" stroke-width="2"/>
+            <text x="20" y="158" font-size="11" fill="currentColor" text-anchor="middle" font-weight="800">2026</text>
+            <text x="215" y="158" font-size="11" fill="currentColor" text-anchor="middle" font-weight="800">2027</text>
+            <text x="400" y="158" font-size="11" fill="currentColor" text-anchor="middle" font-weight="800">2028</text>
+            <text x="595" y="158" font-size="11" fill="currentColor" text-anchor="middle" font-weight="800">2029-30</text>
+            <text x="772" y="158" font-size="11" fill="#d97706" text-anchor="middle" font-weight="900">2031 EXIT</text>
+          </svg>
+        </div>
+
+        <!-- 5 Stage Year Buttons -->
+        <div class="tl-nav" id="tlNav"></div>
+        <!-- Active Year Details + Feelings -->
+        <div class="tl-stage-grid" id="tlStage"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: WHY ALL CUSTOMERS WANTED MOAAT ROUSHDY -->
+    <!-- ========================================================= -->
+    <section id="why-moaaz" class="section">
+      <div class="sec-head">
+        <div class="sec-num">04</div>
+        <div>
+          <h2>لماذا أراد كل العملاء الشغل مع <span style="color:var(--gold);">معاذ رشدي</span> تحديداً؟ (<span class="en">The Unfair Advantage</span>)</h2>
+          <p>Why thousands of founders chose Moaaz Roushdy over every other marketer, agency, and consultant in MENA:</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="reason-card">
+          <span class="en" style="color:var(--gold); font-size:0.78rem;">01 • SAY-DO POWER</span>
+          <h3 style="margin:4px 0;">أثبت النتيجة مجاناً قبل ما يطلب جنيه</h3>
+          <p style="font-size:0.9rem; color:var(--soft);">بنفس مبدأ <strong>Power (SPCL)</strong>: كل عميل جرب رسالة أو أداة مجانية من معاذ وحقق بيها فلوس في نفس الأسبوع، فرجع يطلب يشتري الباقة الكبيرة فوراً!</p>
+        </div>
+        <div class="reason-card">
+          <span class="en" style="color:var(--gold); font-size:0.78rem;">02 • REAL EGYPTIAN REALITY</span>
+          <h3 style="margin:4px 0;">فاهم نفسية العميل المصري والخليجي</h3>
+          <p style="font-size:0.9rem; color:var(--soft);">منقلش كلام أمريكي مترجم حرفياً! طوّع كل طريقة للتعامل مع *"بكام؟"* في الواتساب، وانستاباي، وأزمات الكاش، وطبيعة السوق العربي.</p>
+        </div>
+        <div class="reason-card">
+          <span class="en" style="color:var(--gold); font-size:0.78rem;">03 • WORKING TOOLS, NOT FLUFF</span>
+          <h3 style="margin:4px 0;">سلّمهم مصنع أدوات مش شوية سلايدات</h3>
+          <p style="font-size:0.9rem; color:var(--soft);">أعطاهم وكيل Gemini ذكي، ومحاكاة مكالمات، وعرض شاشة لايف، وكاشف تسريب — فاختصر على العملاء شهور من التجربة والخطأ.</p>
+        </div>
+        <div class="reason-card">
+          <span class="en" style="color:var(--gold); font-size:0.78rem;">04 • SKIN IN THE GAME</span>
+          <h3 style="margin:4px 0;">شال المخاطرة من على كتفهم بالضمان</h3>
+          <p style="font-size:0.9rem; color:var(--soft);">في سوق مليان ناس بتقبض وتمشي، معاذ قال: *"لو موصلتش للنتيجة وأنت مطبق، هكمل شغل معاك ببلاش"* — الجملة دي لوحدها خلت العملاء يثقوا فيه بعنيهم مغمضة.</p>
+        </div>
+        <div class="reason-card">
+          <span class="en" style="color:var(--gold); font-size:0.78rem;">05 • RADICAL CARE &amp; INTEGRITY</span>
+          <h3 style="margin:4px 0;">رفض الفلوس الحرام والعميل الغلط</h3>
+          <p style="font-size:0.9rem; color:var(--soft);">بجرأة أليكس، لما كان يدخله عميل خدمته غير مناسبة، كان يقوله بصراحة: *"متدفعليش، فلوسك أولى بيها"* — فاحترمه السوق كله ورشحله الكبار!</p>
+        </div>
+        <div class="reason-card">
+          <span class="en" style="color:var(--gold); font-size:0.78rem;">06 • AUTHENTIC GRIT</span>
+          <h3 style="margin:4px 0;">إنسان حقيقي من دم ولحم زيهم</h3>
+          <p style="font-size:0.9rem; color:var(--soft);">الناس محبتش استعراض مزيف؛ حبت شاب مصري بنى شركته سطر بسطر من لاب توب واحد، وحافظ على تواضعه وقلبه مع كل عميل كأنها شركته هو.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>👑 Moaaz Roushdy • معاذ رشدي — $100M Arabic Mastery OS &amp; Growth Advisory</strong></p>
+    <p style="font-size:0.84rem; margin-top:4px;">Designed with Hormozi Whiteboard Sales Engineering • Ready for Live Zoom Calls &amp; VSL Recordings ⚡</p>
+  </footer>
+
+  <!-- PRE-SUASION & STRATEGIC FRICTION APPLICATION MODAL -->
+  <div class="modal-bg" id="applyModal">
+    <div class="modal">
+      <button class="m-close" onclick="closeApplyModal()">✕</button>
+      <span class="eyebrow" style="margin-bottom:8px;">📋 خطوة التأهيل (Strategic Friction + Pre-Suasion)</span>
+      <h2 style="font-size:1.35rem; font-weight:900;">احجز نسختك من النظام أو جلسة بناء مع معاذ رشدي</h2>
+      <p style="font-size:0.86rem; color:var(--soft); margin-bottom:12px;">نختار فقط أصحاب المشاريع الجادين المستعدين للتنفيذ خلال 48 ساعة:</p>
+
+      <label style="font-weight:800; font-size:0.85rem;">👤 الاسم الكامل:</label>
+      <input class="inp" id="apName" placeholder="اكتب اسمك..." />
+      <label style="font-weight:800; font-size:0.85rem;">📱 رقم الواتساب:</label>
+      <input class="inp" id="apPhone" placeholder="010..." />
+      <label style="font-weight:800; font-size:0.85rem;">🏢 مجالك ومبيعاتك الشهرية الحالية:</label>
+      <input class="inp" id="apBiz" placeholder="مثال: عيادة / متجر / وكالة — 100 ألف شهرياً" />
+      <label style="font-weight:800; font-size:0.85rem;">🎯 الباقة المطلوبة:</label>
+      <select class="inp" id="apTier">
+        <option value="نظام الأكاديمية + الـ 6 أدوات AI (6,000 EGP)">💎 نظام الأكاديمية الكامل + 6 أدوات AI (6,000 EGP)</option>
+        <option value="الاستشارة وبناء المنظومة مع معاذ رشدي (35,000 EGP)">👑 بناء المنظومة 1-on-1 مع معاذ رشدي (35,000 EGP)</option>
+      </select>
+      <label style="display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.88rem; cursor:pointer; margin:6px 0 14px;">
+        <input type="checkbox" id="apPre" checked style="transform:scale(1.2); accent-color:#d97706;" />
+        <span>أؤكد أنني أبحث عن النتائج والجودة وألتزم بالتطبيق العملي 100% (Pre-Suasion)</span>
+      </label>
+      <button class="tb-btn gold-cta" style="width:100%; padding:12px; font-size:1rem;" onclick="submitApplication()">✅ تأكيد وإرسال الطلب على الواتساب / النسخ</button>
+      <div id="apConfirm" style="display:none; margin-top:12px; padding:12px; border-radius:12px; background:var(--emerald-dim); border:1px solid var(--emerald); font-weight:800; font-size:0.9rem;"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. THEME TOGGLE (Alabaster Whiteboard <-> Obsidian Gold)
+    let isObsidian = false;
+    function toggleTheme() {
+      isObsidian = !isObsidian;
+      document.body.classList.toggle('obsidian', isObsidian);
+      document.getElementById('themeBtn').textContent = isObsidian ? '📋 سبورة بيضاء فاخرة' : '🖤 وضع أوبسيديان ليلي';
+    }
+
+    // 2. LIVE INTERACTIVE WHITEBOARD MARKER CANVAS
+    const canvas = document.getElementById('markerCanvas');
+    const ctx = canvas.getContext('2d');
+    let penActive = false;
+    let drawing = false;
+    let penColor = '#be123c';
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function toggleMarkerMode() {
+      penActive = !penActive;
+      canvas.classList.toggle('drawing-active', penActive);
+      const btn = document.getElementById('penToggleBtn');
+      btn.classList.toggle('active-pen', penActive);
+      btn.textContent = penActive ? '🛑 إيقاف القلم (للتصفح)' : '🖊️ قلم السبورة (ارسم على الشاشة)';
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.toggle('show', penActive));
+      document.getElementById('clearPenBtn').style.display = penActive ? 'inline-block' : 'none';
+    }
+
+    function setPenColor(c, el) {
+      penColor = c;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('sel'));
+      el.classList.add('sel');
+    }
+
+    function clearMarker() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function getPt(e) {
+      const t = e.touches ? e.touches[0] : e;
+      return { x: t.clientX, y: t.clientY };
+    }
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!penActive) return;
+      drawing = true;
+      const p = getPt(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!penActive || !drawing) return;
+      const p = getPt(e);
+      ctx.strokeStyle = penColor;
+      ctx.lineWidth = 4;
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    });
+    window.addEventListener('pointerup', () => { drawing = false; });
+
+    // 3. COST OF INACTION SLIDER
+    const coiSlider = document.getElementById('coiSlider');
+    function updateCOI() {
+      const loss = Number(coiSlider.value);
+      const yearly = loss * 12;
+      document.getElementById('coiOut').textContent = `خسارتك الشهرية ${loss.toLocaleString()}ج = ${yearly.toLocaleString()} جنيه سنوياً ضايعة!`;
+    }
+    coiSlider.addEventListener('input', updateCOI);
+    updateCOI();
+
+    // 4. ANCHOR PRICING TIER SWITCHER
+    function selectTier(t) {
+      document.getElementById('tBtn1').classList.toggle('active', t === 'os');
+      document.getElementById('tBtn2').classList.toggle('active', t === 'vip');
+      const box = document.getElementById('tierBox');
+      if (t === 'os') {
+        box.innerHTML = `
+          <span style="color:#fde68a; font-size:0.84rem; font-weight:800;">باقة التنفيذ الذاتي + الـ 6 أدوات SaaS</span>
+          <div style="margin:10px 0;">
+            <span style="text-decoration:line-through; color:#94a3b8; font-size:1.1rem;">8,000 EGP (على دفعتين 4,000 × 2)</span>
+            <div class="en" style="font-size:2.7rem; color:#f5c542; line-height:1.1;">6,000 EGP</div>
+            <span style="color:#86efac; font-weight:800; font-size:0.88rem;">خصم الدفع الفوري يساوي 2.5% فقط من القيمة الحقيقية (240,000ج)!</span>
+          </div>
+          <p style="font-size:0.88rem; color:#cbd5e1;">• جميع الأجزاء الـ 12 + وكيل Gemini الذكي + حلبة المحاكاة + عرض البيع + War Room + التحديثات.</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <span style="color:#fde68a; font-size:0.84rem; font-weight:800;">باقة الشراكة وبناء المنظومة 1-on-1 مع معاذ رشدي</span>
+          <div style="margin:10px 0;">
+            <span style="text-decoration:line-through; color:#94a3b8; font-size:1.1rem;">50,000 EGP (قسطين 25,000 × 2)</span>
+            <div class="en" style="font-size:2.7rem; color:#f5c542; line-height:1.1;">35,000 EGP</div>
+            <span style="color:#86efac; font-weight:800; font-size:0.88rem;">شاملة كل الأدوات + بناء عرضك وسكريبتاتك وإعلاناتك مع معاذ رشدي شخصياً!</span>
+          </div>
+          <p style="font-size:0.88rem; color:#cbd5e1;">• 4 جلسات تنفيذية خاصة + تعديل الـ VSL والواتساب لشركتك + تدريب أول بياع معاك.</p>
+        `;
+      }
+    }
+    selectTier('os');
+
+    // 5. FUTURE TIMELINE (2026 -> 2031) WITH REAL EGYPTIAN NUMBERS & MOAAZ'S FEELINGS
+    const timelineData = [
+      {
+        year: '2026–2027',
+        badge: 'Stage 0–1 • البداية من اللاب توب',
+        title: 'الليلة الأولى، تكتيك 10×10، وأول 120,000 جنيه شهرياً',
+        arStory: 'بدأ معاذ رشدي من غرفته في مصر بلاب توب واحد وإيمان كامل إن السوق المصري عطشان لنظام مبيعات حقيقي. طبق تكتيك 10×10 مع 10 عيادات ومتاجر مجاناً ليأخذ إثباتات خام، ثم أغلق العميل الـ 11 كاش بـ 15,000ج!',
+        enStory: 'Started solo from a laptop in Egypt using the 10x10 Offer. Delivered free 10-hour sprints for 10 local businesses to collect raw WhatsApp/video proof, then closed Client #11 for 15,000 EGP cash.',
+        metrics: [
+          { v: '120K EGP/mo', l: 'الدخل الشهري (8 عملاء)' },
+          { v: '1.4M EGP/yr', l: 'معدل الدخل السنوي' },
+          { v: '1 (Solo)', l: 'حجم الفريق (معاذ فقط)' },
+          { v: '65% Margin', l: 'صافي الربح (كاش صافي)' }
+        ],
+        feelingTitle: '❤️ مشاعر معاذ رشدي في المرحلة دي (Feelings):',
+        feelingAr: 'تعب سهر حتى الفجر، وشك داخلي ("هل السوق المصري هيصدق القواعد دي؟")، وخفقان قلب قبل أول مكالمة.. ثم لحظة القشعريرة والدموع الصامتة لما وصل إشعار أول تحويل إنستاباي في نص الليل. ساعتها عرف: "أنا مكنتش مجنون.. النظام ده شغال بجد!"',
+        feelingEn: 'Sleepless nights mixed with silent self-doubt—until that first midnight Instapay notification hit the phone. Tears of quiet relief: "It works here. I wasn\'t crazy."'
+      },
+      {
+        year: '2027 (Q3–Q4)',
+        badge: 'Stage 2–3 • الأكاديمية والورشة المدفوعة',
+        title: 'إطلاق الأكاديمية والأدوات الذكية — والقفزة إلى 1.32 مليون/شهر',
+        arStory: 'حوّل خبرته لمنصة الـ 19 ملف + أطلق ورشة مدفوعة بـ 299ج درّبت بيكسل فيسبوك على المشترين فقط! طبّق دورة الـ 28 يوم (+8.3%) وإصلاح أول 48 ساعة فانخفض التسرّب لـ 4.5% وتضاعفت الترشيحات.',
+        enStory: 'Packaged the 19-file OS & AI Vault, replaced free lives with a 299 EGP Paid Workshop to train Meta Pixel on real buyers, and installed 28-day billing + 48h Quick Wins (4.5% churn).',
+        metrics: [
+          { v: '1.32M EGP/mo', l: 'دخل شهري (150 أكاديمية + 12 VIP)' },
+          { v: '15.8M EGP/yr', l: 'الإيراد السنوي' },
+          { v: '6 A-Players', l: '2 Closers + 2 SDRs + نجاح عملاء' },
+          { v: '7.5M EGP/yr', l: 'صافي أرباح EBITDA (~48%)' }
+        ],
+        feelingTitle: '❤️ مشاعر معاذ رشدي في المرحلة دي:',
+        feelingAr: 'تحوّل الخوف على رزقه إلى شعور ثقيل بالمسؤولية الأبوية تجاه 6 بيوت وفريق كامل! لحظة فخر وهو بيحضر أول "حفل أحزمة" للمبيعات في مكتبه بالقاهرة، وإحساس إن الفلوس مبقتش هدفها الشراء لنفسه، بل إنقاذ شركات الناس التانية.',
+        feelingEn: 'Fear shifted into deep responsibility for 6 families on payroll. Standing at the first Cairo office Belt Ceremony, feeling pure pride watching young reps hit life-changing commissions.'
+      },
+      {
+        year: '2028',
+        badge: 'Stage 4–6 • التوسع الخليجي وتقنين النظام',
+        title: 'Category of One في مصر والخليج — 50 مليون جنيه في السنة',
+        arStory: 'فرض قائمة الـ Anti-Avatar (يرفض العميل غير المناسب)، وحوّل أدوات الـ AI وغرفة الأرقام والـ Pitch Deck لاشتراك SaaS للوكالات والعيادات في مصر والسعودية والإمارات. ارتفعت باقة الاستشارات لـ 75,000ج!',
+        enStory: 'Enforced Anti-Avatar qualification, launched the SaaS/AI suite across Egypt, KSA & UAE, and raised Advisory to 75,000 EGP/mo. LTV:CAC hit 7.4:1 with 3.2% churn.',
+        metrics: [
+          { v: '4.2M EGP/mo', l: 'الدخل الشهري (380 SaaS + 25 VIP)' },
+          { v: '50.4M EGP/yr', l: 'المبيعات السنوية' },
+          { v: '28 Employees', l: 'فريق مؤسسي بإدارة مستقلة' },
+          { v: '26M EGP/yr', l: 'صافي EBITDA (52% هامش)' }
+        ],
+        feelingTitle: '❤️ مشاعر معاذ رشدي في المرحلة دي:',
+        feelingAr: 'شعور بالرهبة والامتنان كل ما يفتح رسايل العملاء: دكتور بيقوله "عيادتي بقت 3 فروع بسببك"، وشاب بيقوله "جوزت نفسي من التقفيل بأسلوبك". ومع ذلك انضباط صارم بفلتر "الشيء الواحد" عشان ميتشتتش.',
+        feelingEn: 'Overwhelming gratitude reading daily messages from doctors and founders whose lives changed—balanced by fierce discipline to say NO to shiny distractions.'
+      },
+      {
+        year: '2029–2030',
+        badge: 'Stage 7–8 • محفظة معاذ للاستثمار والشراكات',
+        title: 'Inverted Leverage: الشركات تتسابق لتعطي معاذ أسهم — 138 مليون/سنة',
+        arStory: 'بطريقة Acquisition.com: معاذ فتح الشروحات للجميع مجاناً فكبرت الشركات ورجعت تديله 15%–30% أسهم شراكة مقابل وضع سيستم المبيعات والـ AI فيها! الشركة بقت بتشتغل 100% بدون ما معاذ يدخل مكالمات.',
+        enStory: 'Applied Inverted Leverage: free playbooks brought top founders knocking to trade 15–30% equity for Moaaz\'s sales & AI teams. Zero key-role dependency on Moaaz.',
+        metrics: [
+          { v: '11.5M EGP/mo', l: 'التدفق الشهري (SaaS + شراكات)' },
+          { v: '138M EGP/yr', l: 'إيرادات سنوية قوية' },
+          { v: '78% Recurring', l: 'نسبة الدخل المتكرر المستقر' },
+          { v: '62M EGP/yr', l: 'صافي أرباح موثق EBITDA' }
+        ],
+        feelingTitle: '❤️ مشاعر معاذ رشدي في المرحلة دي:',
+        feelingAr: 'هدوء نفسي نادر ("سكينة القائد").. مفيش جري ورا ترندات ولا استعراض. بيصحى الصبح يصلي ويقضي 4 ساعات في الإبداع، وعينه مليانة يقين إن ربنا كافأه على السنين اللي تعب فيها من غير ما يغش عميل واحد.',
+        feelingEn: 'Rare inner stillness. No chasing clout—waking up to quiet morning focus, deeply grateful that integrity and relentless reps compounded into an unshakeable moat.'
+      },
+      {
+        year: '2031 (EXIT)',
+        badge: 'Stage 9 • التخارج التاريخي والبيع الضخم',
+        title: 'صفقة بيع 70% من الشركة بـ 282.1 مليون جنيه كاش (تقييم 403 مليون جنيه!)',
+        arStory: 'بفضل ملف الـ 10 أوراق (Data Room)، أرباح 62 مليون EBITDA، دخل متكرر 78%، واستقلالية تامة عن معاذ: اشترت مجموعة إقليمية 70% من الشركة بمعامل تقييم حقيقي 6.5x EBITDA = 403 مليون جنيه (~8+ مليون دولار) مع احتفاظ معاذ بـ 30% أسهم!',
+        enStory: 'Clean 10-File Data Room + 62M EGP EBITDA + 78% recurring software/advisory + 0% founder dependency earned a 6.5x EBITDA multiple = 403M EGP Valuation (~$8M+ USD). Sold 70% for 282.1M EGP cash wired!',
+        metrics: [
+          { v: '403,000,000 EGP', l: 'القيمة الحقيقية للشركة (6.5x Multiple)' },
+          { v: '282.1M EGP Cash', l: 'الكاش المستلم (بيع حصة 70%)' },
+          { v: '120.9M EGP Equity', l: 'قيمة الـ 30% المتبقية لمعاذ' },
+          { v: '6.5x EBITDA', l: 'المعامل المستحق بالاستقلالية' }
+        ],
+        feelingTitle: '❤️ مشاعر معاذ رشدي لحظة نزول التحويل البنكي:',
+        feelingAr: 'الناس متخيلة إن لحظة الـ 282 مليون بتبقى حفلة صاخبة.. لكن الحقيقة إن معاذ قعد لوحده في هدوء تام، بص لصورة أول لاب توب قديم وأول ملف HTML عمله في 2026، وحس بدموع امتنان، وفخر إنه محاولش يقلد حد وبنى إمبراطوريته بصدقه، وبدأ تاني يوم تنفيذ "خطة ما بعد البيع" لمساعدة جيل جديد من شباب مصر!',
+        feelingEn: 'Not a loud party—just pure, quiet humility staring at the screen remembering that first laptop in 2026. Tears of gratitude, knowing the real prize wasn\'t the 282M wire, but every founder whose family rose alongside him.'
+      }
+    ];
+
+    let curTl = 0;
+    function renderTimeline(idx) {
+      curTl = idx;
+      document.getElementById('tlNav').innerHTML = timelineData.map((t, i) => `
+        <button class="tl-year-btn ${i === idx ? 'active' : ''}" onclick="renderTimeline(${i})">
+          <strong>${t.year}</strong>
+          <span>${t.badge.split('•')[0]}</span>
+        </button>
+      `).join('');
+
+      const s = timelineData[idx];
+      document.getElementById('tlStage').innerHTML = `
+        <div style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <span class="eyebrow" style="margin-bottom:8px;">${s.badge}</span>
+            <h3 style="font-size:1.3rem; font-weight:900; margin-bottom:8px;">${s.title}</h3>
+            <p style="font-size:0.95rem; margin-bottom:10px;"><strong>🇪🇬 القصة:</strong> ${s.arStory}</p>
+            <p class="en" style="font-weight:500; font-size:0.86rem; color:var(--soft); margin-bottom:12px;"><strong>🇬🇧 EN:</strong> ${s.enStory}</p>
+          </div>
+          <div class="num-strip">
+            ${s.metrics.map(m => `<div class="num-pill"><strong>${m.v}</strong><span>${m.l}</span></div>`).join('')}
+          </div>
+        </div>
+
+        <div class="feelings-card">
+          <div>
+            <span style="font-size:0.82rem; font-weight:900; color:#fbbf24; letter-spacing:0.4px;">MOAAZ'S INNER JOURNAL • يوميات المشاعر</span>
+            <h4 style="font-size:1.1rem; color:#fde68a; margin:8px 0 10px;">${s.feelingTitle}</h4>
+            <p style="font-size:0.95rem; color:#f8fafc; line-height:1.85; margin-bottom:12px;">${s.feelingAr}</p>
+          </div>
+          <div style="padding-top:12px; border-top:1px dashed rgba(255,255,255,0.2);">
+            <p class="en" style="font-weight:500; font-size:0.85rem; color:#cbd5e1;">"${s.feelingEn}"</p>
+          </div>
+        </div>
+      `;
+    }
+    renderTimeline(0);
+
+    // 6. APPLICATION MODAL (STRATEGIC FRICTION + PRE-SUASION)
+    function openApplyModal() { document.getElementById('applyModal').classList.add('open'); }
+    function closeApplyModal() { document.getElementById('applyModal').classList.remove('open'); }
+    document.getElementById('applyModal').addEventListener('click', (e) => {
+      if (e.target.id === 'applyModal') closeApplyModal();
+    });
+
+    function submitApplication() {
+      const n = document.getElementById('apName').value.trim() || 'عميل مهتم';
+      const p = document.getElementById('apPhone').value.trim() || 'غير مسجل';
+      const b = document.getElementById('apBiz').value.trim() || 'مشروع قائم';
+      const t = document.getElementById('apTier').value;
+      const msg = `🔥 طلب انضمام رسمي لـ معاذ رشدي:\n• الاسم: ${n}\n• الواتساب: ${p}\n• المجال والمبيعات: ${b}\n• الباقة المختارة: ${t}\n• ملتزم بالتنفيذ خلال 48 ساعة ✅`;
+      navigator.clipboard?.writeText(msg).catch(()=>{});
+      const out = document.getElementById('apConfirm');
+      out.style.display = 'block';
+      out.innerHTML = `✅ تم تجهيز طلبك ونسخه! تواصل مباشرة مع معاذ رشدي وأرسل الرسالة المنسوخة:<br><pre style="white-space:pre-wrap; font-family:inherit; margin-top:6px; font-weight:700;">${msg}</pre>`;
+    }
+  </script>
+</body>
+</html>

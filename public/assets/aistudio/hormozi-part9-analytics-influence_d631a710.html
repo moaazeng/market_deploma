@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجزء التاسع: مصفوفة SPCL، ترموستات التسعير، الـ 7 معادلات المليونية، والورشة المدفوعة | Alex Hormozi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --cyan: #0891b2;
+      --cyan-bg: #cffafe;
+      --cyan-border: #67e8f9;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+      --indigo: #4338ca;
+      --indigo-bg: #e0e7ff;
+      --indigo-border: #a5b4fc;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --emerald-border: #6ee7b7;
+      --rose: #be123c;
+      --rose-bg: #ffe4e6;
+      --rose-border: #fda4af;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --purple-border: #c4b5fd;
+      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.09);
+      --radius: 20px;
+    }
+
+    body.dark {
+      --bg: #050811;
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --cyan-bg: rgba(8, 145, 178, 0.16);
+      --cyan-border: rgba(103, 232, 249, 0.35);
+      --amber-bg: rgba(217, 119, 6, 0.16);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --indigo-bg: rgba(99, 102, 241, 0.16);
+      --indigo-border: rgba(165, 180, 252, 0.35);
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --emerald-border: rgba(110, 231, 183, 0.35);
+      --rose-bg: rgba(244, 63, 94, 0.16);
+      --rose-border: rgba(253, 164, 175, 0.35);
+      --purple-bg: rgba(124, 58, 237, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.35);
+      --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      position: fixed; top: 0; left: 0; width: 100%; height: 5px;
+      background: rgba(15, 23, 42, 0.2); z-index: 1001;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #6366f1, #10b981, #f43f5e);
+      transition: width 0.12s linear;
+    }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(9, 13, 24, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 18px; color: #fff;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; font-size: 1rem; color: #22d3ee; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background: #22d3ee; color: #0f172a; }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+      padding: 5px 13px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #083344 0%, #090d16 72%);
+      color: #fff; padding: 64px 24px 52px;
+      border-bottom: 4px solid #06b6d4;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(6, 182, 212, 0.18); border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #a5f3fc; padding: 6px 16px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 900; line-height: 1.3; margin-bottom: 14px; }
+    .hero p.lead { font-size: 1.1rem; color: #cbd5e1; max-width: 860px; margin-bottom: 26px; }
+
+    .p9-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px;
+    }
+    .p9-box {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px; padding: 12px 14px; font-size: 0.84rem;
+    }
+    .p9-box strong { display: block; color: #67e8f9; margin-bottom: 2px; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 30px 20px 90px; }
+
+    /* Sections */
+    .section { margin-top: 62px; scroll-margin-top: 78px; }
+    .sec-header {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--border);
+    }
+    .sec-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.55rem; flex-shrink: 0; font-weight: 800;
+    }
+    .sec-title h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 900; line-height: 1.3; }
+    .sec-title p { color: var(--text-muted); font-size: 0.98rem; margin-top: 4px; }
+
+    .theme-cyan .sec-icon { background: var(--cyan-bg); color: var(--cyan); border: 1px solid var(--cyan-border); }
+    .theme-amber .sec-icon { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .theme-indigo .sec-icon { background: var(--indigo-bg); color: var(--indigo); border: 1px solid var(--indigo-border); }
+    .theme-emerald .sec-icon { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .theme-rose .sec-icon { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+    .theme-purple .sec-icon { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 10px; }
+
+    .tag { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+    .tag-cyan { background: var(--cyan-bg); color: var(--cyan); border: 1px solid var(--cyan-border); }
+    .tag-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .tag-indigo { background: var(--indigo-bg); color: var(--indigo); border: 1px solid var(--indigo-border); }
+    .tag-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .tag-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+    .tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+
+    .example-box {
+      background: var(--surface-alt); border-right: 4px solid var(--cyan);
+      border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    }
+    .example-box.indigo { border-right-color: var(--indigo); }
+    .example-box.purple { border-right-color: var(--purple); }
+    .example-box.amber { border-right-color: var(--amber); }
+
+    /* Interactive Tools */
+    .tool-box {
+      background: var(--surface); border: 2px solid var(--amber-border);
+      border-radius: 22px; padding: 24px; box-shadow: var(--shadow); margin: 20px 0;
+    }
+    .tool-box.emerald { border-color: var(--emerald-border); }
+    .tool-box.rose { border-color: var(--rose-border); }
+
+    .slider-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0;
+    }
+    .slider-card {
+      background: var(--surface-alt); padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .slider-card label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.88rem; margin-bottom: 8px; }
+    .slider-card input[type="range"] { width: 100%; cursor: pointer; accent-color: var(--amber); }
+    .slider-card.em input[type="range"] { accent-color: var(--emerald); }
+
+    .result-banner {
+      background: linear-gradient(135deg, #0f172a, #451a03);
+      color: #fff; border-radius: 16px; padding: 20px; margin-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+    .big-stat {
+      font-family: 'Inter', sans-serif; font-size: 1.95rem; font-weight: 900;
+      color: #fbbf24; direction: ltr; text-align: right;
+    }
+
+    /* 7 Equations KPI Cards */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 16px;
+    }
+    .kpi-card {
+      background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 15px;
+      border: 1px solid #334155; text-align: right;
+    }
+    .kpi-card span.k-name { font-size: 0.8rem; color: #94a3b8; font-weight: 700; display: block; }
+    .kpi-card strong.k-val { font-family: 'Inter', sans-serif; font-size: 1.45rem; color: #34d399; display: block; margin: 4px 0; direction: ltr; text-align: right; }
+    .kpi-card span.k-sub { font-size: 0.78rem; color: #cbd5e1; }
+
+    /* Comparison Cards */
+    .vs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px;
+    }
+    .vs-bad { background: var(--rose-bg); border: 1px solid var(--rose-border); border-radius: 16px; padding: 18px; }
+    .vs-good { background: var(--emerald-bg); border: 1px solid var(--emerald-border); border-radius: 16px; padding: 18px; }
+
+    /* Landmines Check */
+    .check-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 12px; margin: 16px 0;
+    }
+    .check-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 13px 15px; border-radius: 14px; cursor: pointer; font-size: 0.9rem; font-weight: 700;
+    }
+    .check-card input { margin-top: 5px; accent-color: var(--rose); transform: scale(1.2); cursor: pointer; }
+
+    .callout {
+      padding: 18px 22px; border-radius: 16px; margin: 18px 0;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .callout.indigo { background: var(--indigo-bg); border: 1px solid var(--indigo-border); }
+    .callout.purple { background: var(--purple-bg); border: 1px solid var(--purple-border); }
+
+    footer {
+      text-align: center; padding: 44px 20px;
+      background: #090d16; color: #cbd5e1; border-top: 3px solid #06b6d4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">📡 غرفة التحليلات والنفوذ <span class="en" style="font-size:0.82rem; color:#94a3b8;">Part 9: Telemetry &amp; Influence</span></div>
+      <div class="nav-links">
+        <a href="#spcl">⚡ نفوذ SPCL</a>
+        <a href="#thermostat">🌡️ ترموستات السعر</a>
+        <a href="#workshop">🎓 الورشة المدفوعة</a>
+        <a href="#kaleido">🔮 كاليدوسكوب الإعلانات</a>
+        <a href="#equations">📐 الـ 7 معادلات</a>
+        <a href="#landmines">💣 الألغام الستة</a>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 وضع ليلي</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">🛰️ الجزء التاسع: دقة الأرقام والنفوذ (<span class="en">SPCL, Pricing Signal, 7 Equations &amp; Landmines</span>)</div>
+      <h1>كيف تقيس لحظة رفع السعر بالرياضيات، وتبني نفوذ SPCL، وتراقب الـ 7 معادلات المليونية!</h1>
+      <p class="lead">
+        الجزء التاسع ده بيجمع أحدث إطار لـ أليكس هورموزي في بناء النفوذ (<span class="en">SPCL Framework</span>)، و<strong>ترموستات نسبة التقفيل</strong> اللي بيقولك إمتى تضرب سعرك في 4، و<strong>سر الورشة المدفوعة</strong> اللي علمت بيكسل فيسبوك يصطاد أغنياء السوق، والـ <strong>7 معادلات مليونية</strong> اللي بتفرق بين بيزنس عشوائي وشركة عملاقة!
+      </p>
+
+      <div class="p9-strip">
+        <div class="p9-box"><strong>1. SPCL Influence</strong>المكانة + القوة + المصداقية + التشابه</div>
+        <div class="p9-box"><strong>2. Pricing Signal</strong>قراءة نسبة التقفيل لرفع السعر 4x</div>
+        <div class="p9-box"><strong>3. Paid Workshops</strong>الورشة المدفوعة وقمع الـ 78% الخفي</div>
+        <div class="p9-box"><strong>4. Kaleidoscope Ads</strong>50 خطّاف (80/20) + 30 نسخة للإعلان</div>
+        <div class="p9-box"><strong>5. 7 Equations &amp; Mines</strong>لوحة قياس CEO + تجنب الـ 6 ألغام</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: THE SPCL INFLUENCE FRAMEWORK -->
+    <!-- ========================================================= -->
+    <section id="spcl" class="section theme-cyan">
+      <div class="sec-header">
+        <div class="sec-icon">⚡</div>
+        <div class="sec-title">
+          <h2>1. مصفوفة النفوذ الرباعية (<span class="en">The SPCL Framework — 2026 Content Engine</span>)</h2>
+          <p>هورموزي: "سوشيال ميديا النهاردة بقت (ميديا اهتمامات Interest Media) — 1,000 مشاهدة من مشتري جاد أغلى من 100,000 مشاهدة ترفيه! والنفوذ معناه: <strong>احتمالية إن الناس تنفذ اللي بتطلبه منهم</strong>."</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="tag tag-cyan">S — Status (المكانة)</span>
+          <h3>تمتلك شيء يتمناه الآخرون</h3>
+          <p>إنك تكون بتدير بيزنس شغال فعلاً، أو معاك وصول لمعلومات/علاقات/نتايج محدش غيرك عنده زيها. المكانة بتخلي العميل يبصلك من تحت لفوق باحترام.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">P — Power (القوة — الأهم!)</span>
+          <h3><span class="en">Say-Do Correspondence</span></h3>
+          <p>لو هورموزي هيختار واحدة بس من الـ 4، هيختار <strong>Power</strong>! معناها: بتدي نصيحة مجانية ← الناس تجربها وتكسب فعلاً ← فيثقوا في أمرك الجاي ("اشتري مني") بنسبة 100%!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">C — Credibility (المصداقية)</span>
+          <h3>إثبات من أطراف تالتة</h3>
+          <p>مش كفاية تقول إنت شاطر. لازم صحافة، أرقام موثقة، تقييمات جوجل، أو عملاء حقيقيين هما اللي يقولوا الكلام ده عنك.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">L — Likeness (التشابه)</span>
+          <h3>"الراجل ده شبهي!"</h3>
+          <p>الناس بتحب تشتري من حد كان عنده نفس ظروفهم وتعبهم وتغلب عليها. احكي غلطاتك وبداياتك الصعبة زي ما بتحكي نجاحاتك.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: CLOSE RATE AS A PRICING SIGNAL -->
+    <!-- ========================================================= -->
+    <section id="thermostat" class="section theme-amber">
+      <div class="sec-header">
+        <div class="sec-icon">🌡️</div>
+        <div class="sec-title">
+          <h2>2. ترموستات السعر: نسبة التقفيل بتكشفلك إنك رخيص! (<span class="en">Close Rate Pricing Signal</span>)</h2>
+          <p>أكبر غلط: "إنت بتخمن سعرك!". عند هورموزي، <strong>نسبة التقفيل (<span class="en">Close Rate</span>)</strong> هي اللي بتأمرك ترفع السعر، مش إحساسك!</p>
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <h3 style="font-size:1.22rem; font-weight:900;">🎛️ حاسبة ترموستات السعر (دخل سعرك الحالي ونسبة اللي بيشتروا من كل 10 مكالمات):</h3>
+        <div class="slider-grid">
+          <div class="slider-card">
+            <label><span>💵 سعرك الحالي (جنيه / $)</span><span id="tPriceV">5,000</span></label>
+            <input type="range" id="tPrice" min="500" max="50000" step="500" value="5000">
+          </div>
+          <div class="slider-card">
+            <label><span>🎯 نسبة التقفيل الحالية (Close Rate %)</span><span id="tCloseV">70%</span></label>
+            <input type="range" id="tClose" min="10" max="95" step="5" value="70">
+          </div>
+        </div>
+
+        <div class="result-banner">
+          <div>
+            <div style="font-size:0.9rem; color:#fde68a;">قرار ترموستات هورموزي الفوري:</div>
+            <div id="tVerdict" style="font-weight:800; font-size:1.02rem; margin-top:4px; color:#86efac;"></div>
+          </div>
+          <div class="big-stat" id="tTarget">12,500</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: PAID WORKSHOPS & THE 78% DARK FUNNEL -->
+    <!-- ========================================================= -->
+    <section id="workshop" class="section theme-indigo">
+      <div class="sec-header">
+        <div class="sec-icon">🎓</div>
+        <div class="sec-title">
+          <h2>3. لغز الورشة المدفوعة + قمع الـ 78% الخفي (<span class="en">Paid Workshops &amp; Launch Emails</span>)</h2>
+          <p>ليه الويبنار المجاني بيجيبلك ناس مفلسة مابتشتريش، وإزاي تحوّله لماكينة بتعلّم إعلانات فيسبوك تصطادلك الأغنياء بس!</p>
+        </div>
+      </div>
+
+      <div class="vs-grid">
+        <div class="vs-bad">
+          <h3 style="color:var(--rose); margin-bottom:8px;">❌ الويبنار / اللايف المجاني التقليدي</h3>
+          <ul style="padding-right:18px; font-size:0.92rem; font-weight:700;">
+            <li>بيسجل فيه 1000 واحد بيدوروا على أي حاجة ببلاش.</li>
+            <li>نسبة الحضور 20% بس (مفيش التزام).</li>
+            <li>خوارزميات فيسبوك (Pixel) بتفهم إن دول "جمهورك المثالي" فبتبعتلك مفلسين أكتر!</li>
+          </ul>
+        </div>
+        <div class="vs-good">
+          <h3 style="color:var(--emerald); margin-bottom:8px;">✅ تكتيك الورشة المدفوعة (200–500ج / 99$)</h3>
+          <ul style="padding-right:18px; font-size:0.92rem; font-weight:700;">
+            <li>بتعمل ورشة عملية مدفوعة بسعر رمزي + استمارة أسئلة تأهيل (مثل: حجم مبيعاتك).</li>
+            <li>اللي دفع كاش هيحضر بنسبة 70–80% لأنه دفع فلوس!</li>
+            <li>الـ Pixel بيتدرب على <strong>ناس معاها كارت دفع وميزانية</strong>، فبيبيعوا باقتك الكبيرة بسهولة جداً!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="card">
+          <span class="tag tag-indigo">قصة يناير 2020 (من كتاب $100M Leads)</span>
+          <h3>اكتشاف الـ 78% في "القمع المظلم" (<span class="en">Dark Funnel</span>)</h3>
+          <p>في يناير 2020، إعلانات هورموزي وقعت فجأة! الفريق اتخانق على تغيير الصور والكوبي والأسعار. ليلى سألتهم: <strong>"هو إحنا وقفنا نعمل إيه من 3 شهور؟"</strong> اكتشفوا إن أليكس وقف فيديوهاته الطويلة لأصحاب الجيمات! ولما سألوا العملاء، لقوا <strong>78% منهم اتفرجوا على فيديوهين طوال على الأقل قبل ما يحجزوا من الإعلان!</strong> الإعلانات كانت بتقطف الثمرة اللي المحتوى الطويل زرعها!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-indigo">إطلاق الـ 11 يوم / 26 إيميل</span>
+          <h3>نظام الإطلاق المكثف (<span class="en">Launch Cadence</span>)</h3>
+          <p>لما هورموزي بيعمل إطلاق كبير (زي إطلاقه اللي جاب <strong>4.4 مليون$ في 90 دقيقة</strong>)، مبينشرش بوست واحد ويسكت! بيبعت سلسلة تصل لـ <strong>26 إيميل/رسالة في 11 يوم</strong>: 4 أيام تشويق وقصص ← يوم فتح الحجز ← 5 أيام إثباتات ورد على كل اعتراض ← آخر 24 ساعة بـ 3 رسايل تذكير قبل قفل الباب!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: KALEIDOSCOPE ADS & 50 HOOKS (80/20) -->
+    <!-- ========================================================= -->
+    <section id="kaleido" class="section theme-purple">
+      <div class="sec-header">
+        <div class="sec-icon">🔮</div>
+        <div class="sec-title">
+          <h2>4. أسلوب الكاليدوسكوب وإعلانات الـ 50 خطّاف (<span class="en">Kaleidoscope Ad Multiplier</span>)</h2>
+          <p>إعلانك الناجح بيتحرق في السوق بعد أسبوعين؟ ده النظام اللي بيطول عمر الإعلان الكسبان لشهور!</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-purple">قاعدة كتابة الـ 50 خطّاف</span>
+          <h3>تقسيمة 80% / 20%</h3>
+          <p>لما تكتب 50 Hook لأي منتج:<br>
+          • <strong>40 خطّاف (80%):</strong> نفس الزوايا اللي نجحت معاك قبل كده بس بكلمات أو صور جديدة.<br>
+          • <strong>10 خطّافات (20%):</strong> تجارب مجنونة وجديدة تماماً يمكن تكتشف بيها منجم دهب جديد!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple">تكتيك الكاليدوسكوب (Kaleidoscope)</span>
+          <h3>اضرب الفائز × 30 نسخة!</h3>
+          <p>لما إعلان واحد يجيبلك عملاء رخاص، <strong>متروحش تخترع فكرة جديدة!</strong> صوّر نفس النص بالظبط 20 لـ 30 مرة مع تغييرات بصرية بسيطة: غير التيشيرت، صوّر في العربية، صوّر في الشارع، غير لون الخط، أو ابدأ من زاوية كاميرا تانية!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple">الاستهداف بالإبداع</span>
+          <h3>اختبار الـ 10 عملاء مثاليين</h3>
+          <p>متعتمدش على استهداف الاهتمامات الضيق (<span class="en">Interests</span>) في فيسبوك! سيب الاستهداف واسع (<span class="en">Broad</span>) وخلي <strong>محتوى الإعلان نفسه هو اللي يصطاد العميل</strong>. قبل ما تنزله، ورّيه لـ 10 من عملائك المثاليين واسألهم: <em>"حاسس إن الإعلان ده بيتكلم عنك إنت؟"</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: THE 7 MILLION-DOLLAR EQUATIONS DASHBOARD -->
+    <!-- ========================================================= -->
+    <section id="equations" class="section theme-emerald">
+      <div class="sec-header">
+        <div class="sec-icon">📐</div>
+        <div class="sec-title">
+          <h2>5. لوحة الـ 7 معادلات المليونية (<span class="en">Hormozi's CEO Scorecard</span>)</h2>
+          <p>أليكس بيقول: "لازم تعرف الأرقام الـ 7 دول زي اسمك! الشغل الكتير مش مقياس، المعادلات دي هي اللي بتقولك شركتك بتكسب ولا بتنزف."</p>
+        </div>
+      </div>
+
+      <div class="tool-box emerald">
+        <h3 style="font-size:1.22rem; font-weight:900;">📊 احسب الـ 7 معادلات لمشروعك دلوقتي (حرّك الأرقام وشوف الحقيقة):</h3>
+        <div class="slider-grid">
+          <div class="slider-card em">
+            <label><span>🚀 عملاء جدد كل شهر (Velocity)</span><span id="dVelV">20</span></label>
+            <input type="range" id="dVel" min="5" max="200" step="5" value="20">
+          </div>
+          <div class="slider-card em">
+            <label><span>💵 صافي ربحك الشهري من العميل (Gross Profit)</span><span id="dGpV">1,500</span></label>
+            <input type="range" id="dGp" min="200" max="10000" step="100" value="1500">
+          </div>
+          <div class="slider-card em">
+            <label><span>📉 نسبة الإلغاء الشهرية (Churn %)</span><span id="dChurnV">10%</span></label>
+            <input type="range" id="dChurn" min="2" max="40" step="1" value="10">
+          </div>
+          <div class="slider-card em">
+            <label><span>📢 تكلفة جذب العميل الواحد (CAC)</span><span id="dCacV">2,000</span></label>
+            <input type="range" id="dCac" min="200" max="15000" step="200" value="2000">
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 6: THE 6 LANDMINES & ANTIDOTES -->
+    <!-- ========================================================= -->
+    <section id="landmines" class="section theme-rose">
+      <div class="sec-header">
+        <div class="sec-icon">💣</div>
+        <div class="sec-title">
+          <h2>6. الألغام الستة القاتلة وترياق هورموزي (<span class="en">The 6 Business Landmines</span>)</h2>
+          <p>علم على الأخطاء اللي حاسس إنك واقع فيها النهاردة، عشان يطلعلك الترياق الفوري اللي ينقذك منها:</p>
+        </div>
+      </div>
+
+      <div class="tool-box rose">
+        <div class="check-grid" id="mineChecks">
+          <label class="check-card"><input type="checkbox" value="0" checked> 1. لسه في "وضع التعلم" بقالي شهور ومبدأتش أبيع لحد دلوقتي</label>
+          <label class="check-card"><input type="checkbox" value="1"> 2. مشغول في عمل موقع ولوجو وشكل السوشيال ميديا قبل ما أجيب أول عميل</label>
+          <label class="check-card"><input type="checkbox" value="2"> 3. بحاول أبيع للجميع ومش راضي أحدد تخصص (Niche) واحد</label>
+          <label class="check-card"><input type="checkbox" value="3"> 4. مستني العرض أو الفيديو يبقى "مثالي 100%" قبل ما أنشره</label>
+          <label class="check-card"><input type="checkbox" value="4"> 5. يومي زحمة ومضغوط بس مبيعاتي مبتزيدش (خلط الانشغال بالإنتاجية)</label>
+          <label class="check-card"><input type="checkbox" value="5"> 6. مضيت اتفاق أو شراكة شفهية من غير عقود مكتوبة واضحة</label>
+        </div>
+        <div id="mineOut" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>🏆 اكتمل الجزء التاسع (SPCL • ترموستات السعر • الورشة المدفوعة • الكاليدوسكوب • الـ 7 معادلات • الألغام الستة)</strong></p>
+    <p style="font-size:0.84rem; color:#94a3b8; margin-top:6px;">دلوقتي معاك 9 أجزاء تغطي كل صغيرة وكبيرة في عقلية وأنظمة أليكس وليلى هورموزي ⚡</p>
+  </footer>
+
+  <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    // 2. Dark Mode Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    });
+
+    // 3. Close Rate Pricing Thermostat
+    const tPrice = document.getElementById('tPrice');
+    const tClose = document.getElementById('tClose');
+
+    function updateThermostat() {
+      const p = Number(tPrice.value);
+      const c = Number(tClose.value);
+      document.getElementById('tPriceV').textContent = p.toLocaleString();
+      document.getElementById('tCloseV').textContent = c + '%';
+
+      let mult = 1;
+      let msg = '';
+      let color = '#86efac';
+
+      if (c >= 80) {
+        mult = 3.5;
+        msg = '🚨 سعرك رخيص جداً جداً! الناس بتشتري عالعمياني. اضرب سعرك في 3 إلى 4 أضعاف فوراً!';
+        color = '#fbbf24';
+      } else if (c >= 60) {
+        mult = 2.5;
+        msg = '🔥 سعرك أقل من قيمته! ارفع السعر الضعف إلى 3 أضعاف للعملاء الجداد (واستمتع بالربح الصافي).';
+        color = '#86efac';
+      } else if (c >= 40) {
+        mult = 1.25;
+        msg = '👍 منطقة ممتازة! جرب ترفع السعر 20–30% أو ضيف باقة VIP أغلى عشان تختبر السقف.';
+        color = '#93c5fd';
+      } else if (c >= 20) {
+        mult = 1.0;
+        msg = '✅ ده المعدل المثالي لفريق مبيعات شغال بإعلانات مدفوعة (20–40%). حافظ على السعر وحسّن القيمة والإثبات!';
+        color = '#86efac';
+      } else {
+        mult = 1.0;
+        msg = '⚠️ نسبة التقفيل قليلة! مترفعش ومترخصش — صلح العرض (Value Stack) أو نوعية العملاء قبل المكالمة (VSSL).';
+        color = '#fca5a5';
+      }
+
+      document.getElementById('tTarget').textContent = Math.round(p * mult).toLocaleString();
+      const vEl = document.getElementById('tVerdict');
+      vEl.textContent = msg;
+      vEl.style.color = color;
+    }
+    [tPrice, tClose].forEach(el => el.addEventListener('input', updateThermostat));
+    updateThermostat();
+
+    // 4. 7 Million-Dollar Equations Calculator
+    const dVel = document.getElementById('dVel');
+    const dGp = document.getElementById('dGp');
+    const dChurn = document.getElementById('dChurn');
+    const dCac = document.getElementById('dCac');
+
+    function updateDashboard() {
+      const vel = Number(dVel.value);
+      const gp = Number(dGp.value);
+      const churn = Number(dChurn.value) / 100;
+      const cac = Number(dCac.value);
+
+      document.getElementById('dVelV').textContent = vel;
+      document.getElementById('dGpV').textContent = gp.toLocaleString();
+      document.getElementById('dChurnV').textContent = dChurn.value + '%';
+      document.getElementById('dCacV').textContent = cac.toLocaleString();
+
+      const lifespan = 1 / churn; // months
+      const ltv = Math.round(gp * lifespan);
+      const ratio = (ltv / cac).toFixed(1);
+      const paybackMonths = (cac / gp).toFixed(1);
+      const roic = Math.round(((ltv - cac) / cac) * 100);
+      const maxCustomers = Math.round(vel / churn);
+      const maxMonthlyRev = Math.round(vel * ltv); // steady-state monthly gross profit ceiling = maxCustomers * gp = vel * ltv
+
+      const cards = [
+        { name: '1. LTV (صافي ربح العميل طول حياته)', val: ltv.toLocaleString(), sub: `متوسط بقاء العميل: ${lifespan.toFixed(1)} شهر` },
+        { name: '2. CAC (تكلفة جذب العميل)', val: cac.toLocaleString(), sub: 'الهدف تستردها في < 30 يوم' },
+        { name: '3. LTV : CAC Ratio', val: ratio + ' : 1', sub: ratio >= 3 ? '✅ آمن ومربح جداً (≥ 3:1)' : '⚠️ خطر! لازم ترفع LTV أو تقلل CAC' },
+        { name: '4. Payback Period (استرداد الكاش)', val: paybackMonths + ' شهر', sub: Number(paybackMonths) <= 1 ? '🔥 بتسترد فلوس الإعلان في أول شهر!' : '💡 أضف Upsell لتقليل المدة لأقل من شهر' },
+        { name: '5. ROIC (العائد على رأس مال الإعلان)', val: roic + '%', sub: 'عائد كل جنيه بيتصرف في الجذب' },
+        { name: '6. Velocity ÷ Churn (سقف العملاء)', val: maxCustomers.toLocaleString() + ' عميل', sub: 'أقصى عدد عملاء هتقف عنده الشركة' },
+        { name: '7. Velocity × LTV (سقف الدخل الشهري)', val: maxMonthlyRev.toLocaleString(), sub: 'أقصى ربح شهري بالمعادلة الحالية' }
+      ];
+
+      document.getElementById('kpiOut').innerHTML = cards.map(c => `
+        <div class="kpi-card">
+          <span class="k-name">${c.name}</span>
+          <strong class="k-val" style="color:${c.name.includes('Ratio') && Number(ratio) < 3 ? '#fca5a5' : '#34d399'}">${c.val}</strong>
+          <span class="k-sub">${c.sub}</span>
+        </div>
+      `).join('');
+    }
+    [dVel, dGp, dChurn, dCac].forEach(el => el.addEventListener('input', updateDashboard));
+    updateDashboard();
+
+    // 5. Landmines Antidote Checker
+    const antidotes = [
+      '💣 <strong>لغم التعلم اللانهائي:</strong> الترياق = حدد تاريخ إطلاق حاسم (خلال 7 أيام)! لو مجبتش عميل بحلول اليوم السابع، غير طريقة تواصلك مش الكورسات اللي بتتفرج عليها.',
+      '💣 <strong>لغم الموقع واللوجو:</strong> الترياق = "الموقع قبل أول عميل هو مماطلة لابسة لوجو!" بيع الأول بالواتساب أو المكالمة، وابني الموقع من فلوس العميل التالت.',
+      '💣 <strong>لغم البيع للكل:</strong> الترياق = "الثروة في التخصص (Riches are in the Niches)". اختار فئة واحدة عندها وجع واضح وفلوس النهاردة، وكلمهم هم بس.',
+      '💣 <strong>لغم انتظار المثالية:</strong> الترياق = السوق هيصلحلك عرضك في أسبوع أسرع من دماغك في سنة! انشر المسودة النهاردة.',
+      '💣 <strong>لغم الانشغال المزيف:</strong> الترياق = اسأل نفسك كل يوم: "هل قربت النهاردة من عميل يدفع فلوس؟ آه ولا لأ؟" أي حاجة غير كده مش أولوية.',
+      '💣 <strong>لغم العقود والاتفاقات الشفهية:</strong> الترياق = اقرأ كل بند واكتب اتفاق واضح قبل ما تقسم أرباح أو تدخل شريك، مهما كان صاحبك!'
+    ];
+
+    const mineChecks = document.querySelectorAll('#mineChecks input[type="checkbox"]');
+    function updateMines() {
+      const selected = [];
+      mineChecks.forEach(c => { if (c.checked) selected.push(antidotes[Number(c.value)]); });
+      const out = document.getElementById('mineOut');
+      if (selected.length === 0) {
+        out.innerHTML = `<div style="padding:16px; background:var(--emerald-bg); border:1px solid var(--emerald-border); border-radius:14px; font-weight:800;">🎉 ممتاز! إنت متفادي كل الألغام الـ 6 — انطلق في التنفيذ بأقصى سرعة!</div>`;
+      } else {
+        out.innerHTML = selected.map(txt => `
+          <div style="padding:12px 16px; background:#0f172a; color:#fde68a; border-radius:12px; margin-bottom:8px; border-right:4px solid #f43f5e; font-size:0.93rem;">${txt}</div>
+        `).join('');
+      }
+    }
+    mineChecks.forEach(c => c.addEventListener('change', updateMines));
+    updateMines();
+  </script>
+</body>
+</html>

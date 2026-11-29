@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجزء العاشر: قصص شركات حقيقية فك هورموزي عقدتها + Van Westendorp + Bear/Base/Bull</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --emerald-border: #6ee7b7;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --gold-border: #fcd34d;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --blue-border: #93c5fd;
+      --rose: #be123c;
+      --rose-bg: #ffe4e6;
+      --rose-border: #fda4af;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --purple-border: #c4b5fd;
+      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.09);
+      --radius: 20px;
+    }
+
+    body.dark {
+      --bg: #050811;
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --emerald-border: rgba(110, 231, 183, 0.35);
+      --gold-bg: rgba(217, 119, 6, 0.16);
+      --gold-border: rgba(251, 191, 36, 0.35);
+      --blue-bg: rgba(37, 99, 235, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.35);
+      --rose-bg: rgba(244, 63, 94, 0.16);
+      --rose-border: rgba(253, 164, 175, 0.35);
+      --purple-bg: rgba(124, 58, 237, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.35);
+      --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      position: fixed; top: 0; left: 0; width: 100%; height: 5px;
+      background: rgba(15, 23, 42, 0.2); z-index: 1001;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #10b981, #f59e0b, #3b82f6, #f43f5e);
+      transition: width 0.12s linear;
+    }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(9, 13, 24, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 18px; color: #fff;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; font-size: 1rem; color: #34d399; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background: #34d399; color: #0f172a; }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+      padding: 5px 13px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #064e3b 0%, #090d16 72%);
+      color: #fff; padding: 64px 24px 52px;
+      border-bottom: 4px solid #10b981;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0; padding: 6px 16px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 900; line-height: 1.3; margin-bottom: 14px; }
+    .hero p.lead { font-size: 1.1rem; color: #cbd5e1; max-width: 860px; margin-bottom: 26px; }
+
+    .proof-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+    }
+    .ps-box {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .ps-num { font-family: 'Inter', sans-serif; font-size: 1.6rem; font-weight: 900; color: #34d399; display: block; direction: ltr; text-align: right; }
+    .ps-txt { font-size: 0.85rem; color: #cbd5e1; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 30px 20px 90px; }
+
+    /* Sections */
+    .section { margin-top: 62px; scroll-margin-top: 78px; }
+    .sec-header {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--border);
+    }
+    .sec-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.55rem; flex-shrink: 0; font-weight: 800;
+    }
+    .sec-title h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 900; line-height: 1.3; }
+    .sec-title p { color: var(--text-muted); font-size: 0.98rem; margin-top: 4px; }
+
+    .theme-emerald .sec-icon { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .theme-gold .sec-icon { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .theme-blue .sec-icon { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .theme-rose .sec-icon { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+    .theme-purple .sec-icon { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 10px; }
+
+    .tag { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+    .tag-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .tag-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .tag-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+    .tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+
+    /* Case Study Lab */
+    .tool-box {
+      background: var(--surface); border: 2px solid var(--emerald-border);
+      border-radius: 22px; padding: 24px; box-shadow: var(--shadow); margin: 20px 0;
+    }
+    .tool-box.gold { border-color: var(--gold-border); }
+    .tool-box.blue { border-color: var(--blue-border); }
+    .tool-box.purple { border-color: var(--purple-border); }
+
+    .pill-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .pill-btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 15px; border-radius: 999px; font-family: inherit;
+      font-weight: 800; font-size: 0.87rem; cursor: pointer; transition: all 0.2s;
+    }
+    .pill-btn.active-em { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .case-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; margin-top: 14px;
+    }
+    .case-stuck { background: var(--rose-bg); border: 1px solid var(--rose-border); border-radius: 14px; padding: 16px; }
+    .case-fix { background: var(--blue-bg); border: 1px solid var(--blue-border); border-radius: 14px; padding: 16px; }
+    .case-res { background: var(--emerald-bg); border: 1px solid var(--emerald-border); border-radius: 14px; padding: 16px; }
+
+    /* Sliders & Calculators */
+    .slider-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin: 16px 0;
+    }
+    .slider-card {
+      background: var(--surface-alt); padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .slider-card label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.86rem; margin-bottom: 8px; }
+    .slider-card input[type="range"] { width: 100%; cursor: pointer; accent-color: var(--gold); }
+    .slider-card.blue input[type="range"] { accent-color: var(--blue); }
+
+    .result-banner {
+      background: linear-gradient(135deg, #0f172a, #064e3b);
+      color: #fff; border-radius: 16px; padding: 20px; margin-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+    .big-stat {
+      font-family: 'Inter', sans-serif; font-size: 1.85rem; font-weight: 900;
+      color: #34d399; direction: ltr; text-align: right;
+    }
+
+    /* Bear Base Bull Decision Matrix */
+    .bbb-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0;
+    }
+    .bbb-card {
+      background: var(--surface-alt); padding: 14px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    .bbb-card select {
+      width: 100%; margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; font-weight: 700; font-size: 0.88rem;
+    }
+
+    .example-box {
+      background: var(--surface-alt); border-right: 4px solid var(--purple);
+      border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    }
+
+    .callout {
+      padding: 18px 22px; border-radius: 16px; margin: 18px 0;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .callout.rose { background: var(--rose-bg); border: 1px solid var(--rose-border); }
+    .callout.gold { background: var(--gold-bg); border: 1px solid var(--gold-border); }
+
+    footer {
+      text-align: center; padding: 44px 20px;
+      background: #090d16; color: #cbd5e1; border-top: 3px solid #10b981;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">🔬 تشريح الشركات الحقيقية <span class="en" style="font-size:0.82rem; color:#94a3b8;">Part 10: Real Turnarounds</span></div>
+      <div class="nav-links">
+        <a href="#cases">🏢 5 شركات حقيقية</a>
+        <a href="#portcalc">📈 حاسبة المحفظة</a>
+        <a href="#vw">🧪 تسعير Van Westendorp</a>
+        <a href="#bbb">⚖️ مصفوفة Bear/Base/Bull</a>
+        <a href="#wealth">💰 90% من الفلوس والـ AI</a>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 وضع ليلي</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">🏆 الجزء العاشر: قصص شركات كانت عطلانة فعلاً وهورموزي فك عقدتها بالأرقام!</div>
+      <h1>ليه شركات بتقف عند نفس السقف سنين.. وإيه اللي غيره هورموزي جواها عشان أرباحها تنط <span class="en" style="color:#34d399;">4.7x</span>؟</h1>
+      <p class="lead">
+        في الجزء ده بنفتح ملفات <strong>محفظة Acquisition.com</strong> الحقيقية: هنشوف 5 حالات واقعية موثقة لـ إيه اللي كان مانع الشركات دي تكبر، وإزاي تدخلات هورموزي فكت العقدة فوراً، ومعاها أحدث أدواته في 2026: <strong>مقياس تسعير Van Westendorp</strong> وإطار قرار الصرف <strong>Bear / Base / Bull</strong>!
+      </p>
+
+      <div class="proof-stats">
+        <div class="ps-box">
+          <span class="ps-num">1.8x Rev / 3.01x Profit</span>
+          <span class="ps-txt">متوسط نمو شركات محفظة Acquisition.com في أول 12 شهر فقط</span>
+        </div>
+        <div class="ps-box">
+          <span class="ps-num">2.3x Rev / 4.7x Profit</span>
+          <span class="ps-txt">متوسط النمو من شهر 12 إلى 24 (الربح الصافي بيكبر ضعف نمو المبيعات!)</span>
+        </div>
+        <div class="ps-box">
+          <span class="ps-num">11 Weeks vs 8 Months</span>
+          <span class="ps-txt">قصة الشركة اللي كشفت إن ربحها الورقي بيكدب وكانت هتفلس بعد 11 أسبوع</span>
+        </div>
+        <div class="ps-box">
+          <span class="ps-num">2,000 Emails / Day</span>
+          <span class="ps-txt">شركة B2B حولت ركودها لتدفق مكالمات بأتمتة الحجم بدل التخصيص البطيء</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: 5 REAL VERIFIED BOTTLENECK TURNAROUNDS -->
+    <!-- ========================================================= -->
+    <section id="cases" class="section theme-emerald">
+      <div class="sec-header">
+        <div class="sec-icon">🏢</div>
+        <div class="sec-title">
+          <h2>1. مختبر العُقد الحقيقية: 5 شركات موثقة فك هورموزي أزمتها (<span class="en">Real Turnarounds</span>)</h2>
+          <p>دوس على أي قصة حقيقية تحت عشان تشوف: <strong>إيه اللي كان موقفها؟ + حركة هورموزي + النتيجة الحقيقية!</strong></p>
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <div class="pill-btns" id="caseBtns">
+          <button class="pill-btn active-em" data-case="cash">💸 1. شركة الـ P&amp;L الكداب (8 شهور ⬅️ 11 أسبوع!)</button>
+          <button class="pill-btn" data-case="emails">📧 2. شركة الـ 2,000 إيميل يومياً</button>
+          <button class="pill-btn" data-case="ibc">🏦 3. شركة IBC Global وربط الوكالة</button>
+          <button class="pill-btn" data-case="skool">🎮 4. منصة Skool vs التعليم التقليدي</button>
+          <button class="pill-btn" data-case="mail">📬 5. حملة 1,100 إعلان + البريد الورقي</button>
+        </div>
+
+        <div id="caseOutput"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: ACQUISITION.COM PORTFOLIO MULTIPLIER SIMULATOR -->
+    <!-- ========================================================= -->
+    <section id="portcalc" class="section theme-gold">
+      <div class="sec-header">
+        <div class="sec-icon">📈</div>
+        <div class="sec-title">
+          <h2>2. لماذا تنمو الأرباح 4.7x بينما تنمو المبيعات 2.3x؟ (<span class="en">Margin Expansion Math</span>)</h2>
+          <p>لاحظ في إحصائية هورموزي: بعد 24 شهر المبيعات بتزيد 2.3x، لكن <strong>صافي الربح بيزيد 4.7x</strong>! لأن إصلاح التسعير والـ Retention والتعقيد بيرفع الهامش فوراً!</p>
+        </div>
+      </div>
+
+      <div class="tool-box gold">
+        <h3 style="font-size:1.2rem; font-weight:900;">🧮 طبّق متوسط أرقام محفظة هورموزي على مشروعك إنت (أول سنة وسنتين):</h3>
+        <div class="slider-grid">
+          <div class="slider-card">
+            <label><span>💼 مبيعاتك السنوية الحالية (Revenue)</span><span id="pRevV">1,000,000</span></label>
+            <input type="range" id="pRev" min="100000" max="20000000" step="100000" value="1000000">
+          </div>
+          <div class="slider-card">
+            <label><span>💰 صافي ربحك السنوي الحالي (Profit)</span><span id="pProfV">150,000</span></label>
+            <input type="range" id="pProf" min="20000" max="5000000" step="20000" value="150000">
+          </div>
+        </div>
+        <div class="result-banner">
+          <div>
+            <div style="font-size:0.9rem; color:#fde68a;">التحول المتوقع بمتوسط محفظة Acquisition.com (رفع السعر + Money Model + تقليل التسرّب):</div>
+            <div id="pOutDetail" style="font-weight:800; font-size:0.96rem; margin-top:4px; color:#a7f3d0;"></div>
+          </div>
+          <div class="big-stat" id="pOutMain">705,000 ربح!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: VAN WESTENDORP PRICE SENSITIVITY METER (JULY 2026) -->
+    <!-- ========================================================= -->
+    <section id="vw" class="section theme-blue">
+      <div class="sec-header">
+        <div class="sec-icon">🧪</div>
+        <div class="sec-title">
+          <h2>3. مقياس تسعير <span class="en">Van Westendorp</span> العلمي (من مقابلة يوليو 2026)</h2>
+          <p>في لقاء Diary of a CEO (يوليو 2026)، كشف هورموزي عن أداة علمية تقدر تسأل بيها 20 عميل قبل ما تطلق منتجك عشان تعرف السعر المثالي بالمللي!</p>
+        </div>
+      </div>
+
+      <div class="tool-box blue">
+        <h3 style="font-size:1.2rem; font-weight:900;">🔬 اسأل عملاءك الـ 4 أسئلة دول وحرّك الأرقام عشان تطلع "منطقة السعر الذهبي":</h3>
+        <div class="slider-grid">
+          <div class="slider-card blue">
+            <label><span>1. رخيص لدرجة تشك في جودته (Too Cheap)</span><span id="vw1v">500</span></label>
+            <input type="range" id="vw1" min="100" max="10000" step="100" value="500">
+          </div>
+          <div class="slider-card blue">
+            <label><span>2. سعر لقطة وممتاز (Bargain)</span><span id="vw2v">1,500</span></label>
+            <input type="range" id="vw2" min="200" max="15000" step="100" value="1500">
+          </div>
+          <div class="slider-card blue">
+            <label><span>3. بدأ يبقى غالي بس معقول (Expensive)</span><span id="vw3v">3,500</span></label>
+            <input type="range" id="vw3" min="500" max="25000" step="100" value="3500">
+          </div>
+          <div class="slider-card blue">
+            <label><span>4. غالي مستحيل أدفعه (Too Expensive)</span><span id="vw4v">6,000</span></label>
+            <input type="range" id="vw4" min="1000" max="40000" step="500" value="6000">
+          </div>
+        </div>
+        <div class="result-banner" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);">
+          <div>
+            <div style="font-size:0.9rem; color:#bfdbfe;">منطقة التسعير المثالية لمنتجك (أعلى ربح بدون حرق الثقة):</div>
+            <div id="vwAdvice" style="font-weight:800; font-size:0.96rem; margin-top:4px; color:#fde68a;"></div>
+          </div>
+          <div class="big-stat" id="vwSweet" style="color:#93c5fd;">2,500 – 3,500</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: BEAR / BASE / BULL + 10-FILE DATA ROOM -->
+    <!-- ========================================================= -->
+    <section id="bbb" class="section theme-rose">
+      <div class="sec-header">
+        <div class="sec-icon">⚖️</div>
+        <div class="sec-title">
+          <h2>4. إطار القرار <span class="en">Bear / Base / Bull</span> وملف الـ 48 ساعة (<span class="en">Oct 2026</span>)</h2>
+          <p>إزاي تحمي شركتك من القرارات العاطفية (زي صرف 60,000$ على معرض غلط)، وتكون جاهز لأي صفقة استحواذ في 48 ساعة!</p>
+        </div>
+      </div>
+
+      <div class="tool-box" style="border-color:var(--rose-border);">
+        <h3 style="font-size:1.2rem; font-weight:900;">🤔 بتفكر تصرف مبلغ كبير دلوقتي (مكتب، موظفين، حملة، معرض)؟ اختبره بـ 3 سيناريوهات:</h3>
+        <div class="bbb-grid">
+          <div class="bbb-card">
+            <strong>🐻 1. أسوأ سيناريو (Bear Case):</strong>
+            <p style="font-size:0.84rem; color:var(--text-muted);">لو المبيعات وقعت 30%، القرار ده آمن؟</p>
+            <select id="bBear">
+              <option value="no">لأ، هيعصر الكاش بتاعي</option>
+              <option value="yes">آه، الشركة هتفضل بأمان</option>
+            </select>
+          </div>
+          <div class="bbb-card">
+            <strong>⚖️ 2. السيناريو الطبيعي (Base Case):</strong>
+            <p style="font-size:0.84rem; color:var(--text-muted);">لو الدنيا مشيت زي الشهر اللي فات؟</p>
+            <select id="bBase">
+              <option value="no">لأ، العائد بطيء أو مش مضمون</option>
+              <option value="yes">آه، هيغطي تكلفته ويكسب</option>
+            </select>
+          </div>
+          <div class="bbb-card">
+            <strong>🐂 3. أفضل سيناريو (Bull Case):</strong>
+            <p style="font-size:0.84rem; color:var(--text-muted);">لو الدنيا طارت والمبيعات زادت؟</p>
+            <select id="bBull">
+              <option value="yes">آه، هيكون ضربة معلم</option>
+              <option value="no">لأ، حتى في أحسن الأحوال ضعيف</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-banner" style="background:linear-gradient(135deg,#0f172a,#4c0519);" id="bbbOut"></div>
+      </div>
+
+      <div class="callout gold">
+        <div style="font-size:1.5rem;">📁</div>
+        <div>
+          <strong>قاعدة الـ 48 ساعة (<span class="en">10-File Data Room</span>):</strong>
+          <p style="font-size:0.93rem; margin-top:4px;">
+            الصفقات الكبيرة بتيجي فجأة وبتخلص في يومين! احتفظ بفولدر من 10 ملفات متحدثة كل 3 شهور (القوائم المالية، التدفق النقدي، عقود العملاء، عقود الشركاء، نسب التسرّب، أرقام الإعلانات، والهيكل الإداري). لما يبعتلك مستثمر يوم الثلاثاء، تدخل الاجتماع الأربعاء وتقفل الصفقة الخميس!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: WEALTH MATH & SURVIVING THE AI SLOP ERA -->
+    <!-- ========================================================= -->
+    <section id="wealth" class="section theme-purple">
+      <div class="sec-header">
+        <div class="sec-icon">💰</div>
+        <div class="sec-title">
+          <h2>5. معادلة الثروة القاسية والنجاة في عصر الـ AI (<span class="en">July 2026 Thesis</span>)</h2>
+          <p>تحذير هورموزي الصريح للمستقبل: أصحاب البيزنس اللي بيعتمدوا على محتوى AI سطحي هينقرضوا — البقاء للأشياء اللي الـ AI ميعرفش يقلدها!</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag tag-purple">توزيع الفلوس في السوق (Rule of 67%)</span>
+          <h3>مين اللي معاه الفلوس فعلاً؟</h3>
+          <p>حسب الأرقام اللي عرضها هورموزي في يوليو 2026: من كل 100 دولار ثروة، <strong>أغنى 1% معاهم 31 دولار</strong>، والـ <strong>9% اللي بعدهم معاهم 36 دولار</strong> (يعني أغنى 10% في السوق معاهم <strong>67% من الكاش</strong>!)، بينما الـ 50% اللي تحت بيتخانقوا على <strong>2 دولار بس</strong>!</p>
+          <div class="example-box">
+            <strong>الدرس القاسي:</strong> بدل ما تحرق أعصابك في حرب الأسعار الرخيصة، طوّر منتجك وسعرك عشان تخدم الناس اللي معاها فلوس تدفع ومقدّرة الجودة (<span class="en">Price forces you to become excellent</span>).
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-purple">إزاي تكسب في عصر الـ AI؟</span>
+          <h3>ابني الحاجات اللي الـ AI ميعرفش يعملها!</h3>
+          <p>الذكاء الاصطناعي خلّى تكلفة كتابة المقالات والتصاميم والـ "AI Slop" تقرب من الصفر! الميزة التنافسية في السنوات الجاية هي 3 حاجات بس:<br>
+          1. <strong>الاحتفاظ بالعميل (<span class="en">Deep Retention</span>):</strong> علاقاته ونتائجه جوه مجتمعك.<br>
+          2. <strong>المصداقية الواقعية (<span class="en">Real-World Proof</span>):</strong> تجارب حقيقية وأرقام على أرض الواقع مش كلام إنترنت.<br>
+          3. <strong>الصبر لعقود:</strong> استخدام الـ AI لتوفير العمالة، مش لتفويض عقلك وحكمك البشري!</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>💎 اكتملت الموسوعة العشرية الكاملة لأليكس وليلى هورموزي 100% (Parts 1 → 10)</strong></p>
+    <p style="font-size:0.84rem; color:#94a3b8; margin-top:6px;">من أول سؤال في مكالمة بيع لحد قصص شركات Acquisition.com الواقعية والنجاة في عصر الـ AI ⚡</p>
+  </footer>
+
+  <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    // 2. Dark Mode Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    });
+
+    // 3. 5 Real Turnaround Cases
+    const casesData = {
+      cash: {
+        title: '💸 قصة الشركة اللي فاكرة معاها 8 شهور أمان.. وكانت هتفلس بعد 11 أسبوع!',
+        stuck: 'صاحب الشركة كان مطمن عشان قائمة الأرباح والخسائر الورقية (P&L) بتقول إنه كسبان وعنده تغطية 8 شهور، فكان بيصرف عادي ومش قلقان من التحصيل.',
+        fix: 'فريق Acquisition.com عمله خريطة التدفق النقدي الفعلي (Real Cash Flow: اللي دخل البنك فعلاً ضد الالتزامات والمرتبات اللي هتطلع)، فاكتشفوا الكارثة: فاضل 11 أسبوع فقط والكاش يخلص!',
+        res: '✅ النتيجة: أنقذوا الشركة فوراً بتحويل التحصيل لكاش مقدم وتأجيل المصاريف غير العاجلة باستخدام إطار Bear/Base/Bull!'
+      },
+      emails: {
+        title: '📧 قصة شركة الـ B2B: من 20 إيميل "مثالي" مبيجبش نتايج إلى 2,000 إيميل يومياً!',
+        stuck: 'فريق المبيعات كان بيضيع ساعات في تخصيص عدد قليل جداً من الإيميلات الباردة، ومع قلة الردود افتكروا إن "السوق واقف والإيميل البارد مات".',
+        fix: 'هورموزي طبّق قاعدة الحجم (Volume Strategy) من كتاب $100M Leads: أتمتة العملية بالكامل لإرسال 2,000 إيميل يومياً بعرض واضح وبسيط، بدل البطء في التخصيص اليدوي.',
+        res: '✅ النتيجة: رغم تقليل التخصيص الشخصي لكل إيميل، الحجم الضخم ولّد تفاعل مستمر ومكالمات بيع ثابتة يومياً!'
+      },
+      ibc: {
+        title: '🏦 قصة شركة IBC Global وربط الوكالة التسويقية بنظام هورموزي (إطلاق 2025)',
+        stuck: 'شركة استشارات مالية كانت شغالة مع وكالة تسويق خارجية لوحدها، من غير تقارير مربوطة مباشرة بالـ Money Models ومؤشرات الربح.',
+        fix: 'مدير محفظة من Acquisition.com دخل في التقارير الأسبوعية ومكالمات التقييم لربط إعلانات الوكالة مباشرة بعائد العميل وأنظمة العروض التكميلية.',
+        res: '✅ النتيجة: تضاعفت نتائجها لدرجة إن هورموزي عرض IBC Global رسمياً على المسرح كدراسة حالة حية في حفل إطلاق $100M Money Models!'
+      },
+      skool: {
+        title: '🎮 قصة تحوّل Skool vs منصات الكورسات التقليدية (2–3x تفاعل أعلى)',
+        stuck: 'في صناعة الكورسات الأونلاين، 80%+ من الطلاب بيشتروا الكورس ومبيفتحوش الدرس التالت لأنهم حاسين بالوحدة والملل (عُقدة التسرّب).',
+        fix: 'هورموزي استثمر في Skool (وصفها بأكبر استثمار في حياته)، وعكس النموذج: المجتمع والتنافس بالـ Gamification (النقاط والمستويات والـ Skool Games) بقوا الأساس، والكورس جواهم.',
+        res: '✅ النتيجة: تفاعل الأعضاء أعلى بـ 2 إلى 3 أضعاف من المنصات التقليدية، والطلاب بيكملوا الكورسات ويجددوا اشتراكاتهم!'
+      },
+      mail: {
+        title: '📬 سر حملة الـ 1,100 نسخة إعلان + البريد الورقي الفيزيائي (حملة 106M$)',
+        stuck: 'الكل بيعتمد على 3 إعلانات ديجيتال بس وإيميل ممل في زحمة السوشيال ميديا، فالإعلانات بتتحرق ومحدش بيحضر الإيفنت.',
+        fix: 'في حملة إطلاق كتابه في أغسطس 2025، أطلق الفريق أكتر من 1,100 تنويعة إعلان + استخدموا دعوات مطبوعة وكتب ورقية وصلت بالبريد الفيزيائي لبيوت ومكاتب العملاء الكبار!',
+        res: '✅ النتيجة: نسبة حضور وحماس قياسية وحجز رقم جينيس بـ 2.9 مليون نسخة في 24 ساعة و106 مليون$ في ويك إند!'
+      }
+    };
+
+    const caseBtns = document.querySelectorAll('#caseBtns .pill-btn');
+    const caseOut = document.getElementById('caseOutput');
+    function renderCase(k) {
+      const c = casesData[k];
+      caseOut.innerHTML = `
+        <h3 style="font-size:1.25rem; font-weight:900; margin-bottom:8px;">${c.title}</h3>
+        <div class="case-grid">
+          <div class="case-stuck"><strong>🔴 إيه اللي كان موقف الشركة؟</strong><p style="font-size:0.91rem; margin-top:6px;">${c.stuck}</p></div>
+          <div class="case-fix"><strong>🔵 تدخل هورموزي الدقيق:</strong><p style="font-size:0.91rem; margin-top:6px;">${c.fix}</p></div>
+          <div class="case-res"><strong>🟢 النتيجة الحقيقية:</strong><p style="font-size:0.91rem; margin-top:6px; font-weight:800;">${c.res}</p></div>
+        </div>
+      `;
+    }
+    caseBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        caseBtns.forEach(x => x.classList.remove('active-em'));
+        b.classList.add('active-em');
+        renderCase(b.dataset.case);
+      });
+    });
+    renderCase('cash');
+
+    // 4. Portfolio Multiplier Calculator
+    const pRev = document.getElementById('pRev');
+    const pProf = document.getElementById('pProf');
+    function updatePort() {
+      const r = Number(pRev.value);
+      const p = Number(pProf.value);
+      document.getElementById('pRevV').textContent = r.toLocaleString();
+      document.getElementById('pProfV').textContent = p.toLocaleString();
+
+      const r12 = Math.round(r * 1.8);
+      const p12 = Math.round(p * 3.01);
+      const r24 = Math.round(r * 2.3);
+      const p24 = Math.round(p * 4.7);
+
+      document.getElementById('pOutMain').textContent = p24.toLocaleString() + ' ربح!';
+      document.getElementById('pOutDetail').textContent =
+        `• بعد 12 شهر: مبيعات ${r12.toLocaleString()} (1.8x) | صافي ربح ${p12.toLocaleString()} (3.01x)\n` +
+        `• بعد 24 شهر: مبيعات ${r24.toLocaleString()} (2.3x) | صافي ربح ${p24.toLocaleString()} (4.7x)`;
+    }
+    [pRev, pProf].forEach(el => el.addEventListener('input', updatePort));
+    updatePort();
+
+    // 5. Van Westendorp Simulator
+    const vw1 = document.getElementById('vw1');
+    const vw2 = document.getElementById('vw2');
+    const vw3 = document.getElementById('vw3');
+    const vw4 = document.getElementById('vw4');
+
+    function updateVW() {
+      const v1 = Number(vw1.value);
+      const v2 = Math.max(v1 + 200, Number(vw2.value));
+      const v3 = Math.max(v2 + 300, Number(vw3.value));
+      const v4 = Math.max(v3 + 500, Number(vw4.value));
+
+      document.getElementById('vw1v').textContent = v1.toLocaleString();
+      document.getElementById('vw2v').textContent = v2.toLocaleString();
+      document.getElementById('vw3v').textContent = v3.toLocaleString();
+      document.getElementById('vw4v').textContent = v4.toLocaleString();
+
+      const sweetLow = Math.round((v2 + v3) / 2);
+      const sweetHigh = v3;
+      document.getElementById('vwSweet').textContent = `${sweetLow.toLocaleString()} – ${sweetHigh.toLocaleString()}`;
+      document.getElementById('vwAdvice').textContent = `أبعد تماماً عن البيع تحت ${v2.toLocaleString()} (بتضيع فلوس على الترابيزة) — أفضل نقطة توازن بين المبيعات والربح هي بين ${sweetLow.toLocaleString()} و ${sweetHigh.toLocaleString()}!`;
+    }
+    [vw1, vw2, vw3, vw4].forEach(el => el.addEventListener('input', updateVW));
+    updateVW();
+
+    // 6. Bear / Base / Bull Decision Rule
+    const bBear = document.getElementById('bBear');
+    const bBase = document.getElementById('bBase');
+    const bBull = document.getElementById('bBull');
+
+    function updateBBB() {
+      const yesCount = [bBear.value, bBase.value, bBull.value].filter(v => v === 'yes').length;
+      const out = document.getElementById('bbbOut');
+      if (yesCount >= 2) {
+        out.innerHTML = `
+          <div><div style="font-size:0.9rem; color:#86efac;">قرار قاعدة Acquisition.com (وافق ${yesCount} من 3 سيناريوهات):</div>
+          <div style="font-weight:800; font-size:1.05rem; color:#fde68a; margin-top:4px;">✅ انطلق ونفّذ القرار بثقة! العائد متوازن والمخاطرة محسوبة.</div></div>
+          <div class="big-stat" style="color:#86efac;">GO ✅</div>
+        `;
+      } else {
+        out.innerHTML = `
+          <div><div style="font-size:0.9rem; color:#fca5a5;">قرار قاعدة Acquisition.com (رفض 2+ سيناريوهات — زي قصة المعرض بـ 60,000$!):</div>
+          <div style="font-weight:800; font-size:1.05rem; color:#fde68a; margin-top:4px;">✋ استنى وما تصرفش دلوقتي! حسّن وضع الكاش أو قلل التكلفة الأول قبل التنفيذ.</div></div>
+          <div class="big-stat" style="color:#fca5a5;">WAIT ✋</div>
+        `;
+      }
+    }
+    [bBear, bBase, bBull].forEach(el => el.addEventListener('change', updateBBB));
+    updateBBB();
+  </script>
+</body>
+</html>

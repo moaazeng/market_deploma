@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  :root[data-theme="lumen-dawn"] {
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-arabic: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --app-font-size: 18px;
+
+    /* Theme 1: Lumen Dawn Sky (Uplifting Azure & Sunlit Amber) */
+    --sc-canvas: #EAF2FB;
+    --sc-surface: #FFFFFF;
+    --sc-surface-muted: #F3F8FE;
+    --sc-header-bg: rgba(255, 255, 255, 0.88);
+    --sc-ink: #0B1528;
+    --sc-ink-body: #1E293B;
+    --sc-ink-muted: #475569;
+    --sc-border: #C9DBF0;
+    --sc-accent: #0284C7;
+    --sc-accent-hover: #0369A1;
+    --sc-accent-soft: #E0F2FE;
+    --sc-accent-2: #65A30D;
+    --sc-cta-bg: #F59E0B;
+    --sc-cta-ink: #0B1528;
+    --sc-hero-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 242, 254, 0.88) 55%, rgba(254, 243, 199, 0.82) 100%);
+    --sc-prism-1: rgba(2, 132, 199, 0.42);
+    --sc-prism-2: rgba(245, 158, 11, 0.40);
+    --sc-orb-1: rgba(2, 132, 199, 0.16);
+    --sc-orb-2: rgba(245, 158, 11, 0.16);
+    --sc-orb-3: rgba(101, 163, 13, 0.12);
+    --sc-card-shadow: 0 6px 24px -6px rgba(11, 21, 40, 0.08), 0 1px 3px rgba(11, 21, 40, 0.05);
+  }
+
+  :root[data-theme="krung-sunset"] {
+    /* Theme 2: Krung Bangkok Sunset (Velvet Peach & Tangerine Rose) */
+    --sc-canvas: #FCE2D2;
+    --sc-surface: #FFFDFB;
+    --sc-surface-muted: #FDF2EB;
+    --sc-header-bg: rgba(255, 251, 248, 0.90);
+    --sc-ink: #1F1418;
+    --sc-ink-body: #3A272D;
+    --sc-ink-muted: #6C4F58;
+    --sc-border: #F2C4AE;
+    --sc-accent: #EA580C;
+    --sc-accent-hover: #C2410C;
+    --sc-accent-soft: #FFF1E6;
+    --sc-accent-2: #E11D48;
+    --sc-cta-bg: #1F1418;
+    --sc-cta-ink: #FFFDFB;
+    --sc-hero-bg: linear-gradient(135deg, rgba(255, 253, 251, 0.94) 0%, rgba(255, 237, 213, 0.90) 55%, rgba(255, 228, 230, 0.85) 100%);
+    --sc-prism-1: rgba(234, 88, 12, 0.42);
+    --sc-prism-2: rgba(225, 29, 72, 0.36);
+    --sc-orb-1: rgba(234, 88, 12, 0.16);
+    --sc-orb-2: rgba(225, 29, 72, 0.14);
+    --sc-orb-3: rgba(245, 158, 11, 0.16);
+    --sc-card-shadow: 0 8px 26px -8px rgba(120, 50, 30, 0.12), 0 1px 3px rgba(31, 20, 24, 0.05);
+  }
+
+  :root[data-theme="mossline-oasis"] {
+    /* Theme 3: Mossline Botanical (Living Emerald & Crisp Lime) */
+    --sc-canvas: #E2EFE6;
+    --sc-surface: #FCFDFB;
+    --sc-surface-muted: #EFF6F1;
+    --sc-header-bg: rgba(250, 253, 250, 0.90);
+    --sc-ink: #10291A;
+    --sc-ink-body: #1E402C;
+    --sc-ink-muted: #456853;
+    --sc-border: #BED8C6;
+    --sc-accent: #059669;
+    --sc-accent-hover: #047857;
+    --sc-accent-soft: #ECFDF5;
+    --sc-accent-2: #65A30D;
+    --sc-cta-bg: #C6F35C;
+    --sc-cta-ink: #10291A;
+    --sc-hero-bg: linear-gradient(135deg, rgba(252, 253, 251, 0.95) 0%, rgba(236, 253, 245, 0.90) 55%, rgba(236, 252, 203, 0.80) 100%);
+    --sc-prism-1: rgba(5, 150, 105, 0.42);
+    --sc-prism-2: rgba(132, 204, 22, 0.45);
+    --sc-orb-1: rgba(5, 150, 105, 0.15);
+    --sc-orb-2: rgba(198, 243, 92, 0.25);
+    --sc-orb-3: rgba(16, 185, 129, 0.12);
+    --sc-card-shadow: 0 8px 24px -8px rgba(16, 41, 26, 0.10), 0 1px 3px rgba(16, 41, 26, 0.05);
+  }
+
+  :root[data-theme="melli-lilac"] {
+    /* Theme 4: Melli 3D Lavender (Luminous Lilac & Royal Violet) */
+    --sc-canvas: #EAE3FC;
+    --sc-surface: #FEFCFF;
+    --sc-surface-muted: #F5F1FE;
+    --sc-header-bg: rgba(254, 252, 255, 0.90);
+    --sc-ink: #0D0B1A;
+    --sc-ink-body: #272244;
+    --sc-ink-muted: #544D78;
+    --sc-border: #D4C8F7;
+    --sc-accent: #6D28D9;
+    --sc-accent-hover: #5B21B6;
+    --sc-accent-soft: #F3E8FF;
+    --sc-accent-2: #C026D3;
+    --sc-cta-bg: #5B3BD1;
+    --sc-cta-ink: #FFFFFF;
+    --sc-hero-bg: linear-gradient(135deg, rgba(254, 252, 255, 0.95) 0%, rgba(243, 232, 255, 0.90) 55%, rgba(250, 232, 255, 0.85) 100%);
+    --sc-prism-1: rgba(109, 40, 217, 0.42);
+    --sc-prism-2: rgba(192, 38, 211, 0.36);
+    --sc-orb-1: rgba(109, 40, 217, 0.16);
+    --sc-orb-2: rgba(192, 38, 211, 0.13);
+    --sc-orb-3: rgba(91, 59, 209, 0.14);
+    --sc-card-shadow: 0 8px 26px -8px rgba(59, 28, 120, 0.11), 0 1px 3px rgba(13, 11, 26, 0.05);
+  }
+
+  :root[data-theme="lauberhorn-gold"] {
+    /* Theme 5: Lauberhorn Alpine Gold (Warm Swiss Cream, Amber & Glacier Teal) */
+    --sc-canvas: #F4ECE0;
+    --sc-surface: #FFFCF7;
+    --sc-surface-muted: #FAF3E8;
+    --sc-header-bg: rgba(255, 252, 247, 0.92);
+    --sc-ink: #221F1A;
+    --sc-ink-body: #3A342B;
+    --sc-ink-muted: #685E50;
+    --sc-border: #E0D2BC;
+    --sc-accent: #B45309;
+    --sc-accent-hover: #92400E;
+    --sc-accent-soft: #FEF3C7;
+    --sc-accent-2: #0F766E;
+    --sc-cta-bg: #F6B733;
+    --sc-cta-ink: #221F1A;
+    --sc-hero-bg: linear-gradient(135deg, rgba(255, 252, 247, 0.95) 0%, rgba(254, 243, 199, 0.86) 55%, rgba(204, 251, 241, 0.72) 100%);
+    --sc-prism-1: rgba(217, 119, 6, 0.45);
+    --sc-prism-2: rgba(15, 118, 110, 0.38);
+    --sc-orb-1: rgba(246, 183, 51, 0.22);
+    --sc-orb-2: rgba(15, 118, 110, 0.13);
+    --sc-orb-3: rgba(217, 119, 6, 0.15);
+    --sc-card-shadow: 0 8px 24px -8px rgba(70, 48, 24, 0.10), 0 1px 3px rgba(34, 31, 26, 0.05);
+  }
+
+  html {
+    font-size: var(--app-font-size);
+  }
+
+  html[data-font-scale="standard"] {
+    --app-font-size: 16.5px;
+  }
+
+  html[data-font-scale="comfort"] {
+    --app-font-size: 18px;
+  }
+
+  html[data-font-scale="large"] {
+    --app-font-size: 19.5px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--sc-canvas);
+    color: var(--sc-ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background-color 260ms ease, color 220ms ease;
+  }
+
+  [dir="rtl"] {
+    font-family: var(--font-arabic);
+    line-height: 1.85;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background-color: var(--sc-accent-soft);
+    color: var(--sc-ink);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================================
+ * CALM WHITESPACE & FIGURE-GROUND CONTRAST SYSTEM
+ * Separates light reading slabs cleanly from each theme's live shader canvas
+ * and widens vertical breathing room without affecting dark/gradient banners.
+ * ============================================================================ */
+@media screen {
+  .sc-study-canvas {
+    color: var(--sc-ink);
+  }
+
+  /* Elevate literal .bg-white study cards with the active theme surface & shadow */
+  .sc-study-canvas .bg-white {
+    background-color: var(--sc-surface);
+    border-color: var(--sc-border);
+    box-shadow: var(--sc-card-shadow);
+  }
+
+  /* Generous vertical rhythm between top-level stacked module blocks */
+  .sc-study-canvas > div > .space-y-8,
+  .sc-study-canvas > div > .space-y-6,
+  .sc-study-canvas > div > .space-y-10 {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .sc-study-canvas > div > .space-y-8 > *,
+  .sc-study-canvas > div > .space-y-6 > *,
+  .sc-study-canvas > div > .space-y-10 > * {
+    margin-block-start: 0;
+    margin-block-end: 0;
+  }
+
+  /* Balanced editorial headlines */
+  .sc-study-canvas h1,
+  .sc-study-canvas h2,
+  .sc-study-canvas h3 {
+    text-wrap: balance;
+  }
+}
+
+/* ============================================================================
+ * BRIGHT COGNITIVE MOTION SYSTEM (Lumen Solar Fog, Facet Glass, Mossline, Noa)
+ * Pure GPU-composited properties (transform, opacity, stroke-dashoffset)
+ * ============================================================================ */
+
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(28px, -18px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-22px, 14px, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+}
+
+@keyframes moteFloat {
+  0% {
+    transform: translate3d(0px, 0px, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.78;
+  }
+  75% {
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(26px, -72px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes waveBounce {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes strokeDraw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes softRiseFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-aurora-slow {
+  animation: auroraDrift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-aurora-reverse {
+  animation: auroraDrift 22s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+.animate-mote {
+  animation: moteFloat var(--mote-dur, 11s) ease-in-out var(--mote-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-wave-bar {
+  animation: waveBounce var(--wave-dur, 0.7s) ease-in-out var(--wave-delay, 0s) infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.animate-stroke-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: strokeDraw 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fadeIn {
+  animation: softRiseFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Liquid Glass Specular Bevel Edge (Facet Glass × Asme Light-Mode Mask Composite) */
+.liquid-glass-light {
+  position: relative;
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+}
+
+.liquid-glass-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    var(--sc-prism-1, rgba(2, 132, 199, 0.4)) 38%,
+    var(--sc-prism-2, rgba(245, 158, 11, 0.38)) 72%,
+    rgba(255, 255, 255, 0.85) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Word-by-word RTL-safe mask container (never splits Arabic ligatures) */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+/* 3D Perspective Flashcard Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Accessibility: Strict respect for reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-slow,
+  .animate-aurora-reverse,
+  .animate-mote,
+  .animate-wave-bar,
+  .animate-stroke-draw,
+  .animate-fadeIn {
+    animation: none !important;
+    transition: none !important;
+  }
+  .animate-stroke-draw {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Custom Print styles for clean, comprehensive PDF generation */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Theme-Aware Cognitive Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sc-surface-muted, #f1f5f9);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sc-border, #cbd5e1);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sc-accent, #0284c7);
+}

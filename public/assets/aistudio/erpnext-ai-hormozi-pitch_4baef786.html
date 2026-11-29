@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Powered ERPNext | العرض التقديمي وترسانة البيع بأسلوب أليكس هورموزي (AR/EN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f0;
+      --grid-dot: rgba(17, 24, 39, 0.08);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --surface-alt: #f2ede2;
+      --ink: #0f172a;
+      --soft: #475569;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-gold: rgba(180, 125, 15, 0.45);
+      --gold: #b45309;
+      --gold-dim: rgba(217, 119, 6, 0.12);
+      --emerald: #047857;
+      --emerald-dim: rgba(4, 120, 87, 0.1);
+      --crimson: #be123c;
+      --crimson-dim: rgba(190, 18, 60, 0.1);
+      --royal: #1d4ed8;
+      --royal-dim: rgba(29, 78, 216, 0.1);
+      --shadow: 0 22px 50px -14px rgba(15, 23, 42, 0.12);
+    }
+
+    body.obsidian {
+      --bg: #060911;
+      --grid-dot: rgba(245, 197, 66, 0.08);
+      --surface: rgba(13, 19, 34, 0.9);
+      --surface-solid: #0d1322;
+      --surface-alt: #131b2e;
+      --ink: #f8fafc;
+      --soft: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-gold: rgba(245, 197, 66, 0.42);
+      --gold: #f5c542;
+      --gold-dim: rgba(245, 197, 66, 0.14);
+      --emerald: #34d399;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --crimson: #fb7185;
+      --crimson-dim: rgba(244, 63, 94, 0.14);
+      --royal: #60a5fa;
+      --royal-dim: rgba(59, 130, 246, 0.14);
+      --shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.78);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid-dot) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    /* Interactive Whiteboard Marker Overlay */
+    #markerCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      z-index: 1500; pointer-events: none;
+    }
+    #markerCanvas.active { pointer-events: auto; cursor: crosshair; }
+
+    /* Sticky Toolbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 1600;
+      background: var(--surface); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold); padding: 10px 20px;
+    }
+    .topbar-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1rem; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #f5c542, #b45309); color: #060911;
+      display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-weight: 900;
+    }
+    .tb-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 13px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.82rem;
+      cursor: pointer; text-decoration: none; transition: all 0.18s;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold); }
+    .btn.gold { background: linear-gradient(135deg, #f5c542, #d97706); color: #060911; border-color: transparent; font-weight: 900; }
+    .btn.active-mode { background: var(--royal); color: #fff; border-color: var(--royal); }
+    .btn.active-pen { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .c-dot { width: 17px; height: 17px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; display: none; }
+    .c-dot.show { display: inline-block; }
+    .c-dot.sel { transform: scale(1.25); border-color: var(--ink); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 18px 90px; }
+
+    /* Mode Containers */
+    .mode-view { display: none; }
+    .mode-view.active { display: block; animation: fadeIn 0.25s ease; }
+
+    /* Slide Card Aesthetics */
+    .slide-nav {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;
+      background: var(--surface); padding: 10px 14px; border-radius: 16px; border: 1px solid var(--border);
+    }
+    .s-pill {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink);
+      padding: 6px 13px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.8rem; cursor: pointer;
+    }
+    .s-pill.active { background: var(--gold); color: #060911; border-color: var(--gold); font-weight: 900; }
+
+    .slide {
+      display: none; background: var(--surface); border: 2px solid var(--border-gold);
+      border-radius: 26px; padding: 34px 30px; box-shadow: var(--shadow); min-height: 520px;
+      flex-direction: column; justify-content: space-between;
+    }
+    .slide.active { display: flex; animation: fadeIn 0.25s ease; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      background: var(--gold-dim); color: var(--gold); border: 1px solid var(--border-gold);
+      padding: 4px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; margin-bottom: 12px;
+    }
+    .slide h1 { font-size: clamp(1.65rem, 3.3vw, 2.55rem); font-weight: 900; line-height: 1.32; margin-bottom: 12px; }
+    .bilingual-box {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin: 12px 0;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px;
+    }
+    .card.white { background: var(--surface); box-shadow: var(--shadow); }
+    .card.pain { border-right: 4px solid var(--crimson); }
+    .card.good { border-right: 4px solid var(--emerald); }
+    .card.gold-top { border-top: 4px solid var(--gold); }
+
+    /* Whiteboard Equation */
+    .eq-box {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px 16px; text-align: center; margin: 14px 0;
+    }
+    .eq-row { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .eq-pill { padding: 9px 16px; border-radius: 12px; font-weight: 900; font-size: 0.9rem; }
+    .eq-top { background: var(--emerald-dim); color: var(--emerald); border: 1.5px solid var(--emerald); }
+    .eq-bot { background: var(--crimson-dim); color: var(--crimson); border: 1.5px solid var(--crimson); }
+    .eq-bar { width: min(560px, 92%); height: 4px; background: var(--ink); margin: 12px auto; border-radius: 4px; }
+
+    /* AI Pipeline Flow Visualization */
+    .pipe-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .pipe-flow {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 12px;
+    }
+    .pipe-step {
+      background: #0b1120; color: #f8fafc; border: 1px solid rgba(245,197,66,0.35);
+      border-radius: 16px; padding: 14px; position: relative;
+    }
+    .pipe-step strong { color: #f5c542; display: block; font-size: 0.85rem; margin-bottom: 4px; }
+    .pipe-step span { font-size: 0.84rem; color: #cbd5e1; display: block; }
+
+    /* Dynamic Decision Optimizer Mockup */
+    .cockpit {
+      background: #0a0f1d; color: #f8fafc; border: 2px solid rgba(245,197,66,0.45);
+      border-radius: 20px; padding: 20px; margin-top: 12px;
+    }
+    .kpi-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+    .kpi-m { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px; }
+    .kpi-m strong { font-family: 'Inter', sans-serif; font-size: 1.25rem; color: #34d399; display: block; direction: ltr; text-align: right; }
+
+    /* Value Stack */
+    .stack-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 11px 15px; border-radius: 12px; margin-bottom: 8px; font-weight: 800; font-size: 0.9rem;
+    }
+    .stack-price { font-family: 'Inter', sans-serif; color: var(--gold); font-weight: 900; white-space: nowrap; }
+
+    /* BD War-Board Section */
+    .section-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 26px; margin-bottom: 22px; box-shadow: var(--shadow);
+    }
+    .section-box h2 { font-size: 1.35rem; font-weight: 900; margin-bottom: 10px; }
+
+    .script-dark {
+      background: #0b1120; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 16px; padding: 18px; margin-top: 12px;
+    }
+    .s-en { font-family: 'Inter', sans-serif; direction: ltr; text-align: left; color: #93c5fd; font-size: 0.85rem; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.16); }
+    .s-ar { color: #fde68a; font-weight: 700; font-size: 0.95rem; white-space: pre-line; }
+
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 22px;
+      padding-top: 14px; border-top: 1px dashed var(--border); flex-wrap: wrap; gap: 10px;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <canvas id="markerCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">AI</div>
+        <div>
+          <span>منظومة <span class="en">AI-Powered ERPNext</span></span>
+          <span class="en" style="font-size:0.72rem; color:var(--gold); display:block; line-height:1;">HORMOZI B2B PRESENTATION &amp; BD PLAYBOOK</span>
+        </div>
+      </div>
+
+      <div class="tb-group">
+        <button class="btn active-mode" id="btnModeDeck" onclick="switchMode('deck')">🎬 العرض التقديمي (7 شرائح)</button>
+        <button class="btn" id="btnModeBD" onclick="switchMode('bd')">⚔️ ترسانة البيع والـ 10 اعتراضات (BD)</button>
+        <button class="btn" id="penBtn" onclick="togglePen()">🖊️ قلم السبورة</button>
+        <span class="c-dot sel" style="background:#be123c;" onclick="setColor('#be123c',this)"></span>
+        <span class="c-dot" style="background:#d97706;" onclick="setColor('#d97706',this)"></span>
+        <span class="c-dot" style="background:#0f172a;" onclick="setColor('#0f172a',this)"></span>
+        <button class="btn" id="clrBtn" style="display:none;" onclick="clearPen()">🧹 مسح</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">🖤 ليلي</button>
+        <a href="index.html" class="btn">🏠 الأكاديمية</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- MODE 1: LIVE CLIENT WHITEBOARD PRESENTATION (7 SLIDES) -->
+    <!-- ========================================================= -->
+    <section id="viewDeck" class="mode-view active">
+      <div class="slide-nav" id="slideNav"></div>
+
+      <!-- SLIDE 1: HOOK & BLEEDING-NECK PAIN -->
+      <div class="slide active" id="slide0">
+        <div>
+          <span class="eyebrow">01 • الحقيقة المرة عن أنظمة الـ ERP (<span class="en">The Bleeding-Neck Pain</span>)</span>
+          <h1>ليه <span style="color:var(--crimson);">70% من أنظمة الـ ERP</span> بتفشل بعد 3 شهور وبتتحول لإكسيل؟</h1>
+          <div class="bilingual-box">
+            <div>
+              <strong style="color:var(--gold);">🇪🇬 بالعربي (واقع شركتك النهاردة):</strong>
+              <p style="font-size:0.93rem;">بتشتري سيستم ERP بآلاف الجنيهات، لكن الموظفين بيكرهوا إدخال البيانات اليدوي، فالداتا بتدخل غلط أو متأخرة.. النتيجة: السيستم بقى عبء إضافي، ولسه بتاخد قراراتك بالإحساس!</p>
+            </div>
+            <div style="direction:ltr; text-align:left;">
+              <strong class="en" style="color:var(--gold);">🇬🇧 In English (The Core Problem):</strong>
+              <p class="en" style="font-weight:500; font-size:0.86rem; color:var(--soft);">Traditional ERPs fail because humans hate manual data entry. Garbage in = blind decisions out. You don't need more screens—you need zero-effort entry &amp; live profit intelligence.</p>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:14px;">
+            <div class="card pain"><strong>1. نزيف الإدخال اليدوي</strong><p style="font-size:0.86rem; color:var(--soft);">ساعات ضايعة في ترحيل فواتير وأذون مخازن، وأخطاء بشرية بتضيع أرباح ومخزون.</p></div>
+            <div class="card pain"><strong>2. تقارير ميتة متأخرة</strong><p style="font-size:0.86rem; color:var(--soft);">بتستنى آخر الشهر أو تطلب تقرير من المبرمج عشان تعرف كسبت كام في فرع أو صنف!</p></div>
+            <div class="card pain"><strong>3. قرارات عمياء (Blind Spots)</strong><p style="font-size:0.86rem; color:var(--soft);">فلوس مجمدة في بضاعة راكدة أو تسريب هوامش من المندوبين والموردين من غير ما تحس.</p></div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>شريحة 1 / 7</span><button class="btn gold" onclick="goSlide(1)">التالي: الحل ومعادلة القيمة ➡️</button></div>
+      </div>
+
+      <!-- SLIDE 2: VALUE EQUATION WHITEBOARD -->
+      <div class="slide" id="slide1">
+        <div>
+          <span class="eyebrow">02 • معادلة هورموزي (<span class="en">Why AI-ERPNext Wins</span>)</span>
+          <h1>إزاي بنبيعلك <span style="color:var(--emerald);">"تحكم كامل في أرباحك"</span> مش مجرد "تركيب برنامج"؟</h1>
+          <div class="eq-box">
+            <div class="eq-row">
+              <span class="eq-pill eq-top">1. ربح صافي أوضح + منع التهريب ⬆️ 10x</span>
+              <span style="font-weight:900;">×</span>
+              <span class="eq-pill eq-top">2. دقة محاسبية 100% بمراجعة بشرية ⬆️</span>
+            </div>
+            <div class="eq-bar"></div>
+            <div class="eq-row">
+              <span class="eq-pill eq-bot">3. تشغيل في 14 يوم بدل 6 شهور ⬇️</span>
+              <span style="font-weight:900;">×</span>
+              <span class="eq-pill eq-bot">4. الموظف بيبعت صورة/فويس بس (0 تعب) ⬇️</span>
+            </div>
+          </div>
+          <div class="bilingual-box">
+            <div><strong>🇪🇬 الفرق الجوهري:</strong> الشركات التانية بتخلي موظفينك "شغالين عند السيستم". إحنا بنخلي الـ <strong>AI شغال عند موظفينك</strong> وبيحول <span class="en">ERPNext</span> لمدير مالي وعمليات فوري في جيبك.</div>
+            <div style="direction:ltr; text-align:left;"><span class="en" style="font-weight:600; font-size:0.86rem; color:var(--soft);">Instead of 6 months of painful setup &amp; manual forms, our AI layer captures raw operations via WhatsApp/PDF/Voice and optimizes every EGP across your entire ERPNext ledger.</span></div>
+          </div>
+        </div>
+        <div class="slide-footer"><button class="btn" onclick="goSlide(0)">⬅️ السابق</button><span>شريحة 2 / 7</span><button class="btn gold" onclick="goSlide(2)">التالي: كيف يعمل الـ AI Data Entry ➡️</button></div>
+      </div>
+
+      <!-- SLIDE 3: HOW AI DATA ENTRY WORKS (3 SCENARIOS) -->
+      <div class="slide" id="slide2">
+        <div>
+          <span class="eyebrow">03 • تصورات التشغيل الفعلي (<span class="en">AI Data Entry Architecture</span>)</span>
+          <h1>إزاي البيانات بتدخل <span class="en">ERPNext</span> في 4 ثواني بدون أخطاء؟</h1>
+          <p style="font-size:0.92rem; color:var(--soft);">اضغط على أي تصور عملي عشان تشوف رحلة البيانات من يد الموظف إلى الدفتر المحاسبي:</p>
+
+          <div class="pipe-tabs" id="pipeTabs">
+            <button class="s-pill active" onclick="showPipe('invoice', this)">📄 1. فاتورة ورقية / PDF بالواتساب</button>
+            <button class="s-pill" onclick="showPipe('voice', this)">🎙️ 2. فويس نوت من المندوب أو المخزن</button>
+            <button class="s-pill" onclick="showPipe('bank', this)">🏦 3. شيت إكسيل / كشف حساب + أمان الـ AI</button>
+          </div>
+
+          <div class="pipe-flow" id="pipeFlow"></div>
+
+          <div class="card good" style="margin-top:14px;">
+            <strong>🛡️ قاعدة الأمان المحاسبي (<span class="en">Human-in-the-Loop + Zero Hallucination</span>):</strong>
+            <p style="font-size:0.88rem; color:var(--soft); margin-top:3px;">الـ AI عمره ما بيعمل <span class="en">Submit</span> أعمى للقيود! بيدخلها كـ <strong>مسودة (Draft)</strong> بمؤشر ثقة (<span class="en">Confidence Score</span>)، ويراجع المجموع والضريبة (14% ETA) حسابياً، والمحاسب بيضغط موافقة واحدة فقط بدل نص ساعة كتابة!</p>
+          </div>
+        </div>
+        <div class="slide-footer"><button class="btn" onclick="goSlide(1)">⬅️ السابق</button><span>شريحة 3 / 7</span><button class="btn gold" onclick="goSlide(3)">التالي: التقارير الديناميكية والقرارات ➡️</button></div>
+      </div>
+
+      <!-- SLIDE 4: DYNAMIC REPORTING & DECISION OPTIMIZATION -->
+      <div class="slide" id="slide3">
+        <div>
+          <span class="eyebrow">04 • التقارير الديناميكية ومحسن القرارات (<span class="en">AI Decision Optimizer</span>)</span>
+          <h1>اسأل <span class="en">ERPNext</span> بالعربي.. وخد قرارات تضاعف أرباحك فوراً!</h1>
+          <div class="pipe-tabs" id="optTabs">
+            <button class="s-pill active" onclick="showOpt('stock', this)">📦 فين الكاش المجمد في المخزن؟</button>
+            <button class="s-pill" onclick="showOpt('margin', this)">📉 فين تسريب الهوامش والموردين؟</button>
+            <button class="s-pill" onclick="showOpt('cashflow', this)">💵 توقع السيولة لـ 60 يوم (Bear/Base/Bull)</button>
+          </div>
+          <div class="cockpit" id="optCockpit"></div>
+        </div>
+        <div class="slide-footer"><button class="btn" onclick="goSlide(2)">⬅️ السابق</button><span>شريحة 4 / 7</span><button class="btn gold" onclick="goSlide(4)">التالي: ثمن عدم التحرك ➡️</button></div>
+      </div>
+
+      <!-- SLIDE 5: COST OF INACTION CALCULATOR -->
+      <div class="slide" id="slide4">
+        <div>
+          <span class="eyebrow">05 • ثمن عدم التحرك (<span class="en">Cost of Inaction in EGP</span>)</span>
+          <h1>إنت بتدفع تمن السيستم كل شهر أصلاً.. بس في شكل <span style="color:var(--crimson);">خساير مخفية</span>!</h1>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="card">
+              <label style="font-weight:800; font-size:0.88rem; display:block;">📦 قيمة المخزون الراكد أو النواقص التي تضيع مبيعات شهرياً:</label>
+              <input type="range" id="cStock" min="5000" max="150000" step="5000" value="35000" style="width:100%; margin:8px 0; accent-color:#be123c;" oninput="calcErpCoi()">
+              <div style="font-weight:900; color:var(--gold);" id="cStockV">35,000 EGP/شهر</div>
+
+              <label style="font-weight:800; font-size:0.88rem; display:block; margin-top:12px;">⏱️ تكلفة وقت الموظفين في الإدخال اليدوي + أخطاء الفواتير شهرياً:</label>
+              <input type="range" id="cTime" min="5000" max="100000" step="2500" value="20000" style="width:100%; margin:8px 0; accent-color:#be123c;" oninput="calcErpCoi()">
+              <div style="font-weight:900; color:var(--gold);" id="cTimeV">20,000 EGP/شهر</div>
+            </div>
+
+            <div class="cockpit" style="margin-top:0; border-color:var(--crimson);">
+              <span style="color:#fda4af; font-weight:800; font-size:0.9rem;">إجمالي ما تفقده الشركة لو فضلت شغالة بالطريقة التقليدية:</span>
+              <div class="en" id="cMonthlyLoss" style="font-size:2.3rem; color:#fb7185; margin:8px 0;">55,000 EGP / mo</div>
+              <div id="cYearlyLoss" style="font-weight:900; color:#fde68a; font-size:1.1rem;">= 660,000 جنيه بتضيع في السنة!</div>
+              <p style="font-size:0.86rem; color:#cbd5e1; margin-top:10px;">
+                يعني كل شهر تأخير في تركيب <span class="en">AI-ERPNext</span> بيكلفك أضعاف قيمة الاشتراك بالكامل!
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><button class="btn" onclick="goSlide(3)">⬅️ السابق</button><span>شريحة 5 / 7</span><button class="btn gold" onclick="goSlide(5)">التالي: تجميع القيمة Value Stack ➡️</button></div>
+      </div>
+
+      <!-- SLIDE 6: ANIMATED VALUE STACK -->
+      <div class="slide" id="slide5">
+        <div>
+          <span class="eyebrow">06 • تجميع القيمة الكاملة (<span class="en">Grand Slam Value Stack</span>)</span>
+          <h1>كل ما ستحصل عليه شركتك في باقة التشغيل الكاملة:</h1>
+          <div id="erpStackList" style="margin-top:12px;"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 18px; border-radius:16px; background:var(--emerald-dim); border:2px solid var(--emerald); margin-top:10px;">
+            <strong style="font-size:1.1rem;">إجمالي القيمة الحقيقية:</strong>
+            <span class="en" id="erpStackTotal" style="font-size:1.55rem; color:var(--emerald);">0 EGP</span>
+          </div>
+          <button class="btn gold" id="erpRevealBtn" style="margin-top:12px;" onclick="revealErpStack()">➕ اكشف البند التالي (Click Live)</button>
+        </div>
+        <div class="slide-footer"><button class="btn" onclick="goSlide(4)">⬅️ السابق</button><span>شريحة 6 / 7</span><button class="btn gold" onclick="goSlide(6)">التالي: السعر بالمرساة والضمان ➡️</button></div>
+      </div>
+
+      <!-- SLIDE 7: ANCHOR PRICE & GUARANTEE -->
+      <div class="slide" id="slide6">
+        <div>
+          <span class="eyebrow">07 • الاستثمار والضمان المزدوج (<span class="en">Anchor Above Target + Guarantee</span>)</span>
+          <h1 style="text-align:center;">القيمة الكلية <span style="text-decoration:line-through; color:var(--soft);">340,000 EGP</span>.. استثمار شركتك اليوم:</h1>
+          <div class="cockpit" style="text-align:center; border-color:var(--gold);">
+            <span style="color:#94a3b8; font-size:1rem; text-decoration:line-through;">خطة التقسيط: 160,000 EGP (80,000 عند البدء + 80,000 عند التشغيل)</span>
+            <div class="en" style="font-size:3rem; color:#f5c542; margin:8px 0;">120,000 EGP</div>
+            <p style="color:#86efac; font-weight:800;">خصم الدفع المقدم يوفر عليك 40,000 جنيه (وممكن تبدأ بباقة الـ Audit بـ 15,000ج تُخصم بالكامل لو كملت!)</p>
+            <div style="margin-top:14px; padding:14px; border-radius:14px; background:rgba(16,185,129,0.16); border:1px solid #34d399; text-align:right;">
+              <strong style="color:#34d399;">🛡️ الضمان المزدوج (Zero Risk):</strong>
+              <p style="font-size:0.9rem; margin-top:4px;">1) لو السيستم ماشتغلش بموظفينك في 14 يوم أو الـ AI موفرش 50% من وقت الإدخال، <strong>بنكمل تدريب وتعديل مجاناً 100%</strong>.<br>2) لو في أول جلسة Audit ملاقيناش ليك فرص توفير أو أرباح أكبر من تمن الجلسة، فلوسك ترجعلك فوراً!</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer"><button class="btn" onclick="goSlide(5)">⬅️ السابق</button><span>شريحة 7 / 7</span><button class="btn gold" onclick="switchMode('bd')">⚔️ افتح سكريبتات واعتراضات البيع (BD)</button></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 2: BUSINESS DEVELOPMENT PLAYBOOK (PITCHES + CLOSER + 10 OBJECTIONS + MONEY MODEL) -->
+    <!-- ========================================================= -->
+    <section id="viewBD" class="mode-view">
+
+      <!-- 1. 4 DIFFERENT PERSONA PITCHES -->
+      <div class="section-box">
+        <span class="eyebrow">1. PITCHES BY BUYER PERSONA • 4 عروض مختلفة حسب من تجلس معه</span>
+        <h2>اختار شخصية العميل اللي قدامك عشان تبيعله باللغة اللي توجع جيبه (<span class="en">Sell Their Vacation</span>):</h2>
+        <div class="pipe-tabs" id="pitchTabs">
+          <button class="s-pill active" onclick="showPitch('ceo', this)">👑 1. صاحب الشركة (CEO / Owner)</button>
+          <button class="s-pill" onclick="showPitch('cfo', this)">💼 2. المدير المالي (CFO)</button>
+          <button class="s-pill" onclick="showPitch('ops', this)">🏭 3. مدير المصنع / المخازن</button>
+          <button class="s-pill" onclick="showPitch('cold', this)">📩 4. رسالة Cold Outreach (30 ثانية)</button>
+        </div>
+        <div class="script-dark" id="pitchOut"></div>
+      </div>
+
+      <!-- 2. C.L.O.S.E.R. B2B ERP SCRIPT -->
+      <div class="section-box">
+        <span class="eyebrow">2. C.L.O.S.E.R. DISCOVERY SCRIPT • مكالمة البيع (80% أسئلة / 20% عرض)</span>
+        <h2>خريطة أسئلة الاكتشاف قبل ما تعرض الـ Demo أو تقول السعر:</h2>
+        <div class="grid-3">
+          <div class="card white"><strong>C — Clarify (توضيح السبب)</strong><p style="font-size:0.86rem; color:var(--soft); margin-top:4px;">"إيه اللي خلاك تدور على ERP دلوقتي بالذات؟ إيه اللي وقف ومبقاش شغال في الإكسيل أو السيستم الحالي؟"</p></div>
+          <div class="card white"><strong>L — Label (تسمية الوجع)</strong><p style="font-size:0.86rem; color:var(--soft); margin-top:4px;">"يعني مشكلتك مش إنك عايز شاشات محاسبة، مشكلتك إن الموظفين مبيحدثوش الداتا فبضاعتك وكاشك تايهين.. صح؟"</p></div>
+          <div class="card white"><strong>O — Overview (تجارب فاشلة)</strong><p style="font-size:0.86rem; color:var(--soft); margin-top:4px;">"جربت أنظمة إيه قبل كده وفشلت ليه؟ ... بصراحة الغلط مكنش عليك، الأنظمة دي بتطلب إدخال يدوي ممل؛ الـ AI عندنا بيحل الحتة دي!"</p></div>
+        </div>
+      </div>
+
+      <!-- 3. 10 HARDEST ERP + AI OBJECTIONS (TRIPLE A) -->
+      <div class="section-box">
+        <span class="eyebrow">3. OBJECTION DESTRUCTION LAB • أصعب 10 اعتراضات في بيع AI-ERPNext</span>
+        <h2>دوس على أي اعتراض هيقوله العميل وخد الرد الجاهز بنظام <span class="en">Triple A + Smokescreens</span>:</h2>
+        <div class="pipe-tabs" id="objTabs"></div>
+        <div class="script-dark" id="objOut"></div>
+      </div>
+
+      <!-- 4. YOUR BD MONEY MODEL FOR ERPNEXT -->
+      <div class="section-box">
+        <span class="eyebrow">4. YOUR B2B MONEY MODEL • إزاي تبيع وتضاعف ربح العميل الواحد 3x</span>
+        <h2>تسلسل العروض لشركتك إنت وأنت بتبيع <span class="en">AI-ERPNext</span>:</h2>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="card good"><strong>1. Attraction Offer (48-Hour Profit Leak Audit)</strong><p style="font-size:0.87rem; color:var(--soft);">"هاتلي شهر فواتير وشيت مخزن ومبيعات؛ في 48 ساعة هسحبهم بالـ AI على ERPNext وأطلعلك 3 تسريبات كاش مجاناً (أو بـ 15,000ج تُخصم من العقد)!"</p></div>
+          <div class="card gold-top"><strong>2. Core Offer (14-Day AI-ERPNext Launch)</strong><p style="font-size:0.87rem; color:var(--soft);">تشغيل المحاسبة والمخازن والمبيعات + روبوت الواتساب للـ Data Entry + لوحة القرارات في 14 يوم بـ 120,000ج.</p></div>
+          <div class="card white"><strong>3. Upsells (مضاعفة القيمة)</strong><p style="font-size:0.87rem; color:var(--soft);">ربط الفاتورة الإلكترونية (ETA) + وكلاء مبيعات واتساب للعملاء + موديول التصنيع والـ HR بالبصمة.</p></div>
+          <div class="card white"><strong>4. Downsell + 28-Day Continuity</strong><p style="font-size:0.87rem; color:var(--soft);">رفض الـ 120 ألف؟ اعرض Pilot لموديول المخازن والمشتريات بالـ AI بـ 45,000ج! وبعد التشغيل: باقة رعاية واستضافة وتطوير قرارات كل 28 يوم (+8.3% عائد!).</p></div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // 1. Theme & Marker Pen
+    function toggleTheme() {
+      document.body.classList.toggle('obsidian');
+      const isO = document.body.classList.contains('obsidian');
+      document.getElementById('themeBtn').textContent = isO ? '📋 سبورة بيضاء' : '🖤 ليلي';
+    }
+
+    const canvas = document.getElementById('markerCanvas');
+    const ctx = canvas.getContext('2d');
+    let penOn = false, drawing = false, penColor = '#be123c';
+    function resizeC() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr; canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0); ctx.lineCap='round'; ctx.lineJoin='round';
+    }
+    resizeC(); window.addEventListener('resize', resizeC);
+
+    function togglePen() {
+      penOn = !penOn;
+      canvas.classList.toggle('active', penOn);
+      const b = document.getElementById('penBtn');
+      b.classList.toggle('active-pen', penOn);
+      b.textContent = penOn ? '🛑 إيقاف القلم' : '🖊️ قلم السبورة';
+      document.querySelectorAll('.c-dot').forEach(d => d.classList.toggle('show', penOn));
+      document.getElementById('clrBtn').style.display = penOn ? 'inline-block' : 'none';
+    }
+    function setColor(c, el) { penColor = c; document.querySelectorAll('.c-dot').forEach(d=>d.classList.remove('sel')); el.classList.add('sel'); }
+    function clearPen() { ctx.clearRect(0,0,canvas.width,canvas.height); }
+    canvas.addEventListener('pointerdown', e => { if(!penOn)return; drawing=true; ctx.beginPath(); ctx.moveTo(e.clientX,e.clientY); });
+    canvas.addEventListener('pointermove', e => { if(!penOn||!drawing)return; ctx.strokeStyle=penColor; ctx.lineWidth=4; ctx.lineTo(e.clientX,e.clientY); ctx.stroke(); });
+    window.addEventListener('pointerup', () => { drawing = false; });
+
+    // 2. Mode Switch & Slides Navigation
+    function switchMode(m) {
+      document.getElementById('viewDeck').classList.toggle('active', m === 'deck');
+      document.getElementById('viewBD').classList.toggle('active', m === 'bd');
+      document.getElementById('btnModeDeck').classList.toggle('active-mode', m === 'deck');
+      document.getElementById('btnModeBD').classList.toggle('active-mode', m === 'bd');
+    }
+
+    const slideLabels = ['1. المشكلة', '2. المعادلة', '3. AI Data Entry', '4. التقارير والقرارات', '5. ثمن التأخير', '6. Value Stack', '7. السعر والضمان'];
+    let curSlide = 0;
+    function goSlide(idx) {
+      curSlide = idx;
+      document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('slideNav').innerHTML = slideLabels.map((lbl, i) => `
+        <button class="s-pill ${i === idx ? 'active' : ''}" onclick="goSlide(${i})">${lbl}</button>
+      `).join('');
+    }
+    goSlide(0);
+
+    // 3. Slide 3: AI Data Entry 3 Visualizations
+    const pipes = {
+      invoice: [
+        { t:'1. التقاط (Capture)', d:'مندوب المشتريات أو المخزن بيصور الفاتورة الورقية أو يبعتها PDF على جروب الواتساب الداخلي.' },
+        { t:'2. استخراج بالـ AI', d:'محرك Vision + LLM بيقرأ اسم المورد، الأصناف، الكميات، الأسعار، وضريبة 14% بدقة.' },
+        { t:'3. تطابق وفحص ذكي', d:'يقارن السعر بآخر سعر شراء! لو المورد رفع السعر 10% بيبعت تنبيه أحمر للمدير قبل الترحيل!' },
+        { t:'4. ترحيل ERPNext آمن', d:'ينشئ Purchase Invoice كـ Draft، والمحاسب يضغط موافقة واحدة فتسمع في المخزن والحسابات فوراً!' }
+      ],
+      voice: [
+        { t:'1. فويس 5 ثواني', d:'أمين المخزن أو المندوب في الطريق يبعت فويس: "صرفنا 20 كرتونة لفرع الجيزة وجالنا مرتجع 2 من شركة الأمل".' },
+        { t:'2. فهم اللهجة المصرية', d:'الـ AI بيحول الصوت لنص ويربط أسماء المنتجات والعملاء بالـ Item Codes الحقيقية في ERPNext.' },
+        { t:'3. تحقق من الرصيد', d:'يتأكد لحظياً إن رصيد المخزن يسمح بالصرف ويحدد مركز التكلفة أوتوماتيك.' },
+        { t:'4. قيد جاهز في 4 ثواني', d:'ينشئ Stock Entry و Delivery Note جاهزين للاعتماد بدون ما أمين المخزن يفتح كمبيوتر!' }
+      ],
+      bank: [
+        { t:'1. سحب كشف البنك/إكسيل', d:'ترفع كشف حساب البنك PDF أو شيت مبيعات POS أو كول سنتر مبعثر.' },
+        { t:'2. مطابقة تلقائية (Reconcile)', d:'الـ AI يربط كل تحويل بنكي أو إنستاباي بفاتورة العميل المفتوحة في Accounts Receivable.' },
+        { t:'3. كشف الشذوذ (Anomaly)', d:'يلقط أي تحويل ناقص، مصروف مكرر، أو فرق ضريبة غير مبرر ويعلمه بالأصفر.' },
+        { t:'4. تقفيل يومي مش شهري', d:'المدير المالي بيشوف تسوية البنك والربح الحقيقي كل يوم الصبح بدل انتظار يوم 15 في الشهر الجاي!' }
+      ]
+    };
+    function showPipe(k, btn) {
+      if (btn) { document.querySelectorAll('#pipeTabs .s-pill').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+      document.getElementById('pipeFlow').innerHTML = pipes[k].map(s => `
+        <div class="pipe-step"><strong>${s.t}</strong><span>${s.d}</span></div>
+      `).join('');
+    }
+    showPipe('invoice');
+
+    // 4. Slide 4: Dynamic Reporting & Decision Optimization
+    const opts = {
+      stock: {
+        q: 'سؤال CEO: "فين الفلوس المجمدة في المخازن وإيه الأصناف اللي هتخلص الأسبوع ده؟"',
+        kpis: [
+          { v:'420,000 EGP', l:'كاش مجمد في 14 صنف لم يتحركوا 90 يوم' },
+          { v:'3 SKUs', l:'أصناف أوشكت على النفاذ خلال 6 أيام' },
+          { v:'+185,000 EGP', l:'سيولة متوقعة لو عملت تصفية و Bundle' }
+        ],
+        dec: '💡 قرار الـ AI المحسّن: أوقف طلب شراء (SKU-104) فوراً، واعمل باكدج خصم 15% يربط الأصناف الراكدة بالأكثر مبيعاً لفك 420 ألف جنيه كاش خلال 21 يوم!'
+      },
+      margin: {
+        q: 'سؤال المدير المالي: "ليه صافي الربح نزل الشهر ده رغم زيادة المبيعات؟"',
+        kpis: [
+          { v:'-6.4% Margin', l:'تآكل هامش خط الإنتاج B بسبب خامات أغلى' },
+          { v:'12% Avg Disc', l:'مندوب واحد بيدي خصومات أعلى من المسموح' },
+          { v:'+92,000 EGP/mo', l:'ربح فوري بعد تعديل الأسعار وسقف الخصم' }
+        ],
+        dec: '💡 قرار الـ AI المحسّن: المورد (س) رفع سعر الخامة 11% في آخر 3 فواتير ولم ترفع سعر البيع! ارفع سعر الصنف 8% وقيد صلاحية الخصم في ERPNext عند 5% كحد أقصى.'
+      },
+      cashflow: {
+        q: 'سؤال التخطيط: "توقع السيولة لـ 60 يوم لو فتحنا خط إنتاج أو حملة إعلانات جديدة؟"',
+        kpis: [
+          { v:'680,000 EGP', l:'تحصيلات عملاء متأخرة فوق 45 يوم (AR)' },
+          { v:'410,000 EGP', l:'التزامات موردين ومرتبات الـ 30 يوم الجاية' },
+          { v:'Bull: +340K', l:'صافي الكاش بعد تحصيل المتأخرات' }
+        ],
+        dec: '💡 قرار الـ AI المحسّن: لا تصرف على التوسع من القروض! أرسل رسائل تحصيل تلقائية لأكبر 7 عملاء مديونين بـ 490 ألف جنيه لتحويل السيولة لـ Bull Case خلال 10 أيام!'
+      }
+    };
+    function showOpt(k, btn) {
+      if (btn) { document.querySelectorAll('#optTabs .s-pill').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+      const o = opts[k];
+      document.getElementById('optCockpit').innerHTML = `
+        <div style="color:#93c5fd; font-weight:800; font-size:0.9rem;">🤖 ${o.q}</div>
+        <div class="kpi-mini-grid">${o.kpis.map(x=>`<div class="kpi-m"><strong>${x.v}</strong><span style="font-size:0.78rem; color:#cbd5e1;">${x.l}</span></div>`).join('')}</div>
+        <div style="background:rgba(16,185,129,0.15); border-right:4px solid #10b981; padding:12px 14px; border-radius:10px; font-weight:800; color:#fde68a; font-size:0.92rem;">${o.dec}</div>
+      `;
+    }
+    showOpt('stock');
+
+    // 5. Slide 5: Cost of Inaction
+    function calcErpCoi() {
+      const s = Number(document.getElementById('cStock').value);
+      const t = Number(document.getElementById('cTime').value);
+      document.getElementById('cStockV').textContent = s.toLocaleString() + ' EGP/شهر';
+      document.getElementById('cTimeV').textContent = t.toLocaleString() + ' EGP/شهر';
+      const tot = s + t;
+      document.getElementById('cMonthlyLoss').textContent = tot.toLocaleString() + ' EGP / mo';
+      document.getElementById('cYearlyLoss').textContent = `= ${(tot * 12).toLocaleString()} جنيه بتضيع في السنة لو فضلت بدون نظام!`;
+    }
+    calcErpCoi();
+
+    // 6. Slide 6: Animated Value Stack
+    const erpStackItems = [
+      { t:'1. تنصيب وتشغيل ERPNext كامل (محاسبة + مخازن + مبيعات + مشتريات)', v:120000 },
+      { t:'2. وكيل إدخال البيانات بالذكاء الاصطناعي (واتساب + صور فواتير + فويس)', v:85000 },
+      { t:'3. محرك التقارير الديناميكية ومحلل قرارات الربحية والمخزون', v:75000 },
+      { t:'4. [بونص #1] ترحيل داتا الإكسيل القديمة + تدريب الفريق بالكامل في أسبوع', v:35000 },
+      { t:'5. [بونص #2] ربط ضرائب الفاتورة الإلكترونية + 30 يوم متابعة CEO مجانية', v:25000 }
+    ];
+    let erpRevealed = 2;
+    function renderErpStack() {
+      const shown = erpStackItems.slice(0, erpRevealed);
+      const sum = shown.reduce((a,b)=>a+b.v, 0);
+      document.getElementById('erpStackList').innerHTML = shown.map(x=>`<div class="stack-row"><span>✅ ${x.t}</span><span class="stack-price">${x.v.toLocaleString()} EGP</span></div>`).join('');
+      document.getElementById('erpStackTotal').textContent = sum.toLocaleString() + ' EGP';
+      document.getElementById('erpRevealBtn').style.display = erpRevealed >= erpStackItems.length ? 'none' : 'inline-block';
+    }
+    function revealErpStack() { if(erpRevealed < erpStackItems.length){ erpRevealed++; renderErpStack(); } }
+    renderErpStack();
+
+    // 7. BD MODE: 4 PERSONA PITCHES
+    const pitches = {
+      ceo: {
+        en: '"We turn ERPNext into an autonomous profit brain: your team sends invoices & voice notes on WhatsApp, AI books them cleanly, and every morning you see exactly where cash is leaking and which SKUs make real profit."',
+        ar: '📌 للـ CEO / صاحب الشركة (يركز على السيطرة والكاش ومنع السرقة):\n\n"يا فندم إنت مش محتاج شاشات محاسبة زيادة الموظفين يكسلوا يفتحوها. إحنا بنركبلك ERPNext ومعاه طبقة ذكاء اصطناعي: موظفك بيبعت صورة الفاتورة أو فويس عالواتساب، والـ AI بيدخلها قيود سليمة 100% بعد موافقة المحاسب — وإنت الصبح بتسأل السيستم بالعربي (كسبت كام؟ وفين الفلوس المجمدة؟) وبيطلعلك قرارات توفر مئات الآلاف في أول شهر!"'
+      },
+      cfo: {
+        en: '"Zero AI hallucinations on the general ledger: AI parses PDFs, reconciles bank statements, and flags tax/margin anomalies into Draft mode—cutting month-end close from 14 days to 48 hours with full audit trails."',
+        ar: '📌 للمدير المالي CFO (يركز على الدقة والضرائب وتقفيل الشهر):\n\n"أكبر قلق عند أي CFO هو أخطاء الإدخال وتأخير تقفيل الشهر. نظامنا مبيعتمدش على الـ AI يرحّل عمياني؛ الـ AI بيقرأ الفواتير وكشوف البنك ويطابق الضريبة (14% ETA) ويرميهم كـ Draft بمؤشر ثقة. فريقك بيراجع ويوافق بضغطة واحدة فبتقفل الشهر في يومين بدل 15 يوم وبمسار تدقيق كامل (Audit Trail)!"'
+      },
+      ops: {
+        en: '"Your warehouse & sales reps never have to fight slow ERP screens again. One 5-second WhatsApp voice note logs stock transfers & quotations, while AI prevents stockouts before you lose orders."',
+        ar: '📌 لمدير المصنع / المخازن / العمليات (يركز على السرعة وسهولة الموظفين):\n\n"عشان عارف إن أمناء المخازن والمندوبين مش فاضيين يملىوا 20 خانة على الكمبيوتر، خلينا إدخال البيانات بفويس 5 ثواني أو صورة على الواتساب! والـ AI بينبهك قبل ما صنف يخلص من المخزن بأسبوع عشان متخسرش أوردرات."'
+      },
+      cold: {
+        en: '"Hey [Name], saw your team handles high order/SKU volume. Quick question: if AI could auto-enter your WhatsApp/PDF invoices into ERPNext and show your real daily cash & dead-stock leaks in 14 days, worth a 10-min demo?"',
+        ar: '📌 رسالة Cold Outreach / LinkedIn بـ 30 ثانية:\n\n"أهلاً يا [الاسم]، تابعت توسعكم في [اسم الشركة] ما شاء الله.\nسؤال سريع: أغلب الشركات في حجمكم بتخسر عشرات الآلاف شهرياً في مخزون راكد أو تأخير تقارير الإكسيل لأن الموظفين بيكرهوا الـ ERP التقليدي.\nلو وريناك في ديمو 10 دقايق إزاي الـ AI بيدخل فواتير الواتساب في ERPNext وبيكشف تسريبات الربح تلقائياً، تحب نبص عليها الأسبوع ده؟"'
+      }
+    };
+    function showPitch(k, btn) {
+      if(btn){ document.querySelectorAll('#pitchTabs .s-pill').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+      const p = pitches[k];
+      document.getElementById('pitchOut').innerHTML = `<div class="s-en">${p.en}</div><div class="s-ar">${p.ar}</div>`;
+    }
+    showPitch('ceo');
+
+    // 8. BD MODE: 10 HARDEST ERP+AI OBJECTIONS (TRIPLE A)
+    const erpObjs = [
+      { lbl:'1. الموظفين هيكسلوا يشتغلوا عليه', en:'"That\'s why 70% of ERPs fail—and why we built WhatsApp Voice & Photo entry."', ar:'• Acknowledge: "عندك حق 100%! ده بالظبط سبب فشل 70% من مشاريع الـ ERP في مصر."\n• Associate: "بعيداً عن الموظفين، لو إدخال الفاتورة بقى مجرد صورة أو فويس 5 ثواني عالواتساب اللي بيستخدموه طول اليوم، هل في حاجة تمنعهم؟"\n• Ask: "خلينا نعمل تجربة حية لفاتورة من عندك دلوقتي في 30 ثانية قدامك وتشوف بنفسك!"' },
+      { lbl:'2. السعر غالي / الإكسيل أو برنامج بـ 10 آلاف أرخص', en:'"How much did dead stock & delayed decisions cost you last quarter compared to $0?"', ar:'• Acknowledge: "فعلاً لو هتقارنه بإكسيل أو برنامج فواتير بـ 10 آلاف، الرقم يبان كبير."\n• Associate: "بس سؤال صريح: الإكسيل كلفك كام السنة اللي فاتت في بضاعة راكدة، فروق جرد، وتأخير تحصيل؟ لو طلعت بتخسر 50 ألف في الشهر، فالرخيص بيكلفك 600 ألف في السنة!"\n• Ask: "لو بدأنا بأول مرحلة 48h Profit Audit بـ 15,000ج نطلعلك بيها فرص توفير أكبر من تمن النظام، تبدأ النهاردة؟"' },
+      { lbl:'3. إيه يضمن إن الـ AI ميغلطش في الحسابات؟', en:'"Zero blind posting: Deterministic ERPNext ledger + Draft Approval + Math cross-checks."', ar:'• Acknowledge: "سؤال ذكي جداً ومحترم، أي محاسب شاطر لازم يخاف من هلوسة الـ AI في الأرقام!"\n• Associate: "عشان كده الـ AI عندنا ممنوع يعتمد قيد من دماغه! دوره يقرأ ويرص القيد كـ Draft ويعمل فحص رياضي (الكمية × السعر + الضريبة = الإجمالي)، لو في فرق قرش بيعلم بالأحمر!"\n• Ask: "يعني المحاسب معاه الكلمة الأخيرة بس في ثانية بدل نص ساعة كتابة.. ده يطمن المدير المالي عندكم؟"' },
+      { lbl:'4. جربنا ERP قبل كده (Odoo/شركة) وفشل!', en:'"You were sold generic software without workflow alignment—our 14-Day Sprint fixes that."', ar:'• Acknowledge: "أنا آسف للتجربة دي، وسمعنا القصة دي من نص عملائنا قبل ما ييجولنا."\n• Associate: "السبب مكنش في شركتك، السبب إنهم رمولك 50 شاشة تقيلة في 6 شهور فالموظفين هربوا. إحنا بنشغّل أهم 3 عمليات بس في 14 يوم بالـ AI عشان تحس بفايدة فورية."\n• Ask: "مع ضماننا إننا نكمل تعديل مجاناً لو موفرناش 50% من وقت الإدخال، إيه اللي فاضل مقلقك؟"' },
+      { lbl:'5. سرية البيانات وأمان الـ AI', en:'"Private VPC / Zero-Data-Retention APIs—your ledger never trains public models."', ar:'• Acknowledge: "حماية أرقام شركتك وأسعار موردينك خط أحمر مينفعش فيه هزار."\n• Associate: "إحنا بنشغّل ERPNext على سيرفر خاص بشركتك إنت (Private Cloud/On-Prem)، وبنربط الـ AI عبر Enterprise APIs معزولة بتعهد عدم الاحتفاظ بالداتا أو استخدامها في تدريب أي موديل عام."\n• Ask: "لو حطينا بند جزائي في العقد يضمن ملكيتك الكاملة للسيرفر وعزل البيانات، جاهزين نبدأ؟"' },
+      { lbl:'6. معندناش وقت لتركيب 6 شهور', en:'"We launch Core AI-ERPNext in 14 days—taking less than 2 hours of your team\'s time."', ar:'• Acknowledge: "الشركات المشغولة مفيش عندها رفاهية تضييع 6 شهور اجتماعات."\n• Associate: "السر إننا بنسحب شيتاتك وفواتيرك القديمة بالـ AI أوتوماتيك في أول 48 ساعة، وبنبدأ تشغيل فعلي في 14 يوم بس بدون تعطيل شغلك."\n• Ask: "لو مش هناخد من وقتك غير ساعة واحدة الأسبوع الجاي للموافقة على الهيكلة، يناسبك؟"' },
+      { lbl:'7. هفكر وهسأل الشركاء', en:'"What is the #1 question your partner will ask about ROI & cashflow?"', ar:'• Acknowledge: "قرار تحول رقمي مهم جداً والشركاء لازم يكونوا في الصورة."\n• Associate: "عشان متتشغلش تشرحلهم التفاصيل التقنية: لو شريكك قالك اعمل اللي يزود أرباحنا، إنت مقتنع؟ إيه أكتر سؤال شريكك هيسأله (السعر ولا أمان الداتا)؟"\n• Ask: "إيه رأيك ناخد ديمو 10 دقايق بكرة الساعة 3 وإحنا التلاتة نجاوب على أسئلته لايف؟"' },
+      { lbl:'8. إحنا لسه صغيرين ومش محتاجين ERP', en:'"Wait until chaos hits and you lose track of 500K in stock—or start with 1 clean core now."', ar:'• Acknowledge: "كلام منطقي لو شركتك فيها موظف واحد و5 فواتير في الشهر."\n• Associate: "بس أول ما تعدي 50–100 طلب في الشهر، الفوضى بتسرق الربح قبل ما تكبر! وأنت صغير التركيب أسهل وأرخص 10 مرات من لما تكبر."\n• Ask: "ممكن نبدأ بباقة الـ Pilot للمبيعات والمخازن فقط بـ 45 ألف تنمو معاك خطوة بخطوة، يناسبك؟"' },
+      { lbl:'9. إحنا عندنا Odoo أو سيستم تاني شغال', en:'"We don\'t have to rip everything out today—we can plug our AI Decision Layer or migrate seamlessly."', ar:'• Acknowledge: "ممتاز إن عندكم ثقافة السيستم أصلاً!"\n• Associate: "سؤالين بس: هل السيستم الحالي بياخد البيانات بفويس وصور واتساب بدون تعب؟ وهل بتعرف تسأله بالعربي فيطلعلك تحليل ربحية ومخزون راكد؟ غالباً بتدفعوا تراخيص مستخدمين غالية كل سنة كمان!"\n• Ask: "تسمحلنا نعمل مقارنة توفير التراخيص والعائد في 15 دقيقة وتشوف الفرق بالأرقام؟"' },
+      { lbl:'10. الـ AI ده كلام فاضي، عايز محاسب يفهم', en:'"AI doesn\'t replace your accountant—it gives your 1 good accountant the speed of 5 assistants."', ar:'• Acknowledge: "عندك حق، الـ AI لوحده من غير محاسب فاهم ميقدرش يدير شركة."\n• Associate: "إحنا مبنستبدلش المحاسب؛ إحنا بنديله مساعد ذكي يفرز 500 فاتورة في 5 دقايق عشان المحاسب يركز مخه في الرقابة، وتقليل الضرايب، وتحليل التكاليف!"\n• Ask: "لو المحاسب بتاعك بقى ينجز شغل 5 أيام في ساعة واحدة، شركتك هتوفر كام؟"' }
+    ];
+
+    function renderObjs(activeIdx = 0) {
+      document.getElementById('objTabs').innerHTML = erpObjs.map((o, i) => `
+        <button class="s-pill ${i === activeIdx ? 'active' : ''}" onclick="renderObjs(${i})">${o.lbl}</button>
+      `).join('');
+      const cur = erpObjs[activeIdx];
+      document.getElementById('objOut').innerHTML = `<div class="s-en">${cur.en}</div><div class="s-ar">${cur.ar}</div>`;
+    }
+    renderObjs(0);
+  </script>
+</body>
+</html>

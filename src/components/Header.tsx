@@ -1,0 +1,607 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Language } from '../types';
+import { FontComfortScale, MasteryProgressState } from '../hooks/useMasteryProgress';
+import { AwardThemeId, AwardThemeMeta } from '../hooks/useThemePalette';
+import {
+  Compass,
+  Sparkles,
+  Languages,
+  Printer,
+  BookOpen,
+  Headphones,
+  Globe2,
+  BrainCircuit,
+  Layers,
+  GraduationCap,
+  TrendingUp,
+  FileText,
+  BarChart3,
+  Award,
+  Crown,
+  Cpu,
+  Briefcase,
+  Flame,
+  Mic,
+  Gamepad2,
+  Type as TypeIcon,
+  Palette,
+  ChevronDown,
+  Check,
+  LayoutGrid,
+} from 'lucide-react';
+
+interface HeaderProps {
+  currentTab: string;
+  setCurrentTab: (tab: string) => void;
+  lang: Language;
+  setLang: (lang: Language) => void;
+  onPrint: () => void;
+  focusMode: boolean;
+  setFocusMode: (val: boolean) => void;
+  progress: MasteryProgressState;
+  rank: { titleEn: string; titleAr: string; nextThreshold: number };
+  fontScale: FontComfortScale;
+  setFontScale: (scale: FontComfortScale) => void;
+  onOpenAiCoach: () => void;
+  themeId: AwardThemeId;
+  setThemeId: (id: AwardThemeId) => void;
+  activeTheme: AwardThemeMeta;
+  themes: AwardThemeMeta[];
+}
+
+export const Header: React.FC<HeaderProps> = ({
+  currentTab,
+  setCurrentTab,
+  lang,
+  setLang,
+  onPrint,
+  focusMode,
+  setFocusMode,
+  progress,
+  rank,
+  fontScale,
+  setFontScale,
+  onOpenAiCoach,
+  themeId,
+  setThemeId,
+  activeTheme,
+  themes,
+}) => {
+  const isAr = lang === 'ar';
+  const [showScienceHud, setShowScienceHud] = useState(false);
+  const [showThemePicker, setShowThemePicker] = useState(false);
+  const [showModulesGrid, setShowModulesGrid] = useState(false);
+
+  const dailyPct = Math.min(100, Math.round((progress.todayPoints / progress.dailyGoal) * 100));
+  const rankPct = Math.min(100, Math.round((progress.points / rank.nextThreshold) * 100));
+
+  const topNavLinks = [
+    { id: 'curriculum', labelEn: 'Curriculum', labelAr: 'المنهج' },
+    { id: 'hormozi-academy', labelEn: 'Hormozi $100M', labelAr: 'موسوعة هورموزي' },
+    { id: 'hormozi-pro-tools', labelEn: 'Hormozi 7 Tools', labelAr: 'أدوات هورموزي' },
+    { id: 'moaaz-ventures', labelEn: 'Moaaz 403M', labelAr: 'سبورة الـ 403M' },
+    { id: 'exam', labelEn: 'Mastery Exam', labelAr: 'الامتحان' },
+  ];
+
+  const moduleGroups = [
+    {
+      groupEn: '01. Core Line & Mindset',
+      groupAr: '01. الخط المستقيم والهوية',
+      items: [
+        { id: 'curriculum', labelEn: 'Straight Line & 3 Masters', labelAr: 'الخط المستقيم والعمالقة', icon: BookOpen },
+        { id: 'transcript', labelEn: 'London Keynote (100%)', labelAr: 'محاضرة لندن كاملة (100%)', icon: FileText },
+        { id: 'live-pitch', labelEn: 'LMK Live Pitch', labelAr: 'تحليل صفقة LMK', icon: TrendingUp },
+        { id: 'tonalities', labelEn: '10 Tonalities & 5 Tens', labelAr: 'النبرات الـ 10 والخزنة', icon: Headphones },
+        { id: 'mindset', labelEn: 'Mindset Sanctuary', labelAr: 'محراب الهوية', icon: BrainCircuit },
+      ],
+    },
+    {
+      groupEn: '02. Global, Egypt & Practice',
+      groupAr: '02. المبيعات العالمية والمصرية',
+      items: [
+        { id: 'global-playbook', labelEn: 'Global Sales & Marketing', labelAr: 'المبيعات والتسويق العالمية', icon: BarChart3 },
+        { id: 'cultural', labelEn: 'Global vs. Egyptian', labelAr: 'العالمي ضد المصري', icon: Globe2 },
+        { id: 'training-lab', labelEn: 'Training & Roleplay Lab', labelAr: 'مختبر التدريب والمحاكاة', icon: Award },
+        { id: 'cards', labelEn: 'Revision Cards (20)', labelAr: 'كروت المراجعة (20)', icon: Layers },
+        { id: 'exam', labelEn: 'Mastery Exam (20)', labelAr: 'الامتحان الشامل (20)', icon: GraduationCap },
+      ],
+    },
+    {
+      groupEn: '03. Hormozi $100M & Moaaz 403M',
+      groupAr: '03. هورموزي ومعاذ 403M',
+      items: [
+        { id: 'hormozi-academy', labelEn: 'Hormozi 12-Part Academy', labelAr: 'موسوعة هورموزي (12 جزءاً)', icon: Crown },
+        { id: 'hormozi-pro-tools', labelEn: 'Hormozi 7 Pro Tools', labelAr: 'أدوات هورموزي الـ 7', icon: Cpu },
+        { id: 'moaaz-ventures', labelEn: 'Moaaz 403M & 4 Ventures', labelAr: 'سبورة معاذ والمشاريع الـ 4', icon: Briefcase },
+        { id: 'simulator', labelEn: 'Deal Forecast Simulator', labelAr: 'محاكي توقع الصفقات', icon: Sparkles },
+      ],
+    },
+    {
+      groupEn: '04. Interactive AI & Arena',
+      groupAr: '04. الصوت المباشر ولعبة الإغلاق',
+      items: [
+        { id: 'live-voice-studio', labelEn: 'Live Voice & Transcribe', labelAr: 'التدريب الصوتي والتفريغ', icon: Mic },
+        { id: 'closer-game', labelEn: 'Closer Blitz Arena', labelAr: 'لعبة حلبة الإغلاق', icon: Gamepad2 },
+      ],
+    },
+  ];
+
+  const activeModuleItem =
+    moduleGroups.flatMap((g) => g.items).find((item) => item.id === currentTab) ||
+    moduleGroups[0].items[0];
+  const ActiveModuleIcon = activeModuleItem.icon;
+
+  return (
+    <>
+      {/* Strictly Enforced 3-Zone Sticky Top Bar */}
+      <header
+        className="sticky top-0 z-40 backdrop-blur-md border-b no-print"
+        style={{
+          backgroundColor: 'var(--sc-header-bg)',
+          borderColor: 'var(--sc-border)',
+        }}
+      >
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-8">
+          {/* Zone 1: Clean Single-Line Brand Wordmark */}
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => {
+              setCurrentTab('curriculum');
+              setShowModulesGrid(false);
+            }}
+            className="flex items-center gap-2.5 font-black text-base tracking-tight whitespace-nowrap shrink-0 cursor-pointer"
+            style={{ color: 'var(--sc-ink)' }}
+          >
+            <Compass className="w-5 h-5 shrink-0" style={{ color: 'var(--sc-accent)' }} />
+            <span>{isAr ? 'المفاوض السيادي' : 'SOVEREIGN CLOSER'}</span>
+          </motion.button>
+
+          {/* Zone 2: 5 Concise Single-Line Text Nav Links */}
+          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold">
+            {topNavLinks.map((link) => {
+              const active = currentTab === link.id;
+              return (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => {
+                    setCurrentTab(link.id);
+                    setShowModulesGrid(false);
+                  }}
+                  className="relative py-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  style={{
+                    color: active ? 'var(--sc-accent)' : 'var(--sc-ink-muted)',
+                    fontWeight: active ? 800 : 600,
+                  }}
+                >
+                  <span>{isAr ? link.labelAr : link.labelEn}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="top-nav-underline"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute left-0 right-0 -bottom-[2px] h-[2.5px] rounded-full"
+                      style={{ backgroundColor: 'var(--sc-accent)' }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: 1 Primary Action Button */}
+          <div className="flex items-center shrink-0">
+            <motion.button
+              type="button"
+              whileHover={{ y: -1, scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={onPrint}
+              className="px-4 py-2 rounded-xl text-xs font-extrabold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
+              style={{
+                backgroundColor: 'var(--sc-cta-bg)',
+                color: 'var(--sc-cta-ink)',
+              }}
+            >
+              <Printer className="w-3.5 h-3.5" />
+              <span>{isAr ? 'طباعة PDF الشامل' : 'Export Study PDF'}</span>
+            </motion.button>
+          </div>
+        </div>
+      </header>
+
+      {/* Calm, High-Contrast Workspace Control Bar (Zero Clutter) */}
+      <div
+        className="relative z-30 border-b no-print"
+        style={{
+          backgroundColor: 'var(--sc-surface)',
+          borderColor: 'var(--sc-border)',
+        }}
+      >
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
+          {/* Left Cluster: Clean Module Directory Switcher + Science Streak HUD */}
+          <div className="relative flex flex-wrap items-center gap-2.5">
+            {/* Active Module Selector -> Expands 16-Module Categorized Index */}
+            <button
+              type="button"
+              onClick={() => {
+                setShowModulesGrid((v) => !v);
+                setShowThemePicker(false);
+                setShowScienceHud(false);
+              }}
+              className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-extrabold transition-colors cursor-pointer whitespace-nowrap"
+              style={{
+                backgroundColor: showModulesGrid ? 'var(--sc-accent)' : 'var(--sc-surface-muted)',
+                borderColor: showModulesGrid ? 'var(--sc-accent)' : 'var(--sc-border)',
+                color: showModulesGrid ? '#FFFFFF' : 'var(--sc-ink)',
+              }}
+            >
+              <LayoutGrid className="w-4 h-4 shrink-0" />
+              <ActiveModuleIcon className="w-4 h-4 shrink-0 opacity-85" />
+              <span>{isAr ? activeModuleItem.labelAr : activeModuleItem.labelEn}</span>
+              <span className="opacity-70 text-xs font-bold">
+                ({isAr ? '16 قسماً' : '16'})
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${showModulesGrid ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {/* Daily Streak & Mastery XP HUD */}
+            <button
+              type="button"
+              onClick={() => {
+                setShowScienceHud((s) => !s);
+                setShowThemePicker(false);
+                setShowModulesGrid(false);
+              }}
+              className="flex items-center gap-3 px-3.5 py-2 rounded-xl border transition-colors cursor-pointer whitespace-nowrap"
+              style={{
+                backgroundColor: 'var(--sc-surface-muted)',
+                borderColor: 'var(--sc-border)',
+              }}
+            >
+              <span className="flex items-center gap-1 text-xs font-black text-amber-700 tabular-nums">
+                <Flame className="w-4 h-4 text-amber-600 fill-amber-400" />
+                <span>
+                  {progress.streak} {isAr ? 'أيام' : 'd'}
+                </span>
+              </span>
+              <span className="h-3.5 w-px bg-slate-300" />
+              <span className="flex items-center gap-1 text-xs font-black tabular-nums" style={{ color: 'var(--sc-accent)' }}>
+                <Award className="w-4 h-4" />
+                <span>{progress.points} XP</span>
+              </span>
+              <span className="hidden sm:inline text-xs font-bold tabular-nums" style={{ color: 'var(--sc-accent-2)' }}>
+                · {dailyPct}%
+              </span>
+            </button>
+
+            {/* Science Retention Popover */}
+            <AnimatePresence>
+              {showScienceHud && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 4 }}
+                  className="absolute top-13 start-0 z-50 w-80 sm:w-96 rounded-2xl border shadow-xl p-5 space-y-3"
+                  style={{
+                    backgroundColor: 'var(--sc-surface)',
+                    borderColor: 'var(--sc-border)',
+                  }}
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-xs font-black uppercase tracking-wide" style={{ color: 'var(--sc-accent)' }}>
+                        {isAr ? 'بروتوكول التثبيت العصبي اليومي' : 'NEURO-RETENTION HABIT ENGINE'}
+                      </p>
+                      <p className="text-sm font-black" style={{ color: 'var(--sc-ink)' }}>
+                        {isAr ? rank.titleAr : rank.titleEn}
+                      </p>
+                    </div>
+                    <span className="text-xs font-black text-amber-700 tabular-nums">
+                      {progress.points} / {rank.nextThreshold} XP
+                    </span>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-xs font-bold tabular-nums" style={{ color: 'var(--sc-ink-muted)' }}>
+                      <span>{isAr ? 'إنجاز اليوم (الهدف 100 نقطة)' : 'Today’s Goal (100 XP)'}</span>
+                      <span>
+                        {progress.todayPoints} / {progress.dailyGoal}
+                      </span>
+                    </div>
+                    <div className="h-2.5 rounded-full bg-slate-200/80 overflow-hidden">
+                      <div
+                        className="h-full transition-all"
+                        style={{
+                          width: `${dailyPct}%`,
+                          backgroundColor: 'var(--sc-accent-2)',
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-xs font-bold tabular-nums" style={{ color: 'var(--sc-ink-muted)' }}>
+                      <span>{isAr ? 'تقدم الرتبة' : 'Rank Trajectory'}</span>
+                      <span>{rankPct}%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-slate-200/80 overflow-hidden">
+                      <div
+                        className="h-full transition-all"
+                        style={{
+                          width: `${rankPct}%`,
+                          backgroundColor: 'var(--sc-accent)',
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <p
+                    className="text-xs leading-relaxed rounded-xl p-3 border"
+                    style={{
+                      backgroundColor: 'var(--sc-surface-muted)',
+                      borderColor: 'var(--sc-border)',
+                      color: 'var(--sc-ink-body)',
+                    }}
+                  >
+                    {isAr
+                      ? 'الاستدعاء النشط (اختبارات + تدريب صوتي + شرح AI + لعبة حلبة الإغلاق) يرسّخ المعلومة في الهوية العصبية بنسبة أعلى بـ 3 مرات من القراءة السلبية.'
+                      : 'Active recall across quizzes, voice roleplay, AI explanations, and Closer Blitz drives 3x deeper neural retention than passive reading.'}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Right Cluster: Instant 1-Click 5-Theme Orbs + Gallery + Font Comfort + AI Coach + Zen + Language */}
+          <div className="relative flex flex-wrap items-center gap-2 shrink-0">
+            {/* Direct 1-Click 5 Theme Palette Orbs + Gallery Trigger */}
+            <div
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border"
+              style={{
+                backgroundColor: 'var(--sc-surface-muted)',
+                borderColor: showThemePicker ? 'var(--sc-accent)' : 'var(--sc-border)',
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setShowThemePicker((v) => !v);
+                  setShowModulesGrid(false);
+                  setShowScienceHud(false);
+                }}
+                className="flex items-center gap-1.5 text-xs font-extrabold cursor-pointer whitespace-nowrap px-1"
+                style={{ color: 'var(--sc-ink)' }}
+                title={isAr ? 'اختر من 5 ثيمات عالمية' : 'Open 5 Themes Gallery'}
+              >
+                <Palette className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--sc-accent)' }} />
+                <span className="hidden lg:inline">{isAr ? activeTheme.nameAr : activeTheme.nameEn}</span>
+              </button>
+
+              <span className="h-3.5 w-px bg-slate-300/80" />
+
+              <div className="flex items-center gap-1" role="group" aria-label={isAr ? 'تبديل سريع للثيم' : 'Quick theme switch'}>
+                {themes.map((t) => {
+                  const selected = t.id === themeId;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => {
+                        setThemeId(t.id);
+                        setShowThemePicker(false);
+                      }}
+                      title={isAr ? t.nameAr : t.nameEn}
+                      aria-label={isAr ? t.nameAr : t.nameEn}
+                      aria-pressed={selected}
+                      className={`w-5 h-5 rounded-full transition-transform cursor-pointer flex items-center justify-center border ${
+                        selected ? 'scale-115 ring-2 ring-offset-1 shadow-xs' : 'opacity-85 hover:opacity-100 hover:scale-110'
+                      }`}
+                      style={{
+                        background: `linear-gradient(135deg, ${t.swatches[0]} 0%, ${t.swatches[1]} 65%, ${t.swatches[2]} 100%)`,
+                        borderColor: selected ? 'var(--sc-ink)' : 'rgba(0,0,0,0.2)',
+                      }}
+                    >
+                      {selected && <span className="w-1.5 h-1.5 rounded-full bg-white shadow-2xs" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 5 Award Themes Gallery Popover */}
+            <AnimatePresence>
+              {showThemePicker && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 4 }}
+                  className="absolute top-12 end-0 z-50 w-80 sm:w-96 rounded-2xl border shadow-2xl p-4 space-y-2.5"
+                  style={{
+                    backgroundColor: 'var(--sc-surface)',
+                    borderColor: 'var(--sc-border)',
+                  }}
+                >
+                  <div className="pb-2 border-b" style={{ borderColor: 'var(--sc-border)' }}>
+                    <p className="text-xs font-black uppercase tracking-wide" style={{ color: 'var(--sc-accent)' }}>
+                      {isAr ? 'اختر من أفضل 5 ثيمات عالمية فائزة بجوائز' : '5 AWARD-WINNING EDITORIAL THEMES'}
+                    </p>
+                    <p className="text-xs mt-0.5" style={{ color: 'var(--sc-ink-muted)' }}>
+                      {isAr
+                        ? 'مصممة بأعلى تباين (Contrast) ومساحة بيضاء مريحة للتركيز'
+                        : 'Calibrated for zero glare, crisp contrast & calm study whitespace'}
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    {themes.map((t) => {
+                      const selected = t.id === themeId;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => {
+                            setThemeId(t.id);
+                            setShowThemePicker(false);
+                          }}
+                          className="w-full rounded-xl border p-3 text-start transition-all cursor-pointer flex items-center justify-between gap-3"
+                          style={{
+                            backgroundColor: selected ? 'var(--sc-accent-soft)' : 'var(--sc-surface-muted)',
+                            borderColor: selected ? 'var(--sc-accent)' : 'var(--sc-border)',
+                          }}
+                        >
+                          <div className="space-y-0.5 min-w-0">
+                            <div className="flex items-center gap-2">
+                              <span className="text-xs font-black truncate" style={{ color: 'var(--sc-ink)' }}>
+                                {isAr ? t.nameAr : t.nameEn}
+                              </span>
+                              {selected && <Check className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--sc-accent)' }} />}
+                            </div>
+                            <p className="text-[11px] leading-snug" style={{ color: 'var(--sc-ink-muted)' }}>
+                              {isAr ? t.pedigreeAr : t.pedigreeEn}
+                            </p>
+                          </div>
+
+                          <div className="flex items-center gap-1 shrink-0">
+                            {t.swatches.map((hex, i) => (
+                              <span
+                                key={i}
+                                className="w-4 h-4 rounded-full border border-black/15 shadow-2xs"
+                                style={{ backgroundColor: hex }}
+                              />
+                            ))}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Comfortable Font Size Switcher */}
+            <div
+              className="flex items-center rounded-xl border p-0.5"
+              style={{
+                backgroundColor: 'var(--sc-surface-muted)',
+                borderColor: 'var(--sc-border)',
+              }}
+              title={isAr ? 'تغيير حجم الخط لراحة العين' : 'Adjust reading font comfort'}
+            >
+              <TypeIcon className="w-3.5 h-3.5 mx-1.5 shrink-0" style={{ color: 'var(--sc-ink-muted)' }} />
+              {(['standard', 'comfort', 'large'] as FontComfortScale[]).map((scale, idx) => {
+                const active = fontScale === scale;
+                return (
+                  <button
+                    key={scale}
+                    type="button"
+                    onClick={() => setFontScale(scale)}
+                    className="px-2 py-1 rounded-lg text-xs font-extrabold transition-colors cursor-pointer"
+                    style={{
+                      backgroundColor: active ? 'var(--sc-accent)' : 'transparent',
+                      color: active ? '#FFFFFF' : 'var(--sc-ink)',
+                    }}
+                  >
+                    {idx === 0 ? 'A-' : idx === 1 ? 'A' : 'A+'}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={onOpenAiCoach}
+              className="px-3.5 py-2 rounded-xl text-xs font-extrabold text-white transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+              style={{ backgroundColor: 'var(--sc-accent)' }}
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <span>{isAr ? 'الشارح الذكي' : 'Self-Learn AI'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setFocusMode(!focusMode)}
+              className="px-3 py-2 rounded-xl text-xs font-extrabold border transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+              style={{
+                backgroundColor: focusMode ? 'var(--sc-accent-2)' : 'var(--sc-surface-muted)',
+                borderColor: focusMode ? 'var(--sc-accent-2)' : 'var(--sc-border)',
+                color: focusMode ? '#FFFFFF' : 'var(--sc-ink)',
+              }}
+            >
+              <BrainCircuit className="w-3.5 h-3.5" />
+              <span>{isAr ? (focusMode ? 'هدوء تام: نشط' : 'منع التشتت') : focusMode ? 'Zen: On' : 'Zen Focus'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setLang(isAr ? 'en' : 'ar')}
+              className="px-3 py-2 rounded-xl text-xs font-extrabold border transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+              style={{
+                backgroundColor: 'var(--sc-surface-muted)',
+                borderColor: 'var(--sc-border)',
+                color: 'var(--sc-ink)',
+              }}
+            >
+              <Languages className="w-3.5 h-3.5" style={{ color: 'var(--sc-accent)' }} />
+              <span>{isAr ? 'EN' : 'عربي'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Clean Collapsible 4-Pillar Categorized Directory (Replaces Cluttered 16-Pill Wall) */}
+        <AnimatePresence>
+          {showModulesGrid && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden border-t"
+              style={{
+                backgroundColor: 'var(--sc-surface-muted)',
+                borderColor: 'var(--sc-border)',
+              }}
+            >
+              <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {moduleGroups.map((group) => (
+                  <div key={group.groupEn} className="space-y-2.5">
+                    <h3 className="text-xs font-black uppercase tracking-wide" style={{ color: 'var(--sc-accent)' }}>
+                      {isAr ? group.groupAr : group.groupEn}
+                    </h3>
+                    <div className="space-y-1.5">
+                      {group.items.map((item) => {
+                        const Icon = item.icon;
+                        const active = currentTab === item.id;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              setCurrentTab(item.id);
+                              setShowModulesGrid(false);
+                            }}
+                            className="w-full px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 text-start transition-all cursor-pointer"
+                            style={{
+                              backgroundColor: active ? 'var(--sc-accent)' : 'var(--sc-surface)',
+                              borderColor: active ? 'var(--sc-accent)' : 'var(--sc-border)',
+                              color: active ? '#FFFFFF' : 'var(--sc-ink)',
+                            }}
+                          >
+                            <Icon className="w-3.5 h-3.5 shrink-0" />
+                            <span className="truncate">{isAr ? item.labelAr : item.labelEn}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </>
+  );
+};

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجزء 12 (الختام الأسطوري): غرفة القيادة الشاملة ومصنع العروض ومتابع الـ 100 يوم | Alex Hormozi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --gold-border: #fcd34d;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --emerald-border: #6ee7b7;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --blue-border: #93c5fd;
+      --rose: #be123c;
+      --rose-bg: #ffe4e6;
+      --rose-border: #fda4af;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --purple-border: #c4b5fd;
+      --shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.1);
+      --radius: 22px;
+    }
+
+    body.dark {
+      --bg: #040711;
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --gold-bg: rgba(217, 119, 6, 0.16);
+      --gold-border: rgba(251, 191, 36, 0.38);
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --emerald-border: rgba(110, 231, 183, 0.35);
+      --blue-bg: rgba(37, 99, 235, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.35);
+      --rose-bg: rgba(244, 63, 94, 0.16);
+      --rose-border: rgba(253, 164, 175, 0.35);
+      --purple-bg: rgba(124, 58, 237, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.35);
+      --shadow: 0 18px 40px -6px rgba(0, 0, 0, 0.6);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      position: fixed; top: 0; left: 0; width: 100%; height: 5px;
+      background: rgba(15, 23, 42, 0.2); z-index: 1001;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #ef4444, #8b5cf6, #10b981);
+      transition: width 0.12s linear;
+    }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(8, 11, 22, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+      padding: 10px 18px; color: #fff;
+    }
+    .nav-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; font-size: 1.02rem; color: #fbbf24; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #e2e8f0; text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.07);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background: #fbbf24; color: #0f172a; }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+      padding: 5px 13px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Epic Hero */
+    .hero {
+      background: radial-gradient(circle at top left, #3b0764 0%, #090d16 50%, #451a03 100%);
+      color: #fff; padding: 70px 24px 58px;
+      border-bottom: 5px solid #fbbf24;
+    }
+    .hero-inner { max-width: 1140px; margin: 0 auto; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(251, 191, 36, 0.2); border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef08a; padding: 7px 18px; border-radius: 999px;
+      font-size: 0.9rem; font-weight: 900; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 900; line-height: 1.28; margin-bottom: 16px; }
+    .hero p.lead { font-size: 1.14rem; color: #e2e8f0; max-width: 900px; margin-bottom: 28px; }
+
+    .command-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px;
+    }
+    .cmd-box {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .cmd-box strong { display: block; color: #fbbf24; font-size: 0.96rem; margin-bottom: 2px; }
+    .cmd-box span { color: #cbd5e1; font-size: 0.84rem; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 34px 20px 100px; }
+
+    .section { margin-top: 66px; scroll-margin-top: 78px; }
+    .sec-header {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--border);
+    }
+    .sec-icon {
+      width: 54px; height: 54px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; flex-shrink: 0; font-weight: 800;
+    }
+    .sec-title h2 { font-size: clamp(1.45rem, 2.9vw, 2.1rem); font-weight: 900; line-height: 1.3; }
+    .sec-title p { color: var(--text-muted); font-size: 0.98rem; margin-top: 4px; }
+
+    .theme-rose .sec-icon { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+    .theme-blue .sec-icon { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .theme-gold .sec-icon { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .theme-purple .sec-icon { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .theme-emerald .sec-icon { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 10px; }
+
+    .tag { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+    .tag-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .tag-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .tag-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+
+    /* Interactive Tools */
+    .tool-box {
+      background: var(--surface); border: 2px solid var(--gold-border);
+      border-radius: 24px; padding: 26px; box-shadow: var(--shadow); margin: 20px 0;
+    }
+    .tool-box.rose { border-color: var(--rose-border); }
+    .tool-box.purple { border-color: var(--purple-border); }
+    .tool-box.emerald { border-color: var(--emerald-border); }
+
+    .slider-grid, .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0;
+    }
+    .slider-card, .field {
+      background: var(--surface-alt); padding: 14px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    .slider-card label, .field label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.87rem; margin-bottom: 7px; }
+    .slider-card input[type="range"] { width: 100%; cursor: pointer; accent-color: var(--rose); }
+    .field input, .field select {
+      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-family: inherit; font-weight: 700; font-size: 0.9rem;
+    }
+
+    .dark-output {
+      background: #0b1120; color: #f8fafc; border-radius: 18px;
+      padding: 22px; border: 2px solid #f59e0b; margin-top: 16px;
+    }
+    .action-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-gold {
+      background: #f59e0b; color: #0f172a; border: none; padding: 9px 20px;
+      border-radius: 999px; font-family: inherit; font-weight: 900; cursor: pointer; font-size: 0.9rem;
+    }
+    .btn-gold:hover { background: #fbbf24; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+      padding: 9px 18px; border-radius: 999px; font-family: inherit; font-weight: 800; cursor: pointer; font-size: 0.9rem;
+    }
+
+    /* 16-Emergency Searchable Solver */
+    .search-bar {
+      width: 100%; padding: 14px 18px; border-radius: 16px; border: 2px solid var(--purple-border);
+      background: var(--surface-alt); color: var(--text); font-family: inherit; font-weight: 800; font-size: 1rem;
+      margin-bottom: 16px;
+    }
+    .solver-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+    }
+    .solver-item {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; cursor: pointer; transition: all 0.18s;
+    }
+    .solver-item:hover, .solver-item.active {
+      border-color: var(--purple); background: var(--purple-bg);
+    }
+    .solver-item strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+    .solver-item span { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
+
+    /* Commandments Grid */
+    .cmd-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px;
+    }
+    .ten-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-right: 5px solid #f59e0b; border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .ten-num { font-family: 'Inter', sans-serif; font-weight: 900; color: var(--gold); font-size: 0.85rem; }
+
+    /* 100-Day Rule of 100 Grid */
+    .days-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; margin: 16px 0;
+    }
+    .day-cell {
+      height: 38px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text-muted);
+      font-family: 'Inter', sans-serif; font-weight: 800; font-size: 0.8rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.15s; user-select: none;
+    }
+    .day-cell.done {
+      background: #10b981; color: #fff; border-color: #059669;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Signed Oath */
+    .oath-card {
+      background: linear-gradient(135deg, #090d16 0%, #1e1b4b 60%, #451a03 100%);
+      color: #fff; border: 3px solid #fbbf24; border-radius: 24px;
+      padding: 30px; margin-top: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    @media print {
+      .navbar, .progress-wrap, .theme-btn, .action-btns { display: none !important; }
+    }
+
+    footer {
+      text-align: center; padding: 48px 20px;
+      background: #070a12; color: #cbd5e1; border-top: 4px solid #fbbf24;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">👑 الختام الأسطوري: غرفة القيادة <span class="en" style="font-size:0.82rem; color:#94a3b8;">Part 12: Grand Finale</span></div>
+      <div class="nav-links">
+        <a href="#coi">🔥 ثمن التأخير</a>
+        <a href="#complaints">🛡️ الشكاوى والاسترجاع</a>
+        <a href="#architect">🏗️ مصنع العرض الكامل</a>
+        <a href="#solver">🚑 حل 16 أزمة فوراً</a>
+        <a href="#commandments">📜 الوصايا الـ 10</a>
+        <a href="#tracker100">✅ متابع 100 يوم</a>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 وضع ليلي</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">💎 الجزء الثاني عشر والأخير: التتويج الشامل (<span class="en">The Complete Hormozi Command Center</span>)</div>
+      <h1>من النهاردة إنت مش "بتتعلم عن البيع".. إنت معاك ترسانة تنفيذ كاملة تحوّل أي فكرة لماكينة أرباح!</h1>
+      <p class="lead">
+        دي أقوى وأكبر صفحة في الموسوعة كلها: بتكمل آخر 3 أسرار في المنهج (<strong>ثمن عدم التحرك</strong>، <strong>تحويل الشكاوى لمبيعات</strong>، و<strong>انضباط الرصيد اليومي</strong>)، وبعدها بتحط في إيدك <strong>مصنع العروض الكامل</strong> + <strong>محرك بحث فوري لـ 16 أزمة في الشغل</strong> + <strong>متابع الـ 100 يوم العملي</strong> اللي يحول كل اللي قريته لواقع!
+      </p>
+
+      <div class="command-strip">
+        <div class="cmd-box"><strong>1. Cost of Inaction</strong>خلي السكوت أغلى من الشراء</div>
+        <div class="cmd-box"><strong>2. Refund Rescue</strong>تحويل العميل الغضبان لمحب</div>
+        <div class="cmd-box"><strong>3. Offer Architect</strong>توليد عرض Grand Slam كامل</div>
+        <div class="cmd-box"><strong>4. 16-Crisis Solver</strong>دليل فوري لأي أزمة + رقم الجزء</div>
+        <div class="cmd-box"><strong>5. 100-Day Tracker</strong>متابع يومي محفوظ في متصفحك</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: COST OF INACTION REFRAMING CALCULATOR -->
+    <!-- ========================================================= -->
+    <section id="coi" class="section theme-rose">
+      <div class="sec-header">
+        <div class="sec-icon">🔥</div>
+        <div class="sec-title">
+          <h2>1. سلاح "ثمن عدم التحرك" (<span class="en">The Cost of Inaction Weapon</span>)</h2>
+          <p>ليه العميل بيستغلي عرضك؟ لأنه بيقارن سعرك بـ "صفر جنيه" (إنه ميعملش حاجة)! هورموزي بيخليه يشوف إن <strong>البقاء مكانه بيكلفه فلوس أكتر كل يوم</strong>.</p>
+        </div>
+      </div>
+
+      <div class="tool-box rose">
+        <h3 style="font-size:1.22rem; font-weight:900;">⚡ حاسبة وجملة "ثمن عدم التحرك" (اضربها في وش أي عميل متردد!):</h3>
+        <div class="slider-grid">
+          <div class="slider-card">
+            <label><span>💸 خسارة العميل الشهرية لو محليتش مشكلته</span><span id="coiLossV">25,000</span></label>
+            <input type="range" id="coiLoss" min="2000" max="200000" step="1000" value="25000">
+          </div>
+          <div class="slider-card">
+            <label><span>⏳ بقاله كام شهر في المشكلة دي لحد دلوقتي؟</span><span id="coiMonthsV">6 شهور</span></label>
+            <input type="range" id="coiMonths" min="1" max="24" step="1" value="6">
+          </div>
+          <div class="slider-card">
+            <label><span>🏷️ سعر عرضك إنت مرة واحدة</span><span id="coiPriceV">15,000</span></label>
+            <input type="range" id="coiPrice" min="1000" max="100000" step="1000" value="15000">
+          </div>
+        </div>
+        <div class="dark-output" id="coiOutput" style="border-color:#fb7185;"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: COMPLAINTS, REFUNDS & DAILY CASH DISCIPLINE -->
+    <!-- ========================================================= -->
+    <section id="complaints" class="section theme-blue">
+      <div class="sec-header">
+        <div class="sec-icon">🛡️</div>
+        <div class="sec-title">
+          <h2>2. انضباط الرصيد اليومي + فن إنقاذ الشكاوى (<span class="en">Reselling Upset Customers</span>)</h2>
+          <p>من درس Stage 2 في <span class="en">Acquisition.com</span>: <strong>"لما تتعامل مع شكوى عميل، إنت بتعمل مكالمة بيع تانية! ولما تبص في البنك كل يوم، بتحس بنبض شركتك."</strong></p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-blue">عادة الـ 60 ثانية الصباحية</span>
+          <h3>افتح حساب البنك كل يوم الصبح!</h3>
+          <p>هورموزي بيقول: لما تبص على حساب البنك بتاع الشركة كل صباح، هتحس بكل مصروف تافه بيخرج وهتشوف حركة الكاش الحقيقية (مش الوهمية). ده بيخليك منضبط مالياً بالفطرة.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-blue">سر الاستمرار في التسويق</span>
+          <h3>لا توقف إعلاناتك لما تتملي!</h3>
+          <p>أكبر غلطة: يجيلك 10 عملاء فتتبسط وتوقف الإعلانات والرسايل عشان تنفذ! بعد شهرين الشغل يخلص وتقع! <strong>العملاء الإضافيين مشكلة حلوة</strong> — استمر في الـ Rule of 100 حتى وإنت زحمة.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-blue">هندسة الشكاوى والاسترجاع</span>
+          <h3>بروتوكول الـ 4 خطوات للعميل الغضبان</h3>
+          <p>1. <strong>اسمعه للآخر بدون مقاطعة</strong> (خليه يفضي شحنته).<br>
+          2. <strong>اعتذر ووافق على مشاعره:</strong> "معاك حق 100% تزعل."<br>
+          3. <strong>اسأله إيه المطلوب:</strong> "نعمل إيه دلوقتي يرضيك؟"<br>
+          4. <strong>أعد بيعه بالحل الفوري</strong> (ولو صمم، رجعله فلوسه باحترام عشان تحافظ على سمعتك وحساب الدفع أقل من 1% نزاعات).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: THE COMPLETE GRAND SLAM OFFER ARCHITECT -->
+    <!-- ========================================================= -->
+    <section id="architect" class="section theme-gold">
+      <div class="sec-header">
+        <div class="sec-icon">🏗️</div>
+        <div class="sec-title">
+          <h2>3. مصنع العرض الكامل الحي (<span class="en">All-in-One Grand Slam Offer Architect</span>)</h2>
+          <p>املى الخانات دي عن مشروعك الحقيقي، والأداة هتبنيلك <strong>عرض Grand Slam كامل + اسم M.A.G.I.C. + 3 بونصات + ضمان + سكريبت بيع</strong> جاهز للنسخ والطباعة!</p>
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <div class="form-grid">
+          <div class="field">
+            <label>👤 العميل المستهدف (Avatar):</label>
+            <input type="text" id="gsAvatar" value="أصحاب عيادات الأسنان" />
+          </div>
+          <div class="field">
+            <label>🏆 الحلم/النتيجة بالأرقام (Goal):</label>
+            <input type="text" id="gsGoal" value="تزويد 20 حالة زراعة وتجميل" />
+          </div>
+          <div class="field">
+            <label>⏱️ المدة الزمنية (Interval):</label>
+            <input type="text" id="gsTime" value="30 يوم" />
+          </div>
+          <div class="field">
+            <label>😖 أكبر تعب مش عايزه العميل (Sacrifice):</label>
+            <input type="text" id="gsPain" value="فتح الكاميرا أو عمل خصومات رخيصة" />
+          </div>
+          <div class="field">
+            <label>⚙️ طريقتك / آليتك (Mechanism):</label>
+            <input type="text" id="gsMech" value="نظام الإعلانات + الرد في 60 ثانية" />
+          </div>
+          <div class="field">
+            <label>💵 سعرك المطلوب (Price):</label>
+            <input type="text" id="gsPrice" value="15,000 جنيه" />
+          </div>
+        </div>
+
+        <div class="dark-output" id="gsOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: 16-EMERGENCY HORMOSOLVER (ALL 12 PARTS LINKED) -->
+    <!-- ========================================================= -->
+    <section id="solver" class="section theme-purple">
+      <div class="sec-header">
+        <div class="sec-icon">🚑</div>
+        <div class="sec-title">
+          <h2>4. محرك الإنقاذ الفوري: حل 16 أزمة بيزنس حقيقية (<span class="en">Instant Hormozi Solver</span>)</h2>
+          <p>اكتب كلمتك في البحث (مثل: غالي، فلوس، إعلانات، موظف، وقت، محتوى) أو دوس على المشكلة، وهيطلعلك العلاج الدقيق + الجزء المخصص ليها!</p>
+        </div>
+      </div>
+
+      <div class="tool-box purple">
+        <input type="text" class="search-bar" id="solverSearch" placeholder="🔍 ابحث عن مشكلتك دلوقتي (اكتب مثلاً: غالي، عملاء، شات، إعلانات، موظف، إفلاس)..." />
+        <div class="solver-grid" id="solverGrid"></div>
+        <div class="dark-output" id="solverDetail" style="border-color:#a78bfa; margin-top:18px;"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: THE 10 IMMUTABLE HORMOZI COMMANDMENTS -->
+    <!-- ========================================================= -->
+    <section id="commandments" class="section theme-gold">
+      <div class="sec-header">
+        <div class="sec-icon">📜</div>
+        <div class="sec-title">
+          <h2>5. الوصايا العشر الخالدة من أليكس هورموزي (<span class="en">The 10 Immutable Laws</span>)</h2>
+          <p>لو نسيت كل الـ 12 جزء وفضلت فاكر الـ 10 جمل دول بس في عقلك كل يوم، حياتك المالية هتتغير غصب عن أي ظروف:</p>
+        </div>
+      </div>
+
+      <div class="cmd-list">
+        <div class="ten-card"><span class="ten-num">LAW 01</span><h3>السوق أولاً (Starving Crowd)</h3><p style="font-size:0.9rem; color:var(--text-muted);">جمهور جعان بعرض متوسط يكسب جمهور شبعان بأعظم عرض في الكون.</p></div>
+        <div class="ten-card"><span class="ten-num">LAW 02</span><h3>اجعل الرفض غباءً (Grand Slam)</h3><p style="font-size:0.9rem; color:var(--text-muted);">اكبر بالنتيجة والثقة، وصغّر الوقت والمجهود، وحط ضمان يقتل الخوف.</p></div>
+        <div class="ten-card"><span class="ten-num">LAW 03</span><h3>الحجم يغلب الحظ (Volume)</h3><p style="font-size:0.9rem; color:var(--text-muted);">لما تعمل 100 محاولة في اليوم، الحظ بيتحول لرياضيات مضمونة.</p></div>
+        <div class="ten-card"><span class="ten-num">LAW 04</span><h3>السعر ميزة وليس عائقاً</h3><p style="font-size:0.9rem; color:var(--text-muted);">العميل اللي بيدفع أكتر بيلتزم أكتر ويطلع نتايج أحسن ويشكرك!</p></div>
+        <div class="ten-card"><span class="ten-num">LAW 05</span><h3>اعرف أرقامك الحقيقية</h3><p style="font-size:0.9rem; color:var(--text-muted);">الكاش في البنك أهم من الأرباح الورقية، والـ LTV:CAC لازم يعدي 3:1.</p></div>
+        <div class="ten-card"><span class="ten-num">LAW 06</span><h3>البيع سؤال لا استعراض</h3><p style="font-size:0.9rem; color:var(--text-muted);">اسأل 80%، اسمع وجع العميل، وبعدين بيع الرحلة في 20% بس.</p></div>
+        <div class="ten-card"><span class="ten-num">LAW 07</span><h3>الإثبات الخام يقتل الشك</h3><p style="font-size:0.9rem; color:var(--text-muted);">سكرين شوت بالموبايل من عميل شبه المشتري أقوى من 1000 وعد.</p></div>
+        <div class="ten-card"><span class="ten-num">LAW 08</span><h3>سعّد العميل في أول 48 ساعة</h3><p style="font-size:0.9rem; color:var(--text-muted);">النجاح السريع في البداية بيوقف التسرّب ويخلي العميل يقعد سنين.</p></div>
+        <div class="ten-card"><span class="ten-num">LAW 09</span><h3>اهزم الشك بالفعل الضخم</h3><p style="font-size:0.9rem; color:var(--text-muted);">"Outwork your self-doubt" — اشتغل لدرجة إن فشلك يبقى مستحيل.</p></div>
+        <div class="ten-card"><span class="ten-num">LAW 10</span><h3>نفّذ الممل الواضح 1000 مرة</h3><p style="font-size:0.9rem; color:var(--text-muted);">السر مش في معلومة جديدة.. السر في عمل الأساسيات المملة بلا توقف.</p></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 6: 100-DAY TRACKER & PERSONAL PLEDGE -->
+    <!-- ========================================================= -->
+    <section id="tracker100" class="section theme-emerald">
+      <div class="sec-header">
+        <div class="sec-icon">✅</div>
+        <div class="sec-title">
+          <h2>6. متابع الـ 100 يوم التفاعلي وميثاق التنفيذ (<span class="en">Your 100-Day Execution Grid</span>)</h2>
+          <p>دوس على كل يوم تخلص فيه <strong>قاعدة الـ 100</strong> (100 رسالة أو 100 دقيقة محتوى أو 100 دقيقة إعلانات). المتصفح هيحفظلك أيامك تلقائياً!</p>
+        </div>
+      </div>
+
+      <div class="tool-box emerald">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h3 style="font-size:1.18rem; font-weight:900;">📅 لوحة الـ 100 يوم (<span id="daysDoneCount" style="color:var(--emerald);">0</span> / 100 يوم مكتمل):</h3>
+          <button class="btn-gold" style="background:var(--rose-bg); color:var(--rose); border:1px solid var(--rose-border);" id="resetDaysBtn">🔄 إعادة تصفير العداد</button>
+        </div>
+        <div class="days-grid" id="daysGrid"></div>
+
+        <!-- Personal Signed Oath -->
+        <div class="oath-card">
+          <h3 style="color:#fbbf24; font-size:1.35rem; margin-bottom:10px;">✍️ ميثاق التزام الـ 100 يوم الشخصي</h3>
+          <div class="input-row" style="margin-bottom:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="text" id="oathName" placeholder="اكتب اسمك هنا..." value="بطل التنفيذ" style="padding:9px 14px; border-radius:10px; border:1px solid #475569; background:#1e293b; color:#fff; font-family:inherit; font-weight:800;" />
+            <input type="text" id="oathGoal" placeholder="هدفك في الـ 100 يوم..." value="مضاعفة دخلي بقاعدة الـ 100 وعرض Grand Slam" style="flex:1; min-width:240px; padding:9px 14px; border-radius:10px; border:1px solid #475569; background:#1e293b; color:#fff; font-family:inherit; font-weight:800;" />
+          </div>
+          <p id="oathText" style="font-size:1rem; color:#e2e8f0; line-height:1.9;"></p>
+          <div class="action-btns">
+            <button class="btn-gold" onclick="window.print()">🖨️ اطبع الميثاق وعلقه قدامك!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>👑 تم بحمد الله إتمام موسوعة أليكس وليلى هورموزي الكاملة (12 جزءاً — من الصفر المطلق إلى $100M Ecosystem)</strong></p>
+    <p style="font-size:0.86rem; color:#fde68a; margin-top:8px;">"في يوم من الأيام، كل الساعات اللي حطيتها في التطبيق هتتحول لنتايج الناس بتفتكرها حظ.. ابدأ اليوم الأول النهاردة!" ⚡</p>
+  </footer>
+
+  <script>
+    // 1. Scroll Progress & Dark Mode
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    });
+
+    // 2. Cost of Inaction Calculator
+    const coiLoss = document.getElementById('coiLoss');
+    const coiMonths = document.getElementById('coiMonths');
+    const coiPrice = document.getElementById('coiPrice');
+
+    function updateCOI() {
+      const l = Number(coiLoss.value);
+      const m = Number(coiMonths.value);
+      const p = Number(coiPrice.value);
+
+      document.getElementById('coiLossV').textContent = l.toLocaleString();
+      document.getElementById('coiMonthsV').textContent = m + ' شهور';
+      document.getElementById('coiPriceV').textContent = p.toLocaleString();
+
+      const lostAlready = l * m;
+      const lostNextYear = l * 12;
+      const roiMult = (lostNextYear / p).toFixed(1);
+
+      document.getElementById('coiOutput').innerHTML = `
+        <div style="color:#fda4af; font-weight:800; margin-bottom:8px;">📊 الحسبة الصادمة قدام العميل:</div>
+        <div style="font-size:0.96rem; color:#f8fafc; line-height:1.9;">
+          • إجمالي ما خسره بالفعل في آخر ${m} شهور: <strong style="color:#fbbf24;">${lostAlready.toLocaleString()}</strong>!<br>
+          • إجمالي ما سيخسره السنة الجاية لو مغيرش حاجة: <strong style="color:#fbbf24;">${lostNextYear.toLocaleString()}</strong>!<br><br>
+          <span style="color:#86efac; font-weight:800;">🎙️ الجملة اللي بتقفل البيعة:</span><br>
+          <span style="color:#fde68a;">"يا فندم إنت خسرت ${lostAlready.toLocaleString()} وأنت مستني، ولو فضلت مكانك السنة الجاية هتضيع ${lostNextYear.toLocaleString()}! استثمارك معانا بـ ${p.toLocaleString()} ده يعني إنك بتنقذ ${roiMult} ضعف السعر — تحب نوقف النزيف النهاردة؟"</span>
+        </div>
+      `;
+    }
+    [coiLoss, coiMonths, coiPrice].forEach(el => el.addEventListener('input', updateCOI));
+    updateCOI();
+
+    // 3. Complete Grand Slam Offer Architect
+    const gsIds = ['gsAvatar', 'gsGoal', 'gsTime', 'gsPain', 'gsMech', 'gsPrice'];
+    let gsFullText = '';
+
+    function updateGS() {
+      const av = document.getElementById('gsAvatar').value || 'العميل المستهدف';
+      const go = document.getElementById('gsGoal').value || 'النتيجة المطلوبة';
+      const tm = document.getElementById('gsTime').value || '30 يوم';
+      const pn = document.getElementById('gsPain').value || 'المجهود التقليدي';
+      const mc = document.getElementById('gsMech').value || 'النظام المجرب';
+      const pr = document.getElementById('gsPrice').value || '10,000';
+
+      const magicName = `بروتوكول الـ ${tm} لـ ${av}: ${go} بدون ${pn}`;
+      gsFullText =
+        `💎 الاسم المغناطيسي (M.A.G.I.C.): ${magicName}\n\n` +
+        `🎁 قيمة الـ Value Stack:\n` +
+        `• العرض الأساسي: تطبيق ${mc} بالكامل للوصول إلى ${go} خلال ${tm}.\n` +
+        `• بونص #1 (لقتل خوف البداية): إعداد وتجهيز كل الحسابات والأدوات جاهزة في أول 48 ساعة.\n` +
+        `• بونص #2 (لقتل ضياع الوقت): قوالب وسكريبتات جاهزة توفر 10 ساعات أسبوعياً.\n` +
+        `• بونص #3 (للحفاظ على النتيجة): متابعة أسبوعية + دليل مضاعفة الأرباح بعد الوصول للهدف.\n\n` +
+        `🛡️ الضمان المشروط: لو طبقت الخطوات وموصلتش لـ ${go} في ${tm}، بنكمل شغل معاك مجاناً 100% لحد ما تحققها!\n` +
+        `💰 الاستثمار: ${pr} فقط (أو خطة دفع مريحة) — متاح لـ 5 عملاء جدد فقط هذا الشهر.\n\n` +
+        `🎙️ البيتش في 20 ثانية:\n"بن ساعد ${av} يوصلوا لـ ${go} في ${tm} عن طريق ${mc}، من غير ما يحتاجوا ${pn} — وبضمان تحقيق النتيجة!"`;
+
+      document.getElementById('gsOut').innerHTML = `
+        <div style="color:#fde68a; font-weight:900; font-size:1.08rem; margin-bottom:10px;">✨ عرضك الجاهز بأسلوب هورموزي:</div>
+        <div style="white-space:pre-line; font-size:0.95rem; color:#f8fafc;">${gsFullText}</div>
+        <div class="action-btns">
+          <button class="btn-gold" onclick="copyGS()">📋 نسخ العرض بالكامل</button>
+          <button class="btn-ghost" onclick="window.print()">🖨️ طباعة / PDF</button>
+          <span id="gsCopied" style="color:#86efac; font-weight:800; align-self:center; font-size:0.86rem;"></span>
+        </div>
+      `;
+    }
+    window.copyGS = function() {
+      navigator.clipboard.writeText(gsFullText).then(() => {
+        document.getElementById('gsCopied').textContent = '✅ تم النسخ بنجاح!';
+        setTimeout(() => {
+          const el = document.getElementById('gsCopied');
+          if (el) el.textContent = '';
+        }, 2000);
+      });
+    };
+    gsIds.forEach(id => document.getElementById(id).addEventListener('input', updateGS));
+    updateGS();
+
+    // 4. 16-Emergency Instant Hormozi Solver
+    const emergencies = [
+      { title: 'معنديش ولا عميل ولا فلوس أبدأ', tags: 'بداية صفر فلوس عملاء', part: 'الجزء 5 (Stage 0)', fix: 'نفّذ تكتيك 10×10: اعرض 10 ساعات من خدمتك مجاناً على 10 أشخاص تعرفهم مقابل فيديو شهادة بالموبايل وترشيح صحابهم، والعميل رقم 11 بيدفع كاش!' },
+      { title: 'الناس بتقولي السعر غالي عليا', tags: 'غالي سعر ميزانية فلوس', part: 'الجزء 1 و 12', fix: 'العميل مش شايف القيمة 10 أضعاف السعر! زوّد بونصات لا تكلفك، اشرح ثمن عدم التحرك (Cost of Inaction)، واستخدم Triple A + اعرض خطة دفع على دفعتين.' },
+      { title: 'العميل بيقولي "هفكر" ويمشي', tags: 'هفكر هرد عليك تأجيل اعتراض', part: 'الجزء 1 و 4', fix: 'دي كدبة مهذبة (Smokescreen). اسأله بهدوء: "عشان أساعدك متحتارش، هل القلق في الفكرة ولا التوقيت ولا الفلوس؟" واعزله فوراً.' },
+      { title: 'عملاء الواتساب بيسألوا بكام ويختفوا', tags: 'واتساب شات dm بكام ردود', part: 'الجزء 7 و 1', fix: 'رد في أقل من 60 ثانية! وماترميش السعر في الفراغ — اسأل سؤال تأهيل وألم الأول (Rapport → Qualify → Pain → Book).' },
+      { title: 'مبيعاتي واقفة ومفيش ناس بتكلمني', tags: 'قلة عملاء تسويق مفيش ليدز', part: 'الجزء 1 و 3', fix: 'طبق قاعدة الـ Rule of 100 كل يوم لمدة 100 يوم: 100 رسالة Warm/Cold Outreach + Lead Magnet يحل مشكلة مجانية ويخلق الحاجة لخدمتك.' },
+      { title: 'الإعلانات غالية ومبتغطيش تكلفتها', tags: 'اعلانات غالية خسارة تسويق', part: 'الجزء 2 و 3 و 9', fix: 'الغلط في الـ Money Model مش في الإعلان! ضيف Upsell فوري بعد الشراء (زي الـ 127$ في المخازن) أو ورشة مدفوعة تدرب البيكسل على المشترين.' },
+      { title: 'مبيعاتي حلوة بس العميل بيمشي بعد شهرين', tags: 'تسرّب الغاء churn عملاء بيمشوا', part: 'الجزء 3 و 11', fix: 'صلّح أول 48 ساعة بالـ Fast-Start Quick Win، ابعت سؤال Start/Stop/Continue بعد أسبوع، واربط المكافآت ببقاء العميل (Bonus Continuity).' },
+      { title: 'مضغوط وشايل الشغل كله لوحدي', tags: 'وقت ضغط شغل توسيع', part: 'الجزء 6 و 3', fix: 'طبق تقسيم 4/4/4 (Maker Morning)، اكتب خطوات الشغل (SOPs)، ووظف أول SDR/مساعد براتب وحافز على النتائج الواضحة.' },
+      { title: 'محتاج كاش سريع في خلال 48 ساعة', tags: 'كاش سيولة ازمة فلوس سريعة', part: 'الجزء 4', fix: 'ابعت رسالة الـ 9 كلمات لكل عملاء آخر 6 شهور، واعمل حملة "تثبيت السعر القديم قبل الزيادة يوم الخميس" + عرض VIP لعملائك الحاليين!' },
+      { title: 'العملاء بيحجزوا مواعيد ومبيحضروش (No-Show)', tags: 'غياب موعد حجز كول مكالمة', part: 'الجزء 4 و 7', fix: 'خلي الحجز اليوم أو بكره بالكتير، ابعت فويس نوت تأكيد باسمه، وابعت فيديو VSSL 3 دقايق + 2 سكرين شوت نجاح قبل المكالمة بيوم!' },
+      { title: 'موظفين المبيعات مبيقفّلوش صفقات', tags: 'موظف فريق بياعين عمولة', part: 'الجزء 3 و 6', fix: 'أثبت السكريبت بنفسك الأول، اعمل معسكر 14 يوم + 60 دقيقة Roleplay يومياً، واجتماع صباحي 15 دقيقة، وادفع على الكاش المحصل والحضور.' },
+      { title: 'مش عارف أرفع سعري إمتى وبكام', tags: 'تسعير رفع السعر كام', part: 'الجزء 9 و 10 و 11', fix: 'بص لترموستات نسبة التقفيل (لو فوق 60% اضرب السعر 2–3x!)، واستخدم استبيان Van Westendorp + تكنيك Anchor Above Target.' },
+      { title: 'محتوايا مبيجبش مشاهدات أو مبيعات', tags: 'محتوى فيديوهات سوشيال تيك توك', part: 'الجزء 8 و 9', fix: 'احذف المقدمة التعريفية في أول 10 ثواني وابدأ بـ Hook قاتل + إثبات. حول الفيديو الواحد لـ 15 قطعة (Content Waterfall) وطبّق SPCL.' },
+      { title: 'بصرف على أفكار جديدة وبتخسرني', tags: 'افكار تشتت تغيير خسارة', part: 'الجزء 5 و 11', fix: 'استخدم فلتر "الشيء الواحد" + تقييم ICE قبل أي تعديل عشان متدفعش ضريبة هبوط الـ 20%، واختبر الصرف بـ Bear/Base/Bull.' },
+      { title: 'عندي عملاء مزعجين وشكاوى كتير', tags: 'شكاوى عميل مزعج استرجاع', part: 'الجزء 7 و 12', fix: 'اكتب مواصفات أسوأ 5 عملاء وارفضهم من البداية (Anti-Avatar)! ولو عميل زعل، اسمعه واعتذر وأعد بيعه بالحل الفوري.' },
+      { title: 'عايز شركتي تساوي ملايين وأبيعها مستقبلاً', tags: 'بيع الشركة تقييم مستثمر شراكة', part: 'الجزء 6 و 8 و 10', fix: 'ركز على صافي الربح (EBITDA) مش المبيعات، شيل اعتماد الشركة عليك شخصياً، زوّد الاشتراكات المتكررة، وجهز فولدر الـ 10 ملفات!' }
+    ];
+
+    const solverGrid = document.getElementById('solverGrid');
+    const solverDetail = document.getElementById('solverDetail');
+    const solverSearch = document.getElementById('solverSearch');
+    let activeSolverIdx = 0;
+
+    function renderSolver(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const filtered = emergencies.map((e, idx) => ({ ...e, idx })).filter(e =>
+        !q || e.title.toLowerCase().includes(q) || e.tags.toLowerCase().includes(q) || e.fix.toLowerCase().includes(q)
+      );
+
+      solverGrid.innerHTML = filtered.map(e => `
+        <div class="solver-item ${e.idx === activeSolverIdx ? 'active' : ''}" onclick="pickCrisis(${e.idx})">
+          <strong>${e.title}</strong>
+          <span>📍 المرجع: ${e.part}</span>
+        </div>
+      `).join('') || '<p style="color:var(--rose); font-weight:800;">مفيش نتائج مطابقة — جرب كلمة تانية أبسط مثل: سعر، عملاء، إعلانات.</p>';
+
+      const cur = emergencies[activeSolverIdx];
+      solverDetail.innerHTML = `
+        <div style="color:#c4b5fd; font-weight:800; font-size:0.9rem; margin-bottom:6px;">🚑 خطة الإنقاذ الفورية (${cur.part}):</div>
+        <h3 style="color:#fde68a; font-size:1.15rem; margin-bottom:8px;">${cur.title}</h3>
+        <p style="font-size:0.98rem; color:#f8fafc;">${cur.fix}</p>
+      `;
+    }
+    window.pickCrisis = function(idx) {
+      activeSolverIdx = idx;
+      renderSolver(solverSearch.value);
+    };
+    solverSearch.addEventListener('input', () => renderSolver(solverSearch.value));
+    renderSolver();
+
+    // 5. 100-Day Rule of 100 Tracker (with safe localStorage persistence)
+    const STORAGE_KEY = 'hormozi_100_days_v1';
+    let doneDays = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) doneDays = JSON.parse(saved);
+    } catch (e) { doneDays = []; }
+
+    function saveDays() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneDays)); } catch (e) {}
+    }
+
+    function renderDays() {
+      const grid = document.getElementById('daysGrid');
+      let html = '';
+      for (let i = 1; i <= 100; i++) {
+        const isDone = doneDays.includes(i);
+        html += `<div class="day-cell ${isDone ? 'done' : ''}" onclick="toggleDay(${i})">${i}</div>`;
+      }
+      grid.innerHTML = html;
+      document.getElementById('daysDoneCount').textContent = doneDays.length;
+    }
+
+    window.toggleDay = function(day) {
+      if (doneDays.includes(day)) {
+        doneDays = doneDays.filter(d => d !== day);
+      } else {
+        doneDays.push(day);
+      }
+      saveDays();
+      renderDays();
+    };
+
+    document.getElementById('resetDaysBtn').addEventListener('click', () => {
+      doneDays = [];
+      saveDays();
+      renderDays();
+    });
+    renderDays();
+
+    // 6. Personal Oath Updater
+    const oathName = document.getElementById('oathName');
+    const oathGoal = document.getElementById('oathGoal');
+    function updateOath() {
+      const n = oathName.value || 'بطل التنفيذ';
+      const g = oathGoal.value || 'تحقيق أكبر قفزة مالية في حياتي';
+      document.getElementById('oathText').innerHTML =
+        `أتعهد أنا <strong>"${n}"</strong> أمام نفسي، بدايةً من اليوم، ألا أبحث عن أسرار وهمية جديدة قبل أن أنفذ الأساسيات 100 مرة! ألتزم بتنفيذ قاعدة الـ <strong>Rule of 100</strong> يومياً بلا أعذار، وأن أصنع عرضاً يشعر العميل بالغباء إن رفضه، للوصول إلى هدفي: <strong style="color:#fbbf24;">"${g}"</strong> خلال الـ 100 يوم القادمين!`;
+    }
+    oathName.addEventListener('input', updateOath);
+    oathGoal.addEventListener('input', updateOath);
+    updateOath();
+  </script>
+</body>
+</html>

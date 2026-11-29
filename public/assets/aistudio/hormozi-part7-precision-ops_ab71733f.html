@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجزء السابع: هندسة الـ VSL، الشات (DM Setting)، حيل التسعير، ونظام ليلى هورموزي للتشغيل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --violet: #6d28d9;
+      --violet-bg: #ede9fe;
+      --violet-border: #c4b5fd;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --blue-border: #93c5fd;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
+      --emerald-border: #6ee7b7;
+      --rose: #be123c;
+      --rose-bg: #ffe4e6;
+      --rose-border: #fda4af;
+      --cyan: #0e7490;
+      --cyan-bg: #cffafe;
+      --cyan-border: #67e8f9;
+      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.09);
+      --radius: 20px;
+    }
+
+    body.dark {
+      --bg: #050811;
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --violet-bg: rgba(124, 58, 237, 0.16);
+      --violet-border: rgba(167, 139, 250, 0.35);
+      --blue-bg: rgba(37, 99, 235, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.35);
+      --amber-bg: rgba(217, 119, 6, 0.16);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --emerald-border: rgba(110, 231, 183, 0.35);
+      --rose-bg: rgba(244, 63, 94, 0.16);
+      --rose-border: rgba(253, 164, 175, 0.35);
+      --cyan-bg: rgba(8, 145, 178, 0.16);
+      --cyan-border: rgba(103, 232, 249, 0.35);
+      --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      position: fixed; top: 0; left: 0; width: 100%; height: 5px;
+      background: rgba(15, 23, 42, 0.2); z-index: 1001;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #8b5cf6, #3b82f6, #10b981, #f59e0b);
+      transition: width 0.12s linear;
+    }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(9, 13, 24, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 18px; color: #fff;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; font-size: 1rem; color: #a78bfa; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background: #a78bfa; color: #0f172a; }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+      padding: 5px 13px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #312e81 0%, #090d16 72%);
+      color: #fff; padding: 64px 24px 52px;
+      border-bottom: 4px solid #8b5cf6;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(167, 139, 250, 0.45);
+      color: #ddd6fe; padding: 6px 16px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 900; line-height: 1.3; margin-bottom: 14px; }
+    .hero p.lead { font-size: 1.1rem; color: #cbd5e1; max-width: 860px; margin-bottom: 26px; }
+
+    .p7-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;
+    }
+    .p7-box {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px; padding: 12px 14px; font-size: 0.84rem;
+    }
+    .p7-box strong { display: block; color: #c4b5fd; margin-bottom: 2px; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 30px 20px 90px; }
+
+    /* Sections */
+    .section { margin-top: 62px; scroll-margin-top: 78px; }
+    .sec-header {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--border);
+    }
+    .sec-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.55rem; flex-shrink: 0; font-weight: 800;
+    }
+    .sec-title h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 900; line-height: 1.3; }
+    .sec-title p { color: var(--text-muted); font-size: 0.98rem; margin-top: 4px; }
+
+    .theme-violet .sec-icon { background: var(--violet-bg); color: var(--violet); border: 1px solid var(--violet-border); }
+    .theme-blue .sec-icon { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .theme-amber .sec-icon { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .theme-rose .sec-icon { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+    .theme-emerald .sec-icon { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .theme-cyan .sec-icon { background: var(--cyan-bg); color: var(--cyan); border: 1px solid var(--cyan-border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 10px; }
+
+    .tag { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+    .tag-violet { background: var(--violet-bg); color: var(--violet); border: 1px solid var(--violet-border); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .tag-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .tag-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+    .tag-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .tag-cyan { background: var(--cyan-bg); color: var(--cyan); border: 1px solid var(--cyan-border); }
+
+    .example-box {
+      background: var(--surface-alt); border-right: 4px solid var(--violet);
+      border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    }
+    .example-box.blue { border-right-color: var(--blue); }
+    .example-box.amber { border-right-color: var(--amber); }
+    .example-box.rose { border-right-color: var(--rose); }
+    .example-box.emerald { border-right-color: var(--emerald); }
+    .example-box.cyan { border-right-color: var(--cyan); }
+
+    /* Interactive Tool Boxes */
+    .tool-box {
+      background: var(--surface); border: 2px solid var(--violet-border);
+      border-radius: 22px; padding: 24px; box-shadow: var(--shadow); margin: 20px 0;
+    }
+    .tool-box.blue { border-color: var(--blue-border); }
+    .tool-box.amber { border-color: var(--amber-border); }
+    .tool-box.rose { border-color: var(--rose-border); }
+
+    .pill-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .pill-btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 15px; border-radius: 999px; font-family: inherit;
+      font-weight: 800; font-size: 0.87rem; cursor: pointer; transition: all 0.2s;
+    }
+    .pill-btn.active-violet { background: var(--violet); color: #fff; border-color: var(--violet); }
+    .pill-btn.active-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .script-card {
+      background: #0f172a; color: #f8fafc; border-radius: 16px;
+      padding: 20px; border: 1px solid #334155;
+    }
+    .script-en { font-family: 'Inter', sans-serif; direction: ltr; text-align: left; color: #93c5fd; font-size: 0.86rem; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed rgba(255,255,255,0.16); }
+    .script-ar { color: #fde68a; font-weight: 700; font-size: 0.96rem; white-space: pre-line; }
+
+    .copy-btn {
+      margin-top: 12px; background: #8b5cf6; color: #fff; border: none;
+      padding: 7px 16px; border-radius: 999px; font-family: inherit; font-weight: 900; font-size: 0.85rem; cursor: pointer;
+    }
+    .copy-btn:hover { background: #a78bfa; color: #0f172a; }
+
+    /* Pricing Toggles */
+    .check-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 16px 0;
+    }
+    .check-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 13px 15px; border-radius: 14px; cursor: pointer; font-size: 0.9rem; font-weight: 700;
+    }
+    .check-card:hover { border-color: var(--amber); }
+    .check-card input { margin-top: 5px; accent-color: var(--amber); transform: scale(1.2); cursor: pointer; }
+
+    .result-banner {
+      background: linear-gradient(135deg, #0f172a, #451a03);
+      color: #fff; border-radius: 16px; padding: 20px; margin-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+    .big-stat {
+      font-family: 'Inter', sans-serif; font-size: 1.95rem; font-weight: 900;
+      color: #fbbf24; direction: ltr; text-align: right;
+    }
+
+    /* Leila Matrix */
+    .eval-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0;
+    }
+    .eval-select {
+      background: var(--surface-alt); padding: 14px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    .eval-select label { display: block; font-weight: 800; font-size: 0.88rem; margin-bottom: 6px; }
+    .eval-select select {
+      width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-family: inherit; font-weight: 700; font-size: 0.88rem;
+    }
+
+    /* Master 7-Part Map Table */
+    .table-wrap {
+      overflow-x: auto; border-radius: 16px; border: 1px solid var(--border);
+      box-shadow: var(--shadow); background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { padding: 13px 16px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.91rem; }
+    th { background: var(--surface-alt); font-weight: 900; }
+
+    footer {
+      text-align: center; padding: 44px 20px;
+      background: #090d16; color: #cbd5e1; border-top: 3px solid #8b5cf6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">🎯 الترسانة الدقيقة والتشغيل <span class="en" style="font-size:0.82rem; color:#94a3b8;">Part 7: Precision Ops</span></div>
+      <div class="nav-links">
+        <a href="#vsl">🎬 هندسة الـ VSL</a>
+        <a href="#dm">💬 البيع في الشات (DM)</a>
+        <a href="#micropricing">🪙 حيل التسعير الدقيقة</a>
+        <a href="#leila">👩‍💼 نظام ليلى هورموزي</a>
+        <a href="#onboarding">🔄 فلتر العملاء والتسليم</a>
+        <a href="#mastermap">🗺️ الخريطة السباعية</a>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 وضع ليلي</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">⚙️ الجزء السابع: الآلات الدقيقة (<span class="en">VSL, DM Setting, Micro-Pricing &amp; Leila's Ops OS</span>)</div>
+      <h1>كيف تكتب فيديو مبيعات يبيع لوحده، تقفّل في الشات، وتدير الفريق بعقلية ليلى هورموزي!</h1>
+      <p class="lead">
+        هنا التفاصيل الهندسية اللي بتربط كل الأجزاء الستة ببعضها في الشغل اليومي: <strong>سكريبت الـ VSL الطويل (2026)</strong>، <strong>فن حجز المواعيد في الشات (DM/WhatsApp)</strong>، <strong>الحيل المحاسبية الخفية في التسعير (مثل دورة الـ 28 يوم!)</strong>، و<strong>نظام ليلى هورموزي لاختيار وفصل الموظفين</strong>.
+      </p>
+
+      <div class="p7-strip">
+        <div class="p7-box"><strong>1. 7-Step VSL Script</strong>إزاي تخلي فيديو يقنع العميل قبل المكالمة</div>
+        <div class="p7-box"><strong>2. DM / WhatsApp Loop</strong>تحويل "بكام؟" لحجز مؤكد أو تحويل بنكي</div>
+        <div class="p7-box"><strong>3. Micro-Pricing Hacks</strong>+8.3% بدورة الـ 28 يوم و -30% إلغاء</div>
+        <div class="p7-box"><strong>4. Leila's HR &amp; Culture</strong>مصفوفة الإبقاء أو الفصل + إعلان الوظيفة</div>
+        <div class="p7-box"><strong>5. Anti-Avatar &amp; Feedback</strong>فلتر العميل المزعج وسؤال Start/Stop/Continue</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: THE 7-STEP VSL SCRIPT ARCHITECTURE -->
+    <!-- ========================================================= -->
+    <section id="vsl" class="section theme-violet">
+      <div class="sec-header">
+        <div class="sec-icon">🎬</div>
+        <div class="sec-title">
+          <h2>1. هندسة فيديو المبيعات الطويل (<span class="en">Hormozi's 7-Step VSL Script</span>)</h2>
+          <p>الفيديو اللي بيقعد من 5 لـ 15 دقيقة قبل صفحة الدفع أو المكالمة — لو اتكتب صح، العميل بيدخلك وهو مطلّع الفيزا!</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-violet">القاعدة #1 في الـ VSL</span>
+          <h3><span class="en">Lead With Pain, Not Fluff</span></h3>
+          <p>أوعى تبدأ الفيديو بـ "أهلاً أنا فلان وعندي خبرة 10 سنين"! العميل هيقفل في 5 ثواني. ابدأ فوراً بالوجع اللي حاسس بيه دلوقتي: <em>"زهقت من صرف فلوس على الإعلانات والرسايل كلها بتسأل بكام وتمشي؟"</em></p>
+        </div>
+        <div class="card">
+          <span class="tag tag-violet">القاعدة #2: محاكاة الاعتراضات</span>
+          <h3><span class="en">Objection-Crushing Showcase</span></h3>
+          <p>جوه الفيديو نفسه (قبل ما يكلمك)، اذكر مخاوفه بصوت عالي وحلها! قوله: <em>"أكيد بتقول دلوقتي: بس أنا معنديش وقت.. عشان كده عملنالك النظام ده ياخد 15 دقيقة بس"</em>.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-violet">القاعدة #3: الكثافة + الجرأة</span>
+          <h3><span class="en">Density + Bold CTA</span></h3>
+          <p>شيل كل جملة مكررة (<span class="en">Upgrade for Density</span>) عشان كل 10 ثواني يبقى فيها فكرة أو إثبات! واختم بأمر واثق: <strong>"اضغط اللينك تحت، واحجز مكانك دلوقتي"</strong> (مش "لو حبيت يعني ممكن تشرفنا").</p>
+        </div>
+      </div>
+
+      <!-- Interactive VSL Script Builder -->
+      <div class="tool-box">
+        <h3 style="font-size:1.22rem; font-weight:900;">🎞️ مولّد هيكل الـ VSL الجاهز (اختار نوع منتجك وشوف السكريبت بالـ 7 خطوات):</h3>
+        <div class="pill-btns" id="vslBtns">
+          <button class="pill-btn active-violet" data-vsl="b2b">💼 خدمات شركات / وكالة / فريلانسر</button>
+          <button class="pill-btn" data-vsl="course">🎓 كورس / كوتشينج / استشارات</button>
+          <button class="pill-btn" data-vsl="local">🏥 عيادة / جيم / بيزنس محلي</button>
+        </div>
+        <div class="script-card" id="vslOutput"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: DM & WHATSAPP APPOINTMENT SETTING SYSTEM -->
+    <!-- ========================================================= -->
+    <section id="dm" class="section theme-blue">
+      <div class="sec-header">
+        <div class="sec-icon">💬</div>
+        <div class="sec-title">
+          <h2>2. البيع وحجز المواعيد في الشات (<span class="en">DM &amp; WhatsApp Setting Loop</span>)</h2>
+          <p>مشكلة السوق المصري الأولى: 90% من العملاء بيسألوا في الـ DM أو الواتساب ومبيردوش! ده النظام الرباعي: <strong><span class="en">Rapport → Qualify → Pain → Book</span></strong>.</p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="tag tag-blue">1. ترحيب ذكي (Rapport)</span>
+          <h3>اكسر الجليد بسؤال</h3>
+          <p>متبعتش بلوك كلام من 20 سطر! ابعت سطر واحد أو فويس نوت 10 ثواني تسأل فيه سؤال بسيط يفتح كلام.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-blue">2. التأهيل (Qualify)</span>
+          <h3>افهم وضعه الحالي</h3>
+          <p>قبل ما تحكي عن سعرك، اعرف هو فين دلوقتي وهدفه إيه؟ ("بتبيع إيه حالياً؟" / "وصلت لكام كيلو؟").</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-blue">3. لمس الألم (Pain)</span>
+          <h3>اكتشف العُقدة</h3>
+          <p>اسأله: "وإيه أكتر حاجة معطلاك توصل للهدف ده دلوقتي؟" — أول ما يحكي مشكلته، يبقى جاهز للخطوة 4!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-blue">4. الحجز (Book / Drop)</span>
+          <h3>المكالمة أو اللينك</h3>
+          <p>"بناءً على اللي قولته، نقدر نحل [مشكلته] بالظبط. تحب ندخل مكالمة 10 دقايق بكرة الساعة 4 ولا 7 نرسملك الخطة؟"</p>
+        </div>
+      </div>
+
+      <!-- Interactive DM Simulator -->
+      <div class="tool-box blue">
+        <h3 style="font-size:1.22rem; font-weight:900;">📱 محاكي الردود على رسايل الواتساب والإنستجرام (دوس على رسالة العميل وشوف الرد المحترف):</h3>
+        <div class="pill-btns" id="dmBtns">
+          <button class="pill-btn active-blue" data-dm="howmuch">💬 "بكام السعر لو سمحت؟"</button>
+          <button class="pill-btn" data-dm="nocall">💬 "ابعتلي التفاصيل هنا مش فاضي لمكالمات"</button>
+          <button class="pill-btn" data-dm="ghost">👻 بعتله السعر أو السؤال واختفى (Seen!)</button>
+          <button class="pill-btn" data-dm="justlook">💬 "أنا بس بستفسر / بتفرج"</button>
+        </div>
+        <div class="script-card" id="dmOutput"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: MICRO-PRICING PLAYS ($100M PRICING PLAYBOOK) -->
+    <!-- ========================================================= -->
+    <section id="micropricing" class="section theme-amber">
+      <div class="sec-header">
+        <div class="sec-icon">🪙</div>
+        <div class="sec-title">
+          <h2>3. حيل التسعير المجهرية (<span class="en">$100M Playbook: Pricing — Hidden Tweaks</span>)</h2>
+          <p>تعديلات صغيرة في الفاتورة ونظام التحصيل، بتزود أرباحك فوراً من <strong>20% إلى 50%</strong> من غير ما تغير عرضك ولا تجيب عميل واحد جديد!</p>
+        </div>
+      </div>
+
+      <div class="tool-box amber">
+        <h3 style="font-size:1.22rem; font-weight:900;">🎛️ حاسبة حيل التسعير الدقيقة (علم على الحيل اللي هتطبقها في شركتك وشوف الزيادة السنوية):</h3>
+        <p style="color:var(--text-muted); font-size:0.93rem;">بافتراض إن دخلك الحالي من الاشتراكات/المبيعات هو <strong>100,000 جنيه شهرياً (1.2 مليون سنوياً)</strong>:</p>
+
+        <div class="check-grid" id="pricingChecks">
+          <label class="check-card">
+            <input type="checkbox" value="8.3" checked>
+            <div>
+              <strong>Play #1: دورة الفوترة كل 28 يوم (+8.3%)</strong>
+              <div style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">بدل "كل شهر"، خلي الاشتراك كل 4 أسابيع (28 يوم) ⬅️ كده بتحصل 13 دفعة في السنة بدل 12 من غير ما العميل يزعل!</div>
+            </div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" value="12">
+            <div>
+              <strong>Play #2: وسيلة دفع احتياطية (+12% حماية LTV)</strong>
+              <div style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">لو بتفرض رسوم خدمة 3%، اعفي العميل منها لو حط كارت أو رقم دفع احتياطي! ده بيوقف "التسرب غير المقصود" عند انتهاء الكارت.</div>
+            </div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" value="14">
+            <div>
+              <strong>Play #3: عدم امتصاص الضرائب والرسوم (+14%)</strong>
+              <div style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">أوعى تشيل ضريبة القيمة المضافة أو مصاريف الشحن/البنك من جيبك! افصلها واكتبها في الفاتورة بوضوح ("+ الضريبة").</div>
+            </div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" value="10">
+            <div>
+              <strong>Play #4: بند الزيادة السنوية + الدفع المقدم (+10%)</strong>
+              <div style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">بند في العقد بزيادة 5–15% سنوياً لمواكبة التضخم + عرض "ادفع 10 شهور وخد شهرين مجاناً" عشان تاخد كاش السنة كلها النهاردة!</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="result-banner">
+          <div>
+            <div style="font-size:0.9rem; color:#fde68a;">إجمالي الدخل السنوي بعد تطبيق حيل التسعير دي (بدون ولا إعلان زيادة!):</div>
+            <div id="mpNote" style="font-weight:800; font-size:0.95rem; color:#86efac; margin-top:4px;"></div>
+          </div>
+          <div class="big-stat" id="mpTotal">1,299,600</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: LEILA HORMOZI'S HR, CULTURE & FIRING OS -->
+    <!-- ========================================================= -->
+    <section id="leila" class="section theme-rose">
+      <div class="sec-header">
+        <div class="sec-icon">👩‍💼</div>
+        <div class="sec-title">
+          <h2>4. نظام التشغيل والـ HR من ليلى هورموزي (<span class="en">People, Culture &amp; Hard Calls</span>)</h2>
+          <p>أليكس بيقول: "أنا بجيب العملاء والمبيعات، وليلى هي اللي بنت أنظمة الإدارة والموظفين اللي خلت الشركات تساوي 250M$+".</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-rose">إعلان الوظيفة كإعلان بيع</span>
+          <h3><span class="en">4-Part Job Ad</span></h3>
+          <p>عشان تصطاد موظفين سوبر، أوعى تكتب إعلان ممل! اكتبه من 4 أجزاء:<br>
+          1. <strong>خطّاف (Hook)</strong> يجذب الطموحين.<br>
+          2. <strong>قيم الشركة (Core Values)</strong>.<br>
+          3. <strong>أهم 3 مسؤوليات واضحة</strong>.<br>
+          4. <strong>إيه المكسب اللي هيرجع للموظف</strong> (تطور/مكافآت).</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-rose">وظّف لـ 12–18 شهر قدام بس</span>
+          <h3><span class="en">Hire for Your Stage Now</span></h3>
+          <p>أكبر غلطة إن شركة لسه فيها 5 موظفين تروح تعين مدير كان شغال في شركة فيها 1000 موظف! هيجيبلك عادات البيروقراطية والبطء. عيّن الشخص المناسب لحجمك خلال <strong>السنة والنص الجايين بس</strong>.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-rose">ثقافة الأداء والمذكرات</span>
+          <h3><span class="en">Praise &amp; Memo Culture</span></h3>
+          <p>• <strong>المدح أكتر من العقاب:</strong> كافئ السلوك الصح قدام الكل فوراً.<br>
+          • <strong>ثقافة المذكرات (Memos):</strong> قبل أي اجتماع مهم، كل واحد يكتب ورقة واحدة (Memo) تشرح المشكلة والحل المقترح بالبيانات.. مفيش رغي عشوائي!<br>
+          • <strong>التضحية بالمحبة:</strong> القائد الشاطر بياخد القرارات الصعبة لحماية مصلحة البيزنس حتى لو الناس زعلت.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Leila Keep vs Fire Matrix -->
+      <div class="tool-box rose">
+        <h3 style="font-size:1.22rem; font-weight:900;">⚖️ مصفوفة ليلى هورموزي لتقييم الموظف (تُبقيه وتستثمر فيه أم تفصله فوراً؟):</h3>
+        <div class="eval-grid">
+          <div class="eval-select">
+            <label>1. التزامه بقيم وأخلاق الشركة (Values):</label>
+            <select id="evVal">
+              <option value="high">ملتزم جداً بقيم الشركة ومحبوب</option>
+              <option value="low">بيكسر القيم / بيعمل مشاكل ونميمة</option>
+            </select>
+          </div>
+          <div class="eval-select">
+            <label>2. تحقيقه للأرقام المطلوبة (KPIs):</label>
+            <select id="evKpi">
+              <option value="hit">بيحقق الأرقام المطلوبة باستمرار</option>
+              <option value="growing">لسه موصلش بس بيتحسن كل أسبوع</option>
+              <option value="miss">مبيحققش الأرقام وثابت في مكانه</option>
+            </select>
+          </div>
+          <div class="eval-select">
+            <label>3. طريقته لما بيغلط (Ownership vs Blame):</label>
+            <select id="evOwn">
+              <option value="owns">بيعترف بغلطه ويدور على حل</option>
+              <option value="blames">دايماً بيلوم السيستم أو العميل أو زمايله</option>
+            </select>
+          </div>
+        </div>
+        <div class="script-card" id="leilaVerdict" style="background:linear-gradient(135deg,#0f172a,#4c0519); border-color:#fb7185;"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: ANTI-AVATAR & 1-WEEK FEEDBACK LOOP -->
+    <!-- ========================================================= -->
+    <section id="onboarding" class="section theme-emerald">
+      <div class="sec-header">
+        <div class="sec-icon">🔄</div>
+        <div class="sec-title">
+          <h2>5. القائمة السوداء للعملاء + سؤال التطوير الأسبوعي (<span class="en">Anti-Avatar &amp; Start/Stop/Continue</span>)</h2>
+          <p>أسرار مرحلة الـ <span class="en">Stabilize</span> في <span class="en">Acquisition.com</span>: إزاي تحمي نفسك من العميل المتعب وتحسّن خدمتك من كلام عملائك.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag tag-emerald">مين اللي ترفض تبيعله؟</span>
+          <h3>مواصفات "أسوأ عميل" (<span class="en">Who NOT to Sell To</span>)</h3>
+          <p>بص على أسوأ 5 عملاء دوخوك وطلبوا استرجاع أو عملوا مشاكل في آخر سنة.. اكتب 3 صفات مشتركة بينهم وحطهم كشرط رفض في البيع! مثال: <em>"مبنشتغلش مع عميل معندوش ميزانية إعلانات"</em> أو <em>"مبناخدش حد عايز نتيجة بكرة من غير ما ينفذ الخطوات"</em>. رفض العميل الغلط بيريّح فريقك وبيرفع نسبة نجاحك!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-emerald">تكتيك تحسين الخدمة في الأسبوع الأول</span>
+          <h3>رسالة الـ <span class="en">Start / Stop / Continue</span></h3>
+          <p>بعد مرور أول 7 أيام لأي عميل جديد، ابعتله رسالة خاصة (<span class="en">DM</span>) تسأله الـ 3 أسئلة دول:</p>
+          <div class="example-box emerald">
+            1. <strong>START:</strong> إيه الحاجة اللي معملناهاش الأسبوع ده وكان نفسك نعملها؟<br>
+            2. <strong>STOP:</strong> إيه الحاجة اللي نوقفها أو نحذفها لإنها مفادتكش؟<br>
+            3. <strong>CONTINUE:</strong> إيه أكتر حاجة عجبتك وحابب نزود منها؟<br>
+            💡 <strong>القاعدة:</strong> لو 3 عملاء قالوا نفس الملاحظة، عدّل نظامك فوراً الأسبوع الجاي!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 6: THE COMPLETE 7-PART MASTER ENCYCLOPEDIA MAP -->
+    <!-- ========================================================= -->
+    <section id="mastermap" class="section theme-cyan">
+      <div class="sec-header">
+        <div class="sec-icon">🗺️</div>
+        <div class="sec-title">
+          <h2>6. الخريطة السباعية الكاملة لكورس أليكس هورموزي (<span class="en">7-Part Master Directory</span>)</h2>
+          <p>دليلك السريع: لو اتزنقت في أي مشكلة في شغلك النهاردة، افتح أنهي ملف من السبعة؟</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الجزء</th>
+              <th>التركيز الأساسي (<span class="en">Core Focus</span>)</th>
+              <th>افتحه إمتى؟</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الجزء 1</strong></td>
+              <td>قواعد 80/20 + معادلة القيمة + Core Four + طريقة المكالمة C.L.O.S.E.R. + معمل الاعتراضات Triple A</td>
+              <td>لما تبدأ تصمم عرضك أو قبل أي مكالمة بيع</td>
+            </tr>
+            <tr>
+              <td><strong>الجزء 2</strong></td>
+              <td>القصص الواقعية بالأرقام: أرضية الجيم، المخازن (127$)، تحدي الـ 6 أسابيع، Skool 15M، وإطلاق الـ 106M$</td>
+              <td>لما تحتاج إلهام عملي وتشوف إزاي الأرقام بتتضاعف على أرض الواقع</td>
+            </tr>
+            <tr>
+              <td><strong>الجزء 3</strong></td>
+              <td>الخطّافات وصفحة الهبوط + التسعير و Crazy 8 + حاسبة التسرّب + Lead Getters + معسكر المبيعات</td>
+              <td>لما تبدأ تعمل إعلانات وتقلل تسرب العملاء وتجهز أول فريق</td>
+            </tr>
+            <tr>
+              <td><strong>الجزء 4</strong></td>
+              <td>الحزام الأسود (Playbooks): قائمة الإثبات + الكاش السريع + مصفوفة الـ 30 دقيقة + Smokescreens + الـ AI OS</td>
+              <td>لما تحتاج كاش سريع في 48 ساعة أو عايز الغريب يثق فيك فوراً</td>
+            </tr>
+            <tr>
+              <td><strong>الجزء 5</strong></td>
+              <td>تكتيك 10×10 (من الصفر) + خريطة الـ 10 مراحل + الفصول المفقودة + كتب علم النفس + خطة 90 يوم</td>
+              <td>لو بتبدأ بـ 0 جنيه أو عايز تعرف مرحلتك الدقيقة في النمو</td>
+            </tr>
+            <tr>
+              <td><strong>الجزء 6</strong></td>
+              <td>إدارة الوقت (4/4/4) + العمولات والـ Belt Ceremony + الجداول الساعية + EBITDA + تقييم البيع + النقد الصريح</td>
+              <td>لما تدير فريق فعلاً وتبني شركة مستقلة تساوي ملايين</td>
+            </tr>
+            <tr>
+              <td><strong>الجزء 7 (أنت هنا)</strong></td>
+              <td>سكريبت الـ VSL الطويل + البيع في الشات (DM) + حيل التسعير الدقيقة + نظام ليلى للـ HR + Anti-Avatar</td>
+              <td>لما تحول الشات والـ VSL لماكينات حجز وتضبط تفاصيل التشغيل والربح</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>🏅 تم إكمال الموسوعة السباعية الشاملة لأليكس وليلى هورموزي 100% (Parts 1 → 7)</strong></p>
+    <p style="font-size:0.84rem; color:#94a3b8; margin-top:6px;">تغطي الكتب الخمسة، الـ 12 Playbooks، الفيديوهات التدريبية الطويلة، وتحديثات 2026 بالكامل ⚡</p>
+  </footer>
+
+  <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    // 2. Dark Mode Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    });
+
+    // 3. 7-Step VSL Script Builder
+    const vslData = {
+      b2b: {
+        en: '1. Pain Hook -> 2. Degrade Old Agencies -> 3. New Mechanism -> 4. Match Pain to Features -> 5. Crush "No Time" -> 6. Proof + Guarantee -> 7. Confident CTA',
+        ar: `1️⃣ [الخطّاف والألم]: "لو إنت صاحب شركة خدمات أو عيادة، وزهقت من دفع فلوس لإعلانات تجيبلك ناس تسأل (بكام؟) وتختفي.. اسمع الـ 4 دقايق دول."\n` +
+            `2️⃣ [تدمير البدائل]: "أكيد جربت شركات سوشيال ميديا بتبيعلك بوستات ولايكات، أو جربت تعين موظفين مبيعات وتدربهم ومبيجيبوش نتايج.. الغلط مش عليك، المشكلة إنك مكنتش بتستخدم نظام فلترة."\n` +
+            `3️⃣ [الآلية الجديدة]: "إحنا بنستخدم نظام الـ 3 خطوات (الهدية الذكية + الـ VSL + الرد في 60 ثانية) اللي بيخلي العميل يجيلك وهو فاهم السعر ومستعد يدفع."\n` +
+            `4️⃣ [ربط الألم بالحل + كسر الاعتراض]: "عشان عارف إنك مشغول، إحنا بنبنيلك النظام كامل وجاهز في 14 يوم من غير ما تضيع ساعة من وقتك."\n` +
+            `5️⃣ [الإثبات + الضمان]: "دكتور فلان وشركة كذا زادوا 3x بنفس النظام، وبنضمنلك [X] نتيجة وإلا هنكمل شغل معاك مجاناً."\n` +
+            `6️⃣ [أمر واضح]: "اضغط الزرار تحت، املى الاستمارة في 60 ثانية، وخلينا نبدأ حالاً."`
+      },
+      course: {
+        en: '1. Bleeding-Neck Pain -> 2. Why Recorded Courses Fail -> 3. Implementation Protocol -> 4. Value Stack -> 5. Crush "Tried Before" -> 6. Student Proof -> 7. CTA',
+        ar: `1️⃣ [الخطّاف]: "ليه 85% من اللي بيشتروا كورسات أونلاين مبيطبقوش حاجة ومبيكسبوش جنيه واحد؟ عشان المعلومات لوحدها مش كفاية."\n` +
+            `2️⃣ [السبب الحقيقي]: "اللي كان ناقصك مش فيديوهات زيادة، اللي ناقصك متابعة أسبوعية + قوالب جاهزة تطبقها في 20 دقيقة."\n` +
+            `3️⃣ [الحل]: "عملنا معسكر الـ 6 أسابيع: بتاخد خطة يومية، مراجعة فردية لشغلك، ومجتمع يشجعك لحد ما توصل لأول نتيجة."\n` +
+            `4️⃣ [كسر الاعتراض]: "ولو بتقول جربت قبل كده ومنفعش، إحنا حطينالك ضمان الالتزام: لو طبقت وموصلتش، بتاخد فلوسك تاني."\n` +
+            `5️⃣ [الإثبات والختام]: "شوف نتائج الـ 40 متدرب اللي قبلك تحت، ودوس اشترك في الدفعة الجديدة قبل ما الأماكن تقفل."`
+      },
+      local: {
+        en: '1. Local Callout -> 2. Frustration with Fake Discounts -> 3. Win Your Money Back Model -> 4. Fast Results -> 5. Proof -> 6. Scarcity CTA',
+        ar: `1️⃣ [نداء محلي]: "لو عايش في [المدينة] ونفسك [تخس 8 كيلو / تصلح سنانك] من غير تعقيد ولا وعود كدابة، ركز معايا."\n` +
+            `2️⃣ [كسر البدائل]: "الجيمات والعيادات العادية بيدوك خصم رخيص ويسيبوك لوحدك تاني يوم.. عشان كده بطلت."\n` +
+            `3️⃣ [العرض المغناطيسي]: "إحنا عملنا تحدي الـ 42 يوم بالضمان الكامل: خطة أكل وتمارين على مقاسك + متابعة يومية بالواتساب، ولو التزمت وحققت الهدف بتكسب اشتراكك رصيد ليك."\n` +
+            `4️⃣ [دعوة محدودة]: "بنستقبل 15 حالة جديدة بس كل أسبوع عشان المتابعة تفضل ممتازة.. اضغط احجز مكانك دلوقتي."`
+      }
+    };
+
+    const vslBtns = document.querySelectorAll('#vslBtns .pill-btn');
+    const vslOutput = document.getElementById('vslOutput');
+    function renderVsl(k) {
+      const d = vslData[k];
+      vslOutput.innerHTML = `<div class="script-en">${d.en}</div><div class="script-ar">${d.ar}</div>`;
+    }
+    vslBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        vslBtns.forEach(x => x.classList.remove('active-violet'));
+        b.classList.add('active-violet');
+        renderVsl(b.dataset.vsl);
+      });
+    });
+    renderVsl('b2b');
+
+    // 4. DM & WhatsApp Setting Simulator
+    const dmData = {
+      howmuch: {
+        en: '"Happy to share exact pricing! Since our packages range from X to Y depending on what you need, quick question: what is the #1 goal you\'re trying to hit right now?"',
+        ar: 'أهلاً يا [الاسم] منورنا! الباقات عندنا بتتحدد على حسب وضعك الحالي عشان متدفعش في حاجة مش محتاجها.\nسؤال سريع في 10 ثواني: إيه أكتر هدف أو نتيجة نفسك توصلها خلال الشهرين الجايين؟'
+      },
+      nocall: {
+        en: '"Totally respect your time—I hate pointless calls too! Let\'s keep it right here in text. Just so I send the exact right package and not a generic brochure, what have you tried so far for this?"',
+        ar: 'مقدر وقتك جداً وأنا كمان مبحبش المكالمات الطويلة اللي من غير فايدة! خلينا هنا في الشات عادي جداً.\nبس عشان مبعتلكش كلام عام، قولي في كلمتين: إيه اللي معطلك حالياً في [الموضوع] وإيه اللي جربته قبل كده؟'
+      },
+      ghost: {
+        en: '"Hey [Name], did you get eaten by a shark or just get super busy? 😄 Totally fine either way—still looking to solve [Pain] this month?"',
+        ar: 'أهلاً يا [الاسم]، طمني عليك أكلتك زحمة الشغل ولا لسه موجود؟ 😄\nلو لسه مهتم نحل [المشكلة] الشهر ده قولي أبعتلك الخلاصة، ولو أجلت الموضوع طمني بس عشان مزعجكش!'
+      },
+      justlook: {
+        en: '"Appreciate the honesty! Most of our best clients started out just browsing. Out of curiosity, what caught your eye in the ad/post today?"',
+        ar: 'على راسي يا فندم، مبسوط بصراحتك! أغلب عملائنا بدأوا باستفسار سريع زيك كده.\nبس من باب الفضول، إيه أكتر حاجة شدت انتباهك في البوست/الفيديو وخلتك تبعت؟'
+      }
+    };
+
+    const dmBtns = document.querySelectorAll('#dmBtns .pill-btn');
+    const dmOutput = document.getElementById('dmOutput');
+    let curDmText = '';
+    function renderDm(k) {
+      const d = dmData[k];
+      curDmText = d.ar;
+      dmOutput.innerHTML = `
+        <div class="script-en">${d.en}</div>
+        <div class="script-ar">${d.ar}</div>
+        <button class="copy-btn" onclick="copyDm()">📋 نسخ الرد للشات</button>
+        <span id="dmCopied" style="margin-right:10px; color:#86efac; font-weight:800; font-size:0.85rem;"></span>
+      `;
+    }
+    window.copyDm = function() {
+      navigator.clipboard.writeText(curDmText).then(() => {
+        document.getElementById('dmCopied').textContent = '✅ اتنسخ!';
+        setTimeout(() => {
+          const el = document.getElementById('dmCopied');
+          if (el) el.textContent = '';
+        }, 2000);
+      });
+    };
+    dmBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        dmBtns.forEach(x => x.classList.remove('active-blue'));
+        b.classList.add('active-blue');
+        renderDm(b.dataset.dm);
+      });
+    });
+    renderDm('howmuch');
+
+    // 5. Micro-Pricing Calculator
+    const mpChecks = document.querySelectorAll('#pricingChecks input[type="checkbox"]');
+    function updateMp() {
+      let pct = 0;
+      mpChecks.forEach(c => { if (c.checked) pct += Number(c.value); });
+      const base = 1200000;
+      const newTotal = Math.round(base * (1 + pct / 100));
+      const extra = newTotal - base;
+      document.getElementById('mpTotal').textContent = newTotal.toLocaleString();
+      document.getElementById('mpNote').textContent = `زيادة صافية +${extra.toLocaleString()} جنيه سنوياً (+${pct.toFixed(1)}%) من نفس العملاء بالظبط!`;
+    }
+    mpChecks.forEach(c => c.addEventListener('change', updateMp));
+    updateMp();
+
+    // 6. Leila Hormozi Keep vs Fire Matrix
+    const evVal = document.getElementById('evVal');
+    const evKpi = document.getElementById('evKpi');
+    const evOwn = document.getElementById('evOwn');
+
+    function updateLeila() {
+      const v = evVal.value;
+      const k = evKpi.value;
+      const o = evOwn.value;
+      const box = document.getElementById('leilaVerdict');
+
+      if (v === 'low' || o === 'blames') {
+        box.innerHTML = `<div class="script-ar" style="color:#fda4af;">🚨 قرار ليلى هورموزي: افصل فوراً (Terminate Fast)!\n\nالسبب: نقص المهارة بيتصلح بالتدريب، لكن كسر القيم أو لوم الآخرين وعدم تحمل المسؤولية ده "عيب شخصية" (Character Flaw) لو سبته هيدمر باقي الفريق!</div>`;
+      } else if (k === 'hit') {
+        box.innerHTML = `<div class="script-ar" style="color:#86efac;">🌟 قرار ليلى هورموزي: نجم سوبر (A-Player — احتفظ بيه وكافئه)!\n\nالسبب: بيحقق الأرقام + ملتزم بالقيم + بيتحمل المسؤولية. ارفع مكافآته، امدحه قدام الفريق، واديله مسار ترقية واضح عشان ميمشيش!</div>`;
+      } else if (k === 'growing') {
+        box.innerHTML = `<div class="script-ar" style="color:#fde68a;">🎓 قرار ليلى هورموزي: استثمر في تدريبه (Keep &amp; Coach)!\n\nالسبب: شخصيته وقيمه ممتازة وبيتحسن أسبوع بعد أسبوع. العجز عنده في "المهارة" فقط — اديله Roleplay يومي وتدريب 1:1 لمدة 14 يوم وهيبقى A-Player!</div>`;
+      } else {
+        box.innerHTML = `<div class="script-ar" style="color:#fcd34d;">⚠️ قرار ليلى هورموزي: خطة تصحيح حاسمة لمدة 14 يوم (PIP or Exit)!\n\nالسبب: أخلاقه كويسة، بس لو الأرقام مبتتحسنش أسبوعياً رغم التدريب، يبقى الدور ده مش مناسب لقدراته — انقله لدور تاني يناسبه أو أنهي التعاقد باحترام.</div>`;
+      }
+    }
+    [evVal, evKpi, evOwn].forEach(el => el.addEventListener('change', updateLeila));
+    updateLeila();
+  </script>
+</body>
+</html>

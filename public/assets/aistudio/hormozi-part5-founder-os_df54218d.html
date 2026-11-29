@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجزء الخامس (المستوى الأسطوري): خريطة الـ 10 مراحل، الفصول المفقودة، وعقلية المؤسس | Alex Hormozi Founder OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --gold: #d97706;
+      --gold-bg: #fef3c7;
+      --gold-border: #fcd34d;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --blue-border: #93c5fd;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+      --green: #059669;
+      --green-bg: #d1fae5;
+      --green-border: #6ee7b7;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --purple-border: #c4b5fd;
+      --teal: #0d9488;
+      --teal-bg: #ccfbf1;
+      --teal-border: #5eead4;
+      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.09);
+      --radius: 20px;
+    }
+
+    body.dark {
+      --bg: #060913;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --gold-bg: rgba(217, 119, 6, 0.16);
+      --gold-border: rgba(251, 191, 36, 0.35);
+      --blue-bg: rgba(37, 99, 235, 0.16);
+      --blue-border: rgba(96, 165, 250, 0.35);
+      --red-bg: rgba(220, 38, 38, 0.16);
+      --red-border: rgba(248, 113, 113, 0.35);
+      --green-bg: rgba(5, 150, 105, 0.16);
+      --green-border: rgba(52, 211, 153, 0.35);
+      --purple-bg: rgba(124, 58, 237, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.35);
+      --teal-bg: rgba(13, 148, 136, 0.16);
+      --teal-border: rgba(94, 234, 212, 0.35);
+      --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .en {
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      position: fixed; top: 0; left: 0; width: 100%; height: 5px;
+      background: rgba(15, 23, 42, 0.2); z-index: 1001;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #14b8a6, #f59e0b, #ef4444, #8b5cf6);
+      transition: width 0.12s linear;
+    }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(10, 15, 30, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 18px; color: #fff;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; font-size: 1rem; color: #2dd4bf; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #cbd5e1; text-decoration: none; font-size: 0.82rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background: #2dd4bf; color: #0f172a; }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px;
+      padding: 5px 13px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #134e4a 0%, #090d16 72%);
+      color: #fff; padding: 64px 24px 52px;
+      border-bottom: 4px solid #14b8a6;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(20, 184, 166, 0.18); border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #99f6e4; padding: 6px 16px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 900; line-height: 1.3; margin-bottom: 14px; }
+    .hero p.lead { font-size: 1.1rem; color: #cbd5e1; max-width: 860px; margin-bottom: 26px; }
+
+    .series-complete {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;
+    }
+    .sc-card {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px; padding: 12px 14px; font-size: 0.84rem;
+    }
+    .sc-card.active { border-color: #2dd4bf; background: rgba(20, 184, 166, 0.16); }
+    .sc-card strong { display: block; color: #2dd4bf; margin-bottom: 2px; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 30px 20px 90px; }
+
+    /* Sections */
+    .section { margin-top: 62px; scroll-margin-top: 78px; }
+    .sec-header {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--border);
+    }
+    .sec-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.55rem; flex-shrink: 0; font-weight: 800;
+    }
+    .sec-title h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 900; line-height: 1.3; }
+    .sec-title p { color: var(--text-muted); font-size: 0.98rem; margin-top: 4px; }
+
+    .theme-teal .sec-icon { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+    .theme-gold .sec-icon { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .theme-blue .sec-icon { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .theme-purple .sec-icon { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .theme-red .sec-icon { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .theme-green .sec-icon { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 10px; }
+
+    .tag { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+    .tag-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+    .tag-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+    .tag-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .tag-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+
+    .example-box {
+      background: var(--surface-alt); border-right: 4px solid var(--teal);
+      border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    }
+    .example-box.gold { border-right-color: var(--gold); }
+    .example-box.blue { border-right-color: var(--blue); }
+    .example-box.purple { border-right-color: var(--purple); }
+    .example-box.red { border-right-color: var(--red); }
+
+    /* 10-Stage Interactive Roadmap */
+    .roadmap-box {
+      background: var(--surface); border: 2px solid var(--teal-border);
+      border-radius: 22px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .stage-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; margin: 16px 0;
+    }
+    .stage-btn {
+      background: var(--surface-alt); border: 2px solid var(--border); color: var(--text);
+      padding: 10px 6px; border-radius: 14px; font-family: inherit;
+      font-weight: 800; font-size: 0.82rem; cursor: pointer; text-align: center;
+      transition: all 0.2s;
+    }
+    .stage-btn span.st-num { display: block; font-family: 'Inter', sans-serif; font-size: 1.15rem; font-weight: 900; color: var(--teal); }
+    .stage-btn:hover { border-color: var(--teal); }
+    .stage-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .stage-btn.active span.st-num { color: #fef08a; }
+
+    .stage-detail {
+      background: linear-gradient(135deg, #0f172a, #134e4a);
+      color: #fff; border-radius: 16px; padding: 22px; margin-top: 12px;
+      animation: fadeIn 0.25s ease;
+    }
+    .stage-meta {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+    }
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.12); padding: 4px 12px; border-radius: 999px;
+      font-size: 0.83rem; font-weight: 800; color: #99f6e4;
+    }
+
+    /* Lost Chapters Interactive Comparison */
+    .pill-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .pill-btn {
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 16px; border-radius: 999px; font-family: inherit;
+      font-weight: 800; font-size: 0.88rem; cursor: pointer; transition: all 0.2s;
+    }
+    .pill-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    .lc-panel {
+      background: var(--surface); border: 2px solid var(--gold-border);
+      border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .vs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px;
+    }
+    .vs-old { background: var(--red-bg); border: 1px solid var(--red-border); border-radius: 14px; padding: 16px; }
+    .vs-new { background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 14px; padding: 16px; }
+
+    /* Battle Card Builder */
+    .battle-box {
+      background: var(--surface); border: 2px solid var(--green-border);
+      border-radius: 22px; padding: 26px; box-shadow: var(--shadow);
+    }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0;
+    }
+    .field label { display: block; font-weight: 800; font-size: 0.9rem; margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%; padding: 10px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text); font-family: inherit; font-weight: 700; font-size: 0.92rem;
+    }
+    .battle-output {
+      background: #0f172a; color: #f8fafc; border-radius: 16px; padding: 22px;
+      border: 2px solid #14b8a6; margin-top: 16px;
+    }
+    .action-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-primary {
+      background: #14b8a6; color: #0f172a; border: none; padding: 9px 18px;
+      border-radius: 999px; font-family: inherit; font-weight: 900; cursor: pointer; font-size: 0.9rem;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 9px 18px; border-radius: 999px; font-family: inherit; font-weight: 800; cursor: pointer; font-size: 0.9rem;
+    }
+
+    .callout {
+      padding: 18px 22px; border-radius: 16px; margin: 18px 0;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .callout.teal { background: var(--teal-bg); border: 1px solid var(--teal-border); }
+    .callout.red { background: var(--red-bg); border: 1px solid var(--red-border); }
+    .callout.purple { background: var(--purple-bg); border: 1px solid var(--purple-border); }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media print {
+      .navbar, .progress-wrap, .theme-btn, .action-btns { display: none !important; }
+    }
+
+    footer {
+      text-align: center; padding: 42px 20px;
+      background: #090d16; color: #cbd5e1; border-top: 3px solid #14b8a6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">🧠 عقلية المؤسس والنمو <span class="en" style="font-size:0.82rem; color:#94a3b8;">Part 5: Master Finale</span></div>
+      <div class="nav-links">
+        <a href="#zero">🌱 البداية بـ 0 جنيه</a>
+        <a href="#roadmap">🗺️ خريطة 10 مراحل</a>
+        <a href="#lost">📜 الفصول المفقودة</a>
+        <a href="#psych">🧲 علم النفس</a>
+        <a href="#mindset">🛡️ عقلية 2026</a>
+        <a href="#battlecard">⚔️ خطة 90 يوم</a>
+      </div>
+      <button class="theme-btn" id="themeToggle">🌙 وضع ليلي</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">👑 الجزء الخامس والأخير: من الصفر لـ 500 موظف (<span class="en">Scaling Roadmap &amp; Founder OS</span>)</div>
+      <h1>البداية من 0 جنيه، خريطة الـ 10 مراحل، الفصول المفقودة، وعقلية هورموزي الفولاذية!</h1>
+      <p class="lead">
+        الجزء ده بيقفل الدايرة بالكامل: إزاي تبدأ لو معكش ولا مليم (<span class="en">Stage 0</span>)، إزاي تنقل شركتك عبر <strong>10 مراحل نمو موثقة</strong>، الأسرار الحسابية اللي هورموزي خبّاها في <strong>"الفصول المفقودة"</strong>، والـ 3 كتب اللي بنى بيهم دماغه، مع خطة تنفيذ لـ 90 يوم!
+      </p>
+
+      <div class="series-complete">
+        <div class="sc-card"><strong>الجزء 1</strong>النظام الأساسي و CLOSER</div>
+        <div class="sc-card"><strong>الجزء 2</strong>القصص والأرقام الواقعية</div>
+        <div class="sc-card"><strong>الجزء 3</strong>التوسع، التسعير والفريق</div>
+        <div class="sc-card"><strong>الجزء 4</strong>الـ 12 Playbooks والـ AI</div>
+        <div class="sc-card active"><strong>الجزء 5 (أنت هنا)</strong>الـ 10 مراحل وعقلية المؤسس</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: STAGE 0 — START WITH NO MONEY (10x10 OFFER) -->
+    <!-- ========================================================= -->
+    <section id="zero" class="section theme-teal">
+      <div class="sec-header">
+        <div class="sec-icon">🌱</div>
+        <div class="sec-title">
+          <h2>1. لو معاك 0 جنيه و0 عملاء: تكتيك الـ <span class="en">10×10 Offer</span> (ابدأ النهاردة!)</h2>
+          <p>هورموزي في محاضرته (المرحلة 0: <span class="en">Improvise</span>): "المبتديء بيفشل مش عشان معندوش رأس مال، عشان عايز يطلب فلوس قبل ما يثبت إنه بيعرف يجيب نتيجة!"</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-teal">الخطوة 1: المهارة والهدف</span>
+          <h3>لا تبع للكل.. اعمل <span class="en">10×10 Offer</span></h3>
+          <p>اختار خدمة واحدة تقدر تعملها بمجهودك (تصميم، إعلانات، مونتاج، كتابة، تدريب، تنظيم حسابات). روح لـ 10 أشخاص تعرفهم أو حواليك وقولهم: <strong>"هديك 10 ساعات كاملة من شغلي مجاناً تماماً عشان أحللك مشكلة [X]!"</strong></p>
+        </div>
+        <div class="card">
+          <span class="tag tag-teal">الخطوة 2: الشروط الذكية</span>
+          <h3>"مجاناً" بس ليها تمن تاني!</h3>
+          <p>في مقابل الـ 10 ساعات المجانية، بتاخد من الشخص 3 حاجات أغلى من الفلوس في البداية:<br>
+          1. <strong>سماح بمتابعة النتيجة بالأرقام</strong>.<br>
+          2. <strong>فيديو شهادة صريح بالموبايل</strong> لو حققتله النتيجة.<br>
+          3. <strong>ترشيح 2 من صحابه</strong> يحتاجوا نفس الخدمة بفلوس!</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-teal">الخطوة 3: التحول للكاش</span>
+          <h3>العميل رقم 11 بيدفع!</h3>
+          <p>بعد ما تشتغل مع 5–10 ناس مجاناً، هتكتشف كل أخطاء الشغل، وهيبقى معاك <strong>إثباتات خام (<span class="en">Raw Proof</span>)</strong> وصياغة عرض حقيقية. ساعتها العميل رقم 11 بتعرض عليه الشغل بفلوس — وبنسبة عالية اللي اشتغلت معاهم مجاناً هيدفعولك عشان تكمل معاهم!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: THE 10-STAGE $100M SCALING ROADMAP -->
+    <!-- ========================================================= -->
+    <section id="roadmap" class="section theme-teal">
+      <div class="sec-header">
+        <div class="sec-icon">🗺️</div>
+        <div class="sec-title">
+          <h2>2. خريطة النمو الكاملة بـ 10 مراحل (<span class="en">The $100M Scaling Roadmap</span>)</h2>
+          <p>أليكس وليلى هورموزي قسموا رحلة أي شركة من شخص واحد إلى 500 موظف لـ <strong>10 مراحل</strong>. اضغط على مرحلتك الحالية عشان تعرف العائق الوحيد اللي تركّز عليه:</p>
+        </div>
+      </div>
+
+      <div class="roadmap-box">
+        <div class="stage-grid" id="stageGrid"></div>
+        <div class="stage-detail" id="stageDetail"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: THE $100M LOST CHAPTERS -->
+    <!-- ========================================================= -->
+    <section id="lost" class="section theme-gold">
+      <div class="sec-header">
+        <div class="sec-icon">📜</div>
+        <div class="sec-title">
+          <h2>3. أسرار "الفصول المفقودة" (<span class="en">$100M Lost Chapters</span>)</h2>
+          <p>دي الأفكار المتقدمة والعكسية (<span class="en">Counterintuitive Tactics</span>) اللي هورموزي شالها من كتبه العادية عشان تقيلة، وبعدين نشرها للمحترفين!</p>
+        </div>
+      </div>
+
+      <div class="pill-btns" id="lcTabs">
+        <button class="pill-btn active" data-lc="friction">🚧 1. سر إضافة الصعوبة للعميل (Strategic Friction)</button>
+        <button class="pill-btn" data-lc="negcac">💸 2. تكلفة العميل السالبة (Negative CAC)</button>
+        <button class="pill-btn" data-lc="machine">⚙️ 3. ماكينة المحتوى التلقائية (Marketing Machine)</button>
+      </div>
+
+      <div class="lc-panel" id="lcPanel"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: THE 3 PSYCHOLOGY BOOKS BEHIND HORMOZI -->
+    <!-- ========================================================= -->
+    <section id="psych" class="section theme-purple">
+      <div class="sec-header">
+        <div class="sec-icon">🧲</div>
+        <div class="sec-title">
+          <h2>4. المحرك النفسي السري: الـ 3 كتب اللي صنعت عقل هورموزي في الإقناع</h2>
+          <p>في 2026 هورموزي أعلن إن كل سكريبتاته مبنية على 3 كتب في علم النفس الإقناعي (لـ <span class="en">Cialdini</span> و <span class="en">Carnegie</span>). شوف إزاي طبّقهم عملي:</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-purple">1. Pre-Suasion (التهيئة المسبقة)</span>
+          <h3>الإقناع بيحصل <em>قبل</em> ما تفتح بقك!</h3>
+          <p>لو سألت العميل قبل العرض: "هل تعتبر نفسك شخص بيهتم بالجودة ومستعد يستثمر في نجاحه؟" — قبل ما يعرف السعر! لما يجاوب "أيوة طبعاً"، مستحيل بعدها يرفض سعرك ويقول "بدور على الأرخص" لأنه هيناقض نفسه!</p>
+          <div class="example-box purple">
+            <strong>تطبيق هورموزي:</strong> أسئلة استمارة الحجز وفيديوهات الـ VSSL قبل المكالمة بتعمل تهيئة ذهنية تخلي العميل يوافق بنسبة 3x!
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-purple">2. Influence (مبادئ تشالديني الـ 6)</span>
+          <h3>المعاملة بالمثل + الالتزام التدريجي</h3>
+          <p><strong>• Reciprocity:</strong> لما تدي العميل هدية مجانية تحلله مشكلة حقيقية (<span class="en">Lead Magnet</span>)، مخه لا إرادياً بيحس بدين تجاهك وعايز يشتري منك.<br>
+          <strong>• Consistency:</strong> خلي العميل ياخد خطوات موافقة صغيرة متتالية ("أيوة دي مشكلتي" ← "أيوة محتاج أحلها دلوقتي" ← "أيوة الخطة دي منطقية") فآخر خطوة ("هدفع") تيجي لوحدها!</p>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-purple">3. Dale Carnegie (فن كسب الناس)</span>
+          <h3>خلّي العميل يحفظ ماء وجهه!</h3>
+          <p>عمرك ما تكسب جدال مع عميل أبداً! لو جادلته وكسبت النقاش، هيقفل منك ويمشي. قاعدة كارنيجي اللي هورموزي بيعيش بيها في خطوة <strong>Overview</strong>: متقولوش "إنت كنت غلطان"، قوله <strong>"إنت عملت كل حاجة صح، بس الأداة هي اللي كانت ناقصة"</strong> — ساعتها هيحبك ويشتري منك!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: 2026 FOUNDER MINDSET & OPERATING PRINCIPLES -->
+    <!-- ========================================================= -->
+    <section id="mindset" class="section theme-red">
+      <div class="sec-header">
+        <div class="sec-icon">🛡️</div>
+        <div class="sec-title">
+          <h2>5. عقلية المؤسس الفولاذية (<span class="en">2026 Founder Mental OS</span>)</h2>
+          <p>أحدث قواعد أليكس هورموزي الشخصية (2025–2026): المهارة بتجيب أول ألف دولار، بس <strong>الصلابة النفسية والأولويات</strong> هي اللي بتوصّلك للملايين.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag tag-red">إطار الأولوية (يناير 2026)</span>
+          <h3>فلتر "الشيء الواحد" (<span class="en">The 'One Thing' Framework</span>)</h3>
+          <p>اسأل نفسك السؤال ده كل ربع سنة: <strong>"لو هحقق حاجة واحدة بس السنة دي، لو حصلت هتخلي باقي أهدافي تتحقق تلقائياً أو ملهاش لازمة — إيه هي؟"</strong></p>
+          <div class="example-box red">
+            <strong>سر الفشل عند هورموزي:</strong>
+            الناس بتفشل لأنها <em>مش مستعدة تقدم تضحيات (<span class="en">Unwilling to Make Trade-Offs</span>)</em> — عايز يفتح 3 مشاريع ويطور منتجين ويجرب 4 منصات! فبيعمل أكبر تضحية في حياته: إنه عمره ما يحقق الحاجة الأهم!
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-red">الصلابة النفسية (نموذج 3 أجزاء)</span>
+          <h3><span class="en">Toughness vs. Fortitude vs. Resilience</span></h3>
+          <p><strong>• Toughness (القوة):</strong> تستحمل الضربة والرفض من العميل ومتنهارش.<br>
+          <strong>• Resilience (المرونة):</strong> لما تفشل أو تخسر صفقة، ترجع بسرعة للشغل بدل ما تكتئب أسبوع.<br>
+          <strong>• Fortitude (البسالة):</strong> <em>تنظيم المشاعر من غير ما تغير سلوكك!</em> يعني تبقى متضايق أو متوتر جواك، ومع ذلك ترفع السماعة وتعمل الـ 100 مكالمة بتوعك بابتسامة!</p>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-red">لماذا نؤجل التنفيذ؟</span>
+          <h3>مفارقة سليمان وقائمة البديهيات (<span class="en">Solomon Paradox</span>)</h3>
+          <p>إحنا عباقرة وإحنا بننصح صحابنا ("يا ابني ارفع سعرك واعمل فيديوهات")، وأغبياء وإحنا بننصح نفسنا! دي اسمها <strong>مفارقة سليمان</strong>. الحل: تخيّل إن صديقك جاي يحكيلك نفس مشكلة شغلك النهاردة.. هتقوله يعمل إيه؟ <strong>روح نفذه حالاً!</strong> الناس مبتفشلش عشان الطريق سرّي، بتفشل عشان الطريق <em>بديهي وممل</em> فبتتجاهله.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-red">دين الجهل (أخطر تكلفة مخفية)</span>
+          <h3><span class="en">Ignorance Debt</span></h3>
+          <p>الفلوس اللي إنت <em>مكسبتهاش</em> النهاردة عشان متعرفش تكتب عرض أو تقفل مكالمة، هي "دين" بتدفعه كل شهر! لو بتكسب 10 آلاف جنيه في الشهر مع إن نفس مجهودك بيجيب 100 ألف لو عرفت تبيع صح، فأنت بتدفع <strong>90 ألف جنيه ضريبة جهل كل شهر!</strong> الاستثمار في مهارتك هو أسرع طريق لسداد الدين ده.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 6: 90-DAY PERSONAL BATTLE CARD BUILDER -->
+    <!-- ========================================================= -->
+    <section id="battlecard" class="section theme-green">
+      <div class="sec-header">
+        <div class="sec-icon">⚔️</div>
+        <div class="sec-title">
+          <h2>6. اختم الكورس بـ "بطاقة المعركة الشخصية لـ 90 يوم" (<span class="en">90-Day Battle Card</span>)</h2>
+          <p>املى الـ 4 خانات دول دلوقتي عشان تحوّل الـ 5 أجزاء كلهم لخطة واضحة تطبقها من بكرة الصبح:</p>
+        </div>
+      </div>
+
+      <div class="battle-box">
+        <div class="form-grid">
+          <div class="field">
+            <label>🎯 مجالك أو الحاجة اللي بتبيعها:</label>
+            <input type="text" id="bcNiche" value="خدمات تسويق / كورس / منتج" />
+          </div>
+          <div class="field">
+            <label>📍 مرحلتك الحالية في الخريطة:</label>
+            <select id="bcStage">
+              <option value="Stage 0–1 (بداية من الصفر / إثبات أول مبيعة)">Stage 0–1 (بداية من الصفر / أول عملاء)</option>
+              <option value="Stage 2–3 (تزويد العملاء وتثبيت العرض)">Stage 2–3 (تزويد العملاء وتثبيت التسليم)</option>
+              <option value="Stage 4–6 (توسيع الأرباح وتعيين فريق)">Stage 4–6 (رفع السعر، Retention، وفريق مبيعات)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>🔥 "الشيء الواحد" اللي لو حققته في 90 يوم هيغير كل حاجة:</label>
+            <input type="text" id="bcOneThing" value="الوصول إلى 20 عميل ثابت بعرض Grand Slam Offer" />
+          </div>
+          <div class="field">
+            <label>✂️ التضحية (Trade-Off): هتبطّل تضيع وقتك في إيه؟</label>
+            <input type="text" id="bcTradeOff" value="مقارنة نفسي بالمنافسين وتأجيل نشر المحتوى والرسايل" />
+          </div>
+        </div>
+
+        <div class="battle-output" id="battleOut"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>🏆 اكتملت الموسوعة الخماسية الكاملة لأليكس هورموزي 100% — من الصفر لـ $100M Ecosystem</strong></p>
+    <p style="font-size:0.84rem; color:#94a3b8; margin-top:6px;">دلوقتي معاك كل كلمة في كتبه الخمسة، وفيديوهاته، والـ 12 Playbooks، وخريطة الـ 10 مراحل. الكورة في ملعبك النهاردة ⚡</p>
+  </footer>
+
+  <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    // 2. Dark Mode Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+    });
+
+    // 3. 10-Stage $100M Scaling Roadmap
+    const stages = [
+      { num: '0', name: 'Improvise', team: 'شخص واحد (لوحدك)', rev: '0 ج / صفر عملاء', goal: 'إثبات إنك بتعرف تحل مشكلة واحدة مجاناً (تكتيك 10x10 Offer) وتاخد أول إثباتات خام.', trap: 'تضيع شهور في اللوجو والموقع والسجل التجاري قبل ما تجيب عميل واحد!', grad: 'مفتاح التخرج: 3–10 عملاء جربوا شغلك وطلعوا بنتيجة حقيقية.' },
+      { num: '1', name: 'Monetize', team: '1 – 2 أشخاص', rev: 'أول مبيعات متقطعة', goal: 'تحويل الخدمة المجانية لعرض بفلوس (Grand Slam Offer) وتاخد كاش حقيقي من السوق.', trap: 'البيع بسعر رخيص جداً أو تلبية طلبات مختلفة لكل عميل.', grad: 'مفتاح التخرج: عرض واحد واضح بيدخل فلوس متكررة كل شهر.' },
+      { num: '2', name: 'Advertise', team: '2 – 4 أشخاص', rev: 'بداية التدفق المستمر', goal: 'إتقان طريقة واحدة من الـ Core Four (رسايل أو محتوى أو إعلانات) تجيب عملاء كل يوم.', trap: 'التنطيط بين 5 منصات سوشيال ميديا قبل ما منصة واحدة تشتغل!', grad: 'مفتاح التخرج: جدول مكالماتك/رسايلك مليان يومياً بطريقة قابلة للتكرار.' },
+      { num: '3', name: 'Stabilize', team: '5 – 9 أشخاص', rev: 'ضغط شغل عالي', goal: 'إيقاف نزيف العملاء (Retention) وكتابة خطوات التسليم (SOPs) عشان الجودة متنهارش.', trap: 'استمرار صرف إعلانات وإنت مش ملاحق على تسليم العملاء الحاليين!', grad: 'مفتاح التخرج: معدل إلغاء قليل وعملاء سعداء بيرشحوك لغيرهم.' },
+      { num: '4', name: 'Prioritize', team: '10 – 19 موظف', rev: 'نمو متوسط', goal: 'تطبيق فلتر "الشيء الواحد" وإلغاء المنتجات الفرعية المشتتة وتقليل تعقيد الشغل.', trap: 'فتح خطوط إنتاج جديدة بينما المنتج الأساسي لسه موصلش لقمته.', grad: 'مفتاح التخرج: وضوح تام لأهم رقم في الشركة وتوزيع المهام على قادة فرق.' },
+      { num: '5', name: 'Productize', team: '20 – 49 موظف', rev: 'توسع منظم', goal: 'تحويل خبرتك الشخصية لسيستم يعمل بدونك (تعيين فريق مبيعات بـ معسكر 14 يوم).', trap: 'إن صاحب الشركة يفضل هو أذكى واحد بيعمل كل المكالمات والمشاكل.', grad: 'مفتاح التخرج: المبيعات والتسليم شغالين بكفاءة عالية وأنت بره اليوميات.' },
+      { num: '6', name: 'Optimize', team: '50 – 99 موظف', rev: 'ملايين مستقرة', goal: 'تطبيق Money Models و Crazy Eight لرفع قيمة العميل (LTV) وتقليل تكلفة الجذب.', trap: 'الاكتفاء بالوضع الحالي مع إن هامش الربح ممكن يتضاعف بنفس عدد العملاء.', grad: 'مفتاح التخرج: مضاعفة صافي الربح وتحقيق نسبة 3:1+ LTV to CAC.' },
+      { num: '7', name: 'Categorize', team: '100 – 199 موظف', rev: 'هيمنة على السوق', goal: 'تحويل الشركة من "منافس شاطر" إلى فئة لوحدها (Category of One) ببراند قوي.', trap: 'المنافسة على السعر مع شركات أصغر بدل بناء هيمنة بالبراند.', grad: 'مفتاح التخرج: العملاء بيدوروا على اسم شركتك بالبحث المباشر.' },
+      { num: '8', name: 'Specialize', team: '200 – 349 موظف', rev: 'تعدد الأقسام', goal: 'تعيين مدراء متخصصين لكل قسم (Marketing / Sales / Delivery / Finance) بأنظمة تقييم دقيقة.', trap: 'تعيين "أصحابك أو القدامى" في مناصب تنفيذية أكبر من قدراتهم.', grad: 'مفتاح التخرج: كل قسم بيحقق أهدافه بأرقام أسبوعية واضحة.' },
+      { num: '9', name: 'Capitalize', team: '350 – 500+ موظف', rev: 'مستوى $100M+', goal: 'استغلال الكاش والبراند في الاستحواذ على شركات أخرى أو التوسع لمنتجات تكميلية كبرى.', trap: 'فقدان الجوع والانضباط اللي وصلوك للمرحلة دي!', grad: 'مفتاح التخرج: إمبراطورية مستدامة تزيد قيمتها كل سنة بملايين الدولارات.' }
+    ];
+
+    const stageGrid = document.getElementById('stageGrid');
+    const stageDetail = document.getElementById('stageDetail');
+
+    function renderStages(activeIdx) {
+      stageGrid.innerHTML = stages.map((s, idx) => `
+        <button class="stage-btn ${idx === activeIdx ? 'active' : ''}" onclick="selectStage(${idx})">
+          <span class="st-num">${s.num}</span>
+          ${s.name}
+        </button>
+      `).join('');
+
+      const cur = stages[activeIdx];
+      stageDetail.innerHTML = `
+        <div class="stage-meta">
+          <span class="meta-pill">📍 المرحلة ${cur.num}: ${cur.name}</span>
+          <span class="meta-pill">👥 حجم الفريق: ${cur.team}</span>
+          <span class="meta-pill">📊 الوضع: ${cur.rev}</span>
+        </div>
+        <h3 style="font-size:1.28rem; color:#fde68a; margin-bottom:8px;">🎯 تركيزك الأساسي في المرحلة دي:</h3>
+        <p style="font-size:1rem; color:#f8fafc; margin-bottom:12px;">${cur.goal}</p>
+        <p style="font-size:0.93rem; color:#fca5a5; margin-bottom:10px;"><strong>⚠️ الفخ اللي بيوقع فيه الكل هنا:</strong> ${cur.trap}</p>
+        <p style="font-size:0.95rem; color:#86efac; font-weight:800;">🔑 ${cur.grad}</p>
+      `;
+    }
+    window.selectStage = function(idx) { renderStages(idx); };
+    renderStages(0);
+
+    // 4. Lost Chapters Tabs
+    const lcData = {
+      friction: {
+        title: '🚧 سر "إضافة صعوبة مدروسة" للعميل (Counterintuitive Friction)',
+        desc: 'القاعدة الشهيرة بتقول "خلي الشراء سهل على العميل"، لكن هورموزي في الفصول المفقودة كشف إن في البيع عالي السعر (High-Ticket)، السهولة الزيادة بتقلل المبيعات! لما تخلي العميل يملى استمارة من 5 أسئلة أو يتفرج على فيديو 4 دقايق قبل ما يحجز معاك، بيحصل حاجتين: الناس الفاضية بتتفلتر، والناس الجادة بتشوفك "شخص مطلوب ومش فاضي لأي حد" فبتحترمك وتشتري بنسبة أعلى!',
+        old: '❌ "دوس هنا احجز مكالمة فوراً ببلاش في ثانية" ⬅️ 60% من اللي بيحجزوا بيهزروا أو مبيحضروش (No-Show).',
+        new: '✅ "املى طلب التقييم ده + شوف الفيديو التوضيحي عشان نشوف هل شركتنا مناسبة ليك" ⬅️ العميل بيدخل المكالمة مقتنع وجاهز يدفع!'
+      },
+      negcac: {
+        title: '💸 تكلفة العميل السالبة (Negative CAC — تأخذ فلوساً لتجلب عملاء!)',
+        desc: 'الشركات العادية بتصرف 500 جنيه إعلانات عشان تكسب 400 جنيه أول شهر وتستنى سنة عشان تكسب! هورموزي بيشرح إزاي تخلي العميل يغطي تمن إعلانه *وبزيادة* في أول أسبوع (زي قصة عيادات الـ Float Tanks وقصة تحدي الـ 6 أسابيع). لما تصرف 500ج إعلانات والعميل يدفع 1500ج كاش من أول يوم بفضل الـ Money Model، إعلاناتك حرفياً بقت "ببلاش ومربحة من الدقيقة الأولى"!',
+        old: '❌ أصرف 1000ج على الإعلانات ⬅️ أبيع منتج بـ 700ج ⬅️ أستنى 6 شهور عشان أعوض الخسارة.',
+        new: '✅ أصرف 1000ج إعلانات ⬅️ العميل يشتري عرض البداية بـ 500ج + Upsell بـ 1200ج في أول يوم ⬅️ صافي ربح +700ج فوراً وببلاش!'
+      },
+      machine: {
+        title: '⚙️ ماكينة التسويق الذاتية (The Marketing Machine Flywheel)',
+        desc: 'بدل ما تقعد كل أسبوع تعصر دماغك "هصوّر إيه بكره؟"، هندس شغلك نفسه إنه يطلع محتوى لوحده! في كل مرحلة تسليم للخدمة (يوم 7، يوم 14، يوم 30)، حط خطوة تلقائية بتاخد فيها لقطة شاشة أو فيديو 30 ثانية لنتيجة العميل الحقيقية، وتنزلها كـ Hook لإعلان جديد يجيبلك عملاء تانيين!',
+        old: '❌ التسويق لوحده في جزيرة، والتسليم للعملاء لوحده في جزيرة تانية.',
+        new: '✅ نجاح العميل الحالي = المادة الخام لإعلان بكرة = عملاء جداد بأقل سعر في السوق!'
+      }
+    };
+
+    const lcTabs = document.querySelectorAll('#lcTabs .pill-btn');
+    const lcPanel = document.getElementById('lcPanel');
+    function renderLC(key) {
+      const d = lcData[key];
+      lcPanel.innerHTML = `
+        <h3 style="font-size:1.25rem; font-weight:900; margin-bottom:8px;">${d.title}</h3>
+        <p style="font-size:0.96rem; color:var(--text-muted);">${d.desc}</p>
+        <div class="vs-grid">
+          <div class="vs-old"><strong>التفكير التقليدي</strong><p style="margin-top:6px; font-size:0.9rem;">${d.old}</p></div>
+          <div class="vs-new"><strong>تطبيق الفصول المفقودة</strong><p style="margin-top:6px; font-size:0.9rem;">${d.new}</p></div>
+        </div>
+      `;
+    }
+    lcTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        lcTabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderLC(btn.dataset.lc);
+      });
+    });
+    renderLC('friction');
+
+    // 5. 90-Day Battle Card Generator
+    const bcInputs = ['bcNiche', 'bcStage', 'bcOneThing', 'bcTradeOff'];
+    let battleText = '';
+    function updateBattleCard() {
+      const niche = document.getElementById('bcNiche').value || 'مشروعي';
+      const stage = document.getElementById('bcStage').value;
+      const one = document.getElementById('bcOneThing').value || 'زيادة المبيعات';
+      const trade = document.getElementById('bcTradeOff').value || 'المشتتات';
+
+      battleText = `⚔️ بطاقة المعركة الشخصية لـ 90 يوم (نظام هورموزي)\n` +
+        `• مشروعي: ${niche}\n` +
+        `• مرحلتي الحالية: ${stage}\n` +
+        `• هدفي الوحيد (The One Thing): ${one}\n` +
+        `• تضحيتي (هوقف فوراً): ${trade}\n\n` +
+        `📌 التزامي اليومي غير القابل للتفاوض (Rule of 100):\n` +
+        `1. أول ساعتين كل يوم: 100 تواصل (Warm/Cold) أو محتوى بـ Hook قوي + هدية مجانية.\n` +
+        `2. في المكالمات: 80% أسئلة (C-L-O) و 20% عرض النتيجة (Sell the Vacation).\n` +
+        `3. تطوير العرض: كل أسبوع أضيف إثبات خام جديد + أقلل وقت ومجهود العميل.`;
+
+      document.getElementById('battleOut').innerHTML = `
+        <h3 style="color:#2dd4bf; margin-bottom:10px;">⚔️ خطة معركتك الشخصية للـ 90 يوم الجايين:</h3>
+        <div style="white-space:pre-line; font-size:0.95rem; font-weight:700; color:#f8fafc;">${battleText}</div>
+        <div class="action-btns">
+          <button class="btn-primary" onclick="copyBattle()">📋 نسخ الخطة الآن</button>
+          <button class="btn-secondary" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+          <span id="bcCopied" style="color:#86efac; font-weight:800; align-self:center; font-size:0.88rem;"></span>
+        </div>
+      `;
+    }
+    window.copyBattle = function() {
+      navigator.clipboard.writeText(battleText).then(() => {
+        document.getElementById('bcCopied').textContent = '✅ اتنسخت! حطها قدامك على المكتب!';
+        setTimeout(() => {
+          const el = document.getElementById('bcCopied');
+          if (el) el.textContent = '';
+        }, 2500);
+      });
+    };
+    bcInputs.forEach(id => document.getElementById(id).addEventListener('input', updateBattleCard));
+    updateBattleCard();
+  </script>
+</body>
+</html>

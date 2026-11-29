@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لعبة محاكاة الـ 100 مليون ($100M CEO Tycoon) | أكاديمية هورموزي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#060911; --surface:#0d1322; --alt:#131b2e; --text:#f8fafc; --muted:#94a3b8; --border:rgba(255,255,255,0.1); --gold:#f5c542; --em:#10b981; --rose:#f43f5e; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background:radial-gradient(circle at top right, rgba(16,185,129,0.12), transparent 45%), var(--bg); color:var(--text); line-height:1.75; }
+    .en { font-family:'Inter',sans-serif; direction:ltr; unicode-bidi:isolate; display:inline-block; font-weight:800; }
+    .topbar { background:rgba(10,15,28,0.93); border-bottom:1px solid rgba(245,197,66,0.35); padding:10px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .btn { background:var(--alt); border:1px solid var(--border); color:#fff; padding:7px 14px; border-radius:999px; font-family:inherit; font-weight:800; font-size:0.84rem; cursor:pointer; text-decoration:none; }
+    .btn.gold { background:linear-gradient(135deg,#f5c542,#d97706); color:#060911; border:none; font-weight:900; }
+    .wrap { max-width:960px; margin:28px auto; padding:0 18px 80px; }
+    .hud { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin-bottom:20px; }
+    .hud-card { background:var(--surface); border:1px solid rgba(245,197,66,0.3); border-radius:18px; padding:14px; text-align:center; }
+    .hud-card strong { font-family:'Inter',sans-serif; font-size:1.45rem; color:var(--gold); display:block; direction:ltr; }
+    .hud-card span { font-size:0.8rem; color:var(--muted); font-weight:700; }
+    .event-box { background:var(--surface); border:2px solid rgba(245,197,66,0.4); border-radius:24px; padding:28px; box-shadow:0 20px 50px rgba(0,0,0,0.65); }
+    .choices { display:grid; gap:10px; margin-top:18px; }
+    .c-btn { text-align:right; background:var(--alt); border:1px solid var(--border); color:#fff; padding:14px 18px; border-radius:14px; font-family:inherit; font-weight:700; font-size:0.95rem; cursor:pointer; transition:all 0.18s; }
+    .c-btn:hover { border-color:var(--gold); transform:translateX(-4px); }
+    .feedback { margin-top:16px; padding:16px; border-radius:14px; display:none; font-weight:700; }
+    .fb-good { background:rgba(16,185,129,0.16); border:1px solid var(--em); color:#a7f3d0; }
+    .fb-bad { background:rgba(244,63,94,0.16); border:1px solid var(--rose); color:#fecdd3; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="font-weight:900; color:var(--gold);">🎮 لعبة محاكاة الـ CEO (<span class="en">$100M Business Tycoon</span>)</div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn gold" onclick="resetGame()">🔄 لعبة جديدة</button>
+      <a href="index.html" class="btn">🏠 البوابة الرئيسية</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hud">
+      <div class="hud-card"><strong id="hMonth">1 / 12</strong><span>الشهر الحالي</span></div>
+      <div class="hud-card"><strong id="hCash" style="color:#34d399;">50,000</strong><span>الكاش في البنك (جنيه)</span></div>
+      <div class="hud-card"><strong id="hRev">0</strong><span>الدخل الشهري (MRR)</span></div>
+      <div class="hud-card"><strong id="hClients">0</strong><span>العملاء النشطين</span></div>
+      <div class="hud-card"><strong id="hChurn" style="color:#fb7185;">15%</strong><span>التسرّب الشهري (Churn)</span></div>
+    </div>
+
+    <div class="event-box" id="gameStage"></div>
+  </main>
+
+  <script>
+    const events = [
+      { title:'الشهر 1: معاك 50,000ج ومفيش ولا عميل!', desc:'عايز تبدأ تجيب أول عملاء وإثباتات عشان تبدأ تكبر. هتتصرف إزاي؟', choices:[
+        { txt:'أ) هصرف 35,000ج على تصميم موقع فخم ولوجو وعقد مكتب قبل ما أكلم أي عميل.', cash:-35000, rev:0, cli:0, ch:0, good:false, fb:'❌ لغم الموقع واللوجو! صرفت معظم الكاش قبل ما تثبت إن في عميل واحد عايز يشتري.' },
+        { txt:'ب) هنفذ تكتيك 10×10 مجاناً على 10 معارف آخد منهم إثباتات خام وأبيع للعميل الـ 11 كاش!', cash:15000, rev:20000, cli:6, ch:-2, good:true, fb:'✅ معلم! وفرت الكاش، خدت شهادات حقيقية، ودخلت أول عملاء بيدفعوا!' }
+      ]},
+      { title:'الشهر 2: العملاء بيسألوا "بكام؟" ومبيكملوش', desc:'الناس بتدخل المكالمة وتقولك السعر غالي عشان منافس بيبيع بنص تمنك.', choices:[
+        { txt:'أ) هنزل سعري النص عشان أنافس في السوق الرخيص.', cash:-5000, rev:-5000, cli:2, ch:5, good:false, fb:'❌ حرب الأسعار بتدمر الهامش وتجيب أسوأ عملاء!' },
+        { txt:'ب) هبني Grand Slam Offer بـ 3 بونصات لا تكلفني + ضمان مشروط + أسئلة C-L-O في 80% من المكالمة.', cash:35000, rev:45000, cli:10, ch:-2, good:true, fb:'✅ عرضك بقى لا يُرفض ورفعت قيمة الصفقة من غير ما تنزل مليم!' }
+      ]},
+      { title:'الشهر 3: أزمة سيولة مفاجئة (شركة الدفع علّقت تحويل 30,000ج!)', desc:'شغلت إعلانات ومحتاج كاش في خلال 48 ساعة عشان تغطي الإعلانات والمصاريف.', choices:[
+        { txt:'أ) هبعت رسالة الـ 9 كلمات لـ 50 عميل قديم + عرض VIP سريع بخصم للدفع المقدم.', cash:55000, rev:25000, cli:8, ch:0, good:true, fb:'✅ حملة الكاش السريع أنقذت السيولة في 48 ساعة بدون ما تقف!' },
+        { txt:'ب) هوقف الإعلانات كلها وأستنى الشهر الجاي لما الفلوس تتفك.', cash:-15000, rev:-15000, cli:-4, ch:2, good:false, fb:'❌ وقفت الماكينة فالشهر اللي بعده الدخل وقع!' }
+      ]},
+      { title:'الشهر 4: الناس بتحجز مواعيد ومبتحضرش (Show Rate 30%)!', desc:'بتصرف عالإعلانات والناس بتطنش الميعاد.', choices:[
+        { txt:'أ) هعمل ورشة مدفوعة رمزية + أبعت فيديو VSSL 3 دقايق وفويس تأكيد قبل المكالمة.', cash:40000, rev:50000, cli:14, ch:-1, good:true, fb:'✅ الحضور طار لـ 75% والبيكسل اتدرب على مشترين حقيقيين!' },
+        { txt:'ب) هفضل أعمل لايفات مجانية وأستقبل أي حد يحجز بعد أسبوع.', cash:-10000, rev:5000, cli:2, ch:3, good:false, fb:'❌ الـ No-Show أكل وقتك وفلوس الإعلان.' }
+      ]},
+      { title:'الشهر 5: الجردل مخروم! التسرّب (Churn) نط لـ 16%', desc:'كل شهر بتخسر عملاء كتير بعد الأسبوع التاني.', choices:[
+        { txt:'أ) هصلح أول 48 ساعة (Quick Win) + سؤال Start/Stop/Continue + حزمة 3 شهور (Money Model).', cash:60000, rev:70000, cli:18, ch:-6, good:true, fb:'✅ التسرّب نزل للنص وبقى كل عميل بيجدد بالشهور!' },
+        { txt:'ب) هصرف ضعف الفلوس على الإعلانات عشان أعوض اللي بيمشوا.', cash:-25000, rev:10000, cli:4, ch:2, good:false, fb:'❌ بتصب مية في جردل مخروم!' }
+      ]},
+      { title:'الشهر 6: نسبة تقفيل المكالمات وصلت 75%!', desc:'العملاء بتشتري بسهولة جداً من أول مكالمة.', choices:[
+        { txt:'أ) هضرب السعر 2.5x بأسلوب Anchor Above Target (تقسيط أعلى وخصم فوري عند الهدف).', cash:95000, rev:110000, cli:16, ch:-1, good:true, fb:'✅ أرباحك تضاعفت بنفس عدد المكالمات تماماً!' },
+        { txt:'ب) هسيب السعر رخيص عشان حرام أزود عالناس وممكن يزعلوا.', cash:20000, rev:15000, cli:8, ch:0, good:false, fb:'⚠️ سبت مئات الآلاف على الترابيزة بدون داعي!' }
+      ]},
+      { title:'الشهر 7: إعلانك الكسبان اتحرق والتكلفة زادت!', desc:'نفس الإعلان شغال بقاله 3 شهور ومعدش بيجيب نتايج.', choices:[
+        { txt:'أ) هصور نفس النص الكسبان بأسلوب الكاليدوسكوب (20 خلفية وزاوية وHook جديد).', cash:70000, rev:80000, cli:20, ch:0, good:true, fb:'✅ رجعت تكلفة العميل رخيصة تاني في 30 دقيقة تصوير!' },
+        { txt:'ب) هقفل فيسبوك خالص وأتنقل لمنصة تانية لسه متعلمتهاش.', cash:-20000, rev:-10000, cli:-2, ch:0, good:false, fb:'❌ كسرت قاعدة More Before New!' }
+      ]},
+      { title:'الشهر 8: عرض بوث معرض فخم بـ 60,000ج!', desc:'صديقك بيقولك "ده برستيج لازم ناخده"!', choices:[
+        { txt:'أ) هختبره بمصفوفة Bear/Base/Bull: طالما العائد في أسوأ والطبيعي مش مضمون، هرفض وأحطهم في Upsell وإعلانات.', cash:85000, rev:90000, cli:22, ch:-1, good:true, fb:'✅ وفرت 60,000ج من الصرف العاطفي وحولتها لأرباح!' },
+        { txt:'ب) هدفع الـ 60,000ج عشان البرستيج وصور إنستجرام.', cash:-60000, rev:5000, cli:1, ch:0, good:false, fb:'❌ البرستيج مبيأكلش عيش!' }
+      ]},
+      { title:'الشهر 9: إغراء فتح شركة تانية جانبية (SaaS + محاسبة)!', desc:'حاسس بالملل وعايز تجرب فكرة جديدة جنب شركتك.', choices:[
+        { txt:'أ) هطبق فلتر الشيء الواحد + تقييم ICE (هبوط 20%) وأركز 100% على تعظيم شركتي الحالية.', cash:110000, rev:120000, cli:25, ch:-1, good:true, fb:'✅ عديت مستنقع المليون–3 مليون بفضل التركيز!' },
+        { txt:'ب) هبدأ المشروعين التانيين مع بعض عشان "أكون متنوع".', cash:-40000, rev:-30000, cli:-8, ch:4, good:false, fb:'❌ التشتت وقع المبيعات وزود التسرّب!' }
+      ]},
+      { title:'الشهر 10: مبقتش ملاحق على المكالمات، هتعيّن فريق مبيعات إزاي؟', desc:'عايز تطلع من المكالمات من غير ما المبيعات تقع.', choices:[
+        { txt:'أ) هديهم سكريبتي المجرب + معسكر 14 يوم بـ Roleplay يومي + عمولة Per-Show & Cash.', cash:120000, rev:160000, cli:35, ch:0, good:true, fb:'✅ بنيت جيش بيقفل صفقات وإنت متفرغ للنمو!' },
+        { txt:'ب) هعين 3 بياعين بمرتب ثابت عالي من أول يوم وأسيبهم يخترعوا كلامهم.', cash:-45000, rev:10000, cli:3, ch:2, good:false, fb:'❌ حرقوا العملاء وكلفوك مرتبات عالفاضي!' }
+      ]},
+      { title:'الشهر 11: أعلى بياع عندك أرقامه حلوة بس بيكسر القيم وبيبوظ الفريق!', desc:'تستخدم مصفوفة ليلى هورموزي وتعمل إيه؟', choices:[
+        { txt:'أ) هفصله فوراً لحماية الثقافة (Character Flaw) وأرقّي اللي تحتيه بالـ Belt Ceremony.', cash:90000, rev:140000, cli:30, ch:-2, good:true, fb:'✅ الفريق ارتاح وأداؤهم نط 40% بعد رحيله!' },
+        { txt:'ب) هسيبه عشان أرقامه الشخصية ومش مهم باقي الفريق يشتكي.', cash:-20000, rev:-40000, cli:-10, ch:3, good:false, fb:'❌ سمّم الفريق فاستقال 3 موظفين شاطرين!' }
+      ]},
+      { title:'الشهر 12: عرض استحواذ وشراكة على شركتك! 🏦', desc:'مختبر اللحظة الأخيرة: مستثمر جاد بيسألك عن جاهزية الشركة للبيع بدونك.', choices:[
+        { txt:'أ) مجهّز الـ 10 ملفات (Data Room) + شغل بـ SOPs + دخل متكرر + دورة 28 يوم (+8.3%).', cash:250000, rev:200000, cli:40, ch:-1, good:true, fb:'🏆 صفقة تخارج تاريخية بأعلى Multiple في السوق!' },
+        { txt:'ب) كل الأسرار في دماغي أنا ومفيش حسابات مفصولة ولا SOPs.', cash:0, rev:0, cli:0, ch:0, good:false, fb:'⚠️ المستثمر انسحب أو عرض 1x فقط بسبب اعتماد الشركة عليك!' }
+      ]}
+    ];
+
+    let step = 0, cash = 50000, rev = 0, clients = 0, churn = 15, locked = false;
+
+    function resetGame() {
+      step = 0; cash = 50000; rev = 0; clients = 0; churn = 15; locked = false;
+      renderGame();
+    }
+
+    function updateHUD() {
+      document.getElementById('hMonth').textContent = Math.min(12, step + 1) + ' / 12';
+      document.getElementById('hCash').textContent = cash.toLocaleString();
+      document.getElementById('hCash').style.color = cash > 0 ? '#34d399' : '#fb7185';
+      document.getElementById('hRev').textContent = rev.toLocaleString();
+      document.getElementById('hClients').textContent = Math.max(0, clients);
+      document.getElementById('hChurn').textContent = Math.max(2, churn) + '%';
+    }
+
+    function renderGame() {
+      updateHUD();
+      const stage = document.getElementById('gameStage');
+      if (cash <= 0 && step > 0) {
+        stage.innerHTML = `<h2 style="color:#fb7185;">💀 إفلاس في الشهر ${step}!</h2><p style="margin:10px 0;">الكاش خلص قبل ما تعدي الأزمة. افتكر قاعدة هورموزي: الكاش المقدم وتقليل المصاريف العاطفية هما الأكسجين!</p><button class="btn gold" onclick="resetGame()">🔄 ابدأ من جديد وتعلّم من الغلطة</button>`;
+        return;
+      }
+      if (step >= events.length) {
+        const annualEbitda = Math.max(0, rev * 12 * 0.45);
+        const mult = churn <= 6 ? 5.5 : (churn <= 10 ? 3.2 : 1.5);
+        const exitVal = Math.round(annualEbitda * mult);
+        stage.innerHTML = `
+          <span style="color:#34d399; font-weight:900;">🎉 أنهيت الـ 12 شهر بنجاح!</span>
+          <h2 style="font-size:1.7rem; color:var(--gold); margin:8px 0;">تقييم شركتك النهائي: ${exitVal.toLocaleString()} جنيه!</h2>
+          <p style="color:var(--muted);">دخل شهري: ${rev.toLocaleString()} | كاش في البنك: ${cash.toLocaleString()} | معامل البيع: ${mult}x EBITDA</p>
+          <button class="btn gold" style="margin-top:16px;" onclick="resetGame()">🔄 العب تاني وحاول تكسر رقمك!</button>
+        `;
+        return;
+      }
+      const ev = events[step];
+      stage.innerHTML = `
+        <span style="font-size:0.82rem; font-weight:900; color:var(--gold);">📅 التحدي الشهري #${step + 1}</span>
+        <h2 style="font-size:1.4rem; margin:6px 0 8px;">${ev.title}</h2>
+        <p style="color:var(--muted);">${ev.desc}</p>
+        <div class="choices">${ev.choices.map((c, i) => `<button class="c-btn" onclick="pick(${i})">${c.txt}</button>`).join('')}</div>
+        <div class="feedback" id="gFb"></div>
+        <button class="btn gold" id="nextBtn" style="display:none; margin-top:14px;" onclick="nextMonth()">الشهر التالي ➡️</button>
+      `;
+    }
+
+    window.pick = function(i) {
+      if (locked) return;
+      locked = true;
+      const c = events[step].choices[i];
+      cash += c.cash;
+      rev = Math.max(0, rev + c.rev);
+      clients = Math.max(0, clients + c.cli);
+      churn = Math.max(2, Math.min(35, churn + c.ch));
+      updateHUD();
+      const fb = document.getElementById('gFb');
+      fb.className = 'feedback ' + (c.good ? 'fb-good' : 'fb-bad');
+      fb.textContent = c.fb;
+      fb.style.display = 'block';
+      document.getElementById('nextBtn').style.display = 'inline-block';
+    };
+
+    window.nextMonth = function() { step++; locked = false; renderGame(); };
+    resetGame();
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Sovereign Closer: Global Sales Mastery & Pre-Interview Blueprint",
+  "description": "The ultimate science-backed, cognitive-retention platform for pre-interview sales mastery, Straight Line persuasion, top global experts analysis, dual International & Egyptian cultural sales, and AI deal analytics.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حلبة محاكاة البيع الحية (Live Roleplay Arena) | أكاديمية هورموزي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060911;
+      --bg-rad: radial-gradient(circle at 20% 10%, rgba(245, 197, 66, 0.13), transparent 45%), radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.09), transparent 45%);
+      --surface: #0d1322;
+      --surface-alt: #131b2e;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(245, 197, 66, 0.38);
+      --gold: #f5c542;
+      --gold-dim: rgba(245, 197, 66, 0.14);
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.15);
+      --rose: #f43f5e;
+      --rose-dim: rgba(244, 63, 94, 0.15);
+      --blue: #3b82f6;
+      --blue-dim: rgba(59, 130, 246, 0.15);
+      --shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    body.light {
+      --bg: #f6f4ef;
+      --bg-rad: none;
+      --surface: #ffffff;
+      --surface-alt: #f1ede4;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #e5dfd3;
+      --border-gold: rgba(180, 125, 15, 0.4);
+      --gold: #b45309;
+      --gold-dim: rgba(180, 83, 9, 0.1);
+      --emerald: #047857;
+      --emerald-dim: rgba(4, 120, 87, 0.1);
+      --rose: #be123c;
+      --rose-dim: rgba(190, 18, 60, 0.1);
+      --blue: #1d4ed8;
+      --blue-dim: rgba(29, 78, 216, 0.1);
+      --shadow: 0 14px 30px -10px rgba(17, 24, 39, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-rad);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .en { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 800; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 900;
+      background: rgba(10, 15, 28, 0.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold); padding: 10px 20px; color: #fff;
+    }
+    .topbar-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 900; color: #f5c542; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+    .nav-btn {
+      text-decoration: none; background: rgba(255,255,255,0.1); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 999px;
+      font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+    }
+    .nav-btn:hover { border-color: #f5c542; color: #f5c542; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
+
+    /* Scenario Selector */
+    .header-box {
+      background: var(--surface); border: 1px solid var(--border-gold);
+      border-radius: 24px; padding: 26px; box-shadow: var(--shadow); margin-bottom: 24px;
+    }
+    .header-box h1 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 900; margin-bottom: 8px; }
+    .header-box p { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 18px; }
+
+    .scen-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;
+    }
+    .scen-btn {
+      text-align: right; background: var(--surface-alt); border: 2px solid var(--border);
+      color: var(--text); border-radius: 16px; padding: 14px 16px;
+      font-family: inherit; cursor: pointer; transition: all 0.2s;
+    }
+    .scen-btn:hover { border-color: var(--gold); }
+    .scen-btn.active { border-color: var(--gold); background: var(--gold-dim); }
+    .scen-btn strong { display: block; font-size: 0.96rem; font-weight: 900; margin-bottom: 3px; }
+    .scen-btn span { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
+
+    /* Arena Layout */
+    .arena-grid {
+      display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .arena-grid { grid-template-columns: 1fr; }
+    }
+
+    .chat-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .prospect-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .chat-log {
+      display: flex; flex-direction: column; gap: 12px;
+      max-height: 440px; overflow-y: auto; padding-left: 4px;
+    }
+    .msg {
+      max-width: 88%; padding: 13px 16px; border-radius: 16px; font-size: 0.94rem; font-weight: 600;
+      animation: pop 0.22s ease;
+    }
+    .msg-client {
+      align-self: flex-start;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-top-right-radius: 4px;
+    }
+    .msg-you {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a); color: #fff;
+      border-top-left-radius: 4px;
+    }
+    .msg-label { font-size: 0.75rem; font-weight: 900; display: block; margin-bottom: 3px; opacity: 0.8; }
+
+    /* Choice Buttons */
+    .choices-wrap {
+      display: grid; gap: 10px; margin-top: 8px; padding-top: 14px; border-top: 1px dashed var(--border);
+    }
+    .choice-btn {
+      text-align: right; background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text); padding: 13px 16px; border-radius: 14px;
+      font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      transition: all 0.18s;
+    }
+    .choice-btn:hover { border-color: var(--gold); background: var(--gold-dim); transform: translateX(-3px); }
+
+    /* Telemetry & Coach Sidebar */
+    .hud-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 18px; height: fit-content;
+    }
+    .meter-box { background: var(--surface-alt); padding: 14px; border-radius: 16px; border: 1px solid var(--border); }
+    .meter-head { display: flex; justify-content: space-between; font-weight: 900; font-size: 0.88rem; margin-bottom: 6px; }
+    .track { height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .fill { height: 100%; transition: width 0.35s ease; }
+
+    .coach-box {
+      background: var(--surface-alt); border-radius: 16px; padding: 16px;
+      border-right: 4px solid var(--gold); font-size: 0.9rem;
+    }
+    .coach-box.good { border-right-color: var(--emerald); background: var(--emerald-dim); }
+    .coach-box.bad { border-right-color: var(--rose); background: var(--rose-dim); }
+
+    .scorecard {
+      background: linear-gradient(135deg, #0d1322, #1e1b4b);
+      color: #fff; border: 2px solid var(--gold); border-radius: 20px; padding: 22px; text-align: center;
+    }
+    .grade-big { font-family: 'Inter', sans-serif; font-size: 3rem; font-weight: 900; color: #f5c542; line-height: 1.1; }
+    .btn-gold {
+      background: linear-gradient(135deg, #f5c542, #d97706); color: #060911;
+      border: none; padding: 10px 22px; border-radius: 999px;
+      font-family: inherit; font-weight: 900; cursor: pointer; font-size: 0.92rem; margin-top: 12px;
+    }
+
+    @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">⚔️ حلبة محاكاة البيع الحية (<span class="en">Hormozi Live Roleplay Arena</span>)</div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span id="winsBadge" style="font-size:0.84rem; font-weight:800; color:#34d399;">🏆 صفقات مقفولة: 0</span>
+        <button class="nav-btn" id="themeBtn">☀️ نهاري</button>
+        <a href="index.html" class="nav-btn">🏠 العودة للبوابة الرئيسية</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="header-box">
+      <h1>تدرّب على مكالمات البيع والواتساب مع عملاء صعبين قبل المكالمة الحقيقية!</h1>
+      <p>أليكس هورموزي بيقول: <strong>"الممارسة (Roleplay) هي اللي بتحول القراءة لفلوس"</strong>. اختار عميل من الأربعة تحت، وحاول تطبّق <span class="en">C.L.O.S.E.R. + Triple A + DM Setting</span> عشان تكسب ثقته وتقفّل الصفقة:</p>
+
+      <div class="scen-grid" id="scenGrid"></div>
+    </section>
+
+    <section class="arena-grid">
+      <!-- Chat / Call Window -->
+      <div class="chat-panel">
+        <div class="prospect-bar">
+          <div>
+            <strong id="pName" style="font-size:1.1rem;"></strong>
+            <span id="pGoal" style="display:block; font-size:0.83rem; color:var(--text-muted);"></span>
+          </div>
+          <button class="nav-btn" style="background:var(--surface-alt); color:var(--text);" onclick="restartScenario()">↺ إعادة المحادثة</button>
+        </div>
+
+        <div class="chat-log" id="chatLog"></div>
+        <div class="choices-wrap" id="choicesWrap"></div>
+      </div>
+
+      <!-- Coach & Live Telemetry HUD -->
+      <aside class="hud-panel">
+        <h3 style="font-size:1.08rem; font-weight:900;">📊 مؤشرات المكالمة الحية (<span class="en">Live Telemetry</span>)</h3>
+
+        <div class="meter-box">
+          <div class="meter-head"><span>🤝 ثقة العميل فيك (Trust)</span><span id="trustVal">30%</span></div>
+          <div class="track"><div class="fill" id="trustBar" style="width:30%; background:#3b82f6;"></div></div>
+        </div>
+
+        <div class="meter-box">
+          <div class="meter-head"><span>🔎 اكتشاف الألم والاحتياج (Pain Clarity)</span><span id="painVal">10%</span></div>
+          <div class="track"><div class="fill" id="painBar" style="width:10%; background:#f5c542;"></div></div>
+        </div>
+
+        <div class="coach-box" id="coachBox">
+          <strong>🎙️ نصيحة الكوتش (هورموزي):</strong>
+          <p id="coachMsg" style="margin-top:4px;">ابدأ بسؤال يكشف السبب الحقيقي اللي خلاه يكلمك النهاردة (Clarify)، وأوعى ترمي السعر بدري!</p>
+        </div>
+
+        <div id="finalCardWrap"></div>
+      </aside>
+    </section>
+
+  </main>
+
+  <script>
+    // Theme Toggle
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      document.body.classList.toggle('light');
+      themeBtn.textContent = document.body.classList.contains('light') ? '🌙 ليلي' : '☀️ نهاري';
+    });
+
+    // Persistent Wins Counter
+    const WINS_KEY = 'hormozi_roleplay_wins_v1';
+    let wins = 0;
+    try { wins = Number(localStorage.getItem(WINS_KEY) || 0); } catch (e) {}
+    function updateWinsUI() {
+      document.getElementById('winsBadge').textContent = `🏆 صفقات مقفولة: ${wins}`;
+    }
+    updateWinsUI();
+
+    // 4 Realistic Branching Scenarios
+    const scenarios = {
+      clinic: {
+        title: '🏥 مكالمة: د. كريم (صاحب عيادة أسنان)',
+        sub: 'سريع وبيقاطع: "قولي السعر من الآخر!"',
+        name: 'د. كريم — عيادة أسنان بالمهندسين',
+        goal: 'الهدف: تقفيل باقة تسويق بـ 15,000ج/شهر بنظام C.L.O.S.E.R.',
+        initMsg: '"أهلاً يا فندم، بصراحة أنا بين حالتين ومعيش غير 10 دقايق.. قولي إنتوا بتاخدوا كام في الشهر وبتعملوا كام بوست؟"',
+        steps: [
+          {
+            choices: [
+              {
+                text: 'أ) "بناخد 15,000 جنيه في الشهر وبنعملك 12 بوست وتصميم و3 ريلز."',
+                trust: -15, pain: 0, good: false,
+                coach: '❌ غلطة قاتلة! قلت السعر قبل ما تكتشف وجعه (C-L-O) وبعتله "طيارة السفر" (بوستات) مش "المصيف" (مرضى)!',
+                reply: '"15 ألف ليه ده في شركات بتعملهم بـ 3 آلاف! معلش مش مناسب."'
+              },
+              {
+                text: 'ب) "مقدر وقتك جداً يا دكتور! الباقات بتبدأ من 8 لـ 20 ألف حسب وضع العيادة، بس عشان مبعتلكش حاجة غلط: إيه اللي خلاك تحجز المكالمة النهاردة بالذات؟"',
+                trust: 20, pain: 25, good: true,
+                coach: '✅ ممتاز (Clarify)! احترمت وقته، اديت نطاق عام عشان تهدا أعصابه، ورجّعت الكورة بسؤال يكشف دافعه الحقيقي.',
+                reply: '"والله الإعلانات بتجيبلي ناس تسأل عن السعر وتقفل ومحدش بيحجز زراعة خالص.. الموضوع مضايقني."'
+              },
+              {
+                text: 'ج) "السعر مش مهم دلوقتي، المهم تحكيلي عن عيادتك كلها في نص ساعة."',
+                trust: -5, pain: 10, good: false,
+                coach: '⚠️ طريقة ناشفة ومستفزة لعميل مستعجل! كان لازم تطمنه الأول إنك بتحترم الـ 10 دقايق بتوعه.',
+                reply: '"يا سيدي بقولك معيش غير 10 دقايق! أنجز لو سمحت."'
+              }
+            ]
+          },
+          {
+            choices: [
+              {
+                text: 'أ) "يعني المشكلة مش في قلة الرسايل، المشكلة إن اللي بيدخلوا مش جاهزين يدفعوا في الزراعات وبيروحوا لمنافس أرخص.. صح كده؟ (Label) وجربت إيه قبل كده؟"',
+                trust: 25, pain: 35, good: true,
+                coach: '🔥 عالمي! سمّيت المشكلة بدقة (Label) وسألته عن ماضيه (Overview). دلوقتي هو هيحكيلك تجاربه الفاشلة.',
+                reply: '"أيوة بالظبط هو ده! جربت شركتين قبل كده، كانوا بيجيبولي ناس بيدوروا على كشف ببلاش وضيعت 40 ألف جنيه عالفاضي!"'
+              },
+              {
+                text: 'ب) "أكيد الشركتين اللي فاتوا كانوا نصابين! إحنا بقى أحسن شركة في مصر."',
+                trust: -10, pain: 5, good: false,
+                coach: '❌ أوعى تشتم منافسين أو تمدح في نفسك بشكل عام؛ ده بيقلل مصداقيتك.',
+                reply: '"كل الشركات بتقول على نفسها كده يا فندم، كلام عام مبيأكلش عيش."'
+              },
+              {
+                text: 'ج) "معلش طب إيه رأيك تشترك معانا شهر تجربة بـ 15 ألف؟"',
+                trust: -15, pain: 0, good: false,
+                coach: '❌ نطيت على العرض قبل ما تبرّئه من الفشل اللي فات وتشرح طريقتك الجديدة!',
+                reply: '"لا تجربة إيه أنا لسه دافع 40 ألف وخسران!"'
+              }
+            ]
+          },
+          {
+            choices: [
+              {
+                text: 'أ) "بصراحة الغلط مكنش عليك يا دكتور، هما جابولك ناس عشوائية. إحنا بنعمل نظام من 3 خطوات (فيديو تأهيل + رد في 60 ثانية + فحص مدفوع) يجيبلك 15–20 حالة زراعة في 30 يوم من غير خصومات — وبضمان نكمل مجاناً لو موصلناش!"',
+                trust: 20, pain: 20, good: true,
+                coach: '✅ ممتاز (Overview + Sell the Vacation)! برّأته من الفشل، ربطت الحل في 3 أعمدة بمشكلته، وحطيت ضمان يشيل الخوف.',
+                reply: '"الكلام ده منطقي جداً.. بس بصراحة الـ 15 ألف مبلغ كبير شوية الفترة دي، محتاج أفكر."'
+              },
+              {
+                text: 'ب) "هنعملك حملات Conversion على Meta مع Retargeting Pixel و Lookalike Audience."',
+                trust: -10, pain: 5, good: false,
+                coach: '❌ مصطلحات تقنية مملة! الدكتور عايز "مرضى زراعة"، مش دروس تسويق!',
+                reply: '"أنا مالي بالكلام الإنجليزي ده يا فندم! المهم النتيجة."'
+              },
+              {
+                text: 'ج) "تمام فكر براحتك وكلمني لما تبقى جاهز."',
+                trust: -25, pain: 0, good: false,
+                coach: '❌ استسلمت عند أول "هفكر"! المكالمة كده ضاعت.',
+                reply: '"تمام سلام عليكم." (ولم يرد بعدها أبداً)'
+              }
+            ]
+          },
+          {
+            choices: [
+              {
+                text: 'أ) "متفهم جداً يا دكتور، 40 ألف خسارة قبل كده تخلي أي حد حذر. بس بعيداً عن الفلوس ثانية، لو متأكد 100% إنها هتجيبلك 15 حالة زراعة بالضمان، تحب تبدأ؟ ... يعني العقدة في الكاش بس: لو بدأنا بنص المبلغ النهاردة والباقي بعد أول 10 حجوزات، يناسبك؟"',
+                trust: 20, pain: 15, good: true,
+                coach: '🏆 تقفيل أسطوري (Triple A + Looping)! تفهمت مخاوفه، عزلت السبب، وقدمت خطة دفع تقلل المخاطرة!',
+                reply: '"لو النص النهاردة والنص بعد ما أشوف أول 10 حجوزات بجد، توكلنا على الله! ابعتلي تفاصيل الدفع."'
+              },
+              {
+                text: 'ب) "بص لو دفعت النهاردة هديك خصم 50% بـ 7,500 بس!"',
+                trust: -15, pain: 0, good: false,
+                coach: '❌ كسر السعر للنص فجأة بيخلي العميل يشك إنك نصاب أو خدمتك رخيصة أصلاً!',
+                reply: '"هو إنتوا بتنزلوا للنص في ثانية كده؟ لا خليني أفكر أحسن."'
+              },
+              {
+                text: 'ج) "يا دكتور إنت خسران أكتر لو مبدأتش، لازم تدفع النهاردة وإلا العرض هيروح عليك!"',
+                trust: -10, pain: 5, good: false,
+                coach: '❌ الضغط العصبي بدون تفهم وتعاطف بيقفل العميل.',
+                reply: '"أسلوب الضغط ده ميمشيش معايا يا فندم، شكراً."'
+              }
+            ]
+          }
+        ]
+      },
+      whatsapp: {
+        title: '💬 شات واتساب: سارة (مهتمة ببرنامج تدريب)',
+        sub: 'سريعة في الشات: "بكام؟" ثم "مش فاضية لمكالمة"',
+        name: 'سارة — استفسار واتساب من إعلان',
+        goal: 'الهدف: تطبيق حلقة DM Setting (Rapport → Qualify → Pain → Book) بدون رمي السعر في الفراغ.',
+        initMsg: '"السلام عليكم، شفت إعلانكم.. ممكن أعرف بكام الاشتراك؟"',
+        steps: [
+          {
+            choices: [
+              {
+                text: 'أ) "وعليكم السلام، الباقة 3 شهور بـ 4000ج شاملة خطة الأكل والتمارين والمتابعة."',
+                trust: -15, pain: 0, good: false,
+                coach: '❌ رميت السعر في الوش! 90% من رسايل الشات بتعمل Seen وتختفي لما تعمل كده.',
+                reply: '"شكراً" (Seen.. ومردتش تاني!)'
+              },
+              {
+                text: 'ب) "أهلاً يا سارة منورانا! الأسعار عندنا بتختلف حسب هدفك عشان متدفعيش في حاجة مش محتاجاها. سؤال سريع: إيه أكتر هدف نفسك توصليله في جسمك الشهرين الجايين؟"',
+                trust: 25, pain: 25, good: true,
+                coach: '✅ ممتاز (Rapport + Qualify)! رد دافي مع سبب منطقي للسؤال.',
+                reply: '"والله نفسي أنزل 8 كيلو قبل فرح أختي، بس مبعرفش ألتزم لوحدي وبشتغل 9 ساعات."'
+              },
+              {
+                text: 'ج) "ابعتي رقمك نكلمك نقولك السعر في التليفون."',
+                trust: -10, pain: 0, good: false,
+                coach: '❌ طلب المكالمة بدون ما تفتح كلام أو تدي قيمة بيحسس العميل إنك بتصطاده.',
+                reply: '"معلش مش بتكلم تليفونات، لو مش هتقولوا السعر هنا بلاش."'
+              }
+            ]
+          },
+          {
+            choices: [
+              {
+                text: 'أ) "ألف مبروك مقدماً! طبيعي جداً مع شغل 9 ساعات إن الأنظمة الصعبة تفشل، عشان كده النظام بتاعنا مصمم بأكل البيت وفي 20 دقيقة بس. تحبي نعمل مكالمة 10 دقايق أوضحلك الخطة؟"',
+                trust: 20, pain: 25, good: true,
+                coach: '✅ شاطر! لمست وجعها (شغل 9 ساعات) وربطته بتقليل المجهود (20 دقيقة)، وبعدين اقترحت المكالمة.',
+                reply: '"المشكلة إني في الشغل ومش فاضية لمكالمات خالص، ينفع تبعتلي التفاصيل كلها هنا؟"'
+              },
+              {
+                text: 'ب) "يبقى إنتي كسلانة ولازم تفضي نفسك ساعتين للجيم!"',
+                trust: -30, pain: 0, good: false,
+                coach: '❌ هاجمت العميلة! كده خسرت الثقة للأبد.',
+                reply: '"تمام شكراً لحضرتك!" (Block)'
+              },
+              {
+                text: 'ج) "تمام اشتري الكورس المسجل بـ 500ج ده أرخص حاجة."',
+                trust: -10, pain: 5, good: false,
+                coach: '❌ عملت Downsell قبل ما تحاول تبيع العرض الرئيسي أو تفهم اعتراضها!',
+                reply: '"لا أنا عايزة حاجة تساعدني ألتزم مش فيديوهات."'
+              }
+            ]
+          },
+          {
+            choices: [
+              {
+                text: 'أ) "مقدر وقتك جداً وأنا كمان بكره المكالمات الطويلة! خلينا هنا في الشات عادي جداً. قولي لي بس: إيه أكتر حاجة بوظتلك الدايت المرات اللي فاتت (الطبخ ولا حلويات بالليل)؟"',
+                trust: 20, pain: 25, good: true,
+                coach: '✅ تحفة! وافقتها على البقاء في الشات (تشيل المقاومة)، وكملت في اكتشاف الألم (Pain)!',
+                reply: '"بصراحة أكل الشغل والدليفري، ولما برجع تعبانة بليل بلخبط الدنيا!"'
+              },
+              {
+                text: 'ب) "للأسف نظامنا لازم مكالمة، مينفعش شات."',
+                trust: -15, pain: 0, good: false,
+                coach: '❌ إصرار غريب بيضيع عملاء الشات الجاهزين!',
+                reply: '"خلاص آسفة مش هينفع."'
+              },
+              {
+                text: 'ج) "السعر 4000ج على فودافون كاش ابعتي حالا."',
+                trust: -15, pain: 5, good: false,
+                coach: '❌ طلبت الدفع قبل ما تعرض الحل والضمان!',
+                reply: '"غالي أوي سلام."'
+              }
+            ]
+          },
+          {
+            choices: [
+              {
+                text: 'أ) "عشان كده بنعملك دليل (تطلبي إيه من الدليفري وتخسي) + سناكس سريعة في الشغل + متابعة يومية بالواتساب عشان متلخبطيش بليل. التحدي 6 أسابيع بـ 3000ج ولو التزمتي وخسيتي بتاخديهم رصيد سنوي! تحبي تبعتي عربون 500ج ونبدأ خطتك بكرة الصبح؟"',
+                trust: 20, pain: 15, good: true,
+                coach: '🏆 قفلة ممتازة! ربطت البونصات بوجعها (الدليفري وبليل) + ضمان التحدي + خطوة دخول صغيرة!',
+                reply: '"بجد موضوع الدليفري والمتابعة ده هو اللي محتاجه فعلاً! ابعتلي الرقم هحول الـ 500ج دلوقتي."'
+              },
+              {
+                text: 'ب) "أدي لينك موقعنا ادخلي اقرئي براحتك بقى."',
+                trust: -10, pain: 0, good: false,
+                coach: '❌ رميتها بره الشات في لحظة التقفيل فبردت!',
+                reply: '"هبقى أبص عليه بالليل إن شاء الله." (وتاهت)'
+              },
+              {
+                text: 'ج) "خلاص استني لما تفضي ونعمل مكالمة الأسبوع الجاي."',
+                trust: -15, pain: 0, good: false,
+                coach: '❌ أجّلت البيعة بنفسك والحماس مات!',
+                reply: '"ماشي شكراً."'
+              }
+            ]
+          }
+        ]
+      },
+      ecom: {
+        title: '🛍️ مكالمة B2B: عمر (صاحب براند ملابس)',
+        sub: 'بيعترض: "لازم أسأل شريكي الأول!"',
+        name: 'عمر — براند ملابس أونلاين',
+        goal: 'الهدف: التعامل مع اعتراض الشريك (Smokescreen vs Real) وتقفيل الصفقة.',
+        initMsg: '"إحنا مبيعاتنا واقفة عند 100 ألف في الشهر وتكلفة الإعلان والشحن بياكلوا المكسب.. إنتوا تقدروا تساعدونا؟"',
+        steps: [
+          {
+            choices: [
+              {
+                text: 'أ) "قبل ما أقولك أيوة أو لأ، محتاج أفهم متوسط سعر الأوردر عندكم كام حالياً؟ وهل بتعرضوا باكدجات (Upsells) في صفحة الدفع ولا تيشيرت واحد؟"',
+                trust: 25, pain: 30, good: true,
+                coach: '✅ بداية محترفة! محكمتش بسرعة وسألت سؤالاً تشخيصياً ذكياً يوريه خبرتك.',
+                reply: '"متوسط الأوردر 450ج وبنبيع تيشيرت واحد في الأوردر، والإعلان والشحن لوحدهم 240ج!"'
+              },
+              {
+                text: 'ب) "أيوة طبعاً نوصلك لمليون جنيه في شهرين!"',
+                trust: -15, pain: 0, good: false,
+                coach: '❌ وعود مبالغ فيها من غير تشخيص بتخوف أصحاب البيزنس!',
+                reply: '"مليون إزاي وإنت متعرفش حتى منتجي إيه؟"'
+              },
+              {
+                text: 'ج) "المشكلة في فيسبوك اليومين دول غالي على الكل، مفيش حل غير تقلل أسعارك."',
+                trust: -20, pain: 0, good: false,
+                coach: '❌ نصيحة كارثية عكس هورموزي تماماً!',
+                reply: '"أقلل أسعار إيه ده أنا كده هخسر في كل أوردر!"'
+              }
+            ]
+          },
+          {
+            choices: [
+              {
+                text: 'أ) "يعني إنت بتدفع 240ج عشان تجيب عميل يدفع 450ج.. فمكسبك بيتسرق في أول أوردر. لو رفعنا الأوردر لـ 1100ج بنظام باكدج الطقم الكامل + Upsell بضغطة زر في الموقع، كده إعلانك بقى ببلاش.. صح؟"',
+                trust: 25, pain: 30, good: true,
+                coach: '✅ ممتاز! سمّيت نزيف الأرقام بلسانه ووريته الحل في الـ Money Model.',
+                reply: '"أيوة والله لو الأوردر وصل 1000ج ده هيقلب الدنيا عندنا!"'
+              },
+              {
+                text: 'ب) "طيب خلاص تمن الخدمة 12 ألف جنيه ابعت الفلوس."',
+                trust: -15, pain: 5, good: false,
+                coach: '❌ استعجلت أوي قبل ما تشرح خطة التنفيذ والضمان.',
+                reply: '"لا استنى أفهم هتعملوا إيه الأول!"'
+              },
+              {
+                text: 'ج) "العيوب عندكم في شكل اللوجو والموديلز لازم تغيروهم."',
+                trust: -10, pain: 0, good: false,
+                coach: '❌ شتت تركيزه بعيد عن العُقدة الحقيقية (متوسط الطلب AOV).',
+                reply: '"الناس بتحب الموديلز بتوعنا، المشكلة في الربحية."'
+              }
+            ]
+          },
+          {
+            choices: [
+              {
+                text: 'أ) "إحنا هنبني لكم 3 باقات عروض + صفحة One-Click Upsell + 10 إعلانات بنظام الكاليدوسكوب في 14 يوم. الاستثمار 12,000ج وباكدج أول 30 أوردر بس هتغطيهم بالزيادة. تحب نبدأ النهاردة؟"',
+                trust: 20, pain: 20, good: true,
+                coach: '✅ عرض متكامل واضح ومربوط بالعائد المالي! دلوقتي استعد للاعتراض الكلاسيكي.',
+                reply: '"جميل أوي بس بصراحة أنا معايا شريك في البراند ولازم آخد رأيه الأول قبل ما أدفع 12 ألف."'
+              },
+              {
+                text: 'ب) "هنشتغل بنسبة من المبيعات بس من غير مقدم."',
+                trust: -10, pain: 5, good: false,
+                coach: '❌ العمل بدون التزام مالي مقدم غالباً بيخلي العميل ميكبرش دماغه في التنفيذ.',
+                reply: '"تمام ماشي حلو.. بس أنا لسه مش واثق هتعملوا إيه."'
+              },
+              {
+                text: 'ج) "تقدروا تعملوا الباكدجات دي بنفسكم من يوتيوب."',
+                trust: -20, pain: 0, good: false,
+                coach: '❌ بعت نفسك بره الصفقة!',
+                reply: '"خلاص هجرب أعملها بنفسي، شكراً."'
+              }
+            ]
+          },
+          {
+            choices: [
+              {
+                text: 'أ) "محترم جداً إنكم بتقرروا سوا! سؤال بس: لو شريكك قالك (اعمل اللي تشوفه صح)، إنت مقتنع تبدأ النهاردة؟ ... حلو! إيه أكبر سؤال شريكك هيسألهولك؟ خلينا ندخل معاه مكالمة 10 دقايق بكرة سوا أو تبدأ بالضمان ولو معجبوش تلغي خلال 7 أيام!"',
+                trust: 20, pain: 15, good: true,
+                coach: '🏆 عبقرية! عزلت الشريك (Isolate)، اتأكدت إن ده مش Smokescreen، ومنعت إنه يشرح العرض غلط لشريكه!',
+                reply: '"أيوة أنا مقتنع، وشريكي كل همه الكاش بس! خلاص هبعتله لينك ميتنج 10 دقايق بكرة الساعة 2 وإحنا التلاتة ونخلص."'
+              },
+              {
+                text: 'ب) "تمام روح اسأله وأنا مستني تليفونك."',
+                trust: -20, pain: 0, good: false,
+                coach: '❌ لما العميل يروح يشرح عرضك لشريكه بنفسه، بيشرحه غلط بنسبة 95% والشريك يرفض!',
+                reply: '"شريكي قاللي لأ، آسف."'
+              },
+              {
+                text: 'ج) "يعني إنت مش صاحب القرار في شركتك؟"',
+                trust: -25, pain: 0, good: false,
+                coach: '❌ إهانة لغروره بتنهي المكالمة فوراً!',
+                reply: '"لأ أنا صاحب القرار ومش شغال معاك، سلام."'
+              }
+            ]
+          }
+        ]
+      },
+      refund: {
+        title: '🛡️ إنقاذ شكوى: أستاذ طارق (طالب استرجاع فلوسه!)',
+        sub: 'غضبان في الأسبوع التاني: "أنا مدفعتش عشان أضيع وقتي!"',
+        name: 'أستاذ طارق — عميل حالي (دافع 10,000ج)',
+        goal: 'الهدف: تطبيق بروتوكول الشكاوى من الجزء 12 (اسمع → اعتذر → اسأل المطلوب → أعد البيع).',
+        initMsg: '"بقولك إيه! بقالي أسبوعين معاكم ولسه مجبتش النتيجة اللي بحلم بيها.. أنا عايز فلوسي كلها ترجعلي النهاردة!"',
+        steps: [
+          {
+            choices: [
+              {
+                text: 'أ) "يا فندم إنت أصلاً لسه مطبقتش الدروس اللي في الأسبوع التاني! العقد بيقول مفيش استرجاع!"',
+                trust: -30, pain: 0, good: false,
+                coach: '❌ الهجوم والدفاع بالعقد بيخلي العميل يروح يعملك نزاع بنكي (Chargeback) ويفضحك أونلاين!',
+                reply: '"كمان بتغلطني?! أنا هعمل بلاغ في البنك وهكتب عنكم في كل الجروبات!"'
+              },
+              {
+                text: 'ب) "أهلاً يا أستاذ طارق، أنا بعتذرلك جداً إنك حاسس بالإحباط ده، ومعاك حق 100% تزعل لو مش شايف نتيجة لحد دلوقتي. احكيلي بالظبط إيه اللي ضايقك وأنا سمعك للآخر."',
+                trust: 30, pain: 20, good: true,
+                coach: '✅ ممتاز! امتصيت غضبه تماماً بعدم المقاطعة والاعتراف بحقه.',
+                reply: '"بصراحة الفيديوهات كتير أوي وأنا عندي شغل، فاتلخبطت ومش عارف أبدأ منين فحسيت إني رميت فلوسي!"'
+              },
+              {
+                text: 'ج) "تمام هنرجعلك نص الفلوس وخلاص."',
+                trust: -10, pain: 5, good: false,
+                coach: '❌ استسلمت قبل ما تسمع مشكلته الحقيقية (توهان البداية اللي حله تافه!).',
+                reply: '"نص إيه أنا عايز فلوسي كلها!"'
+              }
+            ]
+          },
+          {
+            choices: [
+              {
+                text: 'أ) "فهمتك جداً، فعلاً الغلطة عندنا إننا اديناك حاجات كتير مرة واحدة توهتك! عشان نصلح ده وترضى: إيه الحاجة اللي لو حصلتلك الأسبوع ده تحس إن فلوسك جابت نتيجتها؟"',
+                trust: 25, pain: 30, good: true,
+                coach: '✅ شاطر (سؤال: نعمل إيه يرضيك؟)! خليته يحددلك مفتاح إنقاذ الصفقة بلسانه.',
+                reply: '"مش عايز أضيع في فيديوهات، نفسي حد يمسك إيدي في أول خطوة بس عشان أطلع بأول عميل!"'
+              },
+              {
+                text: 'ب) "طيب اتفرج على الـ 20 فيديو في الويك إند وهتفهم."',
+                trust: -20, pain: 0, good: false,
+                coach: '❌ ده بالظبط السبب اللي مخليه زعلان!',
+                reply: '"بقولك معنديش وقت! رجعلي فلوسي!"'
+              },
+              {
+                text: 'ج) "أغلب العملاء التانيين فاهمين عادي معرفش ليه إنت تايه."',
+                trust: -30, pain: 0, good: false,
+                coach: '❌ إهانة للعميل!',
+                reply: '"شكراً على ذوقك، هات فلوسي."'
+              }
+            ]
+          },
+          {
+            choices: [
+              {
+                text: 'أ) "طلبك بسيط جداً وحقك علينا. إحنا هنوقف كل الفيديوهات عنك دلوقتي، وهعملك مكالمة تنفيذ 1-on-1 بكرة الصبح نعمل فيها أول إعلان/خطوة مع بعض بإيدينا في 30 دقيقة. موافق نجرب ده الأول؟"',
+                trust: 25, pain: 25, good: true,
+                coach: '✅ إنقاذ رائع (Reselling + Quick Win)! حولت الندم إلى Fast-Start Win فوري.',
+                reply: '"بجد هتعملوها معايا بكرة في نص ساعة من غير ما أتوه؟ لو كده خلاص نجرب بكرة ونشوف."'
+              },
+              {
+                text: 'ب) "ابعت إيميل للدعم الفني يردوا عليك كمان يومين."',
+                trust: -20, pain: 0, good: false,
+                coach: '❌ المماطلة مع عميل غضبان بتفجر الأزمة!',
+                reply: '"مفيش فايدة فيكم، رجعلي فلوسي دلوقتي!"'
+              },
+              {
+                text: 'ج) "هنديك كورس تاني هدية."',
+                trust: -10, pain: 5, good: false,
+                coach: '❌ الراجل غرقان في فيديوهات، تديله فيديوهات زيادة?!',
+                reply: '"أنا مش عايز فيديوهات تاني!"'
+              }
+            ]
+          },
+          {
+            choices: [
+              {
+                text: 'أ) "اتفقنا! حجزتلك معاد بكرة الساعة 11 الصبح، وهبعتلك رسالة فيها حاجة واحدة بس تجهزها في 5 دقايق، والضمان بتاعك لسه شغال لو بعد الجلسة دي مرتحتش فلوسك ترجعلك في ساعتها!"',
+                trust: 20, pain: 15, good: true,
+                coach: '🏆 بطل! شيلت عنه كل الخوف بالضمان وثبتت الميعاد فوراً — كده حولت عميل غضبان لأوفى عميل!',
+                reply: '"تمام جداً كتر خيرك، مستنيك بكرة الساعة 11 وأنا آسف على انفعالي في الأول!"'
+              },
+              {
+                text: 'ب) "خلاص ابقى كلمنا بكرة لما تفضى."',
+                trust: -15, pain: 0, good: false,
+                coach: '❌ متسبش الميعاد عايم!',
+                reply: '"ماشي." (ورجع طلب فلوسه بالليل)'
+              },
+              {
+                text: 'ج) "ممتاز، بس لو طلبت فلوسك بعد بكرة مفيش استرجاع ها!"',
+                trust: -20, pain: 0, good: false,
+                coach: '❌ تهديده في الآخر رجع التوتر تاني!',
+                reply: '"تهديد يعني؟ لأ رجعلي فلوسي دلوقتي أحسن!"'
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    let curScenKey = 'clinic';
+    let curStep = 0;
+    let trust = 30;
+    let pain = 10;
+    let history = [];
+    let ended = false;
+
+    function renderScenButtons() {
+      document.getElementById('scenGrid').innerHTML = Object.entries(scenarios).map(([k, s]) => `
+        <button class="scen-btn ${k === curScenKey ? 'active' : ''}" onclick="selectScenario('${k}')">
+          <strong>${s.title}</strong>
+          <span>${s.sub}</span>
+        </button>
+      `).join('');
+    }
+
+    window.selectScenario = function(key) {
+      curScenKey = key;
+      restartScenario();
+    };
+
+    window.restartScenario = function() {
+      curStep = 0;
+      trust = 30;
+      pain = 10;
+      ended = false;
+      const sc = scenarios[curScenKey];
+      history = [{ who: 'client', text: sc.initMsg }];
+      document.getElementById('coachBox').className = 'coach-box';
+      document.getElementById('coachMsg').textContent = 'ابدأ بتطبيق نظام هورموزي! ركّز على فهم المشكلة قبل ما تتكلم عن السعر.';
+      document.getElementById('finalCardWrap').innerHTML = '';
+      renderScenButtons();
+      renderArena();
+    };
+
+    function renderArena() {
+      const sc = scenarios[curScenKey];
+      document.getElementById('pName').textContent = sc.name;
+      document.getElementById('pGoal').textContent = sc.goal;
+
+      // Update Meters
+      const tClamped = Math.max(0, Math.min(100, trust));
+      const pClamped = Math.max(0, Math.min(100, pain));
+      document.getElementById('trustVal').textContent = tClamped + '%';
+      document.getElementById('painVal').textContent = pClamped + '%';
+      document.getElementById('trustBar').style.width = tClamped + '%';
+      document.getElementById('painBar').style.width = pClamped + '%';
+      document.getElementById('trustBar').style.background = tClamped >= 60 ? '#10b981' : (tClamped < 25 ? '#f43f5e' : '#3b82f6');
+
+      // Render Chat Log
+      const logEl = document.getElementById('chatLog');
+      logEl.innerHTML = history.map(m => `
+        <div class="msg ${m.who === 'client' ? 'msg-client' : 'msg-you'}">
+          <span class="msg-label">${m.who === 'client' ? '👤 العميل:' : '🎙️ أنت (الـ Closer):'}</span>
+          ${m.text}
+        </div>
+      `).join('');
+      logEl.scrollTop = logEl.scrollHeight;
+
+      // Render Choices or Final Card
+      const choicesEl = document.getElementById('choicesWrap');
+      if (!ended && curStep < sc.steps.length) {
+        const opts = sc.steps[curStep].choices;
+        choicesEl.innerHTML = `<div style="font-size:0.84rem; font-weight:800; color:var(--gold);">👇 اختار ردك (جولة ${curStep + 1} من ${sc.steps.length}):</div>` +
+          opts.map((c, idx) => `<button class="choice-btn" onclick="pickChoice(${idx})">${c.text}</button>`).join('');
+      } else {
+        choicesEl.innerHTML = `<div style="text-align:center; padding:10px; font-weight:800; color:var(--text-muted);">انتهت المحادثة — شوف نتيجتك وتقييم الكوتش على الشمال!</div>`;
+      }
+    }
+
+    window.pickChoice = function(idx) {
+      if (ended) return;
+      const sc = scenarios[curScenKey];
+      const ch = sc.steps[curStep].choices[idx];
+
+      history.push({ who: 'you', text: ch.text.replace(/^[أبج]\)\s*/, '') });
+      history.push({ who: 'client', text: ch.reply });
+
+      trust += ch.trust;
+      pain += ch.pain;
+
+      const cBox = document.getElementById('coachBox');
+      cBox.className = 'coach-box ' + (ch.good ? 'good' : 'bad');
+      document.getElementById('coachMsg').textContent = ch.coach;
+
+      curStep++;
+      if (curStep >= sc.steps.length || trust <= 0) {
+        ended = true;
+        showFinalScorecard();
+      }
+      renderArena();
+    };
+
+    function showFinalScorecard() {
+      const score = Math.round((Math.max(0, Math.min(100, trust)) * 0.65) + (Math.max(0, Math.min(100, pain)) * 0.35));
+      let grade = 'F';
+      let verdict = 'خسرت الصفقة! استعجلت أو أهملت الأسئلة.';
+      let won = false;
+
+      if (score >= 82) { grade = 'S+'; verdict = '🏆 أسطوري! قفّلت الصفقة بأسلوب هورموزي حرفياً!'; won = true; }
+      else if (score >= 65) { grade = 'A'; verdict = '✅ ممتاز! قفّلت الصفقة بنجاح مع ملاحظات بسيطة.'; won = true; }
+      else if (score >= 45) { grade = 'B'; verdict = '⚠️ قريب بس العميل لسه متردد! جرب تاني وركز على الأسئلة.'; }
+
+      if (won) {
+        wins++;
+        try { localStorage.setItem(WINS_KEY, String(wins)); } catch (e) {}
+        updateWinsUI();
+      }
+
+      document.getElementById('finalCardWrap').innerHTML = `
+        <div class="scorecard">
+          <span style="font-size:0.84rem; color:#94a3b8; font-weight:800;">النتيجة النهائية في المكالمة</span>
+          <div class="grade-big">${grade}</div>
+          <div style="font-weight:900; font-size:1.05rem; margin-top:4px; color:${won ? '#34d399' : '#fda4af'};">${verdict}</div>
+          <div style="font-size:0.85rem; color:#cbd5e1; margin-top:6px;">الدرجة الكلية: ${score}%</div>
+          <button class="btn-gold" onclick="restartScenario()">🔄 العب تاني / جرّب سيناريو جديد</button>
+        </div>
+      `;
+    }
+
+    restartScenario();
+  </script>
+</body>
+</html>
