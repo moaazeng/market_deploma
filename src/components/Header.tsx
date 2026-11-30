@@ -60,6 +60,8 @@ interface HeaderProps {
   isAudioPlaying?: boolean;
   showModulesGrid?: boolean;
   setShowModulesGrid?: (val: boolean | ((v: boolean) => boolean)) => void;
+  onOpenDiploma?: () => void;
+  onOpenVault?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -88,6 +90,8 @@ export const Header: React.FC<HeaderProps> = ({
   isAudioPlaying = false,
   showModulesGrid: externalShowModulesGrid,
   setShowModulesGrid: externalSetShowModulesGrid,
+  onOpenDiploma,
+  onOpenVault,
 }) => {
   const isAr = lang === 'ar';
   const [showScienceHud, setShowScienceHud] = useState(false);
@@ -222,21 +226,59 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: 1 Primary Action Button */}
-          <div className="flex items-center shrink-0">
+          {/* Zone 3: High-Ticket Diploma, Vault & PDF Actions */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            {onOpenDiploma && (
+              <motion.button
+                type="button"
+                whileHover={{ y: -1, scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={onOpenDiploma}
+                className="px-3.5 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-xs cursor-pointer border"
+                style={{
+                  backgroundColor: 'var(--sc-accent-soft)',
+                  borderColor: 'var(--sc-accent)',
+                  color: 'var(--sc-accent)',
+                }}
+                title={isAr ? 'الشهادة المعتمدة ($1,000)' : 'Official Executive Diploma ($1,000)'}
+              >
+                <Crown className="w-3.5 h-3.5 text-amber-500" />
+                <span>{isAr ? 'الشهادة المعتمدة' : 'Diploma'}</span>
+              </motion.button>
+            )}
+
+            {onOpenVault && (
+              <motion.button
+                type="button"
+                whileHover={{ y: -1, scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={onOpenVault}
+                className="hidden sm:flex px-3 py-2 rounded-xl text-xs font-bold transition-all items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer border"
+                style={{
+                  backgroundColor: 'var(--sc-surface-muted)',
+                  borderColor: 'var(--sc-border)',
+                  color: 'var(--sc-ink)',
+                }}
+                title={isAr ? 'خزينة العقود ونماذج الـ 100M' : 'Contract & Deal Vault'}
+              >
+                <Briefcase className="w-3.5 h-3.5 text-slate-500" />
+                <span>{isAr ? 'خزينة العقود' : 'Vault'}</span>
+              </motion.button>
+            )}
+
             <motion.button
               type="button"
               whileHover={{ y: -1, scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
               onClick={onPrint}
-              className="px-4 py-2 rounded-xl text-xs font-extrabold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
+              className="px-3.5 py-2 rounded-xl text-xs font-extrabold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
               style={{
                 backgroundColor: 'var(--sc-cta-bg)',
                 color: 'var(--sc-cta-ink)',
               }}
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>{isAr ? 'طباعة PDF الشامل' : 'Export Study PDF'}</span>
+              <span>{isAr ? 'PDF' : 'PDF'}</span>
             </motion.button>
           </div>
         </div>

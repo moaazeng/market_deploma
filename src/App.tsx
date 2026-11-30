@@ -34,6 +34,9 @@ import { useAudioReader } from './hooks/useAudioReader';
 import { FavoritesDrawer } from './components/FavoritesDrawer';
 import { StudyTimerModal } from './components/StudyTimerModal';
 import { MobileQuickBar } from './components/MobileQuickBar';
+import { ModuleBattleQuiz } from './components/ModuleBattleQuiz';
+import { DiplomaCertificateModal } from './components/DiplomaCertificateModal';
+import { HighTicketVaultModal } from './components/HighTicketVaultModal';
 import {
   Printer,
   Compass,
@@ -92,6 +95,8 @@ export default function App() {
   const [showModulesGrid, setShowModulesGrid] = useState<boolean>(false);
   const [favoritesDrawerOpen, setFavoritesDrawerOpen] = useState<boolean>(false);
   const [studyTimerOpen, setStudyTimerOpen] = useState<boolean>(false);
+  const [diplomaOpen, setDiplomaOpen] = useState<boolean>(false);
+  const [vaultOpen, setVaultOpen] = useState<boolean>(false);
 
   const skipScrollToTopRef = useRef<number | null>(null);
 
@@ -162,6 +167,28 @@ export default function App() {
       true
     );
   }, [currentTab, currentTitleObj, isAr, toggleFavorite, awardPoints]);
+
+  const handleBookmarkScenario = useCallback(
+    (scen: { id: string; titleEn: string; titleAr: string; snippet?: string }) => {
+      toggleFavorite({
+        id: scen.id,
+        moduleId: currentTab,
+        titleEn: scen.titleEn,
+        titleAr: scen.titleAr,
+        categoryEn: 'Battle Scenario',
+        categoryAr: 'محاكاة ميدانية',
+        snippet: scen.snippet,
+      });
+      awardPoints(
+        5,
+        `fav-scen-${scen.id}`,
+        `Bookmarked Scenario: ${scen.titleEn}`,
+        `حفظ سيناريو: ${scen.titleAr}`,
+        true
+      );
+    },
+    [currentTab, toggleFavorite, awardPoints]
+  );
 
   const handleJumpToModule = useCallback((moduleId: string, scrollY?: number) => {
     if (typeof scrollY === 'number' && scrollY > 0) {
@@ -275,6 +302,8 @@ export default function App() {
           isAudioPlaying={audioReader.isPlaying}
           showModulesGrid={showModulesGrid}
           setShowModulesGrid={setShowModulesGrid}
+          onOpenDiploma={() => setDiplomaOpen(true)}
+          onOpenVault={() => setVaultOpen(true)}
         />
 
         {/* Floating Selection Action Button for Effortless Self-Learn */}
@@ -535,6 +564,16 @@ export default function App() {
             </motion.div>
           </AnimatePresence>
 
+          {/* Mandatory Real-World Business Situation Battle Quiz for Every Single Section */}
+          <ModuleBattleQuiz
+            key={`battle-${currentTab}`}
+            moduleId={currentTab}
+            lang={lang}
+            onAwardPoints={awardPoints}
+            onBookmarkScenario={handleBookmarkScenario}
+            isBookmarked={isFavorite}
+          />
+
           {/* Calm Sequential Chapter Navigation (Reduces Distraction) */}
           <div
             className="mt-14 pt-8 border-t flex flex-wrap items-center justify-between gap-4"
@@ -672,6 +711,8 @@ export default function App() {
           onOpenFavorites={() => setFavoritesDrawerOpen(true)}
           onOpenTimer={() => setStudyTimerOpen(true)}
           onOpenAiCoach={() => setCoachOpen(true)}
+          onOpenDiploma={() => setDiplomaOpen(true)}
+          onOpenVault={() => setVaultOpen(true)}
           onToggleAudio={handleToggleAudio}
           isAudioPlaying={audioReader.isPlaying}
           isAudioPaused={audioReader.isPaused}
@@ -682,6 +723,22 @@ export default function App() {
           onStopAudio={audioReader.stop}
           audioSpeed={audioReader.rate}
           onChangeAudioSpeed={audioReader.cycleRate}
+        />
+
+        {/* Official Verifiable $1,000 Executive Diploma Credential */}
+        <DiplomaCertificateModal
+          isOpen={diplomaOpen}
+          onClose={() => setDiplomaOpen(false)}
+          lang={lang}
+          progress={progress}
+          rankTitle={{ en: rank.titleEn, ar: rank.titleAr }}
+        />
+
+        {/* High-Ticket Commercial Contracts & Grand Slam Assets Vault */}
+        <HighTicketVaultModal
+          isOpen={vaultOpen}
+          onClose={() => setVaultOpen(false)}
+          lang={lang}
         />
       </div>
     </MotionConfig>

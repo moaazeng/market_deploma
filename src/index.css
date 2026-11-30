@@ -394,6 +394,21 @@
   .print-only {
     display: block !important;
   }
+  body.printing-diploma .print-only {
+    display: none !important;
+  }
+  body:not(.printing-diploma) .diploma-print-wrapper {
+    display: none !important;
+  }
+  body.printing-diploma .diploma-hide-on-print {
+    display: none !important;
+  }
+  body.printing-diploma .diploma-print-wrapper {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
   .break-inside-avoid {
     break-inside: avoid;
     page-break-inside: avoid;

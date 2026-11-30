@@ -9,6 +9,8 @@ import {
   Play,
   Square,
   Volume2,
+  Crown,
+  Briefcase,
 } from 'lucide-react';
 
 interface MobileQuickBarProps {
@@ -18,6 +20,8 @@ interface MobileQuickBarProps {
   onOpenFavorites: () => void;
   onOpenTimer: () => void;
   onOpenAiCoach: () => void;
+  onOpenDiploma?: () => void;
+  onOpenVault?: () => void;
   onToggleAudio: () => void;
   isAudioPlaying: boolean;
   isAudioPaused: boolean;
@@ -37,6 +41,8 @@ export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({
   onOpenFavorites,
   onOpenTimer,
   onOpenAiCoach,
+  onOpenDiploma,
+  onOpenVault,
   onToggleAudio,
   isAudioPlaying,
   isAudioPaused,
@@ -122,9 +128,9 @@ export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({
         </div>
       )}
 
-      {/* Main 5-Button Thumb Dock */}
+      {/* Main Thumb Dock */}
       <nav
-        className="border-t backdrop-blur-xl px-2 py-1.5 flex items-center justify-around shadow-2xl"
+        className="border-t backdrop-blur-xl px-1 py-1.5 grid grid-flow-col auto-cols-fr gap-0.5 items-center shadow-2xl"
         style={{
           backgroundColor: 'var(--sc-header-bg)',
           borderColor: 'var(--sc-border)',
@@ -136,25 +142,25 @@ export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({
         <button
           type="button"
           onClick={onOpenDirectory}
-          className="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold cursor-pointer transition-colors"
+          className="min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold cursor-pointer transition-colors"
           style={{ color: 'var(--sc-ink)' }}
         >
-          <LayoutGrid className="w-4 h-4 mb-0.5" style={{ color: 'var(--sc-accent)' }} />
-          <span>{isAr ? 'الفصول' : 'Modules'}</span>
+          <LayoutGrid className="w-4 h-4 mb-0.5 shrink-0" style={{ color: 'var(--sc-accent)' }} />
+          <span className="truncate max-w-full">{isAr ? 'الفصول' : 'Modules'}</span>
         </button>
 
         {/* 2. Favorites */}
         <button
           type="button"
           onClick={onOpenFavorites}
-          className="relative flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold cursor-pointer transition-colors"
+          className="min-w-0 relative flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold cursor-pointer transition-colors"
           style={{ color: 'var(--sc-ink)' }}
         >
-          <Star className="w-4 h-4 mb-0.5 text-amber-500 fill-amber-400" />
-          <span>{isAr ? 'المفضلة' : 'Saved'}</span>
+          <Star className="w-4 h-4 mb-0.5 shrink-0 text-amber-500 fill-amber-400" />
+          <span className="truncate max-w-full">{isAr ? 'المفضلة' : 'Saved'}</span>
           {favoritesCount > 0 && (
             <span
-              className="absolute -top-1 end-1 w-4 h-4 rounded-full text-[9px] font-black text-white flex items-center justify-center shadow-xs"
+              className="absolute -top-0.5 end-1 w-4 h-4 rounded-full text-[9px] font-black text-white flex items-center justify-center shadow-xs"
               style={{ backgroundColor: 'var(--sc-accent)' }}
             >
               {favoritesCount}
@@ -166,37 +172,63 @@ export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({
         <button
           type="button"
           onClick={onToggleAudio}
-          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold cursor-pointer transition-colors ${
+          className={`min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold cursor-pointer transition-colors ${
             isAudioPlaying ? 'text-emerald-700' : ''
           }`}
           style={{ color: isAudioPlaying ? '#059669' : 'var(--sc-ink)' }}
         >
-          <Headphones className={`w-4 h-4 mb-0.5 ${isAudioPlaying ? 'animate-bounce text-emerald-600' : ''}`} />
-          <span>{isAr ? (isAudioPlaying ? 'استماع...' : 'استمع') : isAudioPlaying ? 'Playing' : 'Audio'}</span>
+          <Headphones className={`w-4 h-4 mb-0.5 shrink-0 ${isAudioPlaying ? 'animate-bounce text-emerald-600' : ''}`} />
+          <span className="truncate max-w-full">{isAr ? (isAudioPlaying ? 'يقرأ' : 'استمع') : isAudioPlaying ? 'Playing' : 'Audio'}</span>
         </button>
 
         {/* 4. Study Timer */}
         <button
           type="button"
           onClick={onOpenTimer}
-          className="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold cursor-pointer transition-colors"
+          className="min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold cursor-pointer transition-colors"
           style={{ color: 'var(--sc-ink)' }}
         >
-          <Timer className="w-4 h-4 mb-0.5" style={{ color: 'var(--sc-accent-2)' }} />
-          <span>{isAr ? 'المؤقت' : 'Timer'}</span>
+          <Timer className="w-4 h-4 mb-0.5 shrink-0" style={{ color: 'var(--sc-accent-2)' }} />
+          <span className="truncate max-w-full">{isAr ? 'المؤقت' : 'Timer'}</span>
         </button>
 
-        {/* 5. AI Coach */}
+        {/* 5. Executive Diploma ($1,000 Credential) */}
+        {onOpenDiploma && (
+          <button
+            type="button"
+            onClick={onOpenDiploma}
+            className="min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold cursor-pointer transition-colors"
+            style={{ color: 'var(--sc-accent)' }}
+          >
+            <Crown className="w-4 h-4 mb-0.5 shrink-0 text-amber-500" />
+            <span className="truncate max-w-full">{isAr ? 'الشهادة' : 'Diploma'}</span>
+          </button>
+        )}
+
+        {/* 6. High-Ticket Vault */}
+        {onOpenVault && (
+          <button
+            type="button"
+            onClick={onOpenVault}
+            className="min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold cursor-pointer transition-colors"
+            style={{ color: 'var(--sc-ink)' }}
+          >
+            <Briefcase className="w-4 h-4 mb-0.5 shrink-0 text-slate-500" />
+            <span className="truncate max-w-full">{isAr ? 'العقود' : 'Vault'}</span>
+          </button>
+        )}
+
+        {/* 7. AI Coach */}
         <button
           type="button"
           onClick={onOpenAiCoach}
-          className="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-bold text-white cursor-pointer shadow-xs"
+          className="min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold text-white cursor-pointer shadow-xs"
           style={{
             backgroundColor: 'var(--sc-accent)',
           }}
         >
-          <Sparkles className="w-4 h-4 mb-0.5 text-amber-300" />
-          <span>{isAr ? 'الشارح' : 'Coach'}</span>
+          <Sparkles className="w-4 h-4 mb-0.5 shrink-0 text-amber-300" />
+          <span className="truncate max-w-full">{isAr ? 'الشارح' : 'Coach'}</span>
         </button>
       </nav>
     </div>
