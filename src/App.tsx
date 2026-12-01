@@ -37,6 +37,7 @@ import { MobileQuickBar } from './components/MobileQuickBar';
 import { ModuleBattleQuiz } from './components/ModuleBattleQuiz';
 import { DiplomaCertificateModal } from './components/DiplomaCertificateModal';
 import { HighTicketVaultModal } from './components/HighTicketVaultModal';
+import { QuranicRealityBox } from './components/QuranicRealityBox';
 import {
   Printer,
   Compass,
@@ -573,6 +574,9 @@ export default function App() {
             onBookmarkScenario={handleBookmarkScenario}
             isBookmarked={isFavorite}
           />
+
+          {/* Quranic & Companion Reality Insights (واقعيات) under every screen/module */}
+          <QuranicRealityBox moduleId={currentTab} lang={lang} />
 
           {/* Calm Sequential Chapter Navigation (Reduces Distraction) */}
           <div

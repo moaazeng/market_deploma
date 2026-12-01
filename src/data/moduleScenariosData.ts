@@ -12,6 +12,10 @@ export interface ScenarioOption {
   amateurFlawAr: string;
   principleEn: string;
   principleAr: string;
+  psychologicalFlawTagEn?: string;
+  psychologicalFlawTagAr?: string;
+  psychologicalFlawDeepEn?: string;
+  psychologicalFlawDeepAr?: string;
 }
 
 export interface ModuleScenarioQuestion {
@@ -26,6 +30,9 @@ export interface ModuleScenarioQuestion {
   questionEn: string;
   questionAr: string;
   options: ScenarioOption[];
+  isRealDeal?: boolean;
+  realDealEntityEn?: string;
+  realDealEntityAr?: string;
 }
 
 export const MODULE_BATTLE_SCENARIOS: Record<string, ModuleScenarioQuestion[]> = {
