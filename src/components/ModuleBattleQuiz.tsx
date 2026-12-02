@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   getScenariosForModule,
@@ -7,6 +7,7 @@ import {
 } from '../data/moduleScenariosData';
 import {
   ShieldAlert,
+  ShieldCheck,
   CheckCircle2,
   XCircle,
   Sparkles,
@@ -19,6 +20,8 @@ import {
   Scale,
   Brain,
   AlertTriangle,
+  Info,
+  X,
 } from 'lucide-react';
 
 interface ModuleBattleQuizProps {
@@ -53,6 +56,10 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
   const scenarios: ModuleScenarioQuestion[] = getScenariosForModule(moduleId);
 
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [hoveredFlawId, setHoveredFlawId] = useState<string | null>(null);
+  const [tappedFlawId, setTappedFlawId] = useState<string | null>(null);
+  const flawListRef = useRef<HTMLDivElement | null>(null);
+
   const [answeredMap, setAnsweredMap] = useState<Record<string, string>>(() => {
     try {
       const raw = localStorage.getItem(BATTLE_STORAGE_KEY);
@@ -64,7 +71,31 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
 
   useEffect(() => {
     setCurrentIndex(0);
+    setHoveredFlawId(null);
+    setTappedFlawId(null);
   }, [moduleId]);
+
+  useEffect(() => {
+    setHoveredFlawId(null);
+    setTappedFlawId(null);
+  }, [currentIndex]);
+
+  // Outside click / touch dismissal for mobile tapped tooltips
+  useEffect(() => {
+    if (!tappedFlawId) return;
+    const handleOutside = (ev: MouseEvent | TouchEvent) => {
+      const target = ev.target as Node | null;
+      if (flawListRef.current && target && !flawListRef.current.contains(target)) {
+        setTappedFlawId(null);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('touchstart', handleOutside, { passive: true });
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('touchstart', handleOutside);
+    };
+  }, [tappedFlawId]);
 
   const currentScenario = scenarios[currentIndex] || scenarios[0];
   const activeSelectedId = answeredMap[currentScenario.id] || null;
@@ -108,6 +139,8 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
     const copy = { ...answeredMap };
     delete copy[currentScenario.id];
     saveAnsweredMap(copy);
+    setHoveredFlawId(null);
+    setTappedFlawId(null);
   };
 
   const isCurrentFavorite = isBookmarked ? isBookmarked(currentScenario.id) : false;
@@ -156,7 +189,7 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
           </h3>
         </div>
 
-        {/* Scenario Tabs & Bookmark Control */}
+        {/* 6 Scenario Case Tabs & Bookmark Control */}
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {scenarios.map((sc, idx) => {
             const active = idx === currentIndex;
@@ -167,18 +200,22 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
                 key={sc.id}
                 type="button"
                 onClick={() => setCurrentIndex(idx)}
-                className="px-3 py-1.5 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
+                className="min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
                 style={{
                   backgroundColor: active ? 'var(--sc-accent)' : 'var(--sc-surface-muted)',
                   borderColor: active ? 'var(--sc-accent)' : 'var(--sc-border)',
                   color: active ? '#FFFFFF' : 'var(--sc-ink)',
                 }}
               >
-                {isWin && (
+                {isWin ? (
                   <CheckCircle2
                     className={`w-3.5 h-3.5 ${active ? 'text-amber-200' : 'text-emerald-600'}`}
                   />
-                )}
+                ) : sc.isRealDeal ? (
+                  <ShieldCheck
+                    className={`w-3.5 h-3.5 ${active ? 'text-amber-200' : 'text-amber-600'}`}
+                  />
+                ) : null}
                 <span>{isAr ? `موقف ${idx + 1}` : `Case ${idx + 1}`}</span>
               </button>
             );
@@ -197,7 +234,7 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
                     : currentScenario.scenarioEn.slice(0, 90),
                 })
               }
-              className="p-2 rounded-xl border transition-colors cursor-pointer"
+              className="min-h-[40px] min-w-[40px] p-2 rounded-xl border flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               style={{
                 backgroundColor: isCurrentFavorite ? 'var(--sc-accent-soft)' : 'var(--sc-surface-muted)',
                 borderColor: isCurrentFavorite ? 'var(--sc-accent)' : 'var(--sc-border)',
@@ -210,6 +247,33 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
           )}
         </div>
       </div>
+
+      {/* Verified Real-World Deal Provenance Line (if verified real deal) */}
+      {currentScenario.isRealDeal && (
+        <div
+          className="mt-5 px-4 py-2.5 rounded-xl border flex flex-wrap items-center gap-2 text-xs font-bold"
+          style={{
+            backgroundColor: 'var(--sc-accent-soft)',
+            borderColor: 'var(--sc-accent)',
+            color: 'var(--sc-ink)',
+          }}
+        >
+          <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
+          <span className="font-black" style={{ color: 'var(--sc-accent)' }}>
+            {isAr ? 'صفقة حقيقية موثقة من الواقع' : 'Verified Real-World Deal'}
+          </span>
+          {(currentScenario.realDealEntityAr || currentScenario.realDealEntityEn) && (
+            <>
+              <span aria-hidden="true" className="text-slate-400">
+                ·
+              </span>
+              <span className="font-semibold">
+                {isAr ? currentScenario.realDealEntityAr : currentScenario.realDealEntityEn}
+              </span>
+            </>
+          )}
+        </div>
+      )}
 
       {/* Real Business Scenario Briefing */}
       <div
@@ -274,7 +338,7 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
               type="button"
               disabled={isAnswered}
               onClick={() => handleSelectOption(opt)}
-              className="w-full p-4 rounded-2xl border text-start flex items-start gap-3.5 transition-all cursor-pointer disabled:cursor-default hover:border-amber-500/60"
+              className="w-full p-4 rounded-2xl border text-start flex items-start gap-3.5 transition-all cursor-pointer disabled:cursor-default hover:border-amber-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               style={{
                 borderColor: isSelected && !isAnswered ? 'var(--sc-accent)' : borderStyle,
                 backgroundColor: bgStyle,
@@ -306,13 +370,14 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
         })}
       </div>
 
-      {/* Deep Tactical Breakdown: Why the Winner Worked + Why EVERY Other Choice Fails */}
+      {/* Deep Tactical Breakdown: Why the Winner Worked + Why EVERY Other Choice Fails + Interactive Tooltips */}
       <AnimatePresence>
         {isAnswered && correctOption && (
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.22 }}
             className="mt-6 p-5 sm:p-6 rounded-2xl border space-y-5 shadow-sm"
             style={{
               backgroundColor: 'var(--sc-surface-muted)',
@@ -324,16 +389,16 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
               className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b"
               style={{ borderColor: 'var(--sc-border)' }}
             >
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 text-xs font-black">
                 {selectedOption?.isCorrect ? (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-black text-emerald-700 bg-emerald-100 px-3 py-1 rounded-xl">
+                  <span className="inline-flex items-center gap-1.5 text-emerald-700">
                     <Sparkles className="w-4 h-4 text-emerald-600" />
-                    <span>{isAr ? 'قرار إغلاق احترافي صحيح (+15 XP)' : 'WINNING CLOSER DECISION (+15 XP)'}</span>
+                    <span>{isAr ? 'قرار إغلاق احترافي صحيح · +15 XP' : 'WINNING CLOSER DECISION · +15 XP'}</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-black text-rose-700 bg-rose-100 px-3 py-1 rounded-xl">
+                  <span className="inline-flex items-center gap-1.5 text-rose-700">
                     <XCircle className="w-4 h-4 text-rose-600" />
-                    <span>{isAr ? 'خيار غير أمثل يضعف مركزك التفاوضي' : 'SUBOPTIMAL MOVE — NEGOTIATION LEAK DETECTED'}</span>
+                    <span>{isAr ? 'خيار غير أمثل يضعف مركزك التفاوضي' : 'SUBOPTIMAL MOVE · NEGOTIATION LEAK DETECTED'}</span>
                   </span>
                 )}
               </div>
@@ -342,7 +407,7 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
                 <button
                   type="button"
                   onClick={handleResetCurrent}
-                  className="flex items-center gap-1.5 text-xs font-bold cursor-pointer hover:opacity-80"
+                  className="min-h-[36px] px-2 flex items-center gap-1.5 text-xs font-bold cursor-pointer hover:opacity-80 whitespace-nowrap"
                   style={{ color: 'var(--sc-ink-muted)' }}
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -353,7 +418,7 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
                   <button
                     type="button"
                     onClick={() => setCurrentIndex(currentIndex + 1)}
-                    className="px-3 py-1.5 rounded-xl text-xs font-black text-white flex items-center gap-1 cursor-pointer"
+                    className="min-h-[36px] px-3.5 py-1.5 rounded-xl text-xs font-black text-white flex items-center gap-1 cursor-pointer whitespace-nowrap"
                     style={{ backgroundColor: 'var(--sc-accent)' }}
                   >
                     <span>{isAr ? 'الموقف التالي' : 'Next Case'}</span>
@@ -388,49 +453,158 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
               </p>
             </div>
 
-            {/* 2. Exhaustive Breakdown: Why EVERY Other Option Fails / Won't Work Best */}
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-black text-rose-700">
-                <Scale className="w-4 h-4 shrink-0" />
-                <span>
-                  {isAr
-                    ? 'لماذا تفشل الخيارات الأخرى ولا تحقق أفضل نتيجة؟'
-                    : 'WHY ALL OTHER CHOICES FAIL OR UNDERPERFORM:'}
+            {/* 2. Why Others Fail + Animated Psychological Flaw Tooltips (Hover Desktop / Tap Mobile) */}
+            <div ref={flawListRef} className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-black text-rose-700">
+                <div className="flex items-center gap-2">
+                  <Scale className="w-4 h-4 shrink-0" />
+                  <span>
+                    {isAr
+                      ? 'لماذا تفشل الخيارات الأخرى؟ (مرّر أو اضغط للتشريح النفسي)'
+                      : 'WHY OTHERS FAIL (Hover or Tap for Psychological Breakdown)'}
+                  </span>
+                </div>
+                <span className="text-[11px] font-medium" style={{ color: 'var(--sc-ink-muted)' }}>
+                  {isAr ? 'اضغط للتثبيت على الموبايل' : 'Tap to toggle on touch screens'}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-2.5">
+              <div className="grid grid-cols-1 gap-3">
                 {currentScenario.options.map((opt, idx) => {
                   if (opt.isCorrect) return null;
                   const letter = String.fromCharCode(65 + idx);
                   const wasPickedWrong = activeSelectedId === opt.id;
+                  const flawTag = isAr ? opt.psychologicalFlawTagAr : opt.psychologicalFlawTagEn;
+                  const flawDeep = isAr ? opt.psychologicalFlawDeepAr : opt.psychologicalFlawDeepEn;
+                  const isTooltipOpen = hoveredFlawId === opt.id || tappedFlawId === opt.id;
+
                   return (
                     <div
                       key={opt.id}
-                      className="p-3.5 rounded-xl border space-y-1"
+                      onMouseEnter={() => {
+                        if (typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
+                          setHoveredFlawId(opt.id);
+                        }
+                      }}
+                      onMouseLeave={() => {
+                        if (typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
+                          setHoveredFlawId(null);
+                        }
+                      }}
+                      className="relative p-4 rounded-xl border space-y-2 transition-colors"
                       style={{
                         backgroundColor: 'var(--sc-surface)',
-                        borderColor: wasPickedWrong ? 'rgba(244, 63, 94, 0.55)' : 'var(--sc-border)',
+                        borderColor: isTooltipOpen
+                          ? 'var(--sc-accent)'
+                          : wasPickedWrong
+                          ? 'rgba(244, 63, 94, 0.55)'
+                          : 'var(--sc-border)',
                       }}
                     >
-                      <div className="flex items-center gap-2 text-xs font-black">
-                        <AlertTriangle
-                          className={`w-3.5 h-3.5 shrink-0 ${
-                            wasPickedWrong ? 'text-rose-600' : 'text-amber-600'
-                          }`}
-                        />
-                        <span style={{ color: wasPickedWrong ? '#E11D48' : 'var(--sc-ink)' }}>
-                          {isAr ? `الخيار (${letter})` : `Option ${letter}`}
-                          {wasPickedWrong
-                            ? isAr
-                              ? ' · (اختيارك)'
-                              : ' · (Your Pick)'
-                            : ''}
-                        </span>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2 text-xs font-black">
+                          <AlertTriangle
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              wasPickedWrong ? 'text-rose-600' : 'text-amber-600'
+                            }`}
+                          />
+                          <span style={{ color: wasPickedWrong ? '#E11D48' : 'var(--sc-ink)' }}>
+                            {isAr ? `الخيار (${letter})` : `Option ${letter}`}
+                            {wasPickedWrong
+                              ? isAr
+                                ? ' · اختيارك'
+                                : ' · Your Pick'
+                              : ''}
+                          </span>
+                          {flawTag && (
+                            <>
+                              <span aria-hidden="true" className="text-slate-400">
+                                ·
+                              </span>
+                              <span className="text-amber-700 font-bold">{flawTag}</span>
+                            </>
+                          )}
+                        </div>
+
+                        {flawDeep && (
+                          <button
+                            type="button"
+                            aria-expanded={isTooltipOpen}
+                            onClick={() =>
+                              setTappedFlawId((prev) => (prev === opt.id ? null : opt.id))
+                            }
+                            className="min-h-[36px] px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                            style={{
+                              backgroundColor: isTooltipOpen
+                                ? 'var(--sc-accent)'
+                                : 'var(--sc-surface-muted)',
+                              borderColor: isTooltipOpen ? 'var(--sc-accent)' : 'var(--sc-border)',
+                              color: isTooltipOpen ? '#FFFFFF' : 'var(--sc-accent)',
+                            }}
+                          >
+                            <Info className="w-3.5 h-3.5 shrink-0" />
+                            <span>
+                              {isTooltipOpen
+                                ? isAr
+                                  ? 'إخفاء التشريح النفسي'
+                                  : 'Hide Psychology'
+                                : isAr
+                                ? 'التشريح النفسي للفخ'
+                                : 'Why This Fails Psychologically'}
+                            </span>
+                          </button>
+                        )}
                       </div>
+
                       <p className="text-xs leading-relaxed" style={{ color: 'var(--sc-ink-body)' }}>
                         {isAr ? opt.amateurFlawAr : opt.amateurFlawEn}
                       </p>
+
+                      {/* Animated Psychological Flaw Tooltip Overlay */}
+                      <AnimatePresence>
+                        {isTooltipOpen && flawDeep && (
+                          <motion.div
+                            role="tooltip"
+                            initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -4, scale: 0.97 }}
+                            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                            className="relative mt-2 p-3.5 rounded-xl border shadow-lg"
+                            style={{
+                              backgroundColor: 'var(--sc-surface-muted)',
+                              borderColor: 'var(--sc-accent)',
+                            }}
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="flex items-center gap-2 text-xs font-black" style={{ color: 'var(--sc-accent)' }}>
+                                <Brain className="w-4 h-4 shrink-0" />
+                                <span>
+                                  {isAr
+                                    ? `فخ نفسي: ${flawTag || 'تحيز إدراكي'}`
+                                    : `Cognitive Trap: ${flawTag || 'Behavioral Flaw'}`}
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setTappedFlawId(null);
+                                  setHoveredFlawId(null);
+                                }}
+                                className="p-1 rounded-md hover:bg-slate-200/60 cursor-pointer"
+                                aria-label={isAr ? 'إغلاق التلميح' : 'Close tooltip'}
+                              >
+                                <X className="w-3.5 h-3.5" style={{ color: 'var(--sc-ink-muted)' }} />
+                              </button>
+                            </div>
+                            <p
+                              className="mt-1.5 text-xs leading-relaxed font-medium"
+                              style={{ color: 'var(--sc-ink)' }}
+                            >
+                              {flawDeep}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
                   );
                 })}

@@ -14,6 +14,7 @@ import {
   Flame,
 } from 'lucide-react';
 import { MasteryProgressState } from '../hooks/useMasteryProgress';
+import { MODULE_BATTLE_SCENARIOS } from '../data/moduleScenariosData';
 
 interface DiplomaCertificateModalProps {
   isOpen: boolean;
@@ -43,15 +44,21 @@ export const DiplomaCertificateModal: React.FC<DiplomaCertificateModalProps> = (
   const [isEditingName, setIsEditingName] = useState(false);
   const [copiedSerial, setCopiedSerial] = useState(false);
 
-  // Count solved battle scenarios across all 16 modules
+  // Count accurately solved battle scenarios across all 16 modules (96 total scenarios)
   const battleStats = (() => {
+    const allScenarios = Object.values(MODULE_BATTLE_SCENARIOS).flat();
+    const total = allScenarios.length || 96;
     try {
       const raw = localStorage.getItem('sc_battle_scenarios_answers_v1');
-      if (!raw) return { solved: 0, total: 32 };
+      if (!raw) return { solved: 0, total };
       const parsed = JSON.parse(raw) as Record<string, string>;
-      return { solved: Object.keys(parsed).length, total: 32 };
+      const solved = allScenarios.filter((sc) => {
+        const pickedId = parsed[sc.id];
+        return Boolean(pickedId && sc.options.find((opt) => opt.id === pickedId)?.isCorrect);
+      }).length;
+      return { solved, total };
     } catch {
-      return { solved: 0, total: 32 };
+      return { solved: 0, total };
     }
   })();
 

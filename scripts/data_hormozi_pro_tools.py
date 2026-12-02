@@ -304,6 +304,7 @@ HORMOZI_PRO_TOOLS_SCENARIOS = [
         "winnerRationaleEn": "",
         "winnerRationaleAr": "",
         "amateurFlawEn": "Leaky bucket syndrome; burning massive acquisition cash while clients pour out the back door.",
+        "amateurFlawAr": "متلازمة الدلو المثقوب؛ حرق أموال طائلة في الاستحواذ بينما يتسرب العملاء من الباب الخلفي.",
         "psychologicalFlawTagEn": "Leaky Bucket Bankruptcy",
         "psychologicalFlawTagAr": "متلازمة الدلو المثقوب والإفلاس السريع",
         "psychologicalFlawDeepEn": "Ignoring retention while scaling acquisition is the fastest way to bleed capital dry.",
