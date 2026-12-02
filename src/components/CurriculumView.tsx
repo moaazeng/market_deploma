@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Language, CurriculumTopic } from '../types';
 import { curriculumModules } from '../data/curriculumData';
 import { TiltGlassCard, WordReveal, StaggerItem } from './MotionPrimitives';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   CheckCircle2,
   ChevronRight,
@@ -538,6 +539,8 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({ lang }) => {
                   </div>
                 </div>
               </TiltGlassCard>
+
+              <LessonMentalDrillStudio unitKey={currentTopic.id} lang={lang} />
             </motion.div>
           </AnimatePresence>
         </div>

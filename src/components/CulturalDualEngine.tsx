@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Language } from '../types';
 import { culturalDealComparisons, egyptianCulturalTenets } from '../data/culturalSalesData';
 import { TiltGlassCard, WordReveal, StaggerItem } from './MotionPrimitives';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   Globe2,
   Handshake,
@@ -237,6 +238,8 @@ export const CulturalDualEngine: React.FC<CulturalDualEngineProps> = ({ lang }) 
           ))}
         </div>
       </div>
+
+      <LessonMentalDrillStudio unitKey="view-cultural" lang={lang} />
     </div>
   );
 };

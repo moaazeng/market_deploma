@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Language } from '../types';
 import { tenTonalities } from '../data/tonalitiesData';
 import { TiltGlassCard, WordReveal } from './MotionPrimitives';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   Headphones,
   Volume2,
@@ -399,6 +400,8 @@ export const TonalitiesLab: React.FC<TonalitiesLabProps> = ({ lang }) => {
           </div>
         </div>
       </div>
+
+      <LessonMentalDrillStudio unitKey="view-tonalities" lang={lang} />
     </div>
   );
 };

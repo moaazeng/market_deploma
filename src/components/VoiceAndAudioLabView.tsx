@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Language } from '../types';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   Mic,
   Square,
@@ -987,6 +988,8 @@ export const VoiceAndAudioLabView: React.FC<VoiceAndAudioLabViewProps> = ({
           </div>
         </section>
       </div>
+
+      <LessonMentalDrillStudio unitKey="view-live-voice" lang={lang} />
     </div>
   );
 };

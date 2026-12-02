@@ -7,6 +7,7 @@ import {
   roleplayArenaScenarios
 } from '../data/salesMarketingTrainingData';
 import { TiltGlassCard, WordReveal, AnimatedCounter, StaggerItem } from './MotionPrimitives';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   Award,
   Play,
@@ -621,6 +622,8 @@ export const TrainingSkillsLab: React.FC<TrainingSkillsLabProps> = ({ lang }) =>
           </div>
         </div>
       </div>
+
+      <LessonMentalDrillStudio unitKey="view-training-lab" lang={lang} />
     </div>
   );
 };

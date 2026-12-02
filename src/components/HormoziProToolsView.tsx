@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   Award,
   BarChart3,
@@ -2118,6 +2119,8 @@ export const HormoziProToolsView: React.FC<Props> = ({ lang }) => {
           </div>
         </div>
       )}
+
+      <LessonMentalDrillStudio unitKey={`protool-${activeTool}`} lang={lang} />
     </div>
   );
 };

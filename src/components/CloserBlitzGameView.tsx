@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Language } from '../types';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   Gamepad2,
   Play,
@@ -602,32 +603,36 @@ export const CloserBlitzGameView: React.FC<CloserBlitzGameViewProps> = ({
 
   if (!inArenaShell) {
     return (
-      <section className="rounded-3xl bg-white border border-slate-200 p-8 text-center space-y-5 shadow-xs max-w-3xl mx-auto">
-        <div className="w-16 h-16 rounded-2xl bg-[#0F3D2E] text-amber-300 flex items-center justify-center mx-auto shadow-sm">
-          <Gamepad2 className="w-8 h-8" />
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-black text-slate-900">
-          {isAr ? 'حلبة الإغلاق السريع (CLOSER BLITZ)' : 'CLOSER BLITZ · Tactical Card Arena'}
-        </h1>
-        <p className="text-base text-slate-600 max-w-xl mx-auto">
-          {isAr
-            ? 'لعبة حقيقية لتثبيت مهارات هورموزي وجوردان بلفورت في الذاكرة العضلية تحت ضغط الوقت الحقيقي. كل صفقة تغلقها تمنحك نقاط إتقان!'
-            : 'Real-time tactical arena wiring Hormozi & Belfort closes into muscle memory under pressure. Every closed deal awards Mastery Points.'}
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              setPhase('TITLE_MENU');
-              setInArenaShell(true);
-            }}
-            className="px-6 py-3.5 rounded-2xl bg-[#0F3D2E] hover:bg-[#14513D] text-white font-black text-base flex items-center gap-2 cursor-pointer shadow-sm"
-          >
-            <Play className="w-5 h-5 text-amber-300" />
-            <span>{isAr ? 'دخول حلبة اللعب الكاملة' : 'Enter Full-Screen Arena'}</span>
-          </button>
-        </div>
-      </section>
+      <div className="space-y-8">
+        <section className="rounded-3xl bg-white border border-slate-200 p-8 text-center space-y-5 shadow-xs max-w-3xl mx-auto">
+          <div className="w-16 h-16 rounded-2xl bg-[#0F3D2E] text-amber-300 flex items-center justify-center mx-auto shadow-sm">
+            <Gamepad2 className="w-8 h-8" />
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900">
+            {isAr ? 'حلبة الإغلاق السريع (CLOSER BLITZ)' : 'CLOSER BLITZ · Tactical Card Arena'}
+          </h1>
+          <p className="text-base text-slate-600 max-w-xl mx-auto">
+            {isAr
+              ? 'لعبة حقيقية لتثبيت مهارات هورموزي وجوردان بلفورت في الذاكرة العضلية تحت ضغط الوقت الحقيقي. كل صفقة تغلقها تمنحك نقاط إتقان!'
+              : 'Real-time tactical arena wiring Hormozi & Belfort closes into muscle memory under pressure. Every closed deal awards Mastery Points.'}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setPhase('TITLE_MENU');
+                setInArenaShell(true);
+              }}
+              className="px-6 py-3.5 rounded-2xl bg-[#0F3D2E] hover:bg-[#14513D] text-white font-black text-base flex items-center gap-2 cursor-pointer shadow-sm"
+            >
+              <Play className="w-5 h-5 text-amber-300" />
+              <span>{isAr ? 'دخول حلبة اللعب الكاملة' : 'Enter Full-Screen Arena'}</span>
+            </button>
+          </div>
+        </section>
+
+        <LessonMentalDrillStudio unitKey="view-closer-game" lang={lang} />
+      </div>
     );
   }
 
@@ -961,6 +966,12 @@ export const CloserBlitzGameView: React.FC<CloserBlitzGameViewProps> = ({
                 {isAr ? 'العودة للمنهج' : 'Back to Curriculum'}
               </button>
             </div>
+          </div>
+        )}
+
+        {(phase === 'TITLE_MENU' || phase === 'GAME_OVER' || phase === 'VICTORY') && (
+          <div className="w-full text-start select-text">
+            <LessonMentalDrillStudio unitKey="view-closer-game" lang={lang} variant="arena" />
           </div>
         )}
       </div>

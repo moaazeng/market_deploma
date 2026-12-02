@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Language } from '../types';
 import { GoogleGenAI } from '@google/genai';
 import { TiltGlassCard, WordReveal, AnimatedCounter } from './MotionPrimitives';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   Sparkles,
   TrendingUp,
@@ -413,6 +414,8 @@ Return strictly raw JSON matching: { "strategicInsight": "...", "objectionForeca
           )}
         </div>
       </div>
+
+      <LessonMentalDrillStudio unitKey="view-simulator" lang={lang} />
     </div>
   );
 };

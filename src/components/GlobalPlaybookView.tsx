@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Language } from '../types';
 import { TiltGlassCard, WordReveal, AnimatedCounter } from './MotionPrimitives';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   unifiedRevenuePipeline,
   globalMarketingMasters,
@@ -1154,6 +1155,8 @@ export const GlobalPlaybookView: React.FC<GlobalPlaybookViewProps> = ({ lang }) 
           </div>
         </div>
       )}
+
+          <LessonMentalDrillStudio unitKey={`playbook-${subTab}`} lang={lang} />
         </motion.div>
       </AnimatePresence>
     </div>

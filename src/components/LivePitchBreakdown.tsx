@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Language } from '../types';
 import { TiltGlassCard, WordReveal } from './MotionPrimitives';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   Building2,
   Clock,
@@ -337,6 +338,8 @@ export const LivePitchBreakdown: React.FC<LivePitchBreakdownProps> = ({ lang }) 
         </div>
         </motion.div>
       </AnimatePresence>
+
+      <LessonMentalDrillStudio unitKey={`pitch-${currentStage.id}`} lang={lang} />
     </div>
   );
 };

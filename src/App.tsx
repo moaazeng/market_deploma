@@ -38,6 +38,7 @@ import { ModuleBattleQuiz } from './components/ModuleBattleQuiz';
 import { DiplomaCertificateModal } from './components/DiplomaCertificateModal';
 import { HighTicketVaultModal } from './components/HighTicketVaultModal';
 import { QuranicRealityBox } from './components/QuranicRealityBox';
+import { MasteryProvider } from './context/MasteryContext';
 import {
   Printer,
   Compass,
@@ -361,6 +362,13 @@ export default function App() {
         </AnimatePresence>
 
         {/* Editorial Study Viewport: Live WebGL Solar Fog + Liquid Glass Stage + Whitespace */}
+        <MasteryProvider
+          value={{
+            awardPoints,
+            bookmarkScenario: handleBookmarkScenario,
+            isBookmarked: isFavorite,
+          }}
+        >
         <main
           onMouseUp={handleTextSelectionCapture}
           onTouchEnd={handleTextSelectionCapture}
@@ -622,6 +630,7 @@ export default function App() {
             )}
           </div>
         </main>
+        </MasteryProvider>
 
         {/* Zero-Fluff Context-Aware AI Explainer Drawer */}
         <GeminiCoachDrawer

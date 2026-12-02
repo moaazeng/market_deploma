@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   BookOpen,
   Briefcase,
@@ -1843,6 +1844,8 @@ export const MoaazVenturesView: React.FC<Props> = ({ lang }) => {
           </div>
         )}
       </div>
+
+      <LessonMentalDrillStudio unitKey={`moaaz-${activeHub}`} lang={lang} />
     </div>
   );
 };

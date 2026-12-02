@@ -4,6 +4,7 @@ import { Language } from '../types';
 import { fullTranscriptChapters, transcriptMetadata } from '../data/fullTranscriptData';
 import { londonKeynoteStudyGuideData } from '../data/londonKeynoteStudyGuideData';
 import { TiltGlassCard, WordReveal, AnimatedCounter, StaggerItem } from './MotionPrimitives';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   FileText,
   Search,
@@ -925,6 +926,11 @@ export const TranscriptVault: React.FC<TranscriptVaultProps> = ({ lang }) => {
               )}
             </div>
           )}
+
+          <LessonMentalDrillStudio
+            unitKey={studyMode === 'guided' ? activeGuide.chapterId : activeChapterId || 'ch-1'}
+            lang={lang}
+          />
         </section>
       </div>
     </div>

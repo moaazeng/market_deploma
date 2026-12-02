@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { Language, Flashcard } from '../types';
 import { flashcardsData } from '../data/flashcardsData';
 import { TiltGlassCard, WordReveal, AnimatedCounter } from './MotionPrimitives';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   Layers,
   RotateCw,
@@ -327,6 +328,8 @@ export const RevisionCards: React.FC<RevisionCardsProps> = ({ lang }) => {
           </div>
         </div>
       )}
+
+      <LessonMentalDrillStudio unitKey="view-cards" lang={lang} />
     </div>
   );
 };

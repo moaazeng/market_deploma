@@ -7,6 +7,7 @@ import {
   cognitiveColorScience
 } from '../data/mindsetData';
 import { TiltGlassCard, WordReveal, StaggerItem } from './MotionPrimitives';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   BrainCircuit,
   ShieldCheck,
@@ -391,6 +392,8 @@ export const MindsetSanctuary: React.FC<MindsetSanctuaryProps> = ({ lang }) => {
           ))}
         </div>
       </div>
+
+      <LessonMentalDrillStudio unitKey="view-mindset" lang={lang} />
     </div>
   );
 };

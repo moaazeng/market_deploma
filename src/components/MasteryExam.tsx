@@ -4,6 +4,7 @@ import { Language } from '../types';
 import { comprehensiveExamQuestions } from '../data/examData';
 import confetti from 'canvas-confetti';
 import { TiltGlassCard, WordReveal, AnimatedCounter } from './MotionPrimitives';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   GraduationCap,
   CheckCircle2,
@@ -446,6 +447,8 @@ export const MasteryExam: React.FC<MasteryExamProps> = ({ lang }) => {
           </div>
         </div>
       )}
+
+      <LessonMentalDrillStudio unitKey="view-exam" lang={lang} />
     </div>
   );
 };

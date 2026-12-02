@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { LessonMentalDrillStudio } from './LessonMentalDrillStudio';
 import {
   Award,
   BookOpen,
@@ -1802,6 +1803,11 @@ export const HormoziAcademyView: React.FC<Props> = ({ lang }) => {
           />
         </section>
       )}
+
+      <LessonMentalDrillStudio
+        unitKey={activePart === 0 ? 'hormozi-hub' : `hormozi-part-${activePart}`}
+        lang={lang}
+      />
     </div>
   );
 };
