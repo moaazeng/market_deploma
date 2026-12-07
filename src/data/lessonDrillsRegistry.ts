@@ -3,6 +3,8 @@ import { CURRICULUM_DRILLS_PART_A } from './lessonDrillsCurriculumA';
 import { CURRICULUM_DRILLS_PART_B } from './lessonDrillsCurriculumB';
 import { HORMOZI_DRILLS_PART_A } from './lessonDrillsHormoziA';
 import { HORMOZI_DRILLS_PART_B } from './lessonDrillsHormoziB';
+import { HORMOZI_BOOKS_DRILLS_A } from './lessonDrillsHormoziBooksA';
+import { HORMOZI_BOOKS_DRILLS_B } from './lessonDrillsHormoziBooksB';
 import { KEYNOTE_DRILLS_PART_A } from './lessonDrillsKeynoteA';
 import { KEYNOTE_DRILLS_PART_B } from './lessonDrillsKeynoteB';
 import { MOAAZ_VENTURES_DRILLS } from './lessonDrillsMoaaz';
@@ -16,6 +18,8 @@ import { VIEWS_DRILLS_B } from './lessonDrillsViewsB';
 export const LESSON_DRILLS_BY_UNIT: Record<string, LessonUnitBundle> = {
   ...HORMOZI_DRILLS_PART_A,
   ...HORMOZI_DRILLS_PART_B,
+  ...HORMOZI_BOOKS_DRILLS_A,
+  ...HORMOZI_BOOKS_DRILLS_B,
   ...CURRICULUM_DRILLS_PART_A,
   ...CURRICULUM_DRILLS_PART_B,
   ...KEYNOTE_DRILLS_PART_A,
@@ -110,6 +114,13 @@ export const ALL_EXPECTED_UNIT_KEYS: readonly string[] = [
   'view-simulator',
   'view-live-voice',
   'view-closer-game',
+  // Hormozi Complete Books Library (6)
+  'hb-offers',
+  'hb-leads',
+  'hb-money-models',
+  'hb-lost-chapters',
+  'hb-gym-launch',
+  'hb-playbooks-roadmap',
 ];
 
 export function getLessonUnitBundle(unitKey: string): LessonUnitBundle | null {

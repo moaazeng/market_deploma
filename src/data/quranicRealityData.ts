@@ -826,4 +826,54 @@ export const QURANIC_REALITY_BY_MODULE: Record<string, ModuleRealityInsight> = {
       },
     ],
   },
+  'hormozi-books': {
+    moduleId: 'hormozi-books',
+    kickerAr: 'واقعيات · سنّة الإحسان والأخذ بالأسباب والوفاء في العهد التجاري',
+    kickerEn: 'Reality Laws · Stewardship, Excellence & Covenant Honesty Across 6 Volumes',
+    titleAr: 'كتب هورموزي بميزان الوحي: الإتقان في العرض، البذل قبل الطلب، وصيانة الأمانة بعد البيع',
+    titleEn: 'Hormozi’s 6-Book Canon Through Prophetic Reality: Ihsan, Service & Cash Integrity',
+    quranVerseAr: '﴿وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ﴾ · ﴿إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ﴾',
+    quranVerseEn: '"Work diligently—for Allah, His Messenger, and the believers will witness your craft... Indeed, Allah commands justice and excellence."',
+    quranRefAr: 'سورة التوبة: 105 · سورة النحل: 90',
+    quranRefEn: 'Surah At-Tawbah 9:105 · Surah An-Nahl 16:90',
+    realityParagraphAr:
+      'من يتأمل منظومة أليكس هورموزي كلها—من صناعة العرض الخارق إلى جلب العملاء إلى نماذج المال والاحتفاظ والـ 12 دليلاً—يجدها تلمس أربع سنن ربانية ثابتة في الاقتصاد والواقع: (1) رفض الغش والرخص الخادع وتعظيم الإتقان بحيث يأخذ المشتري أضعاف ما دفع، (2) تقديم النفع المجاني الصادق للناس قبل طلب الثمن (Give-Ask)، (3) التدبير المالي الحكيم الذي يحفظ سيولة الشركة ورواتب موظفيها من الانهيار، و(4) الوفاء بعميلك بعد العقد وتفقّده بالاهتمام والمجتمع. ما يريده الله منك في هذه المكتبة أن تأخذ أدق أدوات الحساب والإتقان، وتطهّرها من الجشع والخداع، فتكون تاجراً أميناً يُصلح واقع عملائه ويبني بيت مالٍ يغنيك ويغني من تعول.',
+    realityParagraphEn:
+      'Reading all six Hormozi volumes through Quranic reality reveals four immutable laws of trade: (1) rejecting shoddy commodity shortcuts in favor of true Ihsan that multiplies buyer value, (2) serving sincerely with free goodwill before asking return (Give-Ask), (3) disciplined cash stewardship protecting families and payroll (CFA & 4-week math), and (4) post-sale covenant loyalty through community accountability. Allah calls you to wield these surgical systems cleanly—free of manipulation—so wealth becomes service and trust.',
+    companionNameAr: 'عقلية عبد الرحمن بن عوف وعمر بن الخطاب رضي الله عنهما في بناء منظومة السوق 2026',
+    companionNameEn: 'Abd al-Rahman ibn Awf & Umar (RA) Engineering Ethical Market Leverage in 2026',
+    companion2026Ar:
+      'عبد الرحمن بن عوف فهم قواعد السوق والجودة وسرعة التدوير دون تسوّل؛ وسيدنا عمر تفقد أحوال الرعية وظروف أدواتهم قبل محاسبتهم (عين ماسة الأداء) وتفقد الغائب من الصحابة لئلا يشعر أحد بالوحدة (جوهر الفرسان الخمسة). لو أدارا شركة نمو في 2026، لجمعا بين جرأة الـ Grand Slam Offer بضمان صادق، والانضباط اليومي في قاعدة الـ 100 دون تذلل، وتخفيض تسرب العملاء برعاية أخوية تجعل الناس يتنافسون على البقاء معك.',
+    companion2026En:
+      'Abd al-Rahman mastered market demand, packaging, and rapid capital turnover without price-war desperation; Umar audited tools and circumstances before blame (Performance Diamond) and checked swiftly on absent companions (Five Horsemen). In 2026, they would unite bold Value Equation guarantees, daily Rule-of-100 grit, and genuine brotherhood retention.',
+    hooks: [
+      {
+        id: 'hb-h1',
+        headlineAr: 'هوك الإتقان: أصلح مقام معادلة القيمة قبل أن تقترب من خصم جنيه واحد',
+        headlineEn: 'Ihsan Hook: Crush Buyer Effort & Time Delay Before Touching Price',
+        actionAr:
+          'راجع عرضك اليوم: أضف خطوة تمنح العميل أول نتيجة خلال 48 ساعة وتحذف عنه أصعب عمل يدوي؛ فذلك أرضى لله وللمشتري من حرق الأسعار.',
+        actionEn:
+          'Audit your main offer today: insert one fast 48-hour quick win and strip the hardest manual step—honoring excellence over discounts.',
+      },
+      {
+        id: 'hb-h2',
+        headlineAr: 'هوك الأمانة والمثابرة: أودِع منفعة صادقة وأنجز قاعدة الـ 100 بوقار',
+        headlineEn: 'Goodwill & Grit Hook: Lead With Genuine Help & Finish Your 100 Daily Touches',
+        actionAr:
+          'لا تنتظر الفرص في غرفتك؛ قدّم أداة فحص مجانية تحل وجعاً حقيقياً للناس، والتزم بـ 100 تواصل أو دقيقة إبداع يومياً بقلب متوكل.',
+        actionEn:
+          'Give away a genuinely useful diagnostic asset today and execute 100 clean daily outreach or content minutes relying on Allah.',
+      },
+      {
+        id: 'hb-h3',
+        headlineAr: 'هوك الوفاء بعد البيع: سد ثقوب الدلو وتفقد عملاءك قبل ملاحقة الجدد',
+        headlineEn: 'Covenant Hook: Audit Churn & Check Silently on Quiet Clients This Week',
+        actionAr:
+          'افحص عملاء آخر 60 يوماً، راسل 5 ممن خفت حضورهم رسالة اطمئنان بلا أي بيع، واكتشف نقطة التفعيل التي تحمي نتائجهم.',
+        actionEn:
+          'Inspect recent client engagement, send 5 zero-pitch check-ins to quiet accounts, and align onboarding around your Activation Point.',
+      },
+    ],
+  },
 };

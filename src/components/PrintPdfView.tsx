@@ -35,6 +35,7 @@ import {
   empireFourProjects,
   moaazWhiteboardTimeline,
 } from '../data/hormoziToolsAndVenturesData';
+import { HORMOZI_BOOKS_LIBRARY } from '../data/hormoziBooksData';
 import { Compass, ShieldCheck } from 'lucide-react';
 
 interface PrintPdfViewProps {
@@ -587,6 +588,30 @@ export const PrintPdfView: React.FC<PrintPdfViewProps> = ({ lang }) => {
               <div key={c.num} className="text-slate-700">{isAr ? c.ar : c.en}</div>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* PILLAR: Alex Hormozi Complete 6-Book Library Summary */}
+      <div className="space-y-4">
+        <h2 className="text-base font-black uppercase tracking-wider text-slate-950 border-b-2 border-slate-900 pb-1">
+          {isAr
+            ? 'مكتبة كتب أليكس هورموزي الكاملة (6 مجلدات والـ 12 دليلاً وخارطة 0–9)'
+            : 'Alex Hormozi Complete 6-Book Library & 12 Playbooks Synthesis'}
+        </h2>
+        <div className="grid grid-cols-2 gap-3 text-[9.5px]">
+          {HORMOZI_BOOKS_LIBRARY.map((book) => (
+            <div key={book.id} className="border border-slate-300 rounded-lg p-3 bg-white break-inside-avoid space-y-1.5">
+              <strong className="text-blue-800 block">
+                {book.orderNum} · {isAr ? book.tabLabelAr : book.tabLabelEn} ({book.yearLabel})
+              </strong>
+              <p className="text-slate-700 italic">{isAr ? book.northStarAr : book.northStarEn}</p>
+              <ul className="list-disc ps-4 text-slate-600 space-y-0.5">
+                {book.pillars.slice(0, 3).map((p) => (
+                  <li key={p.id}>{isAr ? p.titleAr : p.titleEn}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
 

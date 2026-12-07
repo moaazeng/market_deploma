@@ -85,6 +85,18 @@ const MODULE_QUICK_PROMPTS: Record<string, { ar: string[]; en: string[] }> = {
       'Show me a practical Give-Ask sequence with exact scripts',
     ],
   },
+  'hormozi-books': {
+    ar: [
+      'صمّم لي تسلسل Money Model كامل (Attraction + Upsell + Downsell + Continuity) لعملي',
+      'كيف أحسب معادلة الفطيرة (Pie Equation) وأكتشف نقطة التفعيل لخفض الـ Churn؟',
+      'رتّب خطوتي القادمة على خارطة Stages 0–9 واكتب إيميل الـ 9 كلمات لعملائي النائمين',
+    ],
+    en: [
+      'Design a complete 4-step Money Model sequence tailored to my business',
+      'How do I calculate the Pie Equation and isolate Activation Point to slash churn?',
+      'Place my current Stage (0–9) and draft a custom 9-Word Revival Email',
+    ],
+  },
   'moaaz-ventures': {
     ar: [
       'اشرح لي فكرة الـ 403M واقتصاديات السبورة بمثال رقمي واضح',

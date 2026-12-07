@@ -114,6 +114,7 @@ export const Header: React.FC<HeaderProps> = ({
   const topNavLinks = [
     { id: 'curriculum', labelEn: 'Curriculum', labelAr: 'المنهج' },
     { id: 'hormozi-academy', labelEn: 'Hormozi $100M', labelAr: 'موسوعة هورموزي' },
+    { id: 'hormozi-books', labelEn: 'Books (6)', labelAr: 'مكتبة الكتب (6)' },
     { id: 'hormozi-pro-tools', labelEn: 'Hormozi 7 Tools', labelAr: 'أدوات هورموزي' },
     { id: 'moaaz-ventures', labelEn: 'Moaaz 403M', labelAr: 'سبورة الـ 403M' },
     { id: 'exam', labelEn: 'Mastery Exam', labelAr: 'الامتحان' },
@@ -147,6 +148,7 @@ export const Header: React.FC<HeaderProps> = ({
       groupAr: '03. هورموزي ومعاذ 403M',
       items: [
         { id: 'hormozi-academy', labelEn: 'Hormozi 12-Part Academy', labelAr: 'موسوعة هورموزي (12 جزءاً)', icon: Crown },
+        { id: 'hormozi-books', labelEn: 'Hormozi Books Library (6)', labelAr: 'مكتبة كتب هورموزي الكاملة (6)', icon: BookOpen },
         { id: 'hormozi-pro-tools', labelEn: 'Hormozi 7 Pro Tools', labelAr: 'أدوات هورموزي الـ 7', icon: Cpu },
         { id: 'moaaz-ventures', labelEn: 'Moaaz 403M & 4 Ventures', labelAr: 'سبورة معاذ والمشاريع الـ 4', icon: Briefcase },
         { id: 'simulator', labelEn: 'Deal Forecast Simulator', labelAr: 'محاكي توقع الصفقات', icon: Sparkles },
@@ -177,7 +179,7 @@ export const Header: React.FC<HeaderProps> = ({
           borderColor: 'var(--sc-border)',
         }}
       >
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4 lg:gap-6">
           {/* Zone 1: Clean Single-Line Brand Wordmark */}
           <motion.button
             type="button"
@@ -194,8 +196,8 @@ export const Header: React.FC<HeaderProps> = ({
             <span>{isAr ? 'المفاوض السيادي' : 'SOVEREIGN CLOSER'}</span>
           </motion.button>
 
-          {/* Zone 2: 5 Concise Single-Line Text Nav Links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold">
+          {/* Zone 2: Concise Single-Line Text Nav Links */}
+          <nav className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-semibold">
             {topNavLinks.map((link) => {
               const active = currentTab === link.id;
               return (
@@ -295,7 +297,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
           {/* Left Cluster: Clean Module Directory Switcher + Star + Favorites + Audio + Timer + Science Streak HUD */}
           <div className="relative flex flex-wrap items-center gap-2">
-            {/* Active Module Selector -> Expands 16-Module Categorized Index */}
+            {/* Active Module Selector -> Expands 17-Module Categorized Index */}
             <button
               type="button"
               onClick={() => {
@@ -314,7 +316,7 @@ export const Header: React.FC<HeaderProps> = ({
               <ActiveModuleIcon className="w-4 h-4 shrink-0 opacity-85" />
               <span>{isAr ? activeModuleItem.labelAr : activeModuleItem.labelEn}</span>
               <span className="opacity-70 text-xs font-bold">
-                ({isAr ? '16 قسماً' : '16'})
+                ({isAr ? '17 قسماً' : '17'})
               </span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-200 ${isGridOpen ? 'rotate-180' : ''}`}
