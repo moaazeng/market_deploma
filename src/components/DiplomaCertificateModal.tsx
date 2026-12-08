@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Award,
   Crown,
   ShieldCheck,
   Printer,
@@ -10,11 +9,11 @@ import {
   X,
   Compass,
   Sparkles,
-  ExternalLink,
-  Flame,
 } from 'lucide-react';
 import { MasteryProgressState } from '../hooks/useMasteryProgress';
 import { MODULE_BATTLE_SCENARIOS } from '../data/moduleScenariosData';
+import { BrandCrestLogo } from './BrandCrestLogo';
+import { BRAND_CORE } from '../data/brandIdentityData';
 
 interface DiplomaCertificateModalProps {
   isOpen: boolean;
@@ -71,7 +70,7 @@ export const DiplomaCertificateModal: React.FC<DiplomaCertificateModalProps> = (
     .toString(36)
     .toUpperCase()
     .padStart(8, '0');
-  const certificateSerial = `SC-2026-${serialHash.slice(0, 4)}-${serialHash.slice(4, 8)}`;
+  const certificateSerial = `${BRAND_CORE.serialPrefix}-${serialHash.slice(0, 4)}-${serialHash.slice(4, 8)}`;
 
   const handleSaveName = (name: string) => {
     setStudentName(name);
@@ -116,22 +115,16 @@ export const DiplomaCertificateModal: React.FC<DiplomaCertificateModalProps> = (
         >
           {/* Top Bar with Close */}
           <div className="diploma-hide-on-print flex items-center justify-between pb-4 border-b" style={{ borderColor: 'var(--sc-border)' }}>
-            <div className="flex items-center gap-2.5">
-              <div
-                className="w-10 h-10 rounded-2xl flex items-center justify-center shadow-xs"
-                style={{
-                  backgroundColor: 'var(--sc-accent)',
-                  color: '#FFFFFF',
-                }}
-              >
-                <Crown className="w-5 h-5 text-amber-300" />
-              </div>
+            <div className="flex items-center gap-3">
+              <BrandCrestLogo variant="emblem" surface="gold-foil" size={44} lang={lang} />
               <div>
                 <span className="text-xs font-black uppercase tracking-wider block" style={{ color: 'var(--sc-accent)' }}>
                   {isAr ? 'الاعتماد التنفيذي الدولي ($1,000 Credential)' : 'OFFICIAL EXECUTIVE DIPLOMA ($1,000)'}
                 </span>
                 <h3 className="text-base sm:text-lg font-black" style={{ color: 'var(--sc-ink)' }}>
-                  {isAr ? 'شهادة المفاوض السيادي وإتقان الصفقات الكبرى' : 'Sovereign Closer Certified Diploma'}
+                  {isAr
+                    ? `شهادة ${BRAND_CORE.brandAr} لإتقان الصفقات الكبرى`
+                    : `${BRAND_CORE.brandEn} Certified Executive Diploma`}
                 </h3>
               </div>
             </div>
@@ -233,12 +226,15 @@ export const DiplomaCertificateModal: React.FC<DiplomaCertificateModalProps> = (
             </div>
 
             {/* Certificate Header */}
-            <div className="space-y-1">
+            <div className="space-y-2">
+              <BrandCrestLogo variant="emblem" surface="gold-foil" size={64} lang={lang} className="mx-auto" />
               <p className="text-[11px] font-black uppercase tracking-[0.25em] text-amber-700">
-                SOVEREIGN CLOSER GLOBAL INSTITUTE · DIPLOMA OF HIGH-TICKET MASTERY
+                {BRAND_CORE.instituteEn} · DIPLOMA OF HIGH-TICKET MASTERY
               </p>
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 font-serif">
-                {isAr ? 'دبلومة المفاوض السيادي وإتقان الصفقات الكبرى' : 'Executive Diploma of Sovereign Persuasion'}
+                {isAr
+                  ? 'دبلومة أبكس كلوزر للمفاوض السيادي وإتقان الصفقات الكبرى'
+                  : 'ApexCloser™ Executive Diploma of Sovereign Persuasion'}
               </h2>
               <p className="text-xs text-slate-500 font-medium">
                 {isAr

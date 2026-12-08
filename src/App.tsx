@@ -39,11 +39,13 @@ import { MobileQuickBar } from './components/MobileQuickBar';
 import { ModuleBattleQuiz } from './components/ModuleBattleQuiz';
 import { DiplomaCertificateModal } from './components/DiplomaCertificateModal';
 import { HighTicketVaultModal } from './components/HighTicketVaultModal';
+import { BrandKitModal } from './components/BrandKitModal';
+import { BrandCrestLogo, updateDynamicFavicon } from './components/BrandCrestLogo';
+import { BRAND_CORE } from './data/brandIdentityData';
 import { QuranicRealityBox } from './components/QuranicRealityBox';
 import { MasteryProvider } from './context/MasteryContext';
 import {
   Printer,
-  Compass,
   Sparkles,
   Award,
   ArrowLeft,
@@ -51,6 +53,7 @@ import {
   Flame,
   BookmarkCheck,
   Star,
+  Shield,
   X,
 } from 'lucide-react';
 
@@ -108,6 +111,7 @@ export default function App() {
   const [studyTimerOpen, setStudyTimerOpen] = useState<boolean>(false);
   const [diplomaOpen, setDiplomaOpen] = useState<boolean>(false);
   const [vaultOpen, setVaultOpen] = useState<boolean>(false);
+  const [brandKitOpen, setBrandKitOpen] = useState<boolean>(false);
 
   const skipScrollToTopRef = useRef<number | null>(null);
 
@@ -227,6 +231,10 @@ export default function App() {
   }, [lang, isAr]);
 
   useEffect(() => {
+    updateDynamicFavicon('royal');
+  }, []);
+
+  useEffect(() => {
     if (skipScrollToTopRef.current !== null) {
       const targetY = skipScrollToTopRef.current;
       skipScrollToTopRef.current = null;
@@ -315,6 +323,7 @@ export default function App() {
           setShowModulesGrid={setShowModulesGrid}
           onOpenDiploma={() => setDiplomaOpen(true)}
           onOpenVault={() => setVaultOpen(true)}
+          onOpenBrandKit={() => setBrandKitOpen(true)}
         />
 
         {/* Floating Selection Action Button for Effortless Self-Learn */}
@@ -667,18 +676,11 @@ export default function App() {
         >
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <div className="flex items-center gap-2.5">
-              <div
-                className="w-8 h-8 rounded-xl border flex items-center justify-center font-bold"
-                style={{
-                  backgroundColor: 'var(--sc-accent-soft)',
-                  borderColor: 'var(--sc-border)',
-                  color: 'var(--sc-accent)',
-                }}
-              >
-                <Compass className="w-4 h-4" />
-              </div>
+              <BrandCrestLogo variant="emblem" surface="royal" size={32} lang={lang} />
               <span className="font-black tracking-wide" style={{ color: 'var(--sc-ink)' }}>
-                {isAr ? 'المفاوض السيادي · دستور الإتقان الشامل' : 'SOVEREIGN CLOSER · GLOBAL MASTERY'}
+                {isAr
+                  ? `${BRAND_CORE.brandAr} · ${BRAND_CORE.shortTagAr}`
+                  : `${BRAND_CORE.brandEn} · ${BRAND_CORE.shortTagEn}`}
               </span>
             </div>
 
@@ -688,20 +690,39 @@ export default function App() {
                 : `${activeTheme.nameEn} · High-contrast cognitive reading clarity · 100% preserved curriculum.`}
             </p>
 
-            <motion.button
-              whileHover={{ y: -1, scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={handlePrint}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl border font-bold text-xs transition-all whitespace-nowrap shrink-0 cursor-pointer"
-              style={{
-                backgroundColor: 'var(--sc-surface-muted)',
-                borderColor: 'var(--sc-border)',
-                color: 'var(--sc-ink)',
-              }}
-            >
-              <Printer className="w-3.5 h-3.5" style={{ color: 'var(--sc-accent)' }} />
-              <span>{isAr ? 'طباعة الدستور كاملاً كـ PDF' : 'Print Complete Manual'}</span>
-            </motion.button>
+            <div className="flex items-center gap-2 shrink-0">
+              <motion.button
+                type="button"
+                whileHover={{ y: -1, scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => setBrandKitOpen(true)}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border font-bold text-xs transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--sc-surface-muted)',
+                  borderColor: 'var(--sc-border)',
+                  color: 'var(--sc-ink)',
+                }}
+              >
+                <Shield className="w-3.5 h-3.5 text-amber-600" />
+                <span>{isAr ? 'دليل وهوية البراند' : 'Brand Kit'}</span>
+              </motion.button>
+
+              <motion.button
+                type="button"
+                whileHover={{ y: -1, scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={handlePrint}
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl border font-bold text-xs transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--sc-surface-muted)',
+                  borderColor: 'var(--sc-border)',
+                  color: 'var(--sc-ink)',
+                }}
+              >
+                <Printer className="w-3.5 h-3.5" style={{ color: 'var(--sc-accent)' }} />
+                <span>{isAr ? 'طباعة الدستور كاملاً كـ PDF' : 'Print Complete Manual'}</span>
+              </motion.button>
+            </div>
           </div>
         </footer>
 
@@ -763,6 +784,17 @@ export default function App() {
           isOpen={vaultOpen}
           onClose={() => setVaultOpen(false)}
           lang={lang}
+        />
+
+        {/* ApexCloser Commercial Brand Kit & Social Asset Studio */}
+        <BrandKitModal
+          isOpen={brandKitOpen}
+          onClose={() => setBrandKitOpen(false)}
+          lang={lang}
+          onApplyRoyalTheme={() => {
+            setThemeId('apex-royal');
+            setBrandKitOpen(false);
+          }}
         />
       </div>
     </MotionConfig>

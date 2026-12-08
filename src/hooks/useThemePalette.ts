@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 export type AwardThemeId =
+  | 'apex-royal'
   | 'lumen-dawn'
   | 'krung-sunset'
   | 'mossline-oasis'
@@ -25,6 +26,20 @@ export interface AwardThemeMeta {
 }
 
 export const AWARD_THEMES: AwardThemeMeta[] = [
+  {
+    id: 'apex-royal',
+    nameEn: 'Apex Royal Sovereignty',
+    nameAr: 'ذروة الملكية السيادية',
+    pedigreeEn: 'ApexCloser™ Signature · Sovereign Navy, Deep Emerald & 24K Gold over Ivory',
+    pedigreeAr: 'هوية أبكس كلوزر الرسمية · كحلي السيادة والزمرد والذهب الملكي فوق العاجي',
+    swatches: ['#0B1F33', '#047857', '#C89B3C'],
+    webgl: {
+      fogA: [0.98, 0.96, 0.90],
+      fogB: [0.85, 0.92, 0.89],
+      glow: [0.85, 0.68, 0.28],
+      rayStrength: 0.21,
+    },
+  },
   {
     id: 'lumen-dawn',
     nameEn: 'Lumen Dawn Sky',
@@ -109,7 +124,7 @@ export function useThemePalette() {
     } catch {
       // ignore cleanly
     }
-    return 'lumen-dawn';
+    return 'apex-royal';
   });
 
   useEffect(() => {

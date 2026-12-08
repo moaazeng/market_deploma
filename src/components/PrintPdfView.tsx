@@ -37,7 +37,9 @@ import {
 } from '../data/hormoziToolsAndVenturesData';
 import { HORMOZI_BOOKS_LIBRARY } from '../data/hormoziBooksData';
 import { HORMOZI_VIDEOS_VAULT } from '../data/hormoziVideosData';
-import { Compass, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
+import { BrandCrestLogo } from './BrandCrestLogo';
+import { BRAND_CORE } from '../data/brandIdentityData';
 
 interface PrintPdfViewProps {
   lang: Language;
@@ -49,14 +51,17 @@ export const PrintPdfView: React.FC<PrintPdfViewProps> = ({ lang }) => {
   return (
     <div className="print-only hidden p-8 bg-white text-slate-900 font-sans space-y-10 leading-relaxed text-xs">
       {/* PDF Cover Header */}
-      <div className="border-b-2 border-blue-600 pb-6 text-center space-y-3">
-        <div className="inline-flex items-center justify-center p-3 bg-blue-600 text-white rounded-2xl mb-1">
-          <Compass className="w-9 h-9" />
+      <div className="border-b-2 border-[#0B1F33] pb-6 text-center space-y-3">
+        <div className="flex justify-center mb-1">
+          <BrandCrestLogo variant="emblem" surface="royal" size={58} lang={lang} />
         </div>
+        <p className="text-[10px] font-black uppercase tracking-[0.25em] text-amber-700">
+          {BRAND_CORE.instituteEn} · {BRAND_CORE.serialPrefix}
+        </p>
         <h1 className="text-2xl font-black uppercase tracking-tight text-slate-950">
           {isAr
-            ? 'المفاوض السيادي: الدستور الشامل لإتقان المبيعات والتسويق واجتياز المقابلات (100%)'
-            : 'THE SOVEREIGN CLOSER: 100% COMPREHENSIVE GLOBAL SALES, MARKETING & INTERVIEW BLUEPRINT'}
+            ? `${BRAND_CORE.brandAr} (${BRAND_CORE.brandEn}): الدستور الشامل لإتقان المبيعات والتسويق واجتياز المقابلات (100%)`
+            : `${BRAND_CORE.brandEn}: 100% COMPREHENSIVE GLOBAL SALES, MARKETING & INTERVIEW BLUEPRINT`}
         </h1>
         <p className="text-xs text-slate-600 max-w-3xl mx-auto">
           {isAr
@@ -644,8 +649,8 @@ export const PrintPdfView: React.FC<PrintPdfViewProps> = ({ lang }) => {
       <div className="border-t-2 border-slate-900 pt-4 text-center text-[10px] font-mono text-slate-600">
         <p>
           {isAr
-            ? 'المفاوض السيادي • تغطية 100% للمنهج والتفريغ النصي الكامل ودستور المبيعات والتسويق العالمي'
-            : 'SOVEREIGN CLOSER • 100% VERBATIM TRANSCRIPT & GLOBAL SALES/MARKETING MASTERY ARCHIVE'}
+            ? `${BRAND_CORE.brandAr} (${BRAND_CORE.brandEn}) • تغطية 100% للمنهج والتفريغ النصي الكامل ودستور المبيعات والتسويق العالمي`
+            : `${BRAND_CORE.brandEn.toUpperCase()} • 100% VERBATIM TRANSCRIPT & GLOBAL SALES/MARKETING MASTERY ARCHIVE`}
         </p>
       </div>
     </div>

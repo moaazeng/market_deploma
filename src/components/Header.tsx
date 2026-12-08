@@ -3,8 +3,10 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Language } from '../types';
 import { FontComfortScale, MasteryProgressState } from '../hooks/useMasteryProgress';
 import { AwardThemeId, AwardThemeMeta } from '../hooks/useThemePalette';
+import { BrandCrestLogo } from './BrandCrestLogo';
+import { BRAND_CORE } from '../data/brandIdentityData';
 import {
-  Compass,
+  Shield,
   Sparkles,
   Languages,
   Printer,
@@ -63,6 +65,7 @@ interface HeaderProps {
   setShowModulesGrid?: (val: boolean | ((v: boolean) => boolean)) => void;
   onOpenDiploma?: () => void;
   onOpenVault?: () => void;
+  onOpenBrandKit?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -93,6 +96,7 @@ export const Header: React.FC<HeaderProps> = ({
   setShowModulesGrid: externalSetShowModulesGrid,
   onOpenDiploma,
   onOpenVault,
+  onOpenBrandKit,
 }) => {
   const isAr = lang === 'ar';
   const [showScienceHud, setShowScienceHud] = useState(false);
@@ -183,7 +187,7 @@ export const Header: React.FC<HeaderProps> = ({
         }}
       >
         <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4 lg:gap-6">
-          {/* Zone 1: Clean Single-Line Brand Wordmark */}
+          {/* Zone 1: Clean Single-Line Brand Crest & Wordmark */}
           <motion.button
             type="button"
             whileHover={{ scale: 1.02 }}
@@ -195,8 +199,8 @@ export const Header: React.FC<HeaderProps> = ({
             className="flex items-center gap-2.5 font-black text-base tracking-tight whitespace-nowrap shrink-0 cursor-pointer"
             style={{ color: 'var(--sc-ink)' }}
           >
-            <Compass className="w-5 h-5 shrink-0" style={{ color: 'var(--sc-accent)' }} />
-            <span>{isAr ? 'المفاوض السيادي' : 'SOVEREIGN CLOSER'}</span>
+            <BrandCrestLogo variant="emblem" surface="royal" size={30} lang={lang} />
+            <span>{isAr ? BRAND_CORE.brandAr : BRAND_CORE.brandEn}</span>
           </motion.button>
 
           {/* Zone 2: Concise Single-Line Text Nav Links */}
@@ -580,7 +584,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className="flex items-center gap-1.5 text-xs font-extrabold cursor-pointer whitespace-nowrap px-1"
                 style={{ color: 'var(--sc-ink)' }}
-                title={isAr ? 'اختر من 5 ثيمات عالمية' : 'Open 5 Themes Gallery'}
+                title={isAr ? `اختر من ${themes.length} ثيمات عالمية` : `Open ${themes.length} Themes Gallery`}
               >
                 <Palette className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--sc-accent)' }} />
                 <span className="hidden lg:inline">{isAr ? activeTheme.nameAr : activeTheme.nameEn}</span>
@@ -632,7 +636,9 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <div className="pb-2 border-b" style={{ borderColor: 'var(--sc-border)' }}>
                     <p className="text-xs font-black uppercase tracking-wide" style={{ color: 'var(--sc-accent)' }}>
-                      {isAr ? 'اختر من أفضل 5 ثيمات عالمية فائزة بجوائز' : '5 AWARD-WINNING EDITORIAL THEMES'}
+                      {isAr
+                        ? `اختر من أفضل ${themes.length} ثيمات عالمية فائزة بجوائز`
+                        : `${themes.length} AWARD-WINNING EDITORIAL THEMES`}
                     </p>
                     <p className="text-xs mt-0.5" style={{ color: 'var(--sc-ink-muted)' }}>
                       {isAr
@@ -715,6 +721,23 @@ export const Header: React.FC<HeaderProps> = ({
                 );
               })}
             </div>
+
+            {onOpenBrandKit && (
+              <button
+                type="button"
+                onClick={onOpenBrandKit}
+                className="px-3 py-2 rounded-xl text-xs font-extrabold border transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--sc-surface-muted)',
+                  borderColor: 'var(--sc-border)',
+                  color: 'var(--sc-ink)',
+                }}
+                title={isAr ? 'دليل الهوية واللوجو وأصول السوشيال' : 'Brand Identity Kit & Social Assets'}
+              >
+                <Shield className="w-3.5 h-3.5 text-amber-600" />
+                <span>{isAr ? 'هوية البراند' : 'Brand Kit'}</span>
+              </button>
+            )}
 
             <button
               type="button"

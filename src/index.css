@@ -2,12 +2,37 @@
 
 @layer base {
   :root,
-  :root[data-theme="lumen-dawn"] {
+  :root[data-theme="apex-royal"] {
     --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
     --font-arabic: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
     --app-font-size: 18px;
 
+    /* Theme 0 (Flagship Brand): Apex Royal Sovereignty (Navy, Deep Emerald & Royal Gold over Ivory) */
+    --sc-canvas: #FAF8F3;
+    --sc-surface: #FFFFFF;
+    --sc-surface-muted: #F3EFE4;
+    --sc-header-bg: rgba(255, 253, 248, 0.92);
+    --sc-ink: #0B1F33;
+    --sc-ink-body: #1E293B;
+    --sc-ink-muted: #4B5563;
+    --sc-border: #DFD5BE;
+    --sc-accent: #047857;
+    --sc-accent-hover: #065F46;
+    --sc-accent-soft: #ECFDF5;
+    --sc-accent-2: #B45309;
+    --sc-cta-bg: #0B1F33;
+    --sc-cta-ink: #F6D57A;
+    --sc-hero-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(236, 253, 245, 0.86) 54%, rgba(254, 243, 199, 0.80) 100%);
+    --sc-prism-1: rgba(4, 120, 87, 0.42);
+    --sc-prism-2: rgba(200, 155, 60, 0.45);
+    --sc-orb-1: rgba(4, 120, 87, 0.14);
+    --sc-orb-2: rgba(200, 155, 60, 0.17);
+    --sc-orb-3: rgba(11, 31, 51, 0.10);
+    --sc-card-shadow: 0 8px 26px -8px rgba(11, 31, 51, 0.10), 0 1px 3px rgba(11, 31, 51, 0.05);
+  }
+
+  :root[data-theme="lumen-dawn"] {
     /* Theme 1: Lumen Dawn Sky (Uplifting Azure & Sunlit Amber) */
     --sc-canvas: #EAF2FB;
     --sc-surface: #FFFFFF;

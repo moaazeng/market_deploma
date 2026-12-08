@@ -1,18 +1,14 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Briefcase,
-  FileText,
   Copy,
   Check,
   X,
   Search,
-  Sparkles,
   ShieldCheck,
-  Download,
-  DollarSign,
-  Lock,
 } from 'lucide-react';
+import { BrandCrestLogo } from './BrandCrestLogo';
+import { BRAND_CORE } from '../data/brandIdentityData';
 
 interface HighTicketVaultModalProps {
   isOpen: boolean;
@@ -210,19 +206,13 @@ export const HighTicketVaultModal: React.FC<HighTicketVaultModalProps> = ({
         >
           {/* Top Bar */}
           <div className="flex items-center justify-between pb-4 border-b" style={{ borderColor: 'var(--sc-border)' }}>
-            <div className="flex items-center gap-2.5">
-              <div
-                className="w-10 h-10 rounded-2xl flex items-center justify-center shadow-xs"
-                style={{
-                  backgroundColor: 'var(--sc-accent)',
-                  color: '#FFFFFF',
-                }}
-              >
-                <Briefcase className="w-5 h-5 text-amber-300" />
-              </div>
+            <div className="flex items-center gap-3">
+              <BrandCrestLogo variant="emblem" surface="royal" size={42} lang={lang} />
               <div>
                 <span className="text-xs font-black uppercase tracking-wider block" style={{ color: 'var(--sc-accent)' }}>
-                  {isAr ? 'خزينة العقود والنماذج السيادية ($1,000 Assets)' : 'HIGH-TICKET ASSET & CONTRACT VAULT ($1,000)'}
+                  {isAr
+                    ? `خزينة عقود ${BRAND_CORE.brandAr} والنماذج السيادية ($1,000 Assets)`
+                    : `${BRAND_CORE.brandEn.toUpperCase()} HIGH-TICKET ASSET & CONTRACT VAULT ($1,000)`}
                 </span>
                 <h3 className="text-base sm:text-lg font-black" style={{ color: 'var(--sc-ink)' }}>
                   {isAr ? 'عقود الاستشارات وعروض الـ 100M الجاهزة للنسخ' : 'Enterprise Contracts & Grand Slam Templates'}
@@ -323,7 +313,7 @@ export const HighTicketVaultModal: React.FC<HighTicketVaultModalProps> = ({
             </span>
 
             <span className="font-bold tabular-nums" style={{ color: 'var(--sc-accent)' }}>
-              SOVEREIGN HIGH-TICKET ASSET
+              {BRAND_CORE.brandEn.toUpperCase()} HIGH-TICKET ASSET
             </span>
           </div>
         </motion.div>
