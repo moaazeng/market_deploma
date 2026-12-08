@@ -5,6 +5,8 @@ import { HORMOZI_DRILLS_PART_A } from './lessonDrillsHormoziA';
 import { HORMOZI_DRILLS_PART_B } from './lessonDrillsHormoziB';
 import { HORMOZI_BOOKS_DRILLS_A } from './lessonDrillsHormoziBooksA';
 import { HORMOZI_BOOKS_DRILLS_B } from './lessonDrillsHormoziBooksB';
+import { HORMOZI_VIDEOS_DRILLS_A } from './lessonDrillsHormoziVideosA';
+import { HORMOZI_VIDEOS_DRILLS_B } from './lessonDrillsHormoziVideosB';
 import { KEYNOTE_DRILLS_PART_A } from './lessonDrillsKeynoteA';
 import { KEYNOTE_DRILLS_PART_B } from './lessonDrillsKeynoteB';
 import { MOAAZ_VENTURES_DRILLS } from './lessonDrillsMoaaz';
@@ -20,6 +22,8 @@ export const LESSON_DRILLS_BY_UNIT: Record<string, LessonUnitBundle> = {
   ...HORMOZI_DRILLS_PART_B,
   ...HORMOZI_BOOKS_DRILLS_A,
   ...HORMOZI_BOOKS_DRILLS_B,
+  ...HORMOZI_VIDEOS_DRILLS_A,
+  ...HORMOZI_VIDEOS_DRILLS_B,
   ...CURRICULUM_DRILLS_PART_A,
   ...CURRICULUM_DRILLS_PART_B,
   ...KEYNOTE_DRILLS_PART_A,
@@ -121,6 +125,11 @@ export const ALL_EXPECTED_UNIT_KEYS: readonly string[] = [
   'hb-lost-chapters',
   'hb-gym-launch',
   'hb-playbooks-roadmap',
+  // Hormozi Video Frameworks, Startup Plans & Scaling Vault (4)
+  'hv-latest-videos',
+  'hv-startup',
+  'hv-scaling',
+  'hv-rainmaker',
 ];
 
 export function getLessonUnitBundle(unitKey: string): LessonUnitBundle | null {

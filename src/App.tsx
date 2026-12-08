@@ -15,6 +15,7 @@ import { MasteryExam } from './components/MasteryExam';
 import { DealSimulator } from './components/DealSimulator';
 import { HormoziAcademyView } from './components/HormoziAcademyView';
 import { HormoziBooksLibraryView } from './components/HormoziBooksLibraryView';
+import { HormoziVideosVaultView } from './components/HormoziVideosVaultView';
 import { HormoziProToolsView } from './components/HormoziProToolsView';
 import { MoaazVenturesView } from './components/MoaazVenturesView';
 import { VoiceAndAudioLabView } from './components/VoiceAndAudioLabView';
@@ -66,6 +67,7 @@ const MODULE_ORDER = [
   'exam',
   'hormozi-academy',
   'hormozi-books',
+  'hormozi-videos-playbooks',
   'hormozi-pro-tools',
   'moaaz-ventures',
   'simulator',
@@ -87,6 +89,10 @@ const MODULE_LABELS: Record<string, { en: string; ar: string }> = {
   simulator: { en: 'Deal Forecast', ar: 'محاكي الصفقات' },
   'hormozi-academy': { en: 'Hormozi 12-Part Academy', ar: 'موسوعة هورموزي (12 جزءاً)' },
   'hormozi-books': { en: 'Hormozi Complete Books', ar: 'مكتبة كتب هورموزي الكاملة' },
+  'hormozi-videos-playbooks': {
+    en: 'Hormozi Video Vault & Playbooks',
+    ar: 'فيديوهات هورموزي وخطط البداية والتوسع',
+  },
   'hormozi-pro-tools': { en: 'Hormozi 7 Pro Tools', ar: 'أدوات هورموزي الـ 7' },
   'moaaz-ventures': { en: 'Moaaz 403M & 4 Ventures', ar: 'سبورة معاذ والمشاريع الـ 4' },
   'live-voice-studio': { en: 'Live Voice & Transcribe', ar: 'التدريب الصوتي والتفريغ' },
@@ -558,6 +564,7 @@ export default function App() {
               {currentTab === 'simulator' && <DealSimulator lang={lang} />}
               {currentTab === 'hormozi-academy' && <HormoziAcademyView lang={lang} />}
               {currentTab === 'hormozi-books' && <HormoziBooksLibraryView lang={lang} />}
+              {currentTab === 'hormozi-videos-playbooks' && <HormoziVideosVaultView lang={lang} />}
               {currentTab === 'hormozi-pro-tools' && <HormoziProToolsView lang={lang} />}
               {currentTab === 'moaaz-ventures' && <MoaazVenturesView lang={lang} />}
               {currentTab === 'live-voice-studio' && (

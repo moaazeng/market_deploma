@@ -876,4 +876,54 @@ export const QURANIC_REALITY_BY_MODULE: Record<string, ModuleRealityInsight> = {
       },
     ],
   },
+  'hormozi-videos-playbooks': {
+    moduleId: 'hormozi-videos-playbooks',
+    kickerAr: 'واقعيات · سنن التمكين الميداني، اختيار الأرض الخصبة، وسد الثغور بالعزم',
+    kickerEn: 'Reality Laws · Strategic Vehicle Choice, Speed of Mercy & Orderly Scale',
+    titleAr: 'فيديوهات وخطط هورموزي بميزان القرآن: كيف تختار القارب وتبني من الصفر وتفك الاختناق بأمانة؟',
+    titleEn: 'Video Frameworks & Scaling Plans Through Prophetic Reality: Boat, Grit & Integrity',
+    quranVerseAr: '﴿وَلَا تَبْخَسُوا النَّاسَ أَشْيَاءَهُمْ وَلَا تَعْثَوْا فِي الْأَرْضِ مُفْسِدِينَ﴾ · ﴿وَمَن جَاهَدَ فَإِنَّمَا يُجَاهِدُ لِنَفْسِهِ﴾',
+    quranVerseEn: '"Do not defraud people of their due value, nor spread corruption on earth... Whoever strives diligently does so for their own growth."',
+    quranRefAr: 'سورة هود: 85 · سورة العنكبوت: 6',
+    quranRefEn: 'Surah Hud 11:85 · Surah Al-Ankabut 29:6',
+    realityParagraphAr:
+      'خلاصة فيديوهات هورموزي وخططه من الصفر حتى الـ $10M+ تشرح أربعة قوانين ثابتة في الواقع وضعها الخالق في سنن السعي: (1) البصيرة في اختيار المركبة والأرض الخصبة قبل إهلاك الجهد (Idiot Index وقارب بافيت)، (2) النزول للواقع بلا كِبر—سواءً بعمل مجاني متقن 10×10 لشراء الإثبات أو بالجلوس في استقبال المحل كالـ Rainmaker لإصلاح النزيف بيدك، (3) مواجهة عنق الزجاجة الأضعف وحده بالحذف والتقنين والرد خلال 60 ثانية دون هروب لمشروعات جانبية مشتتة (Barbell)، و(4) حفظ الحقوق والعهد في كل نموذج مالي أو دورة فوترة حتى يعود الرزق بركةً وأماناً لكل بيت يأكل من هذا المشروع.',
+    realityParagraphEn:
+      'Hormozi’s video frameworks and scaling roadmaps map onto four unbreakable real-world laws: (1) discernment in picking fertile ground before exhausting lifespan (Idiot Index), (2) humble field contact—whether earning early 10×10 proof or sitting at a partner’s front desk like a Rainmaker, (3) confronting Constraint #1 decisively with 60-second responsiveness while guarding Barbell focus, and (4) clean covenant ethics across pricing, 28-day billing, and partnerships so revenue blesses every household it feeds.',
+    companionNameAr: 'عقلية عبد الرحمن بن عوف وسلمان الفارسي رضي الله عنهما في النزول للسوق وسد الاختناق 2026',
+    companionNameEn: 'Abd al-Rahman ibn Awf & Salman al-Farsi (RA) — Market Entry & Constraint Engineering 2026',
+    companion2026Ar:
+      'عبد الرحمن لم ينتظر رأس مال ضخماً ولا قصراً تجارياً ليبدأ؛ نزل بمهارته الخدمية والتجارية من اليوم الأول وركز في مركبة سريعة الدوران. وسلمان رضي الله عنه علمنا فن «Inversion وفك الاختناق الوحيد» في الخندق بدل التجميل الخارجي. لو أدارا شركة نمو في 2026، لجمعا بين جرأة الرد خلال 60 ثانية، وبساطة الـ 3 أدوات، والتدريب اليومي بروح الأخوّة، ورفض الغش والتسعير الظالم أو المشتت.',
+    companion2026En:
+      'Abd al-Rahman refused to wait on capital—entering high-turnover market service Day 1—while Salman engineered the Trench by securing the exact single fatal bottleneck via Inversion. Operating in 2026, they would unite sub-60s service speed, ultra-lean 3-tool execution, daily supportive team coaching, and transparent ethical contracts.',
+    hooks: [
+      {
+        id: 'hv-h1',
+        headlineAr: 'هوك المركبة والتواضع: تحرّر من كسل المظاهر وانزل بأول عرض 10×10 أو Rainmaker',
+        headlineEn: 'Humility & Boat Hook: Audit Your Vehicle & Execute 10 Warm Proof Reaches',
+        actionAr:
+          'لا تنتظر موقعاً مثالياً ولا قرضاً: قس مركبتك على سلم Idiot Index، وارسل اليوم 10 رسائل صادقة لمعارفك أو لمحلات High-Ticket تخدمها بنظام الـ 3 أدوات.',
+        actionEn:
+          'Freeze website excuses: verify your vehicle tier on the Idiot Index and send 10 clean 10×10 or front-desk proof invitations today.',
+      },
+      {
+        id: 'hv-h2',
+        headlineAr: 'هوك عنق الزجاجة: أغلق أخطر تسرب بالعكس (Inversion) خلال 60 ثانية',
+        headlineEn: 'Constraint Hook: Fix #1 Funnel Leak & Enforce 60-Second Response Today',
+        actionAr:
+          'توقف عن فتح مشاريع جانبية تسرق تركيز Barbell: احسم مساراً واحداً، واضبط تنبيه الـ 60 ثانية للرد على العملاء، وافحص إغلاق >80% لترفع السعر بعدل.',
+        actionEn:
+          'Lock Barbell focus strictly onto your core winner, activate 60-second lead alerts, and audit close rates above 80% for honest margin expansion.',
+      },
+      {
+        id: 'hv-h3',
+        headlineAr: 'هوك التحصيل والأمانة: هندس السيولة بشفافية وارفع كفاءة وقتك بتدقيق الـ 15 دقيقة',
+        headlineEn: 'Stewardship Hook: Audit 15-Minute Time Waste & Structure Clean Prepayments',
+        actionAr:
+          'دوّن يومك بمربعات 15 دقيقة وفوّض ما يسعفه مساعد، وصمّم خيار دفع مقدم (Fast Cash) شفاف يعفيك من الديون ويمنح العميل أولوية فورية.',
+        actionEn:
+          'Track one full week in 15-minute blocks to delegate low-leverage noise, and offer transparent Fast-Cash prepayment upgrades funding rapid delivery.',
+      },
+    ],
+  },
 };

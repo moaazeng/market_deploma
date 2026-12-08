@@ -32,6 +32,7 @@ import {
   Star,
   Bookmark,
   Timer,
+  PlayCircle,
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -149,6 +150,7 @@ export const Header: React.FC<HeaderProps> = ({
       items: [
         { id: 'hormozi-academy', labelEn: 'Hormozi 12-Part Academy', labelAr: 'موسوعة هورموزي (12 جزءاً)', icon: Crown },
         { id: 'hormozi-books', labelEn: 'Hormozi Books Library (6)', labelAr: 'مكتبة كتب هورموزي الكاملة (6)', icon: BookOpen },
+        { id: 'hormozi-videos-playbooks', labelEn: 'Video Vault & Scaling (4)', labelAr: 'فيديوهات هورموزي وخطط التوسع (4)', icon: PlayCircle },
         { id: 'hormozi-pro-tools', labelEn: 'Hormozi 7 Pro Tools', labelAr: 'أدوات هورموزي الـ 7', icon: Cpu },
         { id: 'moaaz-ventures', labelEn: 'Moaaz 403M & 4 Ventures', labelAr: 'سبورة معاذ والمشاريع الـ 4', icon: Briefcase },
         { id: 'simulator', labelEn: 'Deal Forecast Simulator', labelAr: 'محاكي توقع الصفقات', icon: Sparkles },
@@ -297,7 +299,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
           {/* Left Cluster: Clean Module Directory Switcher + Star + Favorites + Audio + Timer + Science Streak HUD */}
           <div className="relative flex flex-wrap items-center gap-2">
-            {/* Active Module Selector -> Expands 17-Module Categorized Index */}
+            {/* Active Module Selector -> Expands 18-Module Categorized Index */}
             <button
               type="button"
               onClick={() => {
@@ -316,7 +318,7 @@ export const Header: React.FC<HeaderProps> = ({
               <ActiveModuleIcon className="w-4 h-4 shrink-0 opacity-85" />
               <span>{isAr ? activeModuleItem.labelAr : activeModuleItem.labelEn}</span>
               <span className="opacity-70 text-xs font-bold">
-                ({isAr ? '17 قسماً' : '17'})
+                ({isAr ? '18 قسماً' : '18'})
               </span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-200 ${isGridOpen ? 'rotate-180' : ''}`}

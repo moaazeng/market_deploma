@@ -36,6 +36,7 @@ import {
   moaazWhiteboardTimeline,
 } from '../data/hormoziToolsAndVenturesData';
 import { HORMOZI_BOOKS_LIBRARY } from '../data/hormoziBooksData';
+import { HORMOZI_VIDEOS_VAULT } from '../data/hormoziVideosData';
 import { Compass, ShieldCheck } from 'lucide-react';
 
 interface PrintPdfViewProps {
@@ -607,6 +608,30 @@ export const PrintPdfView: React.FC<PrintPdfViewProps> = ({ lang }) => {
               <p className="text-slate-700 italic">{isAr ? book.northStarAr : book.northStarEn}</p>
               <ul className="list-disc ps-4 text-slate-600 space-y-0.5">
                 {book.pillars.slice(0, 3).map((p) => (
+                  <li key={p.id}>{isAr ? p.titleAr : p.titleEn}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* PILLAR: Alex Hormozi Video Vault, Startup Plans & Scaling Playbooks */}
+      <div className="space-y-4">
+        <h2 className="text-base font-black uppercase tracking-wider text-slate-950 border-b-2 border-slate-900 pb-1">
+          {isAr
+            ? 'موسوعة فيديوهات أليكس هورموزي (2026–2027)، خطط البداية من الصفر والتوسع ودليل Rainmaker'
+            : 'Alex Hormozi Video Vault, Zero-to-One Startup Plans, Bottleneck Scaling & Rainmaker'}
+        </h2>
+        <div className="grid grid-cols-2 gap-3 text-[9.5px]">
+          {HORMOZI_VIDEOS_VAULT.map((sec) => (
+            <div key={sec.id} className="border border-slate-300 rounded-lg p-3 bg-white break-inside-avoid space-y-1.5">
+              <strong className="text-blue-800 block">
+                {sec.orderNum} · {isAr ? sec.tabLabelAr : sec.tabLabelEn}
+              </strong>
+              <p className="text-slate-700 italic">{isAr ? sec.northStarAr : sec.northStarEn}</p>
+              <ul className="list-disc ps-4 text-slate-600 space-y-0.5">
+                {sec.pillars.map((p) => (
                   <li key={p.id}>{isAr ? p.titleAr : p.titleEn}</li>
                 ))}
               </ul>

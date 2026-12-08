@@ -97,6 +97,18 @@ const MODULE_QUICK_PROMPTS: Record<string, { ar: string[]; en: string[] }> = {
       'Place my current Stage (0–9) and draft a custom 9-Word Revival Email',
     ],
   },
+  'hormozi-videos-playbooks': {
+    ar: [
+      'قيّم مشروعي على مؤشر Idiot Index (الـ 5 فئات) وصمّم لي خطة إطلاق Tesla Roadster من الصفر',
+      'ساعدني في فك عنق الزجاجة #1 بسؤال Inversion وحوّل اشتراكاتي إلى دورة 28 يوماً (13 دورة)',
+      'اكتب لي خطة Rainmaker كاملة بـ 3 أدوات (Lead Form + Sheet + SMS) واختبار مكتب الاستقبال',
+    ],
+    en: [
+      'Score my business on the 5-tier Idiot Index and map a Day-1 Tesla Roadster launch plan',
+      'Diagnose my #1 Bottleneck via Inversion and model converting retainers to 28-day billing',
+      'Build my 48-hour 3-tool Rainmaker stack (Ad -> Sheets -> SMS) and front-desk partnership script',
+    ],
+  },
   'moaaz-ventures': {
     ar: [
       'اشرح لي فكرة الـ 403M واقتصاديات السبورة بمثال رقمي واضح',
