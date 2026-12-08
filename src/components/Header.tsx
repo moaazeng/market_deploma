@@ -116,6 +116,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'curriculum', labelEn: 'Curriculum', labelAr: 'المنهج' },
     { id: 'hormozi-academy', labelEn: 'Hormozi $100M', labelAr: 'موسوعة هورموزي' },
     { id: 'hormozi-books', labelEn: 'Books (6)', labelAr: 'مكتبة الكتب (6)' },
+    { id: 'hormozi-videos-playbooks', labelEn: 'Videos (4)', labelAr: 'فيديوهات هورموزي (4)' },
     { id: 'hormozi-pro-tools', labelEn: 'Hormozi 7 Tools', labelAr: 'أدوات هورموزي' },
     { id: 'moaaz-ventures', labelEn: 'Moaaz 403M', labelAr: 'سبورة الـ 403M' },
     { id: 'exam', labelEn: 'Mastery Exam', labelAr: 'الامتحان' },
@@ -199,7 +200,7 @@ export const Header: React.FC<HeaderProps> = ({
           </motion.button>
 
           {/* Zone 2: Concise Single-Line Text Nav Links */}
-          <nav className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-semibold">
+          <nav className="hidden md:flex items-center gap-3 lg:gap-4 text-[13px] lg:text-sm font-semibold">
             {topNavLinks.map((link) => {
               const active = currentTab === link.id;
               return (
@@ -323,6 +324,43 @@ export const Header: React.FC<HeaderProps> = ({
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-200 ${isGridOpen ? 'rotate-180' : ''}`}
               />
+            </button>
+
+            {/* Mobile 1-Tap Direct Access to Books & Videos */}
+            <button
+              type="button"
+              onClick={() => {
+                setCurrentTab('hormozi-videos-playbooks');
+                setGridOpen(false);
+              }}
+              className="md:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              style={{
+                backgroundColor:
+                  currentTab === 'hormozi-videos-playbooks' ? 'var(--sc-accent)' : 'var(--sc-accent-soft)',
+                borderColor: 'var(--sc-accent)',
+                color: currentTab === 'hormozi-videos-playbooks' ? '#FFFFFF' : 'var(--sc-accent)',
+              }}
+            >
+              <PlayCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>{isAr ? 'فيديوهات هورموزي (4)' : 'Videos (4)'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setCurrentTab('hormozi-books');
+                setGridOpen(false);
+              }}
+              className="md:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              style={{
+                backgroundColor:
+                  currentTab === 'hormozi-books' ? 'var(--sc-accent)' : 'var(--sc-surface-muted)',
+                borderColor: currentTab === 'hormozi-books' ? 'var(--sc-accent)' : 'var(--sc-border)',
+                color: currentTab === 'hormozi-books' ? '#FFFFFF' : 'var(--sc-ink)',
+              }}
+            >
+              <BookOpen className="w-3.5 h-3.5 shrink-0" />
+              <span>{isAr ? 'الكتب (6)' : 'Books (6)'}</span>
             </button>
 
             {/* Bookmark Current Chapter Quick Star */}
