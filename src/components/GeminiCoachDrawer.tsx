@@ -119,6 +119,18 @@ const MODULE_QUICK_PROMPTS: Record<string, { ar: string[]; en: string[] }> = {
       'Pitch an ERP/AI transformation to a skeptical factory CEO',
     ],
   },
+  'ads-legendary': {
+    ar: [
+      'طبق بوابات الجودة الثمانية (8 QC Gates) على إعلاني واستبدل الكلام الإنشائي ببراهين ملموسة',
+      'حدد مستوى وعي جمهوري (Eugene Schwartz 5 Levels) واكتب لي 3 خطافات فيديو توقف التمرير',
+      'صمم لي خطة كاش سريع لدفع عند الاستلام (COD) في مصر تخفض المرتجعات لأقل من 9%',
+    ],
+    en: [
+      'Audit my ad script across the 8/8 Pre-Spend QC Gates and replace fluff with proof',
+      'Diagnose my Schwartz Awareness Level and write 3 scroll-stopping 1.5s video hooks',
+      'Design an Egypt/GCC Fast-Cash direct response playbook slashing COD return rates',
+    ],
+  },
 };
 
 const SECTION_STYLE_MAP: Record<

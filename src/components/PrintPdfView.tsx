@@ -37,6 +37,14 @@ import {
 } from '../data/hormoziToolsAndVenturesData';
 import { HORMOZI_BOOKS_LIBRARY } from '../data/hormoziBooksData';
 import { HORMOZI_VIDEOS_VAULT } from '../data/hormoziVideosData';
+import {
+  PIPELINE_12_STAGES,
+  AD_QC_8_GATES,
+  DISTILLED_40_BOOKS,
+  TOP_20_MASTERS,
+  DISSECTED_10_LEGENDARY_ADS,
+  LOCALIZED_6_FAST_CASH_BLUEPRINTS,
+} from '../data/adsLegendaryData';
 import { ShieldCheck } from 'lucide-react';
 import { BrandCrestLogo } from './BrandCrestLogo';
 import { BRAND_CORE } from '../data/brandIdentityData';
@@ -642,6 +650,104 @@ export const PrintPdfView: React.FC<PrintPdfViewProps> = ({ lang }) => {
               </ul>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* PILLAR: Ads Legendary & Marketing Direct Response Encyclopedia (Moaaz OS) */}
+      <div className="space-y-4">
+        <h2 className="text-base font-black uppercase tracking-wider text-slate-950 border-b-2 border-slate-900 pb-1">
+          {isAr
+            ? 'موسوعة الإعلانات والتسويق الأسطورية (Ads Legendary — Moaaz OS): خط الإنتاج الـ 12 وبوابات الجودة والـ 40 كتاباً'
+            : 'Ads Legendary & Direct-Response Marketing Encyclopedia (Moaaz OS) — 12-Stage Pipeline, 8 Gates & 40 Bibles'}
+        </h2>
+
+        {/* 12-Stage Pipeline Summary */}
+        <div className="border border-slate-300 rounded-lg p-3 bg-white break-inside-avoid space-y-2 text-[9.5px]">
+          <strong className="text-blue-900 block font-bold text-xs">
+            {isAr ? '1. خط الإنتاج الإعلاني (12 مرحلة من البحث حتى التحجيم):' : '1. The 12-Stage Creative & Paid Ads Engine:'}
+          </strong>
+          <div className="grid grid-cols-3 gap-2">
+            {PIPELINE_12_STAGES.map((st) => (
+              <div key={st.stage} className="border border-slate-200 p-1.5 rounded">
+                <span className="font-bold text-slate-900 block">
+                  Stage {st.stage}: {isAr ? st.nameAr : st.nameEn} ({st.timeBox})
+                </span>
+                <p className="text-slate-600 text-[8.5px]">{isAr ? st.objectiveAr : st.objectiveEn}</p>
+                <span className="text-amber-800 font-mono text-[8px] block">
+                  Artifact: {st.keyArtifact}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 8 Pre-Spend QC Gates */}
+        <div className="border border-slate-300 rounded-lg p-3 bg-white break-inside-avoid space-y-2 text-[9.5px]">
+          <strong className="text-rose-900 block font-bold text-xs">
+            {isAr ? '2. بوابات الجودة الثمانية الصارمة قبل الإنفاق (8/8 Pre-Spend QC Gates):' : '2. 8/8 Pre-Spend Direct Response QC Gates:'}
+          </strong>
+          <div className="grid grid-cols-2 gap-2">
+            {AD_QC_8_GATES.map((gt) => (
+              <div key={gt.gateNum} className="border border-slate-200 p-1.5 rounded space-y-1">
+                <span className="font-bold text-slate-900 block">
+                  Gate {gt.gateNum}: {isAr ? gt.nameAr : gt.nameEn}
+                </span>
+                <p className="text-emerald-800 text-[8.5px]">
+                  <strong>Pass:</strong> {isAr ? gt.passConditionAr : gt.passConditionEn}
+                </p>
+                <p className="text-rose-800 text-[8.5px]">
+                  <strong>Fail:</strong> {isAr ? gt.failConditionAr : gt.failConditionEn}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 40 Books Distilled */}
+        <div className="border border-slate-300 rounded-lg p-3 bg-white break-inside-avoid space-y-2 text-[9.5px]">
+          <strong className="text-amber-900 block font-bold text-xs">
+            {isAr ? '3. فهرس الزتونة — مصفوفة الـ 40 كتاباً التأسيسية للتسويق والبيع والإعلان والتأثير البصري:' : '3. The 40 Distilled Bibles (Advertising, Marketing, Sales & Visual Mechanics):'}
+          </strong>
+          <div className="grid grid-cols-4 gap-1.5 text-[8.5px]">
+            {DISTILLED_40_BOOKS.map((bk) => (
+              <div key={bk.id} className="border border-slate-200 p-1 rounded">
+                <span className="font-bold text-slate-900 block">
+                  #{bk.number}: {isAr ? bk.titleAr : bk.titleEn}
+                </span>
+                <span className="text-slate-500 block text-[7.5px]">{isAr ? bk.authorAr : bk.authorEn} ({bk.category})</span>
+                <p className="text-blue-900 font-semibold">{isAr ? bk.essenceSummaryAr : bk.essenceSummaryEn}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 10 Dissected Ads & Localized Blueprints */}
+        <div className="grid grid-cols-2 gap-3 text-[9.5px]">
+          <div className="border border-slate-300 rounded-lg p-3 bg-white break-inside-avoid space-y-1.5">
+            <strong className="text-blue-900 block font-bold text-xs">
+              {isAr ? '4. تشريح التحف الإعلانية العشر الخالدة:' : '4. 10 Dissected Legendary Campaigns:'}
+            </strong>
+            <ul className="list-disc ps-4 text-slate-700 space-y-0.5 text-[8.5px]">
+              {DISSECTED_10_LEGENDARY_ADS.map((ad) => (
+                <li key={ad.id}>
+                  <strong>{ad.brand} ({ad.year}):</strong> {isAr ? ad.coreMechanismAr : ad.coreMechanismEn}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="border border-slate-300 rounded-lg p-3 bg-white break-inside-avoid space-y-1.5">
+            <strong className="text-emerald-900 block font-bold text-xs">
+              {isAr ? '5. نماذج الكاش السريع في السوق المصري والخليجي:' : '5. MENA Direct-Response Fast-Cash Blueprints:'}
+            </strong>
+            <ul className="list-disc ps-4 text-slate-700 space-y-0.5 text-[8.5px]">
+              {LOCALIZED_6_FAST_CASH_BLUEPRINTS.map((bp) => (
+                <li key={bp.id}>
+                  <strong>{isAr ? bp.nicheAr : bp.nicheEn} ({bp.marketScope}):</strong> {bp.hookAngleAr}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 

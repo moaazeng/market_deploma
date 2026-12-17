@@ -926,4 +926,53 @@ export const QURANIC_REALITY_BY_MODULE: Record<string, ModuleRealityInsight> = {
       },
     ],
   },
+  'ads-legendary': {
+    moduleId: 'ads-legendary',
+    kickerAr: 'واقعيات · سورة المطففين والإسراء وأخلاقيات الإعلانات الأسطورية',
+    kickerEn: 'Reality Laws · Al-Mutaffifin, Al-Isra & Institutional Ad Ethics',
+    titleAr: 'قانون المكيال المستقيم: لماذا ينتصر الصدق الملموس في مزاد الانتباه؟',
+    titleEn: 'The Exact Balance Law: Why Verifiable Truth Dominates the Attention Auction',
+    quranVerseAr: '﴿وَيْلٌ لِّلْمُطَفِّفِينَ ۝ الَّذِينَ إِذَا اكْتَالُوا عَلَى النَّاسِ يَسْتَوْفُونَ ۝ وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ﴾',
+    quranVerseEn: '"Woe to those who give less than due—who, when they take a measure from people, take in full; but if they give by measure or by weight to them, they cause loss."',
+    quranRefAr: 'سورة المطففين: 1-3',
+    quranRefEn: 'Surah Al-Mutaffifin 83:1-3',
+    realityParagraphAr:
+      'الإعلانات الممولة ومزادات خوارزميات ميتا وتيك توك وجوجل ليست فضاءً للمخادعة أو التلاعب العاطفي الأجوف، بل هي ميزان حساس يعاقب الكذب بسرعة البرق. التطفيف الإعلاني المعاصر يتمثل في العناوين المضللة (Clickbait)، والادعاءات العائمة بلا براهين فيزيائية، والوعود الوردية التي تعجز العمليات عن الوفاء بها. الإعلان الأسطوري الحقيقي مستلهم من وصايا كلود هوبكنز وديفيد أوجلفي ويوجين شوارتز ومعاذ رشدي: استخلاص الحقيقة الملموسة من فم العميل الحقيقي، ووزن العرض بالقسطاس المستقيم، وتقديم برهان قاطع يرفع الحرج ويحل أزمة حقيقية للمشتري دون غش أو تدليس.',
+    realityParagraphEn:
+      'Modern digital ad auctions are uncompromising truth engines. Algorithmic feedback loops penalize deceptive clickbait, hyperbolic fluff, and hollow promises through sky-high CPAs and account bans. The timeless doctrine of legendary advertising—from Claude Hopkins and David Ogilvy to Eugene Schwartz and Moaaz Roushdy—is founded on radical empirical truth: extracting voice-of-customer reality, weighing claims with clinical precision, and delivering verifiable proof that eliminates buyer doubt without deception.',
+    companionNameAr: 'عقلية عبد الرحمن بن عوف وحكيم بن حزام رضي الله عنهما في بيان عيوب السلعة والمباركة في البيع',
+    companionNameEn: 'Abdurrahman ibn Awf & Hakim ibn Hizam (RA) — Absolute Disclosure and Commercial Blessing',
+    companion2026Ar:
+      'كان عبد الرحمن بن عوف وحكيم بن حزام يبيعان بالصدق التام، ويبينان للمشتري كل تفصيلة في الصفقة بلا مبالغة ولا حلف كاذب. في 2026، الخبير الإعلاني يرفض إطلاق أي فيديو يحتوي على ادعاءات عائمة، ويطبق بوابات الجودة الثمانية بصرامة، ويضمن حق المعاينة والأمان التام للمستهلك، فيبارك الله في الأرباح وتتراكم القيمة عبر السنين.',
+    companion2026En: 'Abdurrahman and Hakim conducted trade with absolute disclosure, zero oaths, and honest margins. In 2026, an institutional ad director enforces the 8 Pre-Spend QC gates, audits claims for empirical evidence, and provides total customer peace of mind.',
+    hooks: [
+      {
+        id: 'al-h1',
+        headlineAr: 'هوك المكيال: استبدل كل صفة مدح إنشائية برقم ملموس وبرهان فيزيائي مصور',
+        headlineEn: 'Proof Balance Hook: Replace Subjective Adjectives with Verifiable Physics',
+        actionAr:
+          'افحص السطر الأول والثاني في إعلانك: إذا وجدت كلمات مثل (الأفضل، الأقوى، الأرخص) فاحذفها فوراً وضع مكانها تجربة فيديو حقيقية أو رقماً تدقيقياً مسجلاً.',
+        actionEn:
+          'Audit lines 1-2: delete generic words like "best" or "revolutionary" and replace them with kinetic video demonstrations and precise verifiable metrics.',
+      },
+      {
+        id: 'al-h2',
+        headlineAr: 'هوك خط الإنتاج: لا تنفق دولاراً واحداً بلا شرط إيقاف كمي مكتوب',
+        headlineEn: 'Capital Preservation Hook: Lock Pre-Spend Quantitative Kill Thresholds',
+        actionAr:
+          'حدد سقف التكلفة المسموحة (CPA) ومعدل الحرق قبل ضغط زر النشر، وأوقف أي زاوية تفشل في 48 ساعة دون تردد عاطفي.',
+        actionEn:
+          'Define hard-cap allowable CPA and 48-hour burn limits before publishing; terminate underperforming angles without emotional hesitation.',
+      },
+      {
+        id: 'al-h3',
+        headlineAr: 'هوك الأمانة المحلية: فكك رعب الدفع عند الاستلام بحق المعاينة قبل الدفع',
+        headlineEn: 'Local Trust Hook: Eliminate COD Return Friction with Upfront Unboxing Rights',
+        actionAr:
+          'في مصر والدول المعتمدة على الـ COD: أرسل فيديو لتجهيز طرد العميل باسمه واضمن له حق فتح الشحنة والتأكد من جودتها قبل الدفع للمندوب.',
+        actionEn:
+          'In COD regions: send a personalized package dispatch video via WhatsApp and guarantee the customer’s right to inspect goods before handing over cash.',
+      },
+    ],
+  },
 };

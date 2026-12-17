@@ -1,5 +1,6 @@
 import { CORE_MODULE_SCENARIOS } from './moduleScenariosCore';
 import { ADVANCED_MODULE_SCENARIOS } from './moduleScenariosAdvanced';
+import { ADS_LEGENDARY_SCENARIOS } from './moduleScenariosAdsLegendary';
 
 export interface ScenarioOption {
   id: string;
@@ -38,6 +39,7 @@ export interface ModuleScenarioQuestion {
 export const MODULE_BATTLE_SCENARIOS: Record<string, ModuleScenarioQuestion[]> = {
   ...CORE_MODULE_SCENARIOS,
   ...ADVANCED_MODULE_SCENARIOS,
+  ...ADS_LEGENDARY_SCENARIOS,
 };
 
 export function getScenariosForModule(moduleId: string): ModuleScenarioQuestion[] {

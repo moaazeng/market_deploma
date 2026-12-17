@@ -16,6 +16,7 @@ import { PRO_TOOLS_DRILLS_A } from './lessonDrillsProToolsA';
 import { PRO_TOOLS_DRILLS_B } from './lessonDrillsProToolsB';
 import { VIEWS_DRILLS_A } from './lessonDrillsViewsA';
 import { VIEWS_DRILLS_B } from './lessonDrillsViewsB';
+import { ADS_LEGENDARY_DRILLS } from './lessonDrillsAdsLegendary';
 
 export const LESSON_DRILLS_BY_UNIT: Record<string, LessonUnitBundle> = {
   ...HORMOZI_DRILLS_PART_A,
@@ -35,6 +36,7 @@ export const LESSON_DRILLS_BY_UNIT: Record<string, LessonUnitBundle> = {
   ...PITCH_STAGE_DRILLS,
   ...VIEWS_DRILLS_A,
   ...VIEWS_DRILLS_B,
+  ...ADS_LEGENDARY_DRILLS,
 };
 
 export const ALL_EXPECTED_UNIT_KEYS: readonly string[] = [
@@ -130,6 +132,13 @@ export const ALL_EXPECTED_UNIT_KEYS: readonly string[] = [
   'hv-startup',
   'hv-scaling',
   'hv-rainmaker',
+  // Ads Legendary (Moaaz OS) Hubs (6)
+  'al-pipeline',
+  'al-qc-gates',
+  'al-books',
+  'al-masters',
+  'al-dissected-ads',
+  'al-fast-cash',
 ];
 
 export function getLessonUnitBundle(unitKey: string): LessonUnitBundle | null {

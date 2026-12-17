@@ -35,6 +35,7 @@ import {
   Bookmark,
   Timer,
   PlayCircle,
+  Megaphone,
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -118,6 +119,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   const topNavLinks = [
     { id: 'curriculum', labelEn: 'Curriculum', labelAr: 'المنهج' },
+    { id: 'ads-legendary', labelEn: 'Ads Legendary', labelAr: 'إعلانات أسطورية' },
     { id: 'hormozi-academy', labelEn: 'Hormozi $100M', labelAr: 'موسوعة هورموزي' },
     { id: 'hormozi-books', labelEn: 'Books (6)', labelAr: 'مكتبة الكتب (6)' },
     { id: 'hormozi-videos-playbooks', labelEn: 'Videos (4)', labelAr: 'فيديوهات هورموزي (4)' },
@@ -162,9 +164,10 @@ export const Header: React.FC<HeaderProps> = ({
       ],
     },
     {
-      groupEn: '04. Interactive AI & Arena',
-      groupAr: '04. الصوت المباشر ولعبة الإغلاق',
+      groupEn: '04. Ads Legendary & Real-Time Arena',
+      groupAr: '04. الإعلانات الأسطورية وحلبة التدريب',
       items: [
+        { id: 'ads-legendary', labelEn: 'Ads Legendary (Moaaz OS)', labelAr: 'إعلانات أسطورية (Ads Legendary)', icon: Megaphone },
         { id: 'live-voice-studio', labelEn: 'Live Voice & Transcribe', labelAr: 'التدريب الصوتي والتفريغ', icon: Mic },
         { id: 'closer-game', labelEn: 'Closer Blitz Arena', labelAr: 'لعبة حلبة الإغلاق', icon: Gamepad2 },
       ],
@@ -323,7 +326,7 @@ export const Header: React.FC<HeaderProps> = ({
               <ActiveModuleIcon className="w-4 h-4 shrink-0 opacity-85" />
               <span>{isAr ? activeModuleItem.labelAr : activeModuleItem.labelEn}</span>
               <span className="opacity-70 text-xs font-bold">
-                ({isAr ? '18 قسماً' : '18'})
+                ({isAr ? '19 قسماً' : '19'})
               </span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-200 ${isGridOpen ? 'rotate-180' : ''}`}

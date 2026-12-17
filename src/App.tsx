@@ -20,6 +20,7 @@ import { HormoziProToolsView } from './components/HormoziProToolsView';
 import { MoaazVenturesView } from './components/MoaazVenturesView';
 import { VoiceAndAudioLabView } from './components/VoiceAndAudioLabView';
 import { CloserBlitzGameView } from './components/CloserBlitzGameView';
+import { AdsLegendaryVaultView } from './components/AdsLegendaryVaultView';
 import { GeminiCoachDrawer } from './components/GeminiCoachDrawer';
 import { PrintPdfView } from './components/PrintPdfView';
 import {
@@ -76,11 +77,13 @@ const MODULE_ORDER = [
   'simulator',
   'live-voice-studio',
   'closer-game',
+  'ads-legendary',
 ];
 
 const MODULE_LABELS: Record<string, { en: string; ar: string }> = {
   curriculum: { en: 'Straight Line & 3 Masters', ar: 'الخط المستقيم والعمالقة' },
   'global-playbook': { en: 'Global Sales & Marketing', ar: 'المبيعات والتسويق العالمية' },
+  'ads-legendary': { en: 'Ads Legendary (Moaaz OS)', ar: 'إعلانات أسطورية (Ads Legendary)' },
   'training-lab': { en: 'Training & Roleplay Lab', ar: 'مختبر التدريب والمحاكاة' },
   transcript: { en: 'London Keynote Explained', ar: 'شرح محاضرة لندن (100%)' },
   'live-pitch': { en: 'LMK Live Pitch', ar: 'تحليل صفقة LMK' },
@@ -590,6 +593,7 @@ export default function App() {
                   onExitToCurriculum={() => setCurrentTab('curriculum')}
                 />
               )}
+              {currentTab === 'ads-legendary' && <AdsLegendaryVaultView lang={lang} />}
             </motion.div>
           </AnimatePresence>
 
