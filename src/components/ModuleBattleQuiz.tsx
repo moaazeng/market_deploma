@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  getScenariosForModule,
+  getCachedScenariosForModule,
+  loadScenariosForModule,
+} from '../data/moduleScenariosLoader';
+import type {
   ModuleScenarioQuestion,
   ScenarioOption,
 } from '../data/moduleScenariosData';
@@ -53,7 +56,9 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
   isBookmarked,
 }) => {
   const isAr = lang === 'ar';
-  const scenarios: ModuleScenarioQuestion[] = getScenariosForModule(moduleId);
+  const [scenarios, setScenarios] = useState<ModuleScenarioQuestion[]>(
+    () => getCachedScenariosForModule(moduleId) || []
+  );
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [hoveredFlawId, setHoveredFlawId] = useState<string | null>(null);
@@ -70,9 +75,28 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
   });
 
   useEffect(() => {
+    let active = true;
     setCurrentIndex(0);
     setHoveredFlawId(null);
     setTappedFlawId(null);
+
+    const cached = getCachedScenariosForModule(moduleId);
+    if (cached && cached.length > 0) {
+      setScenarios(cached);
+      return;
+    }
+
+    loadScenariosForModule(moduleId)
+      .then((list) => {
+        if (active) setScenarios(list);
+      })
+      .catch(() => {
+        if (active) setScenarios([]);
+      });
+
+    return () => {
+      active = false;
+    };
   }, [moduleId]);
 
   useEffect(() => {
@@ -96,6 +120,10 @@ export const ModuleBattleQuiz: React.FC<ModuleBattleQuizProps> = ({
       document.removeEventListener('touchstart', handleOutside);
     };
   }, [tappedFlawId]);
+
+  if (scenarios.length === 0) {
+    return null;
+  }
 
   const currentScenario = scenarios[currentIndex] || scenarios[0];
   const activeSelectedId = answeredMap[currentScenario.id] || null;

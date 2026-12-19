@@ -11,7 +11,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { MasteryProgressState } from '../hooks/useMasteryProgress';
-import { MODULE_BATTLE_SCENARIOS } from '../data/moduleScenariosData';
 import { BrandCrestLogo } from './BrandCrestLogo';
 import { BRAND_CORE } from '../data/brandIdentityData';
 
@@ -42,24 +41,43 @@ export const DiplomaCertificateModal: React.FC<DiplomaCertificateModalProps> = (
   });
   const [isEditingName, setIsEditingName] = useState(false);
   const [copiedSerial, setCopiedSerial] = useState(false);
+  const [battleStats, setBattleStats] = useState<{ solved: number; total: number }>({
+    solved: 0,
+    total: 102,
+  });
 
-  // Count accurately solved battle scenarios across all 16 modules (96 total scenarios)
-  const battleStats = (() => {
-    const allScenarios = Object.values(MODULE_BATTLE_SCENARIOS).flat();
-    const total = allScenarios.length || 96;
-    try {
-      const raw = localStorage.getItem('sc_battle_scenarios_answers_v1');
-      if (!raw) return { solved: 0, total };
-      const parsed = JSON.parse(raw) as Record<string, string>;
-      const solved = allScenarios.filter((sc) => {
-        const pickedId = parsed[sc.id];
-        return Boolean(pickedId && sc.options.find((opt) => opt.id === pickedId)?.isCorrect);
-      }).length;
-      return { solved, total };
-    } catch {
-      return { solved: 0, total };
-    }
-  })();
+  // Count accurately solved battle scenarios lazily only when certificate opens
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
+    import('../data/moduleScenariosData')
+      .then(({ MODULE_BATTLE_SCENARIOS }) => {
+        if (!active) return;
+        const allScenarios = Object.values(MODULE_BATTLE_SCENARIOS).flat();
+        const total = allScenarios.length || 102;
+        try {
+          const raw = localStorage.getItem('sc_battle_scenarios_answers_v1');
+          if (!raw) {
+            setBattleStats({ solved: 0, total });
+            return;
+          }
+          const parsed = JSON.parse(raw) as Record<string, string>;
+          const solved = allScenarios.filter((sc) => {
+            const pickedId = parsed[sc.id];
+            return Boolean(pickedId && sc.options.find((opt) => opt.id === pickedId)?.isCorrect);
+          }).length;
+          setBattleStats({ solved, total });
+        } catch {
+          setBattleStats({ solved: 0, total });
+        }
+      })
+      .catch(() => {
+        // ignore load error
+      });
+    return () => {
+      active = false;
+    };
+  }, [isOpen]);
 
   // Generate deterministic serial code based on student name and mastery points
   const serialHash = Math.abs(

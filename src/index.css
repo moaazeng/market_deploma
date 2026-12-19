@@ -464,3 +464,44 @@
 ::-webkit-scrollbar-thumb:hover {
   background: var(--sc-accent, #0284c7);
 }
+
+/* Smooth horizontal touch scrolling helpers (no visible ugly scrollbar) */
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Offscreen rendering skip for long scrolling study sections (60fps mobile scroll) */
+@media screen {
+  .sc-study-canvas > section[aria-label],
+  footer.no-print {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+}
+
+/* Relieve mobile compositor blur/infinite-layer pressure while keeping exact colors & borders */
+@media (max-width: 767px) {
+  .animate-aurora-slow,
+  .animate-aurora-reverse,
+  .animate-mote {
+    animation: none !important;
+    will-change: auto !important;
+  }
+  .liquid-glass-light {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  header.sticky,
+  .mobile-dock-surface {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+}
+

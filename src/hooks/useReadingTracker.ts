@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export interface LastReadLocation {
   moduleId: string;
@@ -34,6 +34,11 @@ export function useReadingTracker(currentTab: string, currentTitle: { en: string
     }
   });
 
+  const lastCommittedRef = useRef<{ moduleId: string; scrollPercent: number }>({
+    moduleId: lastRead?.moduleId || '',
+    scrollPercent: lastRead?.scrollPercent || 0,
+  });
+
   // Track if we should show the "Resume Reading" prompt on initial visit
   const [showResumeBanner, setShowResumeBanner] = useState<boolean>(() => {
     try {
@@ -58,41 +63,55 @@ export function useReadingTracker(currentTab: string, currentTitle: { en: string
     }
   });
 
-  // Save current position periodically as user scrolls
+  // Save current position quietly via rAF + debounce without triggering App re-renders on every scroll tick
   useEffect(() => {
-    let timeoutId: number;
+    let timeoutId = 0;
+    let rafId = 0;
+
+    const persistPosition = () => {
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent =
+        docHeight > 0 ? Math.min(100, Math.round((scrollY / docHeight) * 100)) : 0;
+
+      const loc: LastReadLocation = {
+        moduleId: currentTab,
+        scrollY,
+        scrollPercent,
+        titleEn: currentTitle.en,
+        titleAr: currentTitle.ar,
+        timestamp: Date.now(),
+      };
+
+      try {
+        localStorage.setItem(LAST_READ_KEY, JSON.stringify(loc));
+      } catch {
+        // ignore storage quota errors
+      }
+
+      // Only trigger React state update when module changes or progress moves >= 5%
+      const prev = lastCommittedRef.current;
+      if (prev.moduleId !== currentTab || Math.abs(prev.scrollPercent - scrollPercent) >= 5) {
+        lastCommittedRef.current = { moduleId: currentTab, scrollPercent };
+        setLastRead(loc);
+      }
+    };
 
     const handleScroll = () => {
-      window.clearTimeout(timeoutId);
+      if (timeoutId) window.clearTimeout(timeoutId);
       timeoutId = window.setTimeout(() => {
-        const scrollY = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const scrollPercent = docHeight > 0 ? Math.min(100, Math.round((scrollY / docHeight) * 100)) : 0;
-
-        const loc: LastReadLocation = {
-          moduleId: currentTab,
-          scrollY,
-          scrollPercent,
-          titleEn: currentTitle.en,
-          titleAr: currentTitle.ar,
-          timestamp: Date.now(),
-        };
-
-        setLastRead(loc);
-        try {
-          localStorage.setItem(LAST_READ_KEY, JSON.stringify(loc));
-        } catch {
-          // ignore
-        }
-      }, 350);
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(persistPosition);
+      }, 650);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
-      window.clearTimeout(timeoutId);
+      if (timeoutId) window.clearTimeout(timeoutId);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [currentTab, currentTitle]);
+  }, [currentTab, currentTitle.en, currentTitle.ar]);
 
   // Save explicit bookmark right now
   const saveCurrentBookmark = useCallback(() => {

@@ -36,6 +36,8 @@ import {
   Timer,
   PlayCircle,
   Megaphone,
+  X,
+  Compass,
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -118,6 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
   const rankPct = Math.min(100, Math.round((progress.points / rank.nextThreshold) * 100));
 
   const topNavLinks = [
+    { id: 'master-overview', labelEn: 'Overview', labelAr: 'الملخص' },
     { id: 'curriculum', labelEn: 'Curriculum', labelAr: 'المنهج' },
     { id: 'ads-legendary', labelEn: 'Ads Legendary', labelAr: 'إعلانات أسطورية' },
     { id: 'hormozi-academy', labelEn: 'Hormozi $100M', labelAr: 'موسوعة هورموزي' },
@@ -130,9 +133,10 @@ export const Header: React.FC<HeaderProps> = ({
 
   const moduleGroups = [
     {
-      groupEn: '01. Core Line & Mindset',
-      groupAr: '01. الخط المستقيم والهوية',
+      groupEn: '01. Overview, Core Line & Mindset',
+      groupAr: '01. الملخص والخط المستقيم والهوية',
       items: [
+        { id: 'master-overview', labelEn: 'Master Overview (Start Here)', labelAr: 'الملخص الشامل (ابدأ هنا)', icon: Compass },
         { id: 'curriculum', labelEn: 'Straight Line & 3 Masters', labelAr: 'الخط المستقيم والعمالقة', icon: BookOpen },
         { id: 'transcript', labelEn: 'London Keynote (100%)', labelAr: 'محاضرة لندن كاملة (100%)', icon: FileText },
         { id: 'live-pitch', labelEn: 'LMK Live Pitch', labelAr: 'تحليل صفقة LMK', icon: TrendingUp },
@@ -189,25 +193,25 @@ export const Header: React.FC<HeaderProps> = ({
           borderColor: 'var(--sc-border)',
         }}
       >
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4 lg:gap-6">
+        <div className="max-w-6xl mx-auto px-3 sm:px-8 lg:px-12 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
           {/* Zone 1: Clean Single-Line Brand Crest & Wordmark */}
           <motion.button
             type="button"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => {
-              setCurrentTab('curriculum');
+              setCurrentTab('master-overview');
               setGridOpen(false);
             }}
-            className="flex items-center gap-2.5 font-black text-base tracking-tight whitespace-nowrap shrink-0 cursor-pointer"
+            className="flex items-center gap-2 sm:gap-2.5 font-black text-sm sm:text-base tracking-tight whitespace-nowrap shrink-0 cursor-pointer min-w-0"
             style={{ color: 'var(--sc-ink)' }}
           >
-            <BrandCrestLogo variant="emblem" surface="royal" size={30} lang={lang} />
-            <span>{isAr ? BRAND_CORE.brandAr : BRAND_CORE.brandEn}</span>
+            <BrandCrestLogo variant="emblem" surface="royal" size={28} lang={lang} />
+            <span className="truncate">{isAr ? BRAND_CORE.brandAr : BRAND_CORE.brandEn}</span>
           </motion.button>
 
           {/* Zone 2: Concise Single-Line Text Nav Links */}
-          <nav className="hidden md:flex items-center gap-3 lg:gap-4 text-[13px] lg:text-sm font-semibold">
+          <nav className="hidden md:flex items-center gap-3 lg:gap-4 text-[13px] lg:text-sm font-semibold overflow-x-auto no-scrollbar">
             {topNavLinks.map((link) => {
               const active = currentTab === link.id;
               return (
@@ -239,14 +243,14 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Zone 3: High-Ticket Diploma, Vault & PDF Actions */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {onOpenDiploma && (
               <motion.button
                 type="button"
                 whileHover={{ y: -1, scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={onOpenDiploma}
-                className="px-3.5 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-xs cursor-pointer border"
+                className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-black transition-all flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0 shadow-xs cursor-pointer border"
                 style={{
                   backgroundColor: 'var(--sc-accent-soft)',
                   borderColor: 'var(--sc-accent)',
@@ -254,8 +258,9 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 title={isAr ? 'الشهادة المعتمدة ($1,000)' : 'Official Executive Diploma ($1,000)'}
               >
-                <Crown className="w-3.5 h-3.5 text-amber-500" />
-                <span>{isAr ? 'الشهادة المعتمدة' : 'Diploma'}</span>
+                <Crown className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <span className="sm:hidden">{isAr ? 'الشهادة' : 'Diploma'}</span>
+                <span className="hidden sm:inline">{isAr ? 'الشهادة المعتمدة' : 'Diploma'}</span>
               </motion.button>
             )}
 
@@ -304,10 +309,10 @@ export const Header: React.FC<HeaderProps> = ({
           borderColor: 'var(--sc-border)',
         }}
       >
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto px-3 sm:px-8 lg:px-12 py-2 sm:py-3 flex flex-nowrap md:flex-wrap items-center justify-between gap-2 sm:gap-3 overflow-x-auto md:overflow-visible no-scrollbar">
           {/* Left Cluster: Clean Module Directory Switcher + Star + Favorites + Audio + Timer + Science Streak HUD */}
-          <div className="relative flex flex-wrap items-center gap-2">
-            {/* Active Module Selector -> Expands 18-Module Categorized Index */}
+          <div className="relative flex flex-nowrap md:flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Active Module Selector -> Expands 19-Module Categorized Index */}
             <button
               type="button"
               onClick={() => {
@@ -315,7 +320,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setShowThemePicker(false);
                 setShowScienceHud(false);
               }}
-              className="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs sm:text-sm font-extrabold transition-colors cursor-pointer whitespace-nowrap"
+              className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border text-xs sm:text-sm font-extrabold transition-colors cursor-pointer whitespace-nowrap shrink-0"
               style={{
                 backgroundColor: isGridOpen ? 'var(--sc-accent)' : 'var(--sc-surface-muted)',
                 borderColor: isGridOpen ? 'var(--sc-accent)' : 'var(--sc-border)',
@@ -324,50 +329,15 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <LayoutGrid className="w-4 h-4 shrink-0" />
               <ActiveModuleIcon className="w-4 h-4 shrink-0 opacity-85" />
-              <span>{isAr ? activeModuleItem.labelAr : activeModuleItem.labelEn}</span>
+              <span className="max-w-[130px] sm:max-w-none truncate">
+                {isAr ? activeModuleItem.labelAr : activeModuleItem.labelEn}
+              </span>
               <span className="opacity-70 text-xs font-bold">
-                ({isAr ? '19 قسماً' : '19'})
+                ({isAr ? '20' : '20'})
               </span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-200 ${isGridOpen ? 'rotate-180' : ''}`}
               />
-            </button>
-
-            {/* Mobile 1-Tap Direct Access to Books & Videos */}
-            <button
-              type="button"
-              onClick={() => {
-                setCurrentTab('hormozi-videos-playbooks');
-                setGridOpen(false);
-              }}
-              className="md:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              style={{
-                backgroundColor:
-                  currentTab === 'hormozi-videos-playbooks' ? 'var(--sc-accent)' : 'var(--sc-accent-soft)',
-                borderColor: 'var(--sc-accent)',
-                color: currentTab === 'hormozi-videos-playbooks' ? '#FFFFFF' : 'var(--sc-accent)',
-              }}
-            >
-              <PlayCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>{isAr ? 'فيديوهات هورموزي (4)' : 'Videos (4)'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setCurrentTab('hormozi-books');
-                setGridOpen(false);
-              }}
-              className="md:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              style={{
-                backgroundColor:
-                  currentTab === 'hormozi-books' ? 'var(--sc-accent)' : 'var(--sc-surface-muted)',
-                borderColor: currentTab === 'hormozi-books' ? 'var(--sc-accent)' : 'var(--sc-border)',
-                color: currentTab === 'hormozi-books' ? '#FFFFFF' : 'var(--sc-ink)',
-              }}
-            >
-              <BookOpen className="w-3.5 h-3.5 shrink-0" />
-              <span>{isAr ? 'الكتب (6)' : 'Books (6)'}</span>
             </button>
 
             {/* Bookmark Current Chapter Quick Star */}
@@ -497,7 +467,7 @@ export const Header: React.FC<HeaderProps> = ({
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 4 }}
-                  className="absolute top-13 start-0 z-50 w-80 sm:w-96 rounded-2xl border shadow-xl p-5 space-y-3"
+                  className="fixed inset-x-4 top-20 md:inset-x-auto md:absolute md:top-13 md:start-0 z-50 md:w-96 rounded-2xl border shadow-xl p-5 space-y-3"
                   style={{
                     backgroundColor: 'var(--sc-surface)',
                     borderColor: 'var(--sc-border)',
@@ -569,7 +539,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Right Cluster: Instant 1-Click 5-Theme Orbs + Gallery + Font Comfort + AI Coach + Zen + Language */}
-          <div className="relative flex flex-wrap items-center gap-2 shrink-0">
+          <div className="relative flex flex-nowrap md:flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Direct 1-Click 5 Theme Palette Orbs + Gallery Trigger */}
             <div
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border"
@@ -631,7 +601,7 @@ export const Header: React.FC<HeaderProps> = ({
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 4 }}
-                  className="absolute top-12 end-0 z-50 w-80 sm:w-96 rounded-2xl border shadow-2xl p-4 space-y-2.5"
+                  className="fixed inset-x-4 top-20 md:inset-x-auto md:absolute md:top-12 md:end-0 z-50 md:w-96 rounded-2xl border shadow-2xl p-4 space-y-2.5 max-h-[75vh] overflow-y-auto"
                   style={{
                     backgroundColor: 'var(--sc-surface)',
                     borderColor: 'var(--sc-border)',
@@ -782,14 +752,14 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Clean Collapsible 4-Pillar Categorized Directory (Replaces Cluttered 16-Pill Wall) */}
+        {/* Desktop Collapsible 4-Pillar Categorized Directory */}
         <AnimatePresence>
           {isGridOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden border-t"
+              className="hidden md:block overflow-hidden border-t"
               style={{
                 backgroundColor: 'var(--sc-surface-muted)',
                 borderColor: 'var(--sc-border)',
@@ -806,7 +776,7 @@ export const Header: React.FC<HeaderProps> = ({
                         const Icon = item.icon;
                         const active = currentTab === item.id;
                         return (
-                           <button
+                          <button
                             key={item.id}
                             type="button"
                             onClick={() => {
@@ -833,6 +803,99 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </AnimatePresence>
       </div>
+
+      {/* Mobile Fixed Bottom-Sheet Module Directory (Accessible from ANY scroll depth) */}
+      <AnimatePresence>
+        {isGridOpen && (
+          <div className="md:hidden fixed inset-0 z-50 no-print">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setGridOpen(false)}
+              className="absolute inset-0 bg-slate-900/45"
+            />
+            <motion.div
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '100%' }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-x-0 bottom-0 max-h-[78vh] rounded-t-3xl border-t shadow-2xl flex flex-col"
+              style={{
+                backgroundColor: 'var(--sc-surface)',
+                borderColor: 'var(--sc-border)',
+                paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
+              }}
+            >
+              <div
+                className="flex items-center justify-between px-5 py-4 border-b shrink-0"
+                style={{ borderColor: 'var(--sc-border)' }}
+              >
+                <div className="flex items-center gap-2">
+                  <LayoutGrid className="w-4 h-4" style={{ color: 'var(--sc-accent)' }} />
+                  <h2 className="text-sm font-black" style={{ color: 'var(--sc-ink)' }}>
+                    {isAr ? 'دليل الأقسام الكامل (الملخص + 19 قسماً)' : 'All Modules Directory (Overview + 19)'}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setGridOpen(false)}
+                  className="p-2 rounded-xl border cursor-pointer"
+                  style={{
+                    backgroundColor: 'var(--sc-surface-muted)',
+                    borderColor: 'var(--sc-border)',
+                    color: 'var(--sc-ink)',
+                  }}
+                  aria-label={isAr ? 'إغلاق' : 'Close'}
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="overflow-y-auto px-5 py-4 space-y-5">
+                {moduleGroups.map((group) => (
+                  <div key={`mob-${group.groupEn}`} className="space-y-2">
+                    <h3
+                      className="text-xs font-black uppercase tracking-wide"
+                      style={{ color: 'var(--sc-accent)' }}
+                    >
+                      {isAr ? group.groupAr : group.groupEn}
+                    </h3>
+                    <div className="grid grid-cols-1 gap-2">
+                      {group.items.map((item) => {
+                        const Icon = item.icon;
+                        const active = currentTab === item.id;
+                        return (
+                          <button
+                            key={`mob-${item.id}`}
+                            type="button"
+                            onClick={() => {
+                              setCurrentTab(item.id);
+                              setGridOpen(false);
+                            }}
+                            className="w-full px-3.5 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-2.5 text-start cursor-pointer"
+                            style={{
+                              backgroundColor: active
+                                ? 'var(--sc-accent)'
+                                : 'var(--sc-surface-muted)',
+                              borderColor: active ? 'var(--sc-accent)' : 'var(--sc-border)',
+                              color: active ? '#FFFFFF' : 'var(--sc-ink)',
+                            }}
+                          >
+                            <Icon className="w-4 h-4 shrink-0" />
+                            <span className="truncate">
+                              {isAr ? item.labelAr : item.labelEn}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

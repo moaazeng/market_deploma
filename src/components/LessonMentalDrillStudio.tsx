@@ -2,8 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Language } from '../types';
 import { useMasteryContext } from '../context/MasteryContext';
-import { getLessonUnitBundle } from '../data/lessonDrillsRegistry';
-import { LessonDrillOption } from '../data/lessonDrillsTypes';
+import {
+  getCachedLessonUnitBundle,
+  loadLessonUnitBundle,
+} from '../data/lessonDrillsLoader';
+import type { LessonDrillOption, LessonUnitBundle } from '../data/lessonDrillsTypes';
 import {
   AlertTriangle,
   BookOpen,
@@ -46,7 +49,9 @@ export const LessonMentalDrillStudio: React.FC<LessonMentalDrillStudioProps> = (
   const isArena = variant === 'arena';
   const { awardPoints, bookmarkScenario, isBookmarked } = useMasteryContext();
 
-  const bundle = getLessonUnitBundle(unitKey);
+  const [bundle, setBundle] = useState<LessonUnitBundle | null>(() =>
+    getCachedLessonUnitBundle(unitKey)
+  );
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [hoveredFlawId, setHoveredFlawId] = useState<string | null>(null);
@@ -72,9 +77,29 @@ export const LessonMentalDrillStudio: React.FC<LessonMentalDrillStudioProps> = (
   });
 
   useEffect(() => {
+    let active = true;
     setCurrentIndex(0);
     setHoveredFlawId(null);
     setTappedFlawId(null);
+
+    const cached = getCachedLessonUnitBundle(unitKey);
+    if (cached) {
+      setBundle(cached);
+      return;
+    }
+
+    setBundle(null);
+    loadLessonUnitBundle(unitKey)
+      .then((loaded) => {
+        if (active) setBundle(loaded);
+      })
+      .catch(() => {
+        if (active) setBundle(null);
+      });
+
+    return () => {
+      active = false;
+    };
   }, [unitKey]);
 
   useEffect(() => {

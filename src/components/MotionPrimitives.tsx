@@ -53,7 +53,9 @@ export const AmbientDaylightBackdrop: React.FC<AmbientDaylightBackdropProps> = (
     }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
+    const isMobileOrCoarse =
+      window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
+    if (reducedMotion || isMobileOrCoarse) {
       setWebglActive(false);
       return;
     }
@@ -219,8 +221,20 @@ export const AmbientDaylightBackdrop: React.FC<AmbientDaylightBackdropProps> = (
       my = e.clientY / Math.max(window.innerHeight, 1);
     };
 
+    let isScrolling = false;
+    let scrollEndTimer = 0;
+
+    const onScroll = () => {
+      isScrolling = true;
+      if (scrollEndTimer) window.clearTimeout(scrollEndTimer);
+      scrollEndTimer = window.setTimeout(() => {
+        isScrolling = false;
+      }, 180);
+    };
+
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     const cur: WebGLFogPalette = {
       fogA: [...targetPaletteRef.current.fogA] as [number, number, number],
@@ -238,7 +252,7 @@ export const AmbientDaylightBackdrop: React.FC<AmbientDaylightBackdropProps> = (
       const dt = Math.min((now - lastNow) / 1000, 0.05);
       lastNow = now;
 
-      if (!document.hidden) {
+      if (!document.hidden && !isScrolling) {
         const k = 1 - Math.exp(-dt * 3.5);
         const tgt = targetPaletteRef.current;
 
@@ -270,8 +284,10 @@ export const AmbientDaylightBackdrop: React.FC<AmbientDaylightBackdropProps> = (
 
     return () => {
       cancelAnimationFrame(rafId);
+      if (scrollEndTimer) window.clearTimeout(scrollEndTimer);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('scroll', onScroll);
       gl.deleteProgram(prog);
       gl.deleteShader(vs);
       gl.deleteShader(fs);
@@ -316,24 +332,26 @@ export const AmbientDaylightBackdrop: React.FC<AmbientDaylightBackdropProps> = (
         }`}
       />
 
-      {/* Gentle Floating Light Motes */}
-      {MOTES.map((m, idx) => (
-        <span
-          key={idx}
-          className="absolute rounded-full animate-mote opacity-55"
-          style={
-            {
-              left: m.left,
-              top: m.top,
-              width: `${m.size}px`,
-              height: `${m.size}px`,
-              backgroundColor: m.token,
-              '--mote-dur': m.dur,
-              '--mote-delay': m.delay,
-            } as React.CSSProperties
-          }
-        />
-      ))}
+      {/* Gentle Floating Light Motes (desktop only to keep mobile scroll at 60fps) */}
+      <div className="hidden md:block">
+        {MOTES.map((m, idx) => (
+          <span
+            key={idx}
+            className="absolute rounded-full animate-mote opacity-55"
+            style={
+              {
+                left: m.left,
+                top: m.top,
+                width: `${m.size}px`,
+                height: `${m.size}px`,
+                backgroundColor: m.token,
+                '--mote-dur': m.dur,
+                '--mote-delay': m.delay,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
     </div>
   );
 };

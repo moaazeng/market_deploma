@@ -1,28 +1,7 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useCallback, useRef } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Language } from './types';
 import { Header } from './components/Header';
-import { CurriculumView } from './components/CurriculumView';
-import { GlobalPlaybookView } from './components/GlobalPlaybookView';
-import { TrainingSkillsLab } from './components/TrainingSkillsLab';
-import { TranscriptVault } from './components/TranscriptVault';
-import { LivePitchBreakdown } from './components/LivePitchBreakdown';
-import { TonalitiesLab } from './components/TonalitiesLab';
-import { CulturalDualEngine } from './components/CulturalDualEngine';
-import { MindsetSanctuary } from './components/MindsetSanctuary';
-import { RevisionCards } from './components/RevisionCards';
-import { MasteryExam } from './components/MasteryExam';
-import { DealSimulator } from './components/DealSimulator';
-import { HormoziAcademyView } from './components/HormoziAcademyView';
-import { HormoziBooksLibraryView } from './components/HormoziBooksLibraryView';
-import { HormoziVideosVaultView } from './components/HormoziVideosVaultView';
-import { HormoziProToolsView } from './components/HormoziProToolsView';
-import { MoaazVenturesView } from './components/MoaazVenturesView';
-import { VoiceAndAudioLabView } from './components/VoiceAndAudioLabView';
-import { CloserBlitzGameView } from './components/CloserBlitzGameView';
-import { AdsLegendaryVaultView } from './components/AdsLegendaryVaultView';
-import { GeminiCoachDrawer } from './components/GeminiCoachDrawer';
-import { PrintPdfView } from './components/PrintPdfView';
 import {
   AmbientDaylightBackdrop,
   AnimatedCounter,
@@ -34,17 +13,13 @@ import { useMasteryProgress } from './hooks/useMasteryProgress';
 import { useThemePalette } from './hooks/useThemePalette';
 import { useReadingTracker } from './hooks/useReadingTracker';
 import { useAudioReader } from './hooks/useAudioReader';
-import { FavoritesDrawer } from './components/FavoritesDrawer';
-import { StudyTimerModal } from './components/StudyTimerModal';
 import { MobileQuickBar } from './components/MobileQuickBar';
 import { ModuleBattleQuiz } from './components/ModuleBattleQuiz';
-import { DiplomaCertificateModal } from './components/DiplomaCertificateModal';
-import { HighTicketVaultModal } from './components/HighTicketVaultModal';
-import { BrandKitModal } from './components/BrandKitModal';
 import { BrandCrestLogo, updateDynamicFavicon } from './components/BrandCrestLogo';
 import { BRAND_CORE } from './data/brandIdentityData';
 import { QuranicRealityBox } from './components/QuranicRealityBox';
 import { MasteryProvider } from './context/MasteryContext';
+import { MasterOverviewView } from './components/MasterOverviewView';
 import {
   Printer,
   Sparkles,
@@ -58,7 +33,128 @@ import {
   X,
 } from 'lucide-react';
 
+// Code-split module views so each section downloads & parses only when visited
+const CurriculumView = lazy(() =>
+  import('./components/CurriculumView').then((m) => ({ default: m.CurriculumView }))
+);
+const GlobalPlaybookView = lazy(() =>
+  import('./components/GlobalPlaybookView').then((m) => ({ default: m.GlobalPlaybookView }))
+);
+const TrainingSkillsLab = lazy(() =>
+  import('./components/TrainingSkillsLab').then((m) => ({ default: m.TrainingSkillsLab }))
+);
+const TranscriptVault = lazy(() =>
+  import('./components/TranscriptVault').then((m) => ({ default: m.TranscriptVault }))
+);
+const LivePitchBreakdown = lazy(() =>
+  import('./components/LivePitchBreakdown').then((m) => ({ default: m.LivePitchBreakdown }))
+);
+const TonalitiesLab = lazy(() =>
+  import('./components/TonalitiesLab').then((m) => ({ default: m.TonalitiesLab }))
+);
+const CulturalDualEngine = lazy(() =>
+  import('./components/CulturalDualEngine').then((m) => ({ default: m.CulturalDualEngine }))
+);
+const MindsetSanctuary = lazy(() =>
+  import('./components/MindsetSanctuary').then((m) => ({ default: m.MindsetSanctuary }))
+);
+const RevisionCards = lazy(() =>
+  import('./components/RevisionCards').then((m) => ({ default: m.RevisionCards }))
+);
+const MasteryExam = lazy(() =>
+  import('./components/MasteryExam').then((m) => ({ default: m.MasteryExam }))
+);
+const DealSimulator = lazy(() =>
+  import('./components/DealSimulator').then((m) => ({ default: m.DealSimulator }))
+);
+const HormoziAcademyView = lazy(() =>
+  import('./components/HormoziAcademyView').then((m) => ({ default: m.HormoziAcademyView }))
+);
+const HormoziBooksLibraryView = lazy(() =>
+  import('./components/HormoziBooksLibraryView').then((m) => ({ default: m.HormoziBooksLibraryView }))
+);
+const HormoziVideosVaultView = lazy(() =>
+  import('./components/HormoziVideosVaultView').then((m) => ({ default: m.HormoziVideosVaultView }))
+);
+const HormoziProToolsView = lazy(() =>
+  import('./components/HormoziProToolsView').then((m) => ({ default: m.HormoziProToolsView }))
+);
+const MoaazVenturesView = lazy(() =>
+  import('./components/MoaazVenturesView').then((m) => ({ default: m.MoaazVenturesView }))
+);
+const VoiceAndAudioLabView = lazy(() =>
+  import('./components/VoiceAndAudioLabView').then((m) => ({ default: m.VoiceAndAudioLabView }))
+);
+const CloserBlitzGameView = lazy(() =>
+  import('./components/CloserBlitzGameView').then((m) => ({ default: m.CloserBlitzGameView }))
+);
+const AdsLegendaryVaultView = lazy(() =>
+  import('./components/AdsLegendaryVaultView').then((m) => ({ default: m.AdsLegendaryVaultView }))
+);
+
+// On-demand heavy overlays & print document (zero DOM/parse cost during browsing)
+const PrintPdfView = lazy(() => import('./components/PrintPdfView'));
+const GeminiCoachDrawer = lazy(() =>
+  import('./components/GeminiCoachDrawer').then((m) => ({ default: m.GeminiCoachDrawer }))
+);
+const FavoritesDrawer = lazy(() =>
+  import('./components/FavoritesDrawer').then((m) => ({ default: m.FavoritesDrawer }))
+);
+const StudyTimerModal = lazy(() =>
+  import('./components/StudyTimerModal').then((m) => ({ default: m.StudyTimerModal }))
+);
+const DiplomaCertificateModal = lazy(() =>
+  import('./components/DiplomaCertificateModal').then((m) => ({ default: m.DiplomaCertificateModal }))
+);
+const HighTicketVaultModal = lazy(() =>
+  import('./components/HighTicketVaultModal').then((m) => ({ default: m.HighTicketVaultModal }))
+);
+const BrandKitModal = lazy(() =>
+  import('./components/BrandKitModal').then((m) => ({ default: m.BrandKitModal }))
+);
+
+const ModuleSkeletonLoader: React.FC = () => (
+  <div
+    className="rounded-3xl border p-6 sm:p-8 space-y-5 animate-pulse"
+    style={{
+      backgroundColor: 'var(--sc-surface)',
+      borderColor: 'var(--sc-border)',
+    }}
+    aria-busy="true"
+  >
+    <div className="h-6 w-44 rounded-lg" style={{ backgroundColor: 'var(--sc-surface-muted)' }} />
+    <div className="h-4 w-3/4 rounded-md" style={{ backgroundColor: 'var(--sc-surface-muted)' }} />
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+      <div className="h-28 rounded-2xl" style={{ backgroundColor: 'var(--sc-surface-muted)' }} />
+      <div className="h-28 rounded-2xl" style={{ backgroundColor: 'var(--sc-surface-muted)' }} />
+    </div>
+  </div>
+);
+
+const PrintPdfOnDemand: React.FC<{ lang: Language; onDone: () => void }> = ({ lang, onDone }) => {
+  useEffect(() => {
+    let timer = 0;
+    const handleAfterPrint = () => {
+      onDone();
+    };
+    window.addEventListener('afterprint', handleAfterPrint);
+    const rafId = requestAnimationFrame(() => {
+      timer = window.setTimeout(() => {
+        window.print();
+      }, 80);
+    });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(timer);
+      window.removeEventListener('afterprint', handleAfterPrint);
+    };
+  }, [onDone]);
+
+  return <PrintPdfView lang={lang} />;
+};
+
 const MODULE_ORDER = [
+  'master-overview',
   'curriculum',
   'transcript',
   'live-pitch',
@@ -81,6 +177,7 @@ const MODULE_ORDER = [
 ];
 
 const MODULE_LABELS: Record<string, { en: string; ar: string }> = {
+  'master-overview': { en: 'Master Overview', ar: 'الملخص الشامل' },
   curriculum: { en: 'Straight Line & 3 Masters', ar: 'الخط المستقيم والعمالقة' },
   'global-playbook': { en: 'Global Sales & Marketing', ar: 'المبيعات والتسويق العالمية' },
   'ads-legendary': { en: 'Ads Legendary (Moaaz OS)', ar: 'إعلانات أسطورية (Ads Legendary)' },
@@ -107,7 +204,7 @@ const MODULE_LABELS: Record<string, { en: string; ar: string }> = {
 
 export default function App() {
   const [lang, setLang] = useState<Language>('ar');
-  const [currentTab, setCurrentTab] = useState<string>('curriculum');
+  const [currentTab, setCurrentTab] = useState<string>('master-overview');
   const [focusMode, setFocusMode] = useState<boolean>(false);
   const [showModulesGrid, setShowModulesGrid] = useState<boolean>(false);
   const [favoritesDrawerOpen, setFavoritesDrawerOpen] = useState<boolean>(false);
@@ -115,6 +212,7 @@ export default function App() {
   const [diplomaOpen, setDiplomaOpen] = useState<boolean>(false);
   const [vaultOpen, setVaultOpen] = useState<boolean>(false);
   const [brandKitOpen, setBrandKitOpen] = useState<boolean>(false);
+  const [printPdfMounted, setPrintPdfMounted] = useState<boolean>(false);
 
   const skipScrollToTopRef = useRef<number | null>(null);
 
@@ -138,7 +236,7 @@ export default function App() {
   const { themeId, setThemeId, activeTheme, themes } = useThemePalette();
 
   const isAr = lang === 'ar';
-  const currentTitleObj = MODULE_LABELS[currentTab] || MODULE_LABELS.curriculum;
+  const currentTitleObj = MODULE_LABELS[currentTab] || MODULE_LABELS['master-overview'];
   const currentModuleTitle = currentTitleObj[lang];
   const currentIndex = MODULE_ORDER.indexOf(currentTab);
   const prevModuleId = currentIndex > 0 ? MODULE_ORDER[currentIndex - 1] : null;
@@ -248,7 +346,7 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    const titleObj = MODULE_LABELS[currentTab] || MODULE_LABELS.curriculum;
+    const titleObj = MODULE_LABELS[currentTab] || MODULE_LABELS['master-overview'];
     awardPoints(
       10,
       `study-tab-${currentTab}`,
@@ -264,8 +362,12 @@ export default function App() {
     }
 
     const sel = window.getSelection();
-    const rawText = sel?.toString().trim() || '';
-    if (rawText.length >= 6 && sel && sel.rangeCount > 0) {
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+      setSelectionPopover((prev) => (prev ? null : prev));
+      return;
+    }
+    const rawText = sel.toString().trim();
+    if (rawText.length >= 6) {
       const rect = sel.getRangeAt(0).getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
         const clampedX = Math.max(96, Math.min(window.innerWidth - 96, rect.left + rect.width / 2));
@@ -278,12 +380,16 @@ export default function App() {
         return;
       }
     }
-    setSelectionPopover(null);
+    setSelectionPopover((prev) => (prev ? null : prev));
   }, []);
 
-  const handlePrint = () => {
-    window.print();
-  };
+  const handlePrint = useCallback(() => {
+    setPrintPdfMounted(true);
+  }, []);
+
+  const handlePrintDone = useCallback(() => {
+    setPrintPdfMounted(false);
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -363,7 +469,7 @@ export default function App() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
-              className="fixed bottom-5 end-5 z-40 rounded-2xl border shadow-xl px-4 py-2.5 flex items-center gap-2.5 no-print"
+              className="fixed bottom-24 md:bottom-5 end-5 z-40 rounded-2xl border shadow-xl px-4 py-2.5 flex items-center gap-2.5 no-print"
               style={{
                 backgroundColor: 'var(--sc-surface)',
                 borderColor: 'var(--sc-border)',
@@ -454,7 +560,8 @@ export default function App() {
             )}
           </AnimatePresence>
 
-          {/* Facet Liquid-Glass Executive Stage Card */}
+          {/* Facet Liquid-Glass Executive Stage Card (Shown on detailed modules) */}
+          {currentTab !== 'master-overview' && (
           <TiltGlassCard
             maxTilt={1.8}
             className="mb-10 rounded-3xl border px-6 py-5 sm:px-8 sm:py-6"
@@ -475,8 +582,8 @@ export default function App() {
                     }}
                   >
                     {isAr
-                      ? `الفصل ${currentIndex + 1} / ${MODULE_ORDER.length}`
-                      : `Chapter ${currentIndex + 1} / ${MODULE_ORDER.length}`}
+                      ? `الفصل ${currentIndex} / ${MODULE_ORDER.length - 1}`
+                      : `Chapter ${currentIndex} / ${MODULE_ORDER.length - 1}`}
                   </span>
                   <span style={{ color: 'var(--sc-accent)' }}>
                     {isAr ? activeTheme.nameAr : activeTheme.nameEn}
@@ -554,61 +661,81 @@ export default function App() {
               </div>
             </div>
           </TiltGlassCard>
+          )}
 
           <AnimatePresence mode="wait">
             <motion.div
               key={currentTab}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
-              {currentTab === 'curriculum' && <CurriculumView lang={lang} />}
-              {currentTab === 'global-playbook' && <GlobalPlaybookView lang={lang} />}
-              {currentTab === 'training-lab' && <TrainingSkillsLab lang={lang} />}
-              {currentTab === 'transcript' && <TranscriptVault lang={lang} />}
-              {currentTab === 'live-pitch' && <LivePitchBreakdown lang={lang} />}
-              {currentTab === 'tonalities' && <TonalitiesLab lang={lang} />}
-              {currentTab === 'cultural' && <CulturalDualEngine lang={lang} />}
-              {currentTab === 'mindset' && <MindsetSanctuary lang={lang} />}
-              {currentTab === 'cards' && <RevisionCards lang={lang} />}
-              {currentTab === 'exam' && <MasteryExam lang={lang} />}
-              {currentTab === 'simulator' && <DealSimulator lang={lang} />}
-              {currentTab === 'hormozi-academy' && <HormoziAcademyView lang={lang} />}
-              {currentTab === 'hormozi-books' && <HormoziBooksLibraryView lang={lang} />}
-              {currentTab === 'hormozi-videos-playbooks' && <HormoziVideosVaultView lang={lang} />}
-              {currentTab === 'hormozi-pro-tools' && <HormoziProToolsView lang={lang} />}
-              {currentTab === 'moaaz-ventures' && <MoaazVenturesView lang={lang} />}
-              {currentTab === 'live-voice-studio' && (
-                <VoiceAndAudioLabView
+              {currentTab === 'master-overview' ? (
+                <MasterOverviewView
                   lang={lang}
-                  currentModuleTitle={currentModuleTitle}
+                  onNavigate={handleJumpToModule}
                   onAwardPoints={awardPoints}
+                  onOpenAiCoach={() => setCoachOpen(true)}
+                  onOpenDiploma={() => setDiplomaOpen(true)}
+                  onOpenVault={() => setVaultOpen(true)}
+                  onPrint={handlePrint}
+                  progress={progress}
                 />
+              ) : (
+              <Suspense fallback={<ModuleSkeletonLoader />}>
+                {currentTab === 'curriculum' && <CurriculumView lang={lang} />}
+                {currentTab === 'global-playbook' && <GlobalPlaybookView lang={lang} />}
+                {currentTab === 'training-lab' && <TrainingSkillsLab lang={lang} />}
+                {currentTab === 'transcript' && <TranscriptVault lang={lang} />}
+                {currentTab === 'live-pitch' && <LivePitchBreakdown lang={lang} />}
+                {currentTab === 'tonalities' && <TonalitiesLab lang={lang} />}
+                {currentTab === 'cultural' && <CulturalDualEngine lang={lang} />}
+                {currentTab === 'mindset' && <MindsetSanctuary lang={lang} />}
+                {currentTab === 'cards' && <RevisionCards lang={lang} />}
+                {currentTab === 'exam' && <MasteryExam lang={lang} />}
+                {currentTab === 'simulator' && <DealSimulator lang={lang} />}
+                {currentTab === 'hormozi-academy' && <HormoziAcademyView lang={lang} />}
+                {currentTab === 'hormozi-books' && <HormoziBooksLibraryView lang={lang} />}
+                {currentTab === 'hormozi-videos-playbooks' && <HormoziVideosVaultView lang={lang} />}
+                {currentTab === 'hormozi-pro-tools' && <HormoziProToolsView lang={lang} />}
+                {currentTab === 'moaaz-ventures' && <MoaazVenturesView lang={lang} />}
+                {currentTab === 'live-voice-studio' && (
+                  <VoiceAndAudioLabView
+                    lang={lang}
+                    currentModuleTitle={currentModuleTitle}
+                    onAwardPoints={awardPoints}
+                  />
+                )}
+                {currentTab === 'closer-game' && (
+                  <CloserBlitzGameView
+                    lang={lang}
+                    onAwardPoints={awardPoints}
+                    onExitToCurriculum={() => setCurrentTab('curriculum')}
+                  />
+                )}
+                {currentTab === 'ads-legendary' && <AdsLegendaryVaultView lang={lang} />}
+              </Suspense>
               )}
-              {currentTab === 'closer-game' && (
-                <CloserBlitzGameView
-                  lang={lang}
-                  onAwardPoints={awardPoints}
-                  onExitToCurriculum={() => setCurrentTab('curriculum')}
-                />
-              )}
-              {currentTab === 'ads-legendary' && <AdsLegendaryVaultView lang={lang} />}
             </motion.div>
           </AnimatePresence>
 
-          {/* Mandatory Real-World Business Situation Battle Quiz for Every Single Section */}
-          <ModuleBattleQuiz
-            key={`battle-${currentTab}`}
-            moduleId={currentTab}
-            lang={lang}
-            onAwardPoints={awardPoints}
-            onBookmarkScenario={handleBookmarkScenario}
-            isBookmarked={isFavorite}
-          />
+          {/* Mandatory Real-World Business Situation Battle Quiz for Every Detailed Section */}
+          {currentTab !== 'master-overview' && (
+            <ModuleBattleQuiz
+              key={`battle-${currentTab}`}
+              moduleId={currentTab}
+              lang={lang}
+              onAwardPoints={awardPoints}
+              onBookmarkScenario={handleBookmarkScenario}
+              isBookmarked={isFavorite}
+            />
+          )}
 
-          {/* Quranic & Companion Reality Insights (واقعيات) under every screen/module */}
-          <QuranicRealityBox moduleId={currentTab} lang={lang} />
+          {/* Quranic & Companion Reality Insights (واقعيات) under every detailed screen/module */}
+          {currentTab !== 'master-overview' && (
+            <QuranicRealityBox moduleId={currentTab} lang={lang} />
+          )}
 
           {/* Calm Sequential Chapter Navigation (Reduces Distraction) */}
           <div
@@ -656,23 +783,31 @@ export default function App() {
         </main>
         </MasteryProvider>
 
-        {/* Zero-Fluff Context-Aware AI Explainer Drawer */}
-        <GeminiCoachDrawer
-          isOpen={coachOpen}
-          onClose={() => setCoachOpen(false)}
-          lang={lang}
-          moduleId={currentTab}
-          moduleTitle={currentModuleTitle}
-          initialSelectedText={coachSelectedText}
-          onAwardPoints={awardPoints}
-        />
+        {/* Zero-Fluff Context-Aware AI Explainer Drawer (Loaded only when opened) */}
+        {coachOpen && (
+          <Suspense fallback={null}>
+            <GeminiCoachDrawer
+              isOpen={coachOpen}
+              onClose={() => setCoachOpen(false)}
+              lang={lang}
+              moduleId={currentTab}
+              moduleTitle={currentModuleTitle}
+              initialSelectedText={coachSelectedText}
+              onAwardPoints={awardPoints}
+            />
+          </Suspense>
+        )}
 
-        {/* Printable Comprehensive PDF Document Component */}
-        <PrintPdfView lang={lang} />
+        {/* Printable Comprehensive PDF Document (Loaded strictly on-demand when Print is clicked) */}
+        {printPdfMounted && (
+          <Suspense fallback={null}>
+            <PrintPdfOnDemand lang={lang} onDone={handlePrintDone} />
+          </Suspense>
+        )}
 
         {/* Calm Theme-Synced Sovereign Footer */}
         <footer
-          className="relative z-10 border-t py-7 px-5 sm:px-8 lg:px-12 no-print mt-auto"
+          className="relative z-10 border-t pt-7 pb-24 md:py-7 px-5 sm:px-8 lg:px-12 no-print mt-auto"
           style={{
             backgroundColor: 'var(--sc-surface)',
             borderColor: 'var(--sc-border)',
@@ -730,31 +865,41 @@ export default function App() {
           </div>
         </footer>
 
-        {/* Persistent Bookmarks & Last Stopped Reading Location Drawer */}
-        <FavoritesDrawer
-          isOpen={favoritesDrawerOpen}
-          onClose={() => setFavoritesDrawerOpen(false)}
-          lang={lang}
-          favorites={favorites}
-          lastRead={lastRead}
-          onSelectModule={handleJumpToModule}
-          onRemoveFavorite={removeFavorite}
-          onClearAll={clearAllFavorites}
-          onSaveCurrentLocation={saveCurrentBookmark}
-          currentModuleName={currentModuleTitle}
-        />
+        {/* Persistent Bookmarks & Last Stopped Reading Location Drawer (Loaded when opened) */}
+        {favoritesDrawerOpen && (
+          <Suspense fallback={null}>
+            <FavoritesDrawer
+              isOpen={favoritesDrawerOpen}
+              onClose={() => setFavoritesDrawerOpen(false)}
+              lang={lang}
+              favorites={favorites}
+              lastRead={lastRead}
+              onSelectModule={handleJumpToModule}
+              onRemoveFavorite={removeFavorite}
+              onClearAll={clearAllFavorites}
+              onSaveCurrentLocation={saveCurrentBookmark}
+              currentModuleName={currentModuleTitle}
+            />
+          </Suspense>
+        )}
 
-        {/* Science-Backed Pomodoro Focus Study Timer with Chimes & XP */}
-        <StudyTimerModal
-          isOpen={studyTimerOpen}
-          onClose={() => setStudyTimerOpen(false)}
-          lang={lang}
-          onAwardPoints={awardPoints}
-        />
+        {/* Science-Backed Pomodoro Focus Study Timer (Loaded when opened) */}
+        {studyTimerOpen && (
+          <Suspense fallback={null}>
+            <StudyTimerModal
+              isOpen={studyTimerOpen}
+              onClose={() => setStudyTimerOpen(false)}
+              lang={lang}
+              onAwardPoints={awardPoints}
+            />
+          </Suspense>
+        )}
 
-        {/* Thumb-Optimized Mobile Bottom Quick Action Dock */}
+        {/* Horizontal Scrollable Mobile Bottom Quick Bar */}
         <MobileQuickBar
           lang={lang}
+          currentTab={currentTab}
+          onSelectTab={handleJumpToModule}
           favoritesCount={favorites.length}
           onOpenDirectory={() => setShowModulesGrid((v) => !v)}
           onOpenFavorites={() => setFavoritesDrawerOpen(true)}
@@ -762,6 +907,7 @@ export default function App() {
           onOpenAiCoach={() => setCoachOpen(true)}
           onOpenDiploma={() => setDiplomaOpen(true)}
           onOpenVault={() => setVaultOpen(true)}
+          onOpenBrandKit={() => setBrandKitOpen(true)}
           onToggleAudio={handleToggleAudio}
           isAudioPlaying={audioReader.isPlaying}
           isAudioPaused={audioReader.isPaused}
@@ -774,32 +920,44 @@ export default function App() {
           onChangeAudioSpeed={audioReader.cycleRate}
         />
 
-        {/* Official Verifiable $1,000 Executive Diploma Credential */}
-        <DiplomaCertificateModal
-          isOpen={diplomaOpen}
-          onClose={() => setDiplomaOpen(false)}
-          lang={lang}
-          progress={progress}
-          rankTitle={{ en: rank.titleEn, ar: rank.titleAr }}
-        />
+        {/* Official Verifiable $1,000 Executive Diploma Credential (Loaded when opened) */}
+        {diplomaOpen && (
+          <Suspense fallback={null}>
+            <DiplomaCertificateModal
+              isOpen={diplomaOpen}
+              onClose={() => setDiplomaOpen(false)}
+              lang={lang}
+              progress={progress}
+              rankTitle={{ en: rank.titleEn, ar: rank.titleAr }}
+            />
+          </Suspense>
+        )}
 
-        {/* High-Ticket Commercial Contracts & Grand Slam Assets Vault */}
-        <HighTicketVaultModal
-          isOpen={vaultOpen}
-          onClose={() => setVaultOpen(false)}
-          lang={lang}
-        />
+        {/* High-Ticket Commercial Contracts & Grand Slam Assets Vault (Loaded when opened) */}
+        {vaultOpen && (
+          <Suspense fallback={null}>
+            <HighTicketVaultModal
+              isOpen={vaultOpen}
+              onClose={() => setVaultOpen(false)}
+              lang={lang}
+            />
+          </Suspense>
+        )}
 
-        {/* ApexCloser Commercial Brand Kit & Social Asset Studio */}
-        <BrandKitModal
-          isOpen={brandKitOpen}
-          onClose={() => setBrandKitOpen(false)}
-          lang={lang}
-          onApplyRoyalTheme={() => {
-            setThemeId('apex-royal');
-            setBrandKitOpen(false);
-          }}
-        />
+        {/* ApexCloser Commercial Brand Kit & Social Asset Studio (Loaded when opened) */}
+        {brandKitOpen && (
+          <Suspense fallback={null}>
+            <BrandKitModal
+              isOpen={brandKitOpen}
+              onClose={() => setBrandKitOpen(false)}
+              lang={lang}
+              onApplyRoyalTheme={() => {
+                setThemeId('apex-royal');
+                setBrandKitOpen(false);
+              }}
+            />
+          </Suspense>
+        )}
       </div>
     </MotionConfig>
   );

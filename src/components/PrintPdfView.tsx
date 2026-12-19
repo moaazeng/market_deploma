@@ -762,3 +762,5 @@ export const PrintPdfView: React.FC<PrintPdfViewProps> = ({ lang }) => {
     </div>
   );
 };
+
+export default PrintPdfView;

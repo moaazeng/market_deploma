@@ -11,10 +11,17 @@ import {
   Volume2,
   Crown,
   Briefcase,
+  Megaphone,
+  BookOpen,
+  PlayCircle,
+  Shield,
+  Compass,
 } from 'lucide-react';
 
 interface MobileQuickBarProps {
   lang: 'en' | 'ar';
+  currentTab?: string;
+  onSelectTab?: (tab: string) => void;
   favoritesCount: number;
   onOpenDirectory: () => void;
   onOpenFavorites: () => void;
@@ -22,6 +29,7 @@ interface MobileQuickBarProps {
   onOpenAiCoach: () => void;
   onOpenDiploma?: () => void;
   onOpenVault?: () => void;
+  onOpenBrandKit?: () => void;
   onToggleAudio: () => void;
   isAudioPlaying: boolean;
   isAudioPaused: boolean;
@@ -36,6 +44,8 @@ interface MobileQuickBarProps {
 
 export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({
   lang,
+  currentTab,
+  onSelectTab,
   favoritesCount,
   onOpenDirectory,
   onOpenFavorites,
@@ -43,6 +53,7 @@ export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({
   onOpenAiCoach,
   onOpenDiploma,
   onOpenVault,
+  onOpenBrandKit,
   onToggleAudio,
   isAudioPlaying,
   isAudioPaused,
@@ -56,12 +67,15 @@ export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({
 }) => {
   const isAr = lang === 'ar';
 
+  const baseBtnClass =
+    'snap-start shrink-0 min-w-[64px] flex flex-col items-center justify-center py-1.5 px-2.5 rounded-xl text-[10px] font-bold cursor-pointer transition-colors whitespace-nowrap active:scale-95';
+
   return (
     <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 no-print select-none">
       {/* Floating Audio Player Strip (Active while speaking) */}
       {(isAudioPlaying || isAudioPaused) && (
         <div
-          className="mx-3 mb-2 px-3.5 py-2.5 rounded-2xl border shadow-xl flex items-center justify-between gap-3 text-xs backdrop-blur-md"
+          className="mobile-dock-surface mx-3 mb-2 px-3.5 py-2.5 rounded-2xl border shadow-xl flex items-center justify-between gap-3 text-xs"
           style={{
             backgroundColor: 'var(--sc-surface)',
             borderColor: 'var(--sc-accent)',
@@ -128,39 +142,151 @@ export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({
         </div>
       )}
 
-      {/* Main Thumb Dock */}
+      {/* Sleek Horizontal Scrollable Bottom Quick Bar */}
       <nav
-        className="border-t backdrop-blur-xl px-1 py-1.5 grid grid-flow-col auto-cols-fr gap-0.5 items-center shadow-2xl"
+        className="mobile-dock-surface border-t shadow-2xl px-2 pt-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar snap-x"
         style={{
           backgroundColor: 'var(--sc-header-bg)',
           borderColor: 'var(--sc-border)',
           paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))',
         }}
-        aria-label={isAr ? 'الشريط السريع للهاتف' : 'Mobile Quick Navigation'}
+        aria-label={isAr ? 'الشريط الأفقي السريع للهاتف' : 'Mobile Quick Horizontal Bar'}
       >
-        {/* 1. Directory */}
+        {/* 0. Master Overview Home Shortcut */}
+        {onSelectTab && (
+          <button
+            type="button"
+            onClick={() => onSelectTab('master-overview')}
+            className={baseBtnClass}
+            style={{
+              backgroundColor:
+                currentTab === 'master-overview' ? 'var(--sc-accent-soft)' : 'transparent',
+              color: currentTab === 'master-overview' ? 'var(--sc-accent)' : 'var(--sc-ink)',
+            }}
+          >
+            <Compass
+              className="w-4 h-4 mb-0.5 shrink-0"
+              style={{ color: currentTab === 'master-overview' ? 'var(--sc-accent)' : 'var(--sc-accent-2)' }}
+            />
+            <span>{isAr ? 'الملخص' : 'Home'}</span>
+          </button>
+        )}
+
+        {/* 1. All 20 Modules Directory Sheet */}
         <button
           type="button"
           onClick={onOpenDirectory}
-          className="min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold cursor-pointer transition-colors"
-          style={{ color: 'var(--sc-ink)' }}
+          className={baseBtnClass}
+          style={{
+            backgroundColor: 'var(--sc-surface-muted)',
+            color: 'var(--sc-ink)',
+            border: '1px solid var(--sc-border)',
+          }}
         >
           <LayoutGrid className="w-4 h-4 mb-0.5 shrink-0" style={{ color: 'var(--sc-accent)' }} />
-          <span className="truncate max-w-full">{isAr ? 'الفصول' : 'Modules'}</span>
+          <span>{isAr ? 'الفصول (20)' : 'All (20)'}</span>
         </button>
 
-        {/* 2. Favorites */}
+        {/* 2. AI Coach */}
+        <button
+          type="button"
+          onClick={onOpenAiCoach}
+          className={`${baseBtnClass} text-white shadow-xs`}
+          style={{
+            backgroundColor: 'var(--sc-accent)',
+          }}
+        >
+          <Sparkles className="w-4 h-4 mb-0.5 shrink-0 text-amber-300" />
+          <span>{isAr ? 'الشارح' : 'Coach'}</span>
+        </button>
+
+        {/* 3. Ads Legendary Direct Shortcut */}
+        {onSelectTab && (
+          <button
+            type="button"
+            onClick={() => onSelectTab('ads-legendary')}
+            className={baseBtnClass}
+            style={{
+              backgroundColor:
+                currentTab === 'ads-legendary' ? 'var(--sc-accent-soft)' : 'transparent',
+              color: currentTab === 'ads-legendary' ? 'var(--sc-accent)' : 'var(--sc-ink)',
+            }}
+          >
+            <Megaphone
+              className="w-4 h-4 mb-0.5 shrink-0"
+              style={{ color: currentTab === 'ads-legendary' ? 'var(--sc-accent)' : 'var(--sc-accent-2)' }}
+            />
+            <span>{isAr ? 'الإعلانات' : 'Ads'}</span>
+          </button>
+        )}
+
+        {/* 4. Hormozi Academy */}
+        {onSelectTab && (
+          <button
+            type="button"
+            onClick={() => onSelectTab('hormozi-academy')}
+            className={baseBtnClass}
+            style={{
+              backgroundColor:
+                currentTab === 'hormozi-academy' ? 'var(--sc-accent-soft)' : 'transparent',
+              color: currentTab === 'hormozi-academy' ? 'var(--sc-accent)' : 'var(--sc-ink)',
+            }}
+          >
+            <Crown className="w-4 h-4 mb-0.5 shrink-0 text-amber-500" />
+            <span>{isAr ? 'هورموزي' : 'Hormozi'}</span>
+          </button>
+        )}
+
+        {/* 5. Hormozi Videos (4) */}
+        {onSelectTab && (
+          <button
+            type="button"
+            onClick={() => onSelectTab('hormozi-videos-playbooks')}
+            className={baseBtnClass}
+            style={{
+              backgroundColor:
+                currentTab === 'hormozi-videos-playbooks' ? 'var(--sc-accent-soft)' : 'transparent',
+              color:
+                currentTab === 'hormozi-videos-playbooks' ? 'var(--sc-accent)' : 'var(--sc-ink)',
+            }}
+          >
+            <PlayCircle
+              className="w-4 h-4 mb-0.5 shrink-0"
+              style={{ color: 'var(--sc-accent)' }}
+            />
+            <span>{isAr ? 'فيديوهات (4)' : 'Videos (4)'}</span>
+          </button>
+        )}
+
+        {/* 6. Hormozi Books (6) */}
+        {onSelectTab && (
+          <button
+            type="button"
+            onClick={() => onSelectTab('hormozi-books')}
+            className={baseBtnClass}
+            style={{
+              backgroundColor:
+                currentTab === 'hormozi-books' ? 'var(--sc-accent-soft)' : 'transparent',
+              color: currentTab === 'hormozi-books' ? 'var(--sc-accent)' : 'var(--sc-ink)',
+            }}
+          >
+            <BookOpen className="w-4 h-4 mb-0.5 shrink-0 text-emerald-600" />
+            <span>{isAr ? 'الكتب (6)' : 'Books (6)'}</span>
+          </button>
+        )}
+
+        {/* 7. Favorites */}
         <button
           type="button"
           onClick={onOpenFavorites}
-          className="min-w-0 relative flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold cursor-pointer transition-colors"
+          className={`${baseBtnClass} relative`}
           style={{ color: 'var(--sc-ink)' }}
         >
           <Star className="w-4 h-4 mb-0.5 shrink-0 text-amber-500 fill-amber-400" />
-          <span className="truncate max-w-full">{isAr ? 'المفضلة' : 'Saved'}</span>
+          <span>{isAr ? 'المفضلة' : 'Saved'}</span>
           {favoritesCount > 0 && (
             <span
-              className="absolute -top-0.5 end-1 w-4 h-4 rounded-full text-[9px] font-black text-white flex items-center justify-center shadow-xs"
+              className="absolute top-0.5 end-2 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-black text-white flex items-center justify-center shadow-xs"
               style={{ backgroundColor: 'var(--sc-accent)' }}
             >
               {favoritesCount}
@@ -168,68 +294,72 @@ export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({
           )}
         </button>
 
-        {/* 3. Audio Narration */}
+        {/* 8. Audio Narration */}
         <button
           type="button"
           onClick={onToggleAudio}
-          className={`min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold cursor-pointer transition-colors ${
-            isAudioPlaying ? 'text-emerald-700' : ''
-          }`}
+          className={baseBtnClass}
           style={{ color: isAudioPlaying ? '#059669' : 'var(--sc-ink)' }}
         >
-          <Headphones className={`w-4 h-4 mb-0.5 shrink-0 ${isAudioPlaying ? 'animate-bounce text-emerald-600' : ''}`} />
-          <span className="truncate max-w-full">{isAr ? (isAudioPlaying ? 'يقرأ' : 'استمع') : isAudioPlaying ? 'Playing' : 'Audio'}</span>
+          <Headphones
+            className={`w-4 h-4 mb-0.5 shrink-0 ${
+              isAudioPlaying ? 'animate-bounce text-emerald-600' : ''
+            }`}
+          />
+          <span>
+            {isAr ? (isAudioPlaying ? 'يقرأ' : 'استمع') : isAudioPlaying ? 'Playing' : 'Audio'}
+          </span>
         </button>
 
-        {/* 4. Study Timer */}
+        {/* 9. Study Timer */}
         <button
           type="button"
           onClick={onOpenTimer}
-          className="min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold cursor-pointer transition-colors"
+          className={baseBtnClass}
           style={{ color: 'var(--sc-ink)' }}
         >
           <Timer className="w-4 h-4 mb-0.5 shrink-0" style={{ color: 'var(--sc-accent-2)' }} />
-          <span className="truncate max-w-full">{isAr ? 'المؤقت' : 'Timer'}</span>
+          <span>{isAr ? 'المؤقت' : 'Timer'}</span>
         </button>
 
-        {/* 5. Executive Diploma ($1,000 Credential) */}
+        {/* 10. Executive Diploma */}
         {onOpenDiploma && (
           <button
             type="button"
             onClick={onOpenDiploma}
-            className="min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold cursor-pointer transition-colors"
+            className={baseBtnClass}
             style={{ color: 'var(--sc-accent)' }}
           >
             <Crown className="w-4 h-4 mb-0.5 shrink-0 text-amber-500" />
-            <span className="truncate max-w-full">{isAr ? 'الشهادة' : 'Diploma'}</span>
+            <span>{isAr ? 'الشهادة' : 'Diploma'}</span>
           </button>
         )}
 
-        {/* 6. High-Ticket Vault */}
+        {/* 11. High-Ticket Vault */}
         {onOpenVault && (
           <button
             type="button"
             onClick={onOpenVault}
-            className="min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold cursor-pointer transition-colors"
+            className={baseBtnClass}
             style={{ color: 'var(--sc-ink)' }}
           >
             <Briefcase className="w-4 h-4 mb-0.5 shrink-0 text-slate-500" />
-            <span className="truncate max-w-full">{isAr ? 'العقود' : 'Vault'}</span>
+            <span>{isAr ? 'العقود' : 'Vault'}</span>
           </button>
         )}
 
-        {/* 7. AI Coach */}
-        <button
-          type="button"
-          onClick={onOpenAiCoach}
-          className="min-w-0 flex flex-col items-center justify-center py-1 px-0.5 rounded-xl text-[9.5px] font-bold text-white cursor-pointer shadow-xs"
-          style={{
-            backgroundColor: 'var(--sc-accent)',
-          }}
-        >
-          <Sparkles className="w-4 h-4 mb-0.5 shrink-0 text-amber-300" />
-          <span className="truncate max-w-full">{isAr ? 'الشارح' : 'Coach'}</span>
-        </button>
+        {/* 12. Brand Kit */}
+        {onOpenBrandKit && (
+          <button
+            type="button"
+            onClick={onOpenBrandKit}
+            className={baseBtnClass}
+            style={{ color: 'var(--sc-ink)' }}
+          >
+            <Shield className="w-4 h-4 mb-0.5 shrink-0 text-amber-600" />
+            <span>{isAr ? 'البراند' : 'Brand'}</span>
+          </button>
+        )}
       </nav>
     </div>
   );
