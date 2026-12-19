@@ -505,3 +505,47 @@
   }
 }
 
+/* Neural Galaxy Mind Map — GPU-only pulse travel & ambient orbit */
+@keyframes neuralPulseFlow {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes neuralOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.neural-pulse-stream {
+  stroke-dasharray: 22 158;
+  animation: neuralPulseFlow 2.8s linear infinite;
+}
+
+.neural-pulse-stream-slow {
+  stroke-dasharray: 16 164;
+  animation: neuralPulseFlow 4.2s linear infinite;
+}
+
+.neural-orbit-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neuralOrbitSpin 90s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neural-pulse-stream,
+  .neural-pulse-stream-slow,
+  .neural-orbit-ring {
+    animation: none !important;
+  }
+}
+
+

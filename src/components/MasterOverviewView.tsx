@@ -6,7 +6,6 @@ import {
   Briefcase,
   Check,
   CheckCircle2,
-  Clock,
   Compass,
   Crown,
   Megaphone,
@@ -20,6 +19,7 @@ import { Language } from '../types';
 import { MasteryProgressState } from '../hooks/useMasteryProgress';
 import { BRAND_CORE } from '../data/brandIdentityData';
 import { BrandCrestLogo } from './BrandCrestLogo';
+import { NeuralGalaxyMindMap } from './NeuralGalaxyMindMap';
 import {
   AMATEUR_VS_SOVEREIGN_MATRIX,
   DIPLOMA_PILLARS,
@@ -48,6 +48,7 @@ interface MasterOverviewViewProps {
     silent?: boolean
   ) => void;
   onOpenAiCoach: () => void;
+  onAskAiAboutNode?: (contextText: string) => void;
   onOpenDiploma: () => void;
   onOpenVault: () => void;
   onPrint: () => void;
@@ -92,6 +93,7 @@ export const MasterOverviewView: React.FC<MasterOverviewViewProps> = ({
   onNavigate,
   onAwardPoints,
   onOpenAiCoach,
+  onAskAiAboutNode,
   onOpenDiploma,
   onOpenVault,
   onPrint,
@@ -100,7 +102,6 @@ export const MasterOverviewView: React.FC<MasterOverviewViewProps> = ({
   const isAr = lang === 'ar';
   const DirArrow = isAr ? ArrowLeft : ArrowRight;
 
-  const [selectedPillarId, setSelectedPillarId] = useState<string>(DIPLOMA_PILLARS[0].id);
   const [studyState, setStudyState] = useState<SavedStudyPlanState>(loadSavedStudyPlan);
 
   useEffect(() => {
@@ -110,11 +111,6 @@ export const MasterOverviewView: React.FC<MasterOverviewViewProps> = ({
       // Ignore storage quota or private-mode errors gracefully
     }
   }, [studyState]);
-
-  const activePillar = useMemo(
-    () => DIPLOMA_PILLARS.find((p) => p.id === selectedPillarId) || DIPLOMA_PILLARS[0],
-    [selectedPillarId]
-  );
 
   const activePlan = studyState.mode === 7 ? STUDY_PLAN_7_DAYS : STUDY_PLAN_14_DAYS;
   const completedDays = studyState.mode === 7 ? studyState.completed7 : studyState.completed14;
@@ -156,8 +152,6 @@ export const MasterOverviewView: React.FC<MasterOverviewViewProps> = ({
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
-
-  const ActivePillarIcon = PILLAR_ICONS[activePillar.iconKey];
 
   return (
     <div className="space-y-12 sm:space-y-16">
@@ -379,259 +373,43 @@ export const MasterOverviewView: React.FC<MasterOverviewViewProps> = ({
       </section>
 
       {/* =================================================================
-          03. INTERACTIVE VISUAL MIND MAP (Desktop SVG Hub + Mobile Flow)
+          03. FUTURISTIC NEURAL GALAXY MIND MAP (3-Level + Pan/Zoom + Search)
           ================================================================= */}
       <section
         id="master-mind-map"
-        aria-label={isAr ? 'الخريطة الذهنية التفاعلية للدبلومة' : 'Interactive Diploma Mind Map'}
-        className="scroll-mt-24 space-y-6"
+        aria-label={isAr ? 'الخريطة الذهنية المستقبلية الأسطورية' : 'Futuristic Neural Galaxy Mind Map'}
+        className="scroll-mt-24 space-y-5"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1.5">
             <p className="text-xs font-extrabold tracking-wide" style={{ color: 'var(--sc-accent)' }}>
-              {isAr ? '02. الخريطة الذهنية التفاعلية' : '02. Interactive Visual Mind Map'}
+              {isAr ? '02. المجرة المعرفية المستقبلية' : '02. Neural Galaxy Command Map'}
             </p>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight" style={{ color: 'var(--sc-ink)' }}>
-              {isAr ? 'محرك النجاح الشامل: 5 ركائز مترابطة' : 'The Complete Engine: 5 Connected Pillars'}
+              {isAr
+                ? 'استكشف الدبلومة كاملة من خريطة عصبية تفاعلية'
+                : 'Explore the Entire Diploma Inside One Interactive Galaxy'}
             </h2>
           </div>
-          <p className="text-xs sm:text-sm" style={{ color: 'var(--sc-ink-muted)' }}>
+          <p className="text-xs sm:text-sm max-w-md" style={{ color: 'var(--sc-ink-muted)' }}>
             {isAr
-              ? 'اضغط على أي ركيزة لعرض خلاصة أقسامها والانتقال الفوري.'
-              : 'Select any pillar to inspect its modules and jump right in.'}
+              ? 'ابحث، كبّر، اسحب، واضغط على أي ركيزة أو قسم لقراءة القاعدة الذهبية والسكريبت فوراً.'
+              : 'Search, pan, zoom, and tap any pillar or module to read its golden rule and script instantly.'}
           </p>
         </div>
 
-        {/* Desktop SVG Hub-and-Spoke Visual Mind Map */}
-        <div
-          className="hidden lg:block rounded-3xl border p-6"
-          style={{
-            backgroundColor: 'var(--sc-surface)',
-            borderColor: 'var(--sc-border)',
-            boxShadow: 'var(--sc-card-shadow)',
+        <NeuralGalaxyMindMap
+          lang={lang}
+          onNavigate={onNavigate}
+          onAwardPoints={onAwardPoints}
+          onAskAiAboutNode={(ctx) => {
+            if (onAskAiAboutNode) {
+              onAskAiAboutNode(ctx);
+            } else {
+              onOpenAiCoach();
+            }
           }}
-        >
-          <svg
-            viewBox="0 0 960 490"
-            className="w-full h-auto select-none"
-            role="img"
-            aria-label={isAr ? 'خريطة ذهنية تربط ركائز الدبلومة الخمس' : 'Mind map connecting the five diploma pillars'}
-          >
-            {/* Subtle Royal Orbit Guide Rings */}
-            <circle cx="480" cy="235" r="145" fill="none" stroke="#DFD5BE" strokeWidth="1" strokeDasharray="4 6" />
-            <circle cx="480" cy="235" r="215" fill="none" stroke="#DFD5BE" strokeWidth="1" opacity="0.55" />
-
-            {/* Curved Connecting Spokes */}
-            {DIPLOMA_PILLARS.map((pillar) => {
-              const isSelected = pillar.id === activePillar.id;
-              const midX = (480 + pillar.nodeX) / 2;
-              const midY = (235 + pillar.nodeY) / 2 - (pillar.nodeY < 235 ? 18 : -12);
-              const d =
-                pillar.id === 'mastery'
-                  ? `M 480 235 L ${pillar.nodeX} ${pillar.nodeY}`
-                  : `M 480 235 Q ${midX} ${midY} ${pillar.nodeX} ${pillar.nodeY}`;
-              return (
-                <path
-                  key={`spoke-${pillar.id}`}
-                  d={d}
-                  fill="none"
-                  stroke={isSelected ? pillar.accentHex : '#CBD5E1'}
-                  strokeWidth={isSelected ? 3.5 : 2}
-                  strokeLinecap="round"
-                  className="transition-all duration-200"
-                />
-              );
-            })}
-
-            {/* Center Sovereign Hub */}
-            <g>
-              <circle cx="480" cy="235" r="76" fill="#0B1F33" stroke="#C89B3C" strokeWidth="3.5" />
-              <circle cx="480" cy="235" r="65" fill="none" stroke="#F6D57A" strokeWidth="1" opacity="0.45" />
-              <text
-                x="480"
-                y="224"
-                textAnchor="middle"
-                fill="#F6D57A"
-                fontSize="16"
-                fontWeight="800"
-              >
-                {isAr ? BRAND_CORE.brandAr : 'ApexCloser™'}
-              </text>
-              <text
-                x="480"
-                y="248"
-                textAnchor="middle"
-                fill="#FFFFFF"
-                fontSize="12"
-                fontWeight="600"
-              >
-                {isAr ? 'النظام الكامل (19 قسماً)' : 'Full OS (19 Modules)'}
-              </text>
-              <text
-                x="480"
-                y="268"
-                textAnchor="middle"
-                fill="#A7F3D0"
-                fontSize="11"
-                fontWeight="700"
-              >
-                {isAr ? 'عرض ← إعلان ← إغلاق' : 'Offer → Ad → Close'}
-              </text>
-            </g>
-
-            {/* Clickable Pillar Nodes */}
-            {DIPLOMA_PILLARS.map((pillar) => {
-              const isSelected = pillar.id === activePillar.id;
-              return (
-                <g
-                  key={`node-${pillar.id}`}
-                  transform={`translate(${pillar.nodeX}, ${pillar.nodeY})`}
-                  onClick={() => setSelectedPillarId(pillar.id)}
-                  style={{ cursor: 'pointer' }}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setSelectedPillarId(pillar.id);
-                    }
-                  }}
-                >
-                  <rect
-                    x="-118"
-                    y="-40"
-                    width="236"
-                    height="80"
-                    rx="18"
-                    fill={isSelected ? pillar.accentHex : '#FFFFFF'}
-                    stroke={isSelected ? '#C89B3C' : pillar.accentHex}
-                    strokeWidth={isSelected ? 3 : 1.75}
-                  />
-                  <text
-                    x="0"
-                    y="-12"
-                    textAnchor="middle"
-                    fill={isSelected ? '#F6D57A' : pillar.accentHex}
-                    fontSize="12"
-                    fontWeight="800"
-                  >
-                    {isAr
-                      ? `${pillar.number} · ${pillar.modules.length} أقسام`
-                      : `${pillar.number} · ${pillar.modules.length} Modules`}
-                  </text>
-                  <text
-                    x="0"
-                    y="15"
-                    textAnchor="middle"
-                    fill={isSelected ? '#FFFFFF' : '#0B1F33'}
-                    fontSize="16"
-                    fontWeight="800"
-                  >
-                    {isAr ? pillar.shortTitleAr : pillar.shortTitleEn}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
-        </div>
-
-        {/* Mobile & Tablet Clean Pillar Switcher Row */}
-        <div className="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          {DIPLOMA_PILLARS.map((pillar) => {
-            const selected = pillar.id === activePillar.id;
-            const Icon = PILLAR_ICONS[pillar.iconKey];
-            return (
-              <button
-                key={`mob-node-${pillar.id}`}
-                type="button"
-                onClick={() => setSelectedPillarId(pillar.id)}
-                className="shrink-0 px-4 py-2.5 rounded-xl border text-xs font-extrabold flex items-center gap-2 cursor-pointer transition-colors"
-                style={{
-                  backgroundColor: selected ? pillar.accentHex : 'var(--sc-surface)',
-                  borderColor: selected ? '#C89B3C' : 'var(--sc-border)',
-                  color: selected ? '#FFFFFF' : 'var(--sc-ink)',
-                }}
-              >
-                <Icon className="w-3.5 h-3.5 shrink-0" />
-                <span>
-                  {pillar.number}. {isAr ? pillar.shortTitleAr : pillar.shortTitleEn}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Selected Pillar Deep-Dive Panel */}
-        <div
-          className="rounded-3xl border p-6 sm:p-8 space-y-6"
-          style={{
-            backgroundColor: 'var(--sc-surface)',
-            borderColor: 'var(--sc-border)',
-            boxShadow: 'var(--sc-card-shadow)',
-          }}
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b" style={{ borderColor: 'var(--sc-border)' }}>
-            <div className="flex items-start gap-3.5">
-              <div
-                className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 text-white"
-                style={{ backgroundColor: activePillar.accentHex }}
-              >
-                <ActivePillarIcon className="w-5 h-5" />
-              </div>
-              <div className="space-y-1">
-                <p className="text-xs font-bold tabular-nums" style={{ color: activePillar.accentHex }}>
-                  {isAr
-                    ? `الركيزة ${activePillar.number} · ${activePillar.modules.length} أقسام متخصصة`
-                    : `Pillar ${activePillar.number} · ${activePillar.modules.length} Specialist Modules`}
-                </p>
-                <h3 className="text-xl font-black" style={{ color: 'var(--sc-ink)' }}>
-                  {isAr ? activePillar.titleAr : activePillar.titleEn}
-                </h3>
-                <p className="text-sm" style={{ color: 'var(--sc-ink-muted)' }}>
-                  {isAr ? activePillar.taglineAr : activePillar.taglineEn}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {activePillar.modules.map((mod) => (
-              <button
-                key={mod.id}
-                type="button"
-                onClick={() => onNavigate(mod.id)}
-                className="group text-start rounded-2xl border p-5 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 cursor-pointer"
-                style={{
-                  backgroundColor: 'var(--sc-surface-muted)',
-                  borderColor: 'var(--sc-border)',
-                }}
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold tabular-nums" style={{ color: 'var(--sc-ink-muted)' }}>
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
-                      {isAr ? `${mod.readMinutes} د` : `${mod.readMinutes} min`}
-                    </span>
-                  </div>
-                  <h4 className="text-sm sm:text-[15px] font-black" style={{ color: 'var(--sc-ink)' }}>
-                    {isAr ? mod.titleAr : mod.titleEn}
-                  </h4>
-                  <p className="text-xs leading-relaxed" style={{ color: 'var(--sc-ink-body)' }}>
-                    {isAr ? mod.gistAr : mod.gistEn}
-                  </p>
-                </div>
-
-                <span
-                  className="text-xs font-black flex items-center gap-1.5"
-                  style={{ color: activePillar.accentHex }}
-                >
-                  <span>{isAr ? 'افتح القسم' : 'Open module'}</span>
-                  <DirArrow className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
+        />
       </section>
 
       {/* =================================================================

@@ -677,6 +677,10 @@ export default function App() {
                   onNavigate={handleJumpToModule}
                   onAwardPoints={awardPoints}
                   onOpenAiCoach={() => setCoachOpen(true)}
+                  onAskAiAboutNode={(contextText) => {
+                    setCoachSelectedText(contextText);
+                    setCoachOpen(true);
+                  }}
                   onOpenDiploma={() => setDiplomaOpen(true)}
                   onOpenVault={() => setVaultOpen(true)}
                   onPrint={handlePrint}
