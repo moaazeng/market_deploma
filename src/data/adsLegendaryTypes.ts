@@ -95,3 +95,62 @@ export interface LocalizedFastCashBlueprint {
   objectionBusterAr: string;
   cashThresholdAr: string;
 }
+
+export interface ViralFlywheelLaw {
+  id: string;
+  number: string;
+  sourceFrameworkEn: string;
+  sourceFrameworkAr: string;
+  titleEn: string;
+  titleAr: string;
+  ruleEn: string;
+  ruleAr: string;
+  formulaEn: string;
+  formulaAr: string;
+  egyptGulfExecutionAr: string;
+  targetMetricAr: string;
+}
+
+export interface ViralHookArchetype {
+  id: string;
+  number: number;
+  category: 'shock' | 'contrarian' | 'cash' | 'proof' | 'story' | 'debate';
+  nameEn: string;
+  nameAr: string;
+  mechanismEn: string;
+  mechanismAr: string;
+  visualFrame0Ar: string;
+  visualFrame0En: string;
+  egyptTemplateAr: string;
+  gulfTemplateAr: string;
+  englishTemplateEn: string;
+  bestForAr: string;
+}
+
+export interface AdFactoryPreset {
+  id: string;
+  labelAr: string;
+  labelEn: string;
+  defaultMarket: 'Egypt' | 'Gulf' | 'Both';
+  defaultProductAr: string;
+  defaultProductEn: string;
+  defaultPainAr: string;
+  defaultPainEn: string;
+  defaultProofAr: string;
+  defaultProofEn: string;
+  defaultOfferAr: string;
+  defaultOfferEn: string;
+  defaultGuaranteeAr: string;
+  defaultGuaranteeEn: string;
+  defaultCtaAr: string;
+  defaultCtaEn: string;
+}
+
+export interface SchwartzAwarenessOption {
+  tier: 1 | 2 | 3 | 4 | 5;
+  labelAr: string;
+  labelEn: string;
+  openerDirectiveAr: string;
+  openerDirectiveEn: string;
+}
+

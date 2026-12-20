@@ -44,6 +44,8 @@ import {
   TOP_20_MASTERS,
   DISSECTED_10_LEGENDARY_ADS,
   LOCALIZED_6_FAST_CASH_BLUEPRINTS,
+  VIRAL_FLYWHEEL_LAWS,
+  VIRAL_HOOK_ARCHETYPES,
 } from '../data/adsLegendaryData';
 import { ShieldCheck } from 'lucide-react';
 import { BrandCrestLogo } from './BrandCrestLogo';
@@ -747,6 +749,35 @@ export const PrintPdfView: React.FC<PrintPdfViewProps> = ({ lang }) => {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        {/* 6. Viral Flywheel & 12 Hook Archetypes */}
+        <div className="border border-slate-300 rounded-lg p-3 bg-white break-inside-avoid space-y-2 text-[9.5px]">
+          <strong className="text-blue-900 block font-bold text-xs">
+            {isAr
+              ? '6. محرك الفيروسية وتحويل الانتباه لكاش + خطافات مصر والخليج الـ 12:'
+              : '6. Viral Organic-to-Paid Flywheel & 12 Battle-Tested Hook Archetypes:'}
+          </strong>
+          <div className="grid grid-cols-3 gap-2">
+            {VIRAL_FLYWHEEL_LAWS.map((vf) => (
+              <div key={vf.id} className="border border-slate-200 p-1.5 rounded">
+                <span className="font-bold text-slate-900 block text-[8.5px]">
+                  {vf.number}. {isAr ? vf.titleAr : vf.titleEn}
+                </span>
+                <p className="text-slate-600 text-[8px]">{vf.egyptGulfExecutionAr}</p>
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-200 text-[8px]">
+            {VIRAL_HOOK_ARCHETYPES.map((vh) => (
+              <div key={vh.id} className="border border-slate-200 p-1 rounded">
+                <strong className="text-slate-900">
+                  #{vh.number} {isAr ? vh.nameAr : vh.nameEn}:
+                </strong>{' '}
+                <span className="text-slate-700">{isAr ? vh.egyptTemplateAr : vh.englishTemplateEn}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -16,6 +16,7 @@ import {
   PlayCircle,
   Shield,
   Compass,
+  Target,
 } from 'lucide-react';
 
 interface MobileQuickBarProps {
@@ -172,7 +173,27 @@ export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({
           </button>
         )}
 
-        {/* 1. All 20 Modules Directory Sheet */}
+        {/* 0.5 Smart Study OS Shortcut */}
+        {onSelectTab && (
+          <button
+            type="button"
+            onClick={() => onSelectTab('smart-study-os')}
+            className={baseBtnClass}
+            style={{
+              backgroundColor:
+                currentTab === 'smart-study-os' ? 'var(--sc-accent-soft)' : 'transparent',
+              color: currentTab === 'smart-study-os' ? 'var(--sc-accent)' : 'var(--sc-ink)',
+            }}
+          >
+            <Target
+              className="w-4 h-4 mb-0.5 shrink-0"
+              style={{ color: currentTab === 'smart-study-os' ? 'var(--sc-accent)' : 'var(--sc-accent-2)' }}
+            />
+            <span>{isAr ? 'المذاكرة' : 'Study OS'}</span>
+          </button>
+        )}
+
+        {/* 1. All 21 Modules Directory Sheet */}
         <button
           type="button"
           onClick={onOpenDirectory}
@@ -184,7 +205,7 @@ export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({
           }}
         >
           <LayoutGrid className="w-4 h-4 mb-0.5 shrink-0" style={{ color: 'var(--sc-accent)' }} />
-          <span>{isAr ? 'الفصول (20)' : 'All (20)'}</span>
+          <span>{isAr ? 'الفصول (21)' : 'All (21)'}</span>
         </button>
 
         {/* 2. AI Coach */}
@@ -216,7 +237,7 @@ export const MobileQuickBar: React.FC<MobileQuickBarProps> = ({
               className="w-4 h-4 mb-0.5 shrink-0"
               style={{ color: currentTab === 'ads-legendary' ? 'var(--sc-accent)' : 'var(--sc-accent-2)' }}
             />
-            <span>{isAr ? 'الإعلانات' : 'Ads'}</span>
+            <span>{isAr ? 'التسويق' : 'Ads Lab'}</span>
           </button>
         )}
 

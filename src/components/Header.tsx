@@ -38,6 +38,7 @@ import {
   Megaphone,
   X,
   Compass,
+  Target,
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -121,8 +122,9 @@ export const Header: React.FC<HeaderProps> = ({
 
   const topNavLinks = [
     { id: 'master-overview', labelEn: 'Overview', labelAr: 'الملخص' },
+    { id: 'smart-study-os', labelEn: 'Study OS', labelAr: 'المذاكرة الذكية' },
     { id: 'curriculum', labelEn: 'Curriculum', labelAr: 'المنهج' },
-    { id: 'ads-legendary', labelEn: 'Ads Legendary', labelAr: 'إعلانات أسطورية' },
+    { id: 'ads-legendary', labelEn: 'Marketing & Ads', labelAr: 'التسويق والإعلانات' },
     { id: 'hormozi-academy', labelEn: 'Hormozi $100M', labelAr: 'موسوعة هورموزي' },
     { id: 'hormozi-books', labelEn: 'Books (6)', labelAr: 'مكتبة الكتب (6)' },
     { id: 'hormozi-videos-playbooks', labelEn: 'Videos (4)', labelAr: 'فيديوهات هورموزي (4)' },
@@ -133,10 +135,11 @@ export const Header: React.FC<HeaderProps> = ({
 
   const moduleGroups = [
     {
-      groupEn: '01. Overview, Core Line & Mindset',
-      groupAr: '01. الملخص والخط المستقيم والهوية',
+      groupEn: '01. Overview, Study OS & Core Line',
+      groupAr: '01. الملخص والمذاكرة الذكية والخط المستقيم',
       items: [
         { id: 'master-overview', labelEn: 'Master Overview (Start Here)', labelAr: 'الملخص الشامل (ابدأ هنا)', icon: Compass },
+        { id: 'smart-study-os', labelEn: 'Smart Study OS (Daily)', labelAr: 'مركز المذاكرة الذكية', icon: Target },
         { id: 'curriculum', labelEn: 'Straight Line & 3 Masters', labelAr: 'الخط المستقيم والعمالقة', icon: BookOpen },
         { id: 'transcript', labelEn: 'London Keynote (100%)', labelAr: 'محاضرة لندن كاملة (100%)', icon: FileText },
         { id: 'live-pitch', labelEn: 'LMK Live Pitch', labelAr: 'تحليل صفقة LMK', icon: TrendingUp },
@@ -168,10 +171,10 @@ export const Header: React.FC<HeaderProps> = ({
       ],
     },
     {
-      groupEn: '04. Ads Legendary & Real-Time Arena',
-      groupAr: '04. الإعلانات الأسطورية وحلبة التدريب',
+      groupEn: '04. Viral Marketing, Ads & Real-Time Arena',
+      groupAr: '04. التسويق والإعلانات الفيروسية وحلبة التدريب',
       items: [
-        { id: 'ads-legendary', labelEn: 'Ads Legendary (Moaaz OS)', labelAr: 'إعلانات أسطورية (Ads Legendary)', icon: Megaphone },
+        { id: 'ads-legendary', labelEn: 'Marketing & Ads Studio (12+8+Viral)', labelAr: 'استوديو التسويق والإعلانات الفيروسية', icon: Megaphone },
         { id: 'live-voice-studio', labelEn: 'Live Voice & Transcribe', labelAr: 'التدريب الصوتي والتفريغ', icon: Mic },
         { id: 'closer-game', labelEn: 'Closer Blitz Arena', labelAr: 'لعبة حلبة الإغلاق', icon: Gamepad2 },
       ],
@@ -333,7 +336,7 @@ export const Header: React.FC<HeaderProps> = ({
                 {isAr ? activeModuleItem.labelAr : activeModuleItem.labelEn}
               </span>
               <span className="opacity-70 text-xs font-bold">
-                ({isAr ? '20' : '20'})
+                ({isAr ? '21' : '21'})
               </span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-200 ${isGridOpen ? 'rotate-180' : ''}`}
@@ -834,7 +837,9 @@ export const Header: React.FC<HeaderProps> = ({
                 <div className="flex items-center gap-2">
                   <LayoutGrid className="w-4 h-4" style={{ color: 'var(--sc-accent)' }} />
                   <h2 className="text-sm font-black" style={{ color: 'var(--sc-ink)' }}>
-                    {isAr ? 'دليل الأقسام الكامل (الملخص + 19 قسماً)' : 'All Modules Directory (Overview + 19)'}
+                    {isAr
+                      ? 'دليل الأقسام الكامل (الملخص + المذاكرة + 19 قسماً)'
+                      : 'All Modules Directory (Overview + Study OS + 19)'}
                   </h2>
                 </div>
                 <button

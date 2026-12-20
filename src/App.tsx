@@ -91,6 +91,7 @@ const CloserBlitzGameView = lazy(() =>
 const AdsLegendaryVaultView = lazy(() =>
   import('./components/AdsLegendaryVaultView').then((m) => ({ default: m.AdsLegendaryVaultView }))
 );
+const SmartStudyOsView = lazy(() => import('./components/SmartStudyOsView'));
 
 // On-demand heavy overlays & print document (zero DOM/parse cost during browsing)
 const PrintPdfView = lazy(() => import('./components/PrintPdfView'));
@@ -155,6 +156,7 @@ const PrintPdfOnDemand: React.FC<{ lang: Language; onDone: () => void }> = ({ la
 
 const MODULE_ORDER = [
   'master-overview',
+  'smart-study-os',
   'curriculum',
   'transcript',
   'live-pitch',
@@ -176,11 +178,16 @@ const MODULE_ORDER = [
   'ads-legendary',
 ];
 
+const DETAILED_MODULE_ORDER = MODULE_ORDER.filter(
+  (id) => id !== 'master-overview' && id !== 'smart-study-os'
+);
+
 const MODULE_LABELS: Record<string, { en: string; ar: string }> = {
   'master-overview': { en: 'Master Overview', ar: 'الملخص الشامل' },
+  'smart-study-os': { en: 'Smart Study OS', ar: 'المذاكرة الذكية' },
   curriculum: { en: 'Straight Line & 3 Masters', ar: 'الخط المستقيم والعمالقة' },
   'global-playbook': { en: 'Global Sales & Marketing', ar: 'المبيعات والتسويق العالمية' },
-  'ads-legendary': { en: 'Ads Legendary (Moaaz OS)', ar: 'إعلانات أسطورية (Ads Legendary)' },
+  'ads-legendary': { en: 'Marketing & Ads Legendary', ar: 'التسويق والإعلانات الأسطورية' },
   'training-lab': { en: 'Training & Roleplay Lab', ar: 'مختبر التدريب والمحاكاة' },
   transcript: { en: 'London Keynote Explained', ar: 'شرح محاضرة لندن (100%)' },
   'live-pitch': { en: 'LMK Live Pitch', ar: 'تحليل صفقة LMK' },
@@ -239,6 +246,9 @@ export default function App() {
   const currentTitleObj = MODULE_LABELS[currentTab] || MODULE_LABELS['master-overview'];
   const currentModuleTitle = currentTitleObj[lang];
   const currentIndex = MODULE_ORDER.indexOf(currentTab);
+  const detailedIndex = DETAILED_MODULE_ORDER.indexOf(currentTab) + 1;
+  const isStandaloneDashboard =
+    currentTab === 'master-overview' || currentTab === 'smart-study-os';
   const prevModuleId = currentIndex > 0 ? MODULE_ORDER[currentIndex - 1] : null;
   const nextModuleId =
     currentIndex >= 0 && currentIndex < MODULE_ORDER.length - 1
@@ -561,7 +571,7 @@ export default function App() {
           </AnimatePresence>
 
           {/* Facet Liquid-Glass Executive Stage Card (Shown on detailed modules) */}
-          {currentTab !== 'master-overview' && (
+          {!isStandaloneDashboard && (
           <TiltGlassCard
             maxTilt={1.8}
             className="mb-10 rounded-3xl border px-6 py-5 sm:px-8 sm:py-6"
@@ -582,8 +592,8 @@ export default function App() {
                     }}
                   >
                     {isAr
-                      ? `الفصل ${currentIndex} / ${MODULE_ORDER.length - 1}`
-                      : `Chapter ${currentIndex} / ${MODULE_ORDER.length - 1}`}
+                      ? `الفصل ${detailedIndex} / ${DETAILED_MODULE_ORDER.length}`
+                      : `Chapter ${detailedIndex} / ${DETAILED_MODULE_ORDER.length}`}
                   </span>
                   <span style={{ color: 'var(--sc-accent)' }}>
                     {isAr ? activeTheme.nameAr : activeTheme.nameEn}
@@ -688,6 +698,18 @@ export default function App() {
                 />
               ) : (
               <Suspense fallback={<ModuleSkeletonLoader />}>
+                {currentTab === 'smart-study-os' && (
+                  <SmartStudyOsView
+                    lang={lang}
+                    onNavigate={handleJumpToModule}
+                    onAwardPoints={awardPoints}
+                    onOpenTimer={() => setStudyTimerOpen(true)}
+                    onAskAiCoachWithText={(contextText) => {
+                      setCoachSelectedText(contextText);
+                      setCoachOpen(true);
+                    }}
+                  />
+                )}
                 {currentTab === 'curriculum' && <CurriculumView lang={lang} />}
                 {currentTab === 'global-playbook' && <GlobalPlaybookView lang={lang} />}
                 {currentTab === 'training-lab' && <TrainingSkillsLab lang={lang} />}
@@ -718,14 +740,23 @@ export default function App() {
                     onExitToCurriculum={() => setCurrentTab('curriculum')}
                   />
                 )}
-                {currentTab === 'ads-legendary' && <AdsLegendaryVaultView lang={lang} />}
+                {currentTab === 'ads-legendary' && (
+                  <AdsLegendaryVaultView
+                    lang={lang}
+                    onAwardPoints={awardPoints}
+                    onAskAiCoachWithText={(contextText) => {
+                      setCoachSelectedText(contextText);
+                      setCoachOpen(true);
+                    }}
+                  />
+                )}
               </Suspense>
               )}
             </motion.div>
           </AnimatePresence>
 
           {/* Mandatory Real-World Business Situation Battle Quiz for Every Detailed Section */}
-          {currentTab !== 'master-overview' && (
+          {!isStandaloneDashboard && (
             <ModuleBattleQuiz
               key={`battle-${currentTab}`}
               moduleId={currentTab}
@@ -737,7 +768,7 @@ export default function App() {
           )}
 
           {/* Quranic & Companion Reality Insights (واقعيات) under every detailed screen/module */}
-          {currentTab !== 'master-overview' && (
+          {!isStandaloneDashboard && (
             <QuranicRealityBox moduleId={currentTab} lang={lang} />
           )}
 
